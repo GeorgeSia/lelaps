@@ -1,0 +1,145 @@
+package eu.lelaps.core.data.rules
+
+import android.content.Context
+import eu.lelaps.core.common.AppError
+import eu.lelaps.core.common.DispatcherProvider
+import eu.lelaps.core.common.Log
+import eu.lelaps.core.common.Outcome
+import eu.lelaps.core.data.country.CountryDetector
+import eu.lelaps.core.data.settings.SettingsRepository
+import eu.lelaps.core.rules.BuiltInPacks
+import eu.lelaps.core.rules.GlobalPack
+import eu.lelaps.core.rules.PackRepository
+import eu.lelaps.core.rules.PackSource
+import eu.lelaps.core.rules.PackStore
+import eu.lelaps.core.rules.RegionPack
+import eu.lelaps.core.rules.TrustedKeys
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.withContext
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import java.io.File
+import java.io.IOException
+
+/** Static server for packs and lists (plan §7). No user data is sent; only the file name. */
+object DataEndpoints {
+    /** Points to GitHub Pages via the lelaps.eu domain (see development-steps §0). */
+    const val BASE_URL = "https://lelaps.eu/data/"
+}
+
+/** Current rules for the phone's country. */
+data class Rules(
+    val country: String,
+    val region: RegionPack?,
+    val global: GlobalPack?,
+)
+
+class AssetBuiltInPacks(
+    private val context: Context,
+) : BuiltInPacks {
+    override fun read(name: String): ByteArray? =
+        try {
+            context.assets.open("packs/$name").use { it.readBytes() }
+        } catch (_: IOException) {
+            null
+        }
+}
+
+class FilePackStore(
+    private val dir: File,
+) : PackStore {
+    override fun read(name: String): ByteArray? = File(dir, name).takeIf { it.isFile }?.readBytes()
+
+    override fun write(
+        name: String,
+        bytes: ByteArray,
+    ) {
+        dir.mkdirs()
+        val tmp = File(dir, "$name.tmp")
+        tmp.writeBytes(bytes)
+        if (!tmp.renameTo(File(dir, name))) {
+            File(dir, name).writeBytes(bytes)
+            tmp.delete()
+        }
+    }
+}
+
+class HttpPackSource(
+    private val client: OkHttpClient,
+    private val baseUrl: String = DataEndpoints.BASE_URL,
+) : PackSource {
+    override suspend fun fetch(name: String): Outcome<ByteArray> =
+        try {
+            client.newCall(Request.Builder().url(baseUrl + "packs/" + name).build()).execute().use { response ->
+                if (!response.isSuccessful) {
+                    Outcome.Failure(AppError.Network("HTTP ${response.code}"))
+                } else {
+                    Outcome.Success(response.body.bytes())
+                }
+            }
+        } catch (e: IOException) {
+            Outcome.Failure(AppError.Network(e.message ?: "network error", e))
+        }
+}
+
+/** Holds the current packs and refreshes them. */
+class RulesProvider(
+    private val repository: PackRepository,
+    private val countryDetector: CountryDetector,
+    private val settings: SettingsRepository,
+    private val dispatchers: DispatcherProvider,
+) {
+    private val state = MutableStateFlow<Rules?>(null)
+    val rules: StateFlow<Rules?> = state.asStateFlow()
+
+    /** Loads packs from cache or built-in files. Fast; call at app start. */
+    suspend fun load(): Rules =
+        withContext(dispatchers.io) {
+            val country = countryDetector.packCountry(settings.current().countryOverride)
+            val region = repository.region(country).onError("region")
+            val global = repository.global().onError("global")
+            Rules(country, region, global).also { state.value = it }
+        }
+
+    /** Downloads newer packs. Returns true if anything changed. */
+    suspend fun refresh(): Boolean =
+        withContext(dispatchers.io) {
+            val country = countryDetector.packCountry(settings.current().countryOverride)
+            val changed =
+                listOf(repository.updateRegion(country), repository.updateGlobal()).count {
+                    it.getOrNull() is PackRepository.UpdateResult.Updated
+                }
+            if (changed > 0) load()
+            changed > 0
+        }
+
+    /** Current rules, loading them first if needed. */
+    suspend fun current(): Rules = state.value ?: load()
+
+    private fun <T> Outcome<T>.onError(what: String): T? {
+        errorOrNull()?.let { Log.error("Rules/$what", it) }
+        return getOrNull()
+    }
+
+    companion object {
+        fun create(
+            context: Context,
+            client: OkHttpClient,
+            countryDetector: CountryDetector,
+            settings: SettingsRepository,
+            dispatchers: DispatcherProvider,
+        ) = RulesProvider(
+            PackRepository(
+                store = FilePackStore(File(context.filesDir, "packs")),
+                source = HttpPackSource(client),
+                builtIn = AssetBuiltInPacks(context),
+                verifier = TrustedKeys.verifier(),
+            ),
+            countryDetector,
+            settings,
+            dispatchers,
+        )
+    }
+}
