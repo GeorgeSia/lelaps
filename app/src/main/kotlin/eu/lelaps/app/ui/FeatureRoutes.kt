@@ -6,6 +6,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Apps
+import androidx.compose.material.icons.filled.BarChart
+import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -14,12 +18,23 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import eu.lelaps.app.R
+import eu.lelaps.core.ui.components.EntryCard
+import eu.lelaps.feature.dns.ui.AdvancedDnsScreen
+import eu.lelaps.feature.dns.ui.AppControlScreen
+import eu.lelaps.feature.dns.ui.DnsRoutes
+import eu.lelaps.feature.dns.ui.PrivacyReportScreen
+import eu.lelaps.feature.dns.R as DnsR
 
 /**
  * Wires feature screens into the app. Each phase adds its screens here.
  */
 object FeatureRoutes {
-    val screens: ScreenRegistry = emptyMap()
+    val screens: ScreenRegistry =
+        mapOf(
+            DnsRoutes.APPS to { _ -> AppControlScreen() },
+            DnsRoutes.REPORT to { _ -> PrivacyReportScreen() },
+            DnsRoutes.ADVANCED to { _ -> AdvancedDnsScreen() },
+        )
 
     @Composable
     fun CheckTab(nav: NavHostController) {
@@ -28,12 +43,36 @@ object FeatureRoutes {
 
     @Composable
     fun PrivacyTab(nav: NavHostController) {
-        TabPage(R.string.tab_privacy) {}
+        TabPage(R.string.tab_privacy) {
+            EntryCard(
+                stringResource(DnsR.string.report_title),
+                stringResource(DnsR.string.report_body),
+                Icons.Filled.BarChart,
+                { nav.navigate(DnsRoutes.REPORT) },
+            )
+            EntryCard(
+                stringResource(DnsR.string.apps_title),
+                stringResource(DnsR.string.apps_body),
+                Icons.Filled.Apps,
+                { nav.navigate(DnsRoutes.APPS) },
+            )
+        }
     }
 
     @Composable
     fun HelpTab(nav: NavHostController) {
         TabPage(R.string.tab_help) {}
+    }
+
+    /** Entries at the end of the Settings screen. */
+    @Composable
+    fun SettingsEntries(nav: NavHostController) {
+        EntryCard(
+            stringResource(DnsR.string.adv_title),
+            stringResource(DnsR.string.adv_body),
+            Icons.Filled.Tune,
+            { nav.navigate(DnsRoutes.ADVANCED) },
+        )
     }
 }
 
