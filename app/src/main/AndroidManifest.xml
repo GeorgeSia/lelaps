@@ -28,6 +28,17 @@
             </intent-filter>
         </activity>
 
+        <!-- No usage statistics to Google: remove the Firebase/ML Kit log transport (privacy policy: no analytics). -->
+        <service
+            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+            tools:node="remove" />
+        <service
+            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
+            tools:node="remove" />
+        <receiver
+            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
+            tools:node="remove" />
+
         <!-- Custom WorkManager setup (Hilt workers). -->
         <provider
             android:name="androidx.startup.InitializationProvider"
