@@ -110,6 +110,7 @@ class DnsFilter(
             when (val r = upstream().resolve(query)) {
                 is Outcome.Success -> r.value
                 is Outcome.Failure -> {
+                    Log.w(TAG, "upstream failed: ${r.error.message}", r.error.cause)
                     listener.onEvent(FilterEvent(uid, q.name, Decision.FAILED, null))
                     return DnsMessage.errorResponse(query, q, DnsMessage.RCODE_SERVFAIL)
                 }

@@ -16,3 +16,22 @@ object UpdatersModule {
     @IntoSet
     fun packs(rules: RulesProvider): DailyUpdater = PackUpdater(rules)
 }
+
+@Module
+@InstallIn(SingletonComponent::class)
+object ListsModule {
+    @Provides
+    @javax.inject.Singleton
+    fun listStore(
+        @dagger.hilt.android.qualifiers.ApplicationContext context: android.content.Context,
+        client: okhttp3.OkHttpClient,
+        settings: eu.lelaps.core.data.settings.SettingsRepository,
+        dispatchers: eu.lelaps.core.common.DispatcherProvider,
+    ): eu.lelaps.core.data.lists.ListStore = eu.lelaps.core.data.lists.ListStore(context, client, settings, dispatchers)
+
+    @Provides
+    @IntoSet
+    fun listUpdater(
+        store: eu.lelaps.core.data.lists.ListStore,
+    ): DailyUpdater = eu.lelaps.core.data.lists.ListUpdater(store)
+}

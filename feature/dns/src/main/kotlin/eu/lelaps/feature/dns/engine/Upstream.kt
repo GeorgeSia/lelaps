@@ -146,6 +146,50 @@ class PlainResolver(
     }
 }
 
+/**
+ * Skips a resolver for [coolDownMs] after [maxFailures] failures in a row, so a blocked DoH server
+ * does not slow every lookup. Uses [next] meanwhile.
+ */
+class CircuitResolver(
+    private val primary: UpstreamResolver,
+    private val next: UpstreamResolver,
+    private val maxFailures: Int = 3,
+    private val coolDownMs: Long = 60_000,
+    private val now: () -> Long = System::currentTimeMillis,
+) : UpstreamResolver {
+    @Volatile private var failures = 0
+
+    @Volatile private var openUntil = 0L
+
+    override suspend fun resolve(query: ByteArray): Outcome<ByteArray> {
+        if (now() < openUntil) return next.resolve(query)
+        val r = primary.resolve(query)
+        if (r.isSuccess) {
+            failures = 0
+            return r
+        }
+        if (++failures >= maxFailures) {
+            openUntil = now() + coolDownMs
+            failures = 0
+        }
+        return next.resolve(query)
+    }
+}
+
+/** Plain DNS to the first server that answers (e.g. the Wi-Fi network's own DNS servers). */
+class MultiPlainResolver(
+    private val servers: () -> List<InetAddress>,
+) : UpstreamResolver {
+    override suspend fun resolve(query: ByteArray): Outcome<ByteArray> {
+        var last: Outcome<ByteArray> = Outcome.Failure(AppError.Unavailable("no network DNS servers"))
+        for (server in servers()) {
+            last = PlainResolver(server).resolve(query)
+            if (last.isSuccess) return last
+        }
+        return last
+    }
+}
+
 /** Tries the main resolver, then the fallback (Quad9) if the user's custom server fails (development-steps 3.13). */
 class FallbackResolver(
     private val primary: UpstreamResolver,
