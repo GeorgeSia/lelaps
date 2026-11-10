@@ -42,7 +42,12 @@ class MessageAnalyzer
         private val ai: GeminiNanoClassifier,
         client: OkHttpClient,
     ) {
-        private val expander = HttpShortLinkExpander(client)
+        private val expander =
+            HttpShortLinkExpander(client, isShortener = { host ->
+                val snap = lists.snapshot.value
+                rules.rules.value?.global?.shortenerDomains.orEmpty().contains(host) ||
+                    snap.shorteners.match(host) != null
+            })
 
         @Volatile private var cached: Pair<Long, TextRules>? = null
 

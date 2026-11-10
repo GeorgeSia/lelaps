@@ -128,8 +128,15 @@ class ListStore(
 
     /** Copies a built-in list from assets once (mmap needs a real file). */
     private fun builtIn(name: String): File? {
-        val target = File(dir, "builtin-$name")
+        val stamp =
+            try {
+                context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime
+            } catch (_: android.content.pm.PackageManager.NameNotFoundException) {
+                0L
+            }
+        val target = File(dir, "builtin-$stamp-$name")
         if (!target.isFile) {
+            dir.listFiles { f -> f.name.startsWith("builtin-") && f.name.endsWith("-$name") }?.forEach { it.delete() }
             try {
                 context.assets.open("lists/$name").use { input -> target.outputStream().use { input.copyTo(it) } }
             } catch (e: IOException) {
@@ -164,12 +171,37 @@ class ListStore(
                 TrustedKeys.verifier().verify(manifestBytes).getOrNull() ?: return@withContext false.also {
                     Log.w(TAG, "manifest signature invalid")
                 }
-            val manifest = json.decodeFromString(Manifest.serializer(), payload.decodeToString())
+            val manifest =
+                try {
+                    json.decodeFromString(Manifest.serializer(), payload.decodeToString())
+                } catch (e: kotlinx.serialization.SerializationException) {
+                    Log.w(TAG, "manifest not readable", e)
+                    return@withContext false
+                }
+            // Never accept an older manifest than the last one (replay / downgrade of the threat list).
+            val versionFile = File(dir, "manifest.version")
+            val lastVersion = versionFile.takeIf { it.isFile }?.readText()?.trim()?.toLongOrNull() ?: 0L
+            if (manifest.version < lastVersion) {
+                Log.w(TAG, "older manifest rejected")
+                return@withContext false
+            }
             var ok = true
             for (entry in manifest.files.filter { it.name in WANTED }) {
-                if (!updateFile(baseUrl, entry)) ok = false
+                val done =
+                    try {
+                        updateFile(baseUrl, entry)
+                    } catch (e: IOException) {
+                        Log.w(TAG, "update of ${entry.name} failed", e)
+                        false
+                    }
+                if (!done) ok = false
             }
-            updateCustom()
+            if (ok) versionFile.writeText(manifest.version.toString())
+            try {
+                updateCustom()
+            } catch (e: IOException) {
+                Log.w(TAG, "custom lists failed", e)
+            }
             load()
             ok
         }
@@ -185,7 +217,7 @@ class ListStore(
             val current = openSet(target)
             val diff = current?.let { c -> entry.diffs.firstOrNull { it.fromVersion == c.version } }
             if (current != null && diff != null) {
-                val bytes = download(baseUrl + diff.name)
+                val bytes = download(baseUrl + diff.name, MAX_LIST_BYTES)
                 if (bytes != null && sha256(bytes) == diff.sha256) {
                     val merged = ListDiff.decode(bytes).apply(current)
                     val tmp = File(dir, entry.name + ".tmp")
@@ -195,7 +227,8 @@ class ListStore(
                 }
             }
         }
-        val bytes = download(baseUrl + entry.name) ?: return false
+        if (entry.size > MAX_LIST_BYTES) return false
+        val bytes = download(baseUrl + entry.name, entry.size + 1) ?: return false
         if (sha256(bytes) != entry.sha256) {
             Log.w(TAG, "checksum mismatch for ${entry.name}")
             return false
@@ -221,7 +254,7 @@ class ListStore(
             val blocked = HashSet<String>()
             val allowed = HashSet<String>()
             for (url in urls) {
-                val text = download(url)?.decodeToString() ?: continue
+                val text = download(url, MAX_CUSTOM_BYTES)?.decodeToString() ?: continue
                 val parsed = ListParser.parse(text.lineSequence().take(MAX_CUSTOM_LINES))
                 blocked += parsed.blocked
                 allowed += parsed.allowed
@@ -236,10 +269,25 @@ class ListStore(
             blocked.size
         }
 
-    private fun download(url: String): ByteArray? =
+    /** Downloads at most [maxBytes]; bigger answers are dropped (a bad host cannot fill memory). */
+    private fun download(
+        url: String,
+        maxBytes: Long = MAX_SMALL_BYTES,
+    ): ByteArray? =
         try {
             client.newCall(Request.Builder().url(url).build()).execute().use { r ->
-                if (r.isSuccessful) r.body.bytes() else null.also { Log.w(TAG, "HTTP ${r.code} for list") }
+                if (!r.isSuccessful) {
+                    Log.w(TAG, "HTTP ${r.code} for list")
+                    return@use null
+                }
+                val declared = r.body.contentLength()
+                if (declared > maxBytes) return@use null
+                val source = r.body.source()
+                if (!source.request(maxBytes + 1).not()) {
+                    Log.w(TAG, "download too large")
+                    return@use null
+                }
+                source.buffer.readByteArray()
             }
         } catch (e: IOException) {
             Log.w(TAG, "list download failed", e)
@@ -258,6 +306,9 @@ class ListStore(
         const val NRD = "nrd.bloom"
         const val CUSTOM = "custom.bin"
         private val WANTED = setOf(THREATS, TRACKERS, SHORTENERS, NRD)
+        private const val MAX_LIST_BYTES = 64L * 1024 * 1024
+        private const val MAX_CUSTOM_BYTES = 32L * 1024 * 1024
+        private const val MAX_SMALL_BYTES = 1L * 1024 * 1024
         private const val MAX_CUSTOM_LINES = 2_000_000
         private val json = Json { ignoreUnknownKeys = true }
 

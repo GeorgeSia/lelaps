@@ -5,8 +5,6 @@ import eu.lelaps.core.common.RiskLevel
 import eu.lelaps.core.lists.DomainSet
 import eu.lelaps.core.rules.PackCodec
 import kotlinx.coroutines.test.runTest
-import mockwebserver3.MockResponse
-import mockwebserver3.MockWebServer
 import okhttp3.OkHttpClient
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -166,19 +164,20 @@ class LinkCheckerTest {
     }
 
     @Test
+    fun `expander does not contact private addresses`() =
+        runTest {
+            val e = HttpShortLinkExpander(OkHttpClient())
+            assertNull(e.expand("http://127.0.0.1:9/abc"))
+            assertNull(e.expand("https://192.168.1.1/x"))
+        }
+
+    @Test
     fun `short link expanded to scam site is danger`() =
         runTest {
-            val server = MockWebServer()
-            server.enqueue(
-                MockResponse.Builder().code(301).addHeader("Location", "https://known-scam.example/pay").build(),
-            )
-            server.start()
-            val expander = HttpShortLinkExpander(OkHttpClient())
-            val c = LinkChecker({ ctx.copy(shortenerNames = setOf("127.0.0.1")) }, expander)
-            val r = c.check(UrlExtractor.parse("http://127.0.0.1:${server.port}/abc")!!)
+            val c = LinkChecker({ ctx }, { "https://known-scam.example/pay" })
+            val r = c.check(UrlExtractor.parse("https://bit.ly/3xYz12")!!)
             assertEquals(RiskLevel.DANGER, r.verdict.level)
             assertTrue(ReasonCode.LINK_SHORTENED_TO_RISKY in r.verdict.reasons)
             assertEquals("known-scam.example", r.expandedTo?.host)
-            server.close()
         }
 }

@@ -1,7 +1,8 @@
 {
   "schema": 1,
+  "type": "region",
   "country": "GR",
-  "version": 2026111002,
+  "version": 2026111003,
   "issuedAt": "2026-11-10",
   "callingCode": "+30",
   "languages": [

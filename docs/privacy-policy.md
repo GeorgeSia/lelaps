@@ -21,7 +21,7 @@ This data is not included in cloud backups.
 
 | Data | Sent to | Why |
 |---|---|---|
-| Website names that apps look up (not blocked ones) | Quad9 (Switzerland), or the DNS server you choose | To open websites. Quad9 does not log IP addresses. |
+| Website names that apps look up (not blocked ones) | Quad9 (Switzerland), or the DNS server you choose | To open websites. Quad9 does not log IP addresses. Normally encrypted. If a network blocks encrypted DNS, Lelaps uses plain DNS to Quad9 and, as a last step, the network's own DNS server, so your internet keeps working. Blocking still happens on your phone first. |
 | The first 5 characters of a code made from a password you type | Have I Been Pwned (Pwned Passwords) | To check if the password was leaked. The password itself never leaves your phone. |
 | A short link (e.g. bit.ly/…) | The short-link service | Only if you allow "open short links", to see where it leads. |
 | Your IP address | GitHub Pages (lelaps.eu) | When Lelaps downloads updated scam lists and country rules once a day. No other data is sent. |

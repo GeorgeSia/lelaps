@@ -38,6 +38,7 @@ object ListsModule {
 
 /** Deletes old local history (privacy policy: domain stats 30 days, events 90 days). */
 class CleanupUpdater(
+    private val messages: eu.lelaps.core.data.db.SuspiciousMessageDao,
     private val events: eu.lelaps.core.data.db.EventDao,
     private val stats: eu.lelaps.core.data.db.DomainStatDao,
     private val clock: eu.lelaps.core.common.Clock,
@@ -47,6 +48,7 @@ class CleanupUpdater(
     override suspend fun update(): Boolean {
         val now = clock.nowMillis()
         events.deleteOlderThan(now - java.util.concurrent.TimeUnit.DAYS.toMillis(EVENT_DAYS))
+        messages.deleteOlderThan(now - java.util.concurrent.TimeUnit.DAYS.toMillis(MESSAGE_DAYS))
         val cutoff =
             java.time.LocalDate
                 .now()
@@ -60,6 +62,7 @@ class CleanupUpdater(
     private companion object {
         const val EVENT_DAYS = 90L
         const val STAT_DAYS = 30L
+        const val MESSAGE_DAYS = 30L
     }
 }
 
@@ -69,8 +72,9 @@ object CleanupModule {
     @Provides
     @IntoSet
     fun cleanup(
+        messages: eu.lelaps.core.data.db.SuspiciousMessageDao,
         events: eu.lelaps.core.data.db.EventDao,
         stats: eu.lelaps.core.data.db.DomainStatDao,
         clock: eu.lelaps.core.common.Clock,
-    ): DailyUpdater = CleanupUpdater(events, stats, clock)
+    ): DailyUpdater = CleanupUpdater(messages, events, stats, clock)
 }

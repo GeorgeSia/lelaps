@@ -28,7 +28,7 @@ class PackValidatorTest {
     fun `bad prefix and bad regex are reported`() {
         val json =
             """
-            {"country":"GR","version":1,"issuedAt":"x","callingCode":"+30","languages":["el"],
+            {"type":"region","country":"GR","version":1,"issuedAt":"x","callingCode":"+30","languages":["el"],
              "premiumPrefixes":["901"],
              "scamPatterns":[{"id":"a","category":"bank","any":["(unclosed"],"weight":2}],
              "contacts":{"police":{"name":{"en":"P"},"phone":"100"}}}

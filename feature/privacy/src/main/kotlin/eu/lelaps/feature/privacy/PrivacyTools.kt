@@ -112,6 +112,20 @@ object PhotoCleaner {
             ExifInterface.TAG_ARTIST,
             ExifInterface.TAG_USER_COMMENT,
             ExifInterface.TAG_IMAGE_UNIQUE_ID,
+            ExifInterface.TAG_DATETIME,
+            ExifInterface.TAG_DATETIME_ORIGINAL,
+            ExifInterface.TAG_DATETIME_DIGITIZED,
+            ExifInterface.TAG_SUBSEC_TIME,
+            ExifInterface.TAG_SUBSEC_TIME_ORIGINAL,
+            ExifInterface.TAG_SUBSEC_TIME_DIGITIZED,
+            ExifInterface.TAG_OFFSET_TIME,
+            ExifInterface.TAG_OFFSET_TIME_ORIGINAL,
+            ExifInterface.TAG_OFFSET_TIME_DIGITIZED,
+            ExifInterface.TAG_SOFTWARE,
+            ExifInterface.TAG_MAKER_NOTE,
+            ExifInterface.TAG_XMP,
+            ExifInterface.TAG_COPYRIGHT,
+            ExifInterface.TAG_IMAGE_DESCRIPTION,
         )
 
     /** Copies [source] into the app cache, removes the tags, and returns a shareable content Uri. */
@@ -120,8 +134,10 @@ object PhotoCleaner {
         source: Uri,
         index: Int,
     ): Uri? {
+        // Only content:// from other apps; never file:// (could point at our own private files).
+        if (source.scheme != android.content.ContentResolver.SCHEME_CONTENT) return null
         val dir = File(context.cacheDir, "clean").apply { mkdirs() }
-        val target = File(dir, "photo_$index.jpg")
+        val target = File(dir, "photo_${System.nanoTime()}_$index.jpg")
         try {
             context.contentResolver.openInputStream(source)?.use { input ->
                 target.outputStream().use { input.copyTo(it) }
@@ -129,16 +145,28 @@ object PhotoCleaner {
                 ?: return null
             val exif = ExifInterface(target)
             TAGS_TO_REMOVE.forEach { exif.setAttribute(it, null) }
+            // The embedded thumbnail can hold the uncropped photo: remove it.
+            exif.setAttribute(ExifInterface.TAG_JPEG_INTERCHANGE_FORMAT, null)
+            exif.setAttribute(ExifInterface.TAG_JPEG_INTERCHANGE_FORMAT_LENGTH, null)
             exif.saveAttributes()
         } catch (_: IOException) {
+            target.delete()
             return null
         } catch (_: UnsupportedOperationException) {
-            // Format without EXIF support (e.g. some PNG): share as is, nothing to remove.
+            // Format we cannot clean: do not share it as "clean".
+            target.delete()
+            return null
         }
         return FileProvider.getUriForFile(context, context.packageName + ".cleanphotos", target)
     }
 
     fun hasLocation(exif: ExifInterface): Boolean = exif.latLong != null
+
+    /** Deletes cleaned copies older than one hour (shared files need a short life only). */
+    fun clearOld(context: Context) {
+        val limit = System.currentTimeMillis() - 60 * 60 * 1000L
+        File(context.cacheDir, "clean").listFiles()?.filter { it.lastModified() < limit }?.forEach { it.delete() }
+    }
 }
 
 /** plan F24: GDPR "show me my data" / "delete my data" letters. */

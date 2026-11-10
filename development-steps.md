@@ -38,7 +38,7 @@ Source: `plan.md` · Date: 2026-11-10 · Status: waiting for approval · Complex
 
 | Data | Goes to | Why |
 |---|---|---|
-| DNS queries (not blocked) | Quad9 (default) or user's custom DNS server | Normal web use. |
+| DNS queries (not blocked) | Quad9 (default) or user's custom DNS server; if encrypted DNS is blocked: plain Quad9, then the network's DNS | Normal web use; keeps internet working on strict networks. |
 | IP address | Host of each user-added list | Custom list download. |
 | First 5 characters of password hash | HIBP | F18. Password never leaves phone. |
 | Short link URL | Link short service | F8 expand short links. Only after user taps "Check". |

@@ -379,6 +379,7 @@ fun NoCallScreen(viewModel: NoCallViewModel = hiltViewModel()) {
 class PhotoCleanActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        PhotoCleaner.clearOld(this)
         val uris: List<Uri> =
             when (intent?.action) {
                 Intent.ACTION_SEND -> listOfNotNull(intent.streamUri())

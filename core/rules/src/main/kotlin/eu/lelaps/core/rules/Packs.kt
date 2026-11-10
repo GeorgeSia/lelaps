@@ -10,6 +10,8 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class RegionPack(
     val schema: Int = SCHEMA,
+    /** Must be "region". Signed with the payload, so a pack cannot be served under another name. */
+    val type: String,
     /** ISO 3166-1 alpha-2, upper case, e.g. "GR". */
     val country: String,
     /** Grows with each release, e.g. 2026111001. Older versions are rejected. */
@@ -37,6 +39,8 @@ data class RegionPack(
 @Serializable
 data class GlobalPack(
     val schema: Int = RegionPack.SCHEMA,
+    /** Must be "global". */
+    val type: String,
     val version: Long,
     val issuedAt: String,
     /** Country calling codes often used for Wangiri missed calls, e.g. "+216". */

@@ -2,6 +2,7 @@ package eu.lelaps.core.link
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.io.IOException
@@ -14,6 +15,8 @@ import java.util.concurrent.TimeUnit
 class HttpShortLinkExpander(
     baseClient: OkHttpClient,
     private val maxHops: Int = 5,
+    /** Only hosts for which this is true are contacted. The first other host is returned without visiting it. */
+    private val isShortener: (String) -> Boolean = { true },
 ) : ShortLinkExpander {
     private val client =
         baseClient
@@ -28,6 +31,10 @@ class HttpShortLinkExpander(
         withContext(Dispatchers.IO) {
             var current = url
             repeat(maxHops) {
+                val host = current.toHttpUrlOrNull()?.host ?: return@withContext null
+                // Stop before contacting a site that is not a short-link service (§2: only the shortener sees the link).
+                if (current != url && !isShortener(host)) return@withContext current
+                if (!safeToContact(current)) return@withContext current.takeIf { it != url }
                 val next = nextHop(current) ?: return@withContext current.takeIf { it != url }
                 current = next
             }
@@ -57,6 +64,21 @@ class HttpShortLinkExpander(
         } catch (_: IllegalArgumentException) {
             null
         }
+
+    /** https only, no IP addresses, no local names: no requests into the home network. */
+    private fun safeToContact(url: String): Boolean {
+        val u = url.toHttpUrlOrNull() ?: return false
+        if (u.scheme != "https") return false
+        val h = u.host
+        if (h.all { it.isDigit() || it == '.' } || h.contains(':')) return false
+        return !(
+            h == "localhost" ||
+                h.endsWith(".local") ||
+                h.endsWith(".lan") ||
+                h.endsWith(".internal") ||
+                !h.contains('.')
+        )
+    }
 
     private companion object {
         val REDIRECTS = setOf(301, 302, 303, 307, 308)

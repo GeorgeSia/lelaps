@@ -13,6 +13,7 @@ import org.junit.Test
 class NumberRulesTest {
     private val gr =
         RegionPack(
+            type = "region",
             country = "GR",
             version = 1,
             issuedAt = "",
@@ -21,7 +22,8 @@ class NumberRulesTest {
             premiumPrefixes = listOf("+30901", "+30909"),
             contacts = Contacts(Contact(mapOf("en" to "Police"), "100")),
         )
-    private val global = GlobalPack(version = 1, issuedAt = "", wangiriCallingCodes = listOf("+216", "+375"))
+    private val global =
+        GlobalPack(type = "global", version = 1, issuedAt = "", wangiriCallingCodes = listOf("+216", "+375"))
 
     private fun check(
         raw: String,
