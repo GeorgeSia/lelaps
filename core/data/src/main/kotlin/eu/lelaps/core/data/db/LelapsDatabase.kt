@@ -81,6 +81,9 @@ interface SuspiciousMessageDao {
 
     @Query("DELETE FROM suspicious_messages WHERE id = :id")
     suspend fun delete(id: Long)
+
+    @Query("DELETE FROM suspicious_messages WHERE receivedAt < :before")
+    suspend fun deleteOlderThan(before: Long): Int
 }
 
 class Converters {

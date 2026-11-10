@@ -15,6 +15,7 @@ class PackRepositoryTest {
 
     private fun pack(version: Long) =
         RegionPack(
+            type = "region",
             country = "GR",
             version = version,
             issuedAt = "2026-11-10",
@@ -110,6 +111,13 @@ class PackRepositoryTest {
             assertTrue(repo.updateRegion("GR").errorOrNull() is AppError.Security)
             assertEquals(1L, repo.region("GR").getOrNull()?.version)
         }
+
+    @Test
+    fun `region pack served as global is rejected`() {
+        val repo = PackRepository(MemStore(), { error("x") }, { signed(1) }, verifier)
+        assertTrue(repo.global().errorOrNull() != null)
+        assertTrue(repo.region("CY").errorOrNull() is AppError.Security)
+    }
 
     @Test
     fun `localized falls back to english`() {

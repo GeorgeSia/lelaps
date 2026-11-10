@@ -1,12 +1,41 @@
 {
   "schema": 1,
-  "version": 2026111001,
+  "type": "global",
+  "version": 2026111003,
   "issuedAt": "2026-11-10",
   "wangiriCallingCodes": [
-    "+216", "+222", "+223", "+225", "+228", "+229", "+231", "+232", "+234", "+237",
-    "+242", "+243", "+252", "+257", "+261", "+263", "+269", "+375",
-    "+675", "+677", "+678", "+682", "+685", "+686", "+687", "+688", "+689", "+690", "+691", "+692",
-    "+882", "+883"
+    "+216",
+    "+222",
+    "+223",
+    "+225",
+    "+228",
+    "+229",
+    "+231",
+    "+232",
+    "+234",
+    "+237",
+    "+242",
+    "+243",
+    "+252",
+    "+257",
+    "+261",
+    "+263",
+    "+269",
+    "+375",
+    "+675",
+    "+677",
+    "+678",
+    "+682",
+    "+685",
+    "+686",
+    "+687",
+    "+688",
+    "+689",
+    "+690",
+    "+691",
+    "+692",
+    "+882",
+    "+883"
   ],
   "messagingApps": [
     "com.google.android.apps.messaging",
@@ -24,92 +53,335 @@
     "com.microsoft.office.outlook"
   ],
   "shortenerDomains": [
-    "bit.ly", "tinyurl.com", "t.co", "goo.gl", "ow.ly", "is.gd", "buff.ly", "rebrand.ly", "cutt.ly",
-    "shorturl.at", "rb.gy", "t.ly", "s.id", "tiny.cc", "bl.ink", "short.io", "v.gd", "qrco.de", "shorturl.com",
-    "surl.li", "u.to", "clck.ru"
+    "bit.ly",
+    "tinyurl.com",
+    "t.co",
+    "goo.gl",
+    "ow.ly",
+    "is.gd",
+    "buff.ly",
+    "rebrand.ly",
+    "cutt.ly",
+    "shorturl.at",
+    "rb.gy",
+    "t.ly",
+    "s.id",
+    "tiny.cc",
+    "bl.ink",
+    "short.io",
+    "v.gd",
+    "qrco.de",
+    "shorturl.com",
+    "surl.li",
+    "u.to",
+    "clck.ru"
   ],
   "riskyTlds": [
-    "top", "xyz", "icu", "buzz", "click", "cfd", "sbs", "rest", "quest", "cyou", "bond", "lat", "zip", "mov",
-    "gq", "tk", "ml", "cf", "ga", "support", "help"
+    "top",
+    "xyz",
+    "icu",
+    "buzz",
+    "click",
+    "cfd",
+    "sbs",
+    "rest",
+    "quest",
+    "cyou",
+    "bond",
+    "lat",
+    "zip",
+    "mov",
+    "gq",
+    "tk",
+    "ml",
+    "cf",
+    "ga",
+    "support",
+    "help"
   ],
   "brands": [
-    { "name": "Google", "domains": ["google.com", "google.gr", "gmail.com", "youtube.com"], "keywords": ["google", "gmail"] },
-    { "name": "Apple", "domains": ["apple.com", "icloud.com"], "keywords": ["apple", "icloud"] },
-    { "name": "Microsoft", "domains": ["microsoft.com", "live.com", "outlook.com", "office.com"], "keywords": ["microsoft", "outlook"] },
-    { "name": "PayPal", "domains": ["paypal.com"], "keywords": ["paypal"] },
-    { "name": "Amazon", "domains": ["amazon.com", "amazon.de", "amazon.co.uk", "amazon.fr", "amazon.it", "amazon.es"], "keywords": ["amazon"] },
-    { "name": "Netflix", "domains": ["netflix.com"], "keywords": ["netflix"] },
-    { "name": "DHL", "domains": ["dhl.com", "dhl.de", "dhl.gr"], "keywords": ["dhl"] },
-    { "name": "FedEx", "domains": ["fedex.com"], "keywords": ["fedex"] },
-    { "name": "UPS", "domains": ["ups.com"], "keywords": ["ups"] },
-    { "name": "Facebook", "domains": ["facebook.com", "fb.com", "meta.com"], "keywords": ["facebook"] },
-    { "name": "Instagram", "domains": ["instagram.com"], "keywords": ["instagram"] },
-    { "name": "WhatsApp", "domains": ["whatsapp.com", "wa.me"], "keywords": ["whatsapp"] },
-    { "name": "Revolut", "domains": ["revolut.com"], "keywords": ["revolut"] },
-    { "name": "Booking.com", "domains": ["booking.com"], "keywords": ["booking"] },
-    { "name": "Vinted", "domains": ["vinted.com", "vinted.gr"], "keywords": ["vinted"] },
-    { "name": "Binance", "domains": ["binance.com"], "keywords": ["binance"] }
+    {
+      "name": "Google",
+      "domains": [
+        "google.com",
+        "google.gr",
+        "gmail.com",
+        "youtube.com"
+      ],
+      "keywords": [
+        "google",
+        "gmail"
+      ]
+    },
+    {
+      "name": "Apple",
+      "domains": [
+        "apple.com",
+        "icloud.com"
+      ],
+      "keywords": [
+        "apple",
+        "icloud"
+      ]
+    },
+    {
+      "name": "Microsoft",
+      "domains": [
+        "microsoft.com",
+        "live.com",
+        "outlook.com",
+        "office.com"
+      ],
+      "keywords": [
+        "microsoft",
+        "outlook"
+      ]
+    },
+    {
+      "name": "PayPal",
+      "domains": [
+        "paypal.com"
+      ],
+      "keywords": [
+        "paypal"
+      ]
+    },
+    {
+      "name": "Amazon",
+      "domains": [
+        "amazon.com",
+        "amazon.de",
+        "amazon.co.uk",
+        "amazon.fr",
+        "amazon.it",
+        "amazon.es"
+      ],
+      "keywords": [
+        "amazon"
+      ]
+    },
+    {
+      "name": "Netflix",
+      "domains": [
+        "netflix.com"
+      ],
+      "keywords": [
+        "netflix"
+      ]
+    },
+    {
+      "name": "DHL",
+      "domains": [
+        "dhl.com",
+        "dhl.de",
+        "dhl.gr"
+      ],
+      "keywords": [
+        "dhl"
+      ]
+    },
+    {
+      "name": "FedEx",
+      "domains": [
+        "fedex.com"
+      ],
+      "keywords": [
+        "fedex"
+      ]
+    },
+    {
+      "name": "UPS",
+      "domains": [
+        "ups.com"
+      ],
+      "keywords": [
+        "ups"
+      ]
+    },
+    {
+      "name": "Facebook",
+      "domains": [
+        "facebook.com",
+        "fb.com",
+        "meta.com"
+      ],
+      "keywords": [
+        "facebook"
+      ]
+    },
+    {
+      "name": "Instagram",
+      "domains": [
+        "instagram.com"
+      ],
+      "keywords": [
+        "instagram"
+      ]
+    },
+    {
+      "name": "WhatsApp",
+      "domains": [
+        "whatsapp.com",
+        "wa.me"
+      ],
+      "keywords": [
+        "whatsapp"
+      ]
+    },
+    {
+      "name": "Revolut",
+      "domains": [
+        "revolut.com"
+      ],
+      "keywords": [
+        "revolut"
+      ]
+    },
+    {
+      "name": "Booking.com",
+      "domains": [
+        "booking.com"
+      ],
+      "keywords": [
+        "booking"
+      ]
+    },
+    {
+      "name": "Vinted",
+      "domains": [
+        "vinted.com",
+        "vinted.gr"
+      ],
+      "keywords": [
+        "vinted"
+      ]
+    },
+    {
+      "name": "Binance",
+      "domains": [
+        "binance.com"
+      ],
+      "keywords": [
+        "binance"
+      ]
+    }
   ],
   "scamPatterns": [
     {
       "id": "en-courier-fee",
       "category": "courier",
       "language": "en",
-      "any": ["parcel", "package", "delivery", "shipment", "customs"],
-      "all": ["(pay|fee|confirm|update|reschedule|address)"],
+      "any": [
+        "parcel",
+        "package",
+        "delivery",
+        "shipment",
+        "customs"
+      ],
+      "all": [
+        "(pay|fee|confirm|update|reschedule|address)"
+      ],
       "weight": 2
     },
     {
       "id": "en-bank-lock",
       "category": "bank",
       "language": "en",
-      "any": ["account", "card", "bank", "payment", "transaction"],
-      "all": ["(suspend|locked|blocked|verify|unusual|frozen|restricted|cancel)"],
+      "any": [
+        "account",
+        "card",
+        "bank",
+        "payment",
+        "transaction"
+      ],
+      "all": [
+        "(suspend|locked|blocked|verify|unusual|frozen|restricted|cancel)"
+      ],
       "weight": 2
     },
     {
       "id": "en-tax-refund",
       "category": "gov_tax",
       "language": "en",
-      "any": ["tax", "hmrc", "refund", "government"],
-      "all": ["(refund|owe|fine|penalty|eligible)"],
+      "any": [
+        "tax",
+        "hmrc",
+        "refund",
+        "government"
+      ],
+      "all": [
+        "(refund|owe|fine|penalty|eligible)"
+      ],
       "weight": 2
     },
     {
       "id": "en-utility-cut",
       "category": "utility",
       "language": "en",
-      "any": ["electricity", "energy", "water", "bill"],
-      "all": ["(disconnect|overdue|unpaid|cut off)"],
+      "any": [
+        "electricity",
+        "energy",
+        "water",
+        "bill"
+      ],
+      "all": [
+        "(disconnect|overdue|unpaid|cut off)"
+      ],
       "weight": 2
     },
     {
       "id": "en-family-new-number",
       "category": "family_new_number",
       "language": "en",
-      "any": ["mum", "mom", "dad", "mummy"],
-      "all": ["(new number|phone (broke|is broken)|lost my phone|changed my number)"],
+      "any": [
+        "mum",
+        "mom",
+        "dad",
+        "mummy"
+      ],
+      "all": [
+        "(new number|phone (broke|is broken)|lost my phone|changed my number)"
+      ],
       "weight": 3
     },
     {
       "id": "en-prize",
       "category": "prize",
       "language": "en",
-      "any": ["you (have )?won", "winner", "prize", "gift card", "reward"],
+      "any": [
+        "you (have )?won",
+        "winner",
+        "prize",
+        "gift card",
+        "reward"
+      ],
       "weight": 1
     },
     {
       "id": "en-investment",
       "category": "investment",
       "language": "en",
-      "any": ["crypto", "bitcoin", "investment", "guaranteed (return|profit)", "trading"],
+      "any": [
+        "crypto",
+        "bitcoin",
+        "investment",
+        "guaranteed (return|profit)",
+        "trading"
+      ],
       "weight": 1
     },
     {
       "id": "en-urgency",
       "category": "urgency",
       "language": "en",
-      "any": ["urgent", "immediately", "within 24", "final notice", "today only", "act now"],
+      "any": [
+        "urgent",
+        "immediately",
+        "within 24",
+        "final notice",
+        "today only",
+        "act now"
+      ],
       "weight": 1
     }
   ]

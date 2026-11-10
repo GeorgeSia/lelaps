@@ -46,7 +46,9 @@ class PwnedPasswords(
         private const val PREFIX = 5
 
         fun sha1Hex(password: CharArray): String {
-            val bytes = String(password).toByteArray(Charsets.UTF_8)
+            val buf = Charsets.UTF_8.encode(java.nio.CharBuffer.wrap(password))
+            val bytes = ByteArray(buf.remaining()).also { buf.get(it) }
+            if (buf.hasArray()) buf.array().fill(0)
             val digest = MessageDigest.getInstance("SHA-1").digest(bytes)
             bytes.fill(0)
             return digest.joinToString("") { "%02X".format(it) }

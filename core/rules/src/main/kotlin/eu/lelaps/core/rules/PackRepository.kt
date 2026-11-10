@@ -42,36 +42,51 @@ class PackRepository(
     private val builtIn: BuiltInPacks,
     private val verifier: EnvelopeVerifier,
 ) {
-    fun region(country: String): Outcome<RegionPack> = load(PackNames.region(country), RegionPack.serializer())
+    fun region(country: String): Outcome<RegionPack> =
+        load(PackNames.region(country), RegionPack.serializer()) {
+            it.type == "region" &&
+                it.country.equals(country, true)
+        }
 
-    fun global(): Outcome<GlobalPack> = load(PackNames.GLOBAL, GlobalPack.serializer())
+    fun global(): Outcome<GlobalPack> = load(PackNames.GLOBAL, GlobalPack.serializer()) { it.type == "global" }
 
     suspend fun updateRegion(country: String): Outcome<UpdateResult> =
-        update(PackNames.region(country), RegionPack.serializer()) { it.version }
+        update(PackNames.region(country), RegionPack.serializer(), { it.version }) {
+            it.type == "region" && it.country.equals(country, true)
+        }
 
-    suspend fun updateGlobal(): Outcome<UpdateResult> = update(PackNames.GLOBAL, GlobalPack.serializer()) { it.version }
+    suspend fun updateGlobal(): Outcome<UpdateResult> =
+        update(PackNames.GLOBAL, GlobalPack.serializer(), { it.version }) { it.type == "global" }
 
     private fun <T> load(
         name: String,
         serializer: KSerializer<T>,
+        valid: (T) -> Boolean,
     ): Outcome<T> {
         store.read(name)?.let { cached ->
-            val result = decode(cached, serializer)
+            val result = decode(cached, serializer, valid)
             if (result.isSuccess) return result
             Log.w(TAG, "cached $name invalid, using built-in")
         }
         val bundled = builtIn.read(name) ?: return Outcome.Failure(AppError.NotFound("no pack $name"))
-        return decode(bundled, serializer)
+        return decode(bundled, serializer, valid)
     }
 
     private suspend fun <T> update(
         name: String,
         serializer: KSerializer<T>,
         version: (T) -> Long,
+        valid: (T) -> Boolean,
     ): Outcome<UpdateResult> {
-        val currentVersion = load(name, serializer).getOrNull()?.let(version) ?: 0L
+        // Compare with both the cached and the built-in pack, so deleting the cache cannot downgrade.
+        val currentVersion =
+            maxOf(
+                store.read(name)?.let { decode(it, serializer, valid).getOrNull()?.let(version) } ?: 0L,
+                builtIn.read(name)?.let { decode(it, serializer, valid).getOrNull()?.let(version) } ?: 0L,
+            )
         return source.fetch(name).flatMap { bytes ->
-            decode(bytes, serializer).flatMap { pack ->
+            if (bytes.size > MAX_PACK_BYTES) return@flatMap Outcome.Failure(AppError.Invalid("pack too large"))
+            decode(bytes, serializer, valid).flatMap { pack ->
                 val newVersion = version(pack)
                 if (newVersion <= currentVersion) {
                     Outcome.Success(UpdateResult.NoChange(currentVersion))
@@ -86,11 +101,19 @@ class PackRepository(
     private fun <T> decode(
         envelope: ByteArray,
         serializer: KSerializer<T>,
+        valid: (T) -> Boolean,
     ): Outcome<T> =
         verifier.verify(envelope).flatMap { payload ->
             try {
                 val value = PackJson.decodeFromString(serializer, payload.decodeToString())
-                Outcome.Success(value)
+                if (valid(
+                        value,
+                    )
+                ) {
+                    Outcome.Success(value)
+                } else {
+                    Outcome.Failure(AppError.Security("pack type or country mismatch"))
+                }
             } catch (
                 @Suppress("TooGenericExceptionCaught") e: Exception,
             ) {
@@ -111,6 +134,7 @@ class PackRepository(
 
     private companion object {
         const val TAG = "PackRepository"
+        const val MAX_PACK_BYTES = 2_000_000
     }
 }
 

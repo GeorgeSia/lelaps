@@ -22,6 +22,10 @@ object TextNormalizer {
             .replace(spaces, " ")
             .trim()
 
+    /** For regex sources: remove accents only. Lower-casing would turn "\\S" into "\\s". */
+    fun normalizePattern(pattern: String): String =
+        Normalizer.normalize(pattern, Normalizer.Form.NFD).replace(marks, "").replace('ς', 'σ')
+
     /** Rough language guess: Greek letters present → "el", else "en". */
     fun language(text: String): String {
         val greek = text.count { Character.UnicodeScript.of(it.code) == Character.UnicodeScript.GREEK }
@@ -52,8 +56,8 @@ class TextRules(
             try {
                 Compiled(
                     p,
-                    p.all.map { Regex(TextNormalizer.normalize(it), RegexOption.IGNORE_CASE) },
-                    p.any.map { Regex(TextNormalizer.normalize(it), RegexOption.IGNORE_CASE) },
+                    p.all.map { Regex(TextNormalizer.normalizePattern(it), RegexOption.IGNORE_CASE) },
+                    p.any.map { Regex(TextNormalizer.normalizePattern(it), RegexOption.IGNORE_CASE) },
                 )
             } catch (_: PatternSyntaxException) {
                 null
@@ -61,8 +65,9 @@ class TextRules(
         }
 
     fun match(text: String): TextMatch {
-        val norm = TextNormalizer.normalize(text)
-        val lang = TextNormalizer.language(text)
+        val capped = text.take(MAX_TEXT)
+        val norm = TextNormalizer.normalize(capped)
+        val lang = TextNormalizer.language(capped)
         val hits =
             compiled.filter { c ->
                 (c.pattern.language == "*" || c.pattern.language == lang) &&
@@ -77,6 +82,8 @@ class TextRules(
     }
 
     companion object {
+        private const val MAX_TEXT = 10_000
+
         fun reasonOf(category: PatternCategory): ReasonCode =
             when (category) {
                 PatternCategory.COURIER -> ReasonCode.TEXT_PATTERN_COURIER

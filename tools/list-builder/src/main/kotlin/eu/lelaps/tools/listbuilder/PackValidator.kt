@@ -22,6 +22,7 @@ object PackValidator {
     private fun validateRegion(json: ByteArray): List<String> {
         val pack = PackCodec.decodeRegion(json)
         val problems = mutableListOf<String>()
+        if (pack.type != "region") problems += "type must be region"
         if (!Regex("^[A-Z]{2}$").matches(pack.country)) problems += "country must be 2 upper-case letters"
         if (!e164Prefix.matches(pack.callingCode)) problems += "bad callingCode"
         pack.premiumPrefixes.filterNot { e164Prefix.matches(it) }.forEach { problems += "bad premium prefix $it" }
