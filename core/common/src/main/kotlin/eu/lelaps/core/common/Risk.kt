@@ -1,0 +1,94 @@
+package eu.lelaps.core.common
+
+/** The 3 alert levels shown to users: 🟢 safe, 🟡 careful, 🔴 danger. */
+enum class RiskLevel {
+    SAFE,
+    CAUTION,
+    DANGER,
+    ;
+
+    fun max(other: RiskLevel): RiskLevel = if (other.ordinal > ordinal) other else this
+}
+
+/** One clear action per alert. UI maps each to a string resource. */
+enum class UserAction {
+    NONE,
+    DO_NOT_TAP_LINK,
+    HANG_UP,
+    DO_NOT_CALL_BACK,
+    DO_NOT_REPLY,
+    DELETE_MESSAGE,
+    UNINSTALL_APP,
+    REVIEW_APP,
+    CHANGE_PASSWORD,
+    CALL_YOUR_BANK,
+    USE_TRUSTED_WIFI,
+    OPEN_SETTINGS,
+}
+
+/** Why a check gave its level. UI maps each to a string resource. Never holds user data. */
+enum class ReasonCode {
+    // Links
+    LINK_ON_BLOCKLIST,
+    LINK_NEW_DOMAIN,
+    LINK_LOOKALIKE_BRAND,
+    LINK_MIXED_SCRIPT,
+    LINK_PUNYCODE,
+    LINK_IP_ADDRESS,
+    LINK_SHORTENED,
+    LINK_SHORTENED_TO_RISKY,
+    LINK_RISKY_TLD,
+    LINK_HTTP_LOGIN,
+
+    // Messages
+    TEXT_PATTERN_COURIER,
+    TEXT_PATTERN_BANK,
+    TEXT_PATTERN_GOV_TAX,
+    TEXT_PATTERN_UTILITY,
+    TEXT_PATTERN_FAMILY_NEW_NUMBER,
+    TEXT_PATTERN_PRIZE,
+    TEXT_PATTERN_INVESTMENT,
+    TEXT_URGENCY,
+    TEXT_AI_SCAM,
+
+    // Calls
+    CALL_PREMIUM_RATE,
+    CALL_WANGIRI_COUNTRY,
+    CALL_USER_REPORTED,
+    CALL_SHARED_LIST,
+    CALL_HIDDEN_NUMBER,
+
+    // Device / apps
+    APP_ACCESSIBILITY,
+    APP_OVERLAY,
+    APP_DEVICE_ADMIN,
+    APP_NOTIFICATION_ACCESS,
+    APP_NOT_FROM_PLAY,
+    APP_KNOWN_MALWARE,
+    BANK_APP_DURING_CALL,
+    SIM_CHANGED,
+    SIGNAL_LOST,
+    WIFI_OPEN,
+}
+
+data class Verdict(
+    val level: RiskLevel,
+    val reasons: List<ReasonCode> = emptyList(),
+    val action: UserAction = UserAction.NONE,
+) {
+    companion object {
+        val SAFE = Verdict(RiskLevel.SAFE)
+    }
+}
+
+/** Joins verdicts: highest level wins, reasons merge, action of the highest verdict stays. */
+fun Iterable<Verdict>.combine(): Verdict {
+    val list = toList()
+    if (list.isEmpty()) return Verdict.SAFE
+    val top = list.maxBy { it.level.ordinal }
+    return Verdict(
+        level = top.level,
+        reasons = list.flatMap { it.reasons }.distinct(),
+        action = top.action,
+    )
+}

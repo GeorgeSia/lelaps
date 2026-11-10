@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "country": "GR",
+  "version": 2026111001,
+  "issuedAt": "2026-11-10",
+  "callingCode": "+30",
+  "languages": ["el", "en"],
+  "premiumPrefixes": ["+30901", "+30909"],
+  "scamPatterns": [
+    {
+      "id": "gr-courier-fee",
+      "category": "courier",
+      "language": "el",
+      "any": ["δεμα", "αποστολ", "παραδοσ", "τελωνει", "κουριερ", "ελτα"],
+      "all": ["(πληρω|τελ[ηο]|κοστος|επιβεβαιω|ενημερω|διευθυνσ|ανακατευθυν)"],
+      "weight": 2
+    },
+    {
+      "id": "gr-bank-lock",
+      "category": "bank",
+      "language": "el",
+      "any": ["λογαριασμ", "καρτα", "κωδικ", "τραπεζ", "συναλλαγ"],
+      "all": ["(αναστολ|κλειδω|μπλοκ|επαληθευ|επιβεβαιω|ασυνηθιστ|ακυρω|αποκλεισ)"],
+      "weight": 2
+    },
+    {
+      "id": "gr-tax-refund",
+      "category": "gov_tax",
+      "language": "el",
+      "any": ["ααδε", "aade", "εφορι", "gov\\.gr", "εφκα", "δημοσι"],
+      "all": ["(επιστροφ|οφειλ|προστιμ|δικαιουσ|εκκρεμ)"],
+      "weight": 2
+    },
+    {
+      "id": "gr-utility-cut",
+      "category": "utility",
+      "language": "el",
+      "any": ["δεη", "ρευμα", "νερο", "ευδαπ", "λογαριασμ"],
+      "all": ["(διακοπ|ληξιπροθεσμ|απληρωτ|οφειλ)"],
+      "weight": 2
+    },
+    {
+      "id": "gr-family-new-number",
+      "category": "family_new_number",
+      "language": "el",
+      "any": ["μαμα", "μπαμπα", "μανουλα", "γιαγια"],
+      "all": ["(νεο (νουμερο|κινητο)|νεος αριθμος|καινουρ?γιο (νουμερο|κινητο)|χαλασε το κινητο|αλλαξα (νουμερο|κινητο))"],
+      "weight": 3
+    },
+    {
+      "id": "gr-prize",
+      "category": "prize",
+      "language": "el",
+      "any": ["κερδισ", "δωρο", "βραβει", "κληρωσ"],
+      "weight": 1
+    },
+    {
+      "id": "gr-investment",
+      "category": "investment",
+      "language": "el",
+      "any": ["κρυπτο", "bitcoin", "επενδυσ", "εγγυημεν[ηο] αποδοσ", "κερδη"],
+      "weight": 1
+    },
+    {
+      "id": "gr-urgency",
+      "category": "urgency",
+      "language": "el",
+      "any": ["αμεσα", "επειγον", "εντος 24", "εντος σημερα", "τελευταια ειδοποιησ", "σημερα μονο"],
+      "weight": 1
+    }
+  ],
+  "brands": [
+    { "name": "ΕΛΤΑ", "domains": ["elta.gr", "elta-courier.gr"], "keywords": ["ελτα", "elta"] },
+    { "name": "ACS", "domains": ["acscourier.net"], "keywords": ["acs"] },
+    { "name": "Γενική Ταχυδρομική", "domains": ["taxydromiki.com"], "keywords": ["γενικη ταχυδρομικη", "geniki"] },
+    { "name": "Speedex", "domains": ["speedex.gr"], "keywords": ["speedex"] },
+    { "name": "BOX NOW", "domains": ["boxnow.gr"], "keywords": ["box now", "boxnow"] },
+    { "name": "Εθνική Τράπεζα", "domains": ["nbg.gr", "ibank.nbg.gr"], "keywords": ["εθνικη τραπεζα", "nbg"] },
+    { "name": "Eurobank", "domains": ["eurobank.gr"], "keywords": ["eurobank"] },
+    { "name": "Τράπεζα Πειραιώς", "domains": ["piraeusbank.gr", "winbank.gr"], "keywords": ["πειραιως", "piraeus", "winbank"] },
+    { "name": "Alpha Bank", "domains": ["alpha.gr"], "keywords": ["alpha bank", "alphabank"] },
+    { "name": "Attica Bank", "domains": ["atticabank.gr"], "keywords": ["attica bank"] },
+    { "name": "Viva Wallet", "domains": ["vivawallet.com", "viva.com"], "keywords": ["viva wallet", "viva"] },
+    { "name": "ΑΑΔΕ", "domains": ["aade.gr", "gsis.gr"], "keywords": ["ααδε", "aade", "taxisnet"] },
+    { "name": "gov.gr", "domains": ["gov.gr"], "keywords": ["gov.gr"] },
+    { "name": "e-ΕΦΚΑ", "domains": ["efka.gov.gr"], "keywords": ["εφκα", "efka"] },
+    { "name": "ΔΕΗ", "domains": ["dei.gr"], "keywords": ["δεη", "dei"] },
+    { "name": "ΕΥΔΑΠ", "domains": ["eydap.gr"], "keywords": ["ευδαπ", "eydap"] },
+    { "name": "Cosmote", "domains": ["cosmote.gr"], "keywords": ["cosmote"] },
+    { "name": "Vodafone", "domains": ["vodafone.gr"], "keywords": ["vodafone"] },
+    { "name": "Nova", "domains": ["nova.gr"], "keywords": ["nova"] },
+    { "name": "Skroutz", "domains": ["skroutz.gr"], "keywords": ["skroutz"] }
+  ],
+  "bankApps": [],
+  "contacts": {
+    "police": {
+      "name": { "el": "Αστυνομία", "en": "Police" },
+      "phone": "100"
+    },
+    "cyberCrime": {
+      "name": { "el": "Διεύθυνση Δίωξης Ηλεκτρονικού Εγκλήματος", "en": "Cyber Crime Division" },
+      "phone": "11188",
+      "email": "ccu@cybercrimeunit.gov.gr"
+    },
+    "consumer": {
+      "name": { "el": "Γραμμή Καταναλωτή", "en": "Consumer helpline" },
+      "phone": "1520"
+    },
+    "dataProtection": {
+      "name": { "el": "Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα", "en": "Hellenic Data Protection Authority" },
+      "url": "https://www.dpa.gr"
+    }
+  },
+  "noCallRegister": {
+    "name": { "el": "Μητρώο του άρθρου 11 (Ν. 3471/2006)", "en": "Article 11 register (Law 3471/2006)" },
+    "steps": {
+      "el": [
+        "Καλέστε την εταιρεία κινητής ή σταθερής τηλεφωνίας σας.",
+        "Ζητήστε να μπει ο αριθμός σας στο μητρώο του άρθρου 11.",
+        "Η εγγραφή είναι δωρεάν.",
+        "Μετά από 30 ημέρες, οι εταιρείες δεν επιτρέπεται να σας καλούν για διαφήμιση."
+      ],
+      "en": [
+        "Call your mobile or landline provider.",
+        "Ask them to add your number to the Article 11 register.",
+        "This is free.",
+        "After 30 days, companies may not call you for marketing."
+      ]
+    }
+  },
+  "news": [
+    {
+      "id": "gr-2026-11-courier",
+      "date": "2026-11-10",
+      "title": { "el": "Ψεύτικα μηνύματα για δέματα", "en": "Fake parcel messages" },
+      "body": {
+        "el": "Κυκλοφορούν μηνύματα που ζητούν μικρό ποσό για να παραδοθεί ένα δέμα. Μην πατάτε τον σύνδεσμο. Ελέγξτε την αποστολή μόνο στην επίσημη εφαρμογή της εταιρείας.",
+        "en": "Messages ask for a small fee to deliver a parcel. Do not tap the link. Check your delivery only in the company's official app."
+      }
+    }
+  ]
+}

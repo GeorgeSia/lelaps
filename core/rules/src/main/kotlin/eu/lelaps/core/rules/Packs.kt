@@ -1,0 +1,136 @@
+package eu.lelaps.core.rules
+
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+/**
+ * Country rule pack (plan.md §7). Small, static, signed. No user data.
+ * User-visible texts are maps: language code -> text ("el", "en").
+ */
+@Serializable
+data class RegionPack(
+    val schema: Int = SCHEMA,
+    /** ISO 3166-1 alpha-2, upper case, e.g. "GR". */
+    val country: String,
+    /** Grows with each release, e.g. 2026111001. Older versions are rejected. */
+    val version: Long,
+    val issuedAt: String,
+    val callingCode: String,
+    val languages: List<String>,
+    /** E.164 prefixes of premium-rate numbers, e.g. "+30901". */
+    val premiumPrefixes: List<String> = emptyList(),
+    val scamPatterns: List<ScamPattern> = emptyList(),
+    /** Local brands often copied by scammers (banks, couriers, tax office). */
+    val brands: List<Brand> = emptyList(),
+    /** Package names of local banking apps (plan F13). */
+    val bankApps: List<String> = emptyList(),
+    val contacts: Contacts,
+    val noCallRegister: NoCallRegister? = null,
+    val news: List<NewsItem> = emptyList(),
+) {
+    companion object {
+        const val SCHEMA = 1
+    }
+}
+
+/** Rules that are the same for all countries. */
+@Serializable
+data class GlobalPack(
+    val schema: Int = RegionPack.SCHEMA,
+    val version: Long,
+    val issuedAt: String,
+    /** Country calling codes often used for Wangiri missed calls, e.g. "+216". */
+    val wangiriCallingCodes: List<String> = emptyList(),
+    /** Apps whose notifications we read for message checks (plan F7). */
+    val messagingApps: List<String> = emptyList(),
+    val shortenerDomains: List<String> = emptyList(),
+    val riskyTlds: List<String> = emptyList(),
+    val brands: List<Brand> = emptyList(),
+    val scamPatterns: List<ScamPattern> = emptyList(),
+)
+
+@Serializable
+data class ScamPattern(
+    val id: String,
+    val category: PatternCategory,
+    /** Language code, or "*" for any. */
+    val language: String = "*",
+    /** Each entry is a regex. All must match (AND). Case-insensitive. */
+    val all: List<String> = emptyList(),
+    /** Each entry is a regex. At least one must match (OR). Empty = no condition. */
+    val any: List<String> = emptyList(),
+    /** 1 = weak sign, 2 = strong sign, 3 = almost sure. */
+    val weight: Int = 1,
+)
+
+@Serializable
+enum class PatternCategory {
+    @SerialName("courier")
+    COURIER,
+
+    @SerialName("bank")
+    BANK,
+
+    @SerialName("gov_tax")
+    GOV_TAX,
+
+    @SerialName("utility")
+    UTILITY,
+
+    @SerialName("family_new_number")
+    FAMILY_NEW_NUMBER,
+
+    @SerialName("prize")
+    PRIZE,
+
+    @SerialName("investment")
+    INVESTMENT,
+
+    @SerialName("urgency")
+    URGENCY,
+}
+
+@Serializable
+data class Brand(
+    val name: String,
+    /** Real domains of the brand. Lookalikes of these are flagged. */
+    val domains: List<String>,
+    /** Words that show the brand in a message, lower case. */
+    val keywords: List<String> = emptyList(),
+)
+
+@Serializable
+data class Contact(
+    val name: Map<String, String>,
+    val phone: String? = null,
+    val url: String? = null,
+    val email: String? = null,
+)
+
+@Serializable
+data class Contacts(
+    val police: Contact,
+    val cyberCrime: Contact? = null,
+    val consumer: Contact? = null,
+    val dataProtection: Contact? = null,
+)
+
+@Serializable
+data class NoCallRegister(
+    val name: Map<String, String>,
+    val steps: Map<String, List<String>>,
+    val url: String? = null,
+)
+
+@Serializable
+data class NewsItem(
+    val id: String,
+    val date: String,
+    val title: Map<String, String>,
+    val body: Map<String, String>,
+    val url: String? = null,
+)
+
+/** Text in [language], else English, else any. */
+fun Map<String, String>.localized(language: String): String =
+    this[language] ?: this["en"] ?: values.firstOrNull().orEmpty()
