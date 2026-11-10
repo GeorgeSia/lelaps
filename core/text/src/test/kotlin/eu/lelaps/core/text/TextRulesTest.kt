@@ -1,0 +1,102 @@
+package eu.lelaps.core.text
+
+import eu.lelaps.core.common.ReasonCode
+import eu.lelaps.core.common.RiskLevel
+import eu.lelaps.core.common.UserAction
+import eu.lelaps.core.common.Verdict
+import eu.lelaps.core.rules.PackCodec
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.io.File
+
+class TextRulesTest {
+    private val root =
+        generateSequence(File("").absoluteFile) {
+            it.parentFile
+        }.first { File(it, "settings.gradle.kts").exists() }
+    private val rules =
+        TextRules(
+            PackCodec.decodeRegion(File(root, "packs/src/region-gr.json").readBytes()).scamPatterns +
+                PackCodec.decodeGlobal(File(root, "packs/src/global.json").readBytes()).scamPatterns,
+        )
+
+    private fun level(text: String) = MessageVerdict.combine(rules.match(text), emptyList(), null).level
+
+    private val scams =
+        listOf(
+            "ΕΛΤΑ: Το δέμα σας δεν παραδόθηκε. Πληρώστε 1,50€ για την παράδοση.",
+            "Το δεμα σας κρατειται στο τελωνείο. Επιβεβαιώστε τη διεύθυνσή σας σήμερα.",
+            "Eurobank: Η κάρτα σας μπλοκαρίστηκε λόγω ασυνήθιστης συναλλαγής. Επαληθεύστε τα στοιχεία σας.",
+            "Ο λογαριασμός σας έχει ανασταλεί. Επιβεβαιώστε τον κωδικό σας άμεσα.",
+            "ΑΑΔΕ: Δικαιούστε επιστροφή φόρου 247,80€. Συμπληρώστε τα στοιχεία σας.",
+            "ΔΕΗ: Ο λογαριασμός ρεύματος είναι απλήρωτος. Θα γίνει διακοπή ρεύματος αύριο.",
+            "Μαμά, χάλασε το κινητό μου, αυτό είναι το νέο μου νούμερο. Στείλε μου μήνυμα στο WhatsApp.",
+            "Γεια σου μανούλα, άλλαξα νούμερο, σώσε αυτό",
+            "Your parcel could not be delivered. Pay the customs fee to reschedule.",
+            "Your bank account has been suspended due to unusual activity. Verify now.",
+            "Hi Mum, my phone broke, this is my new number",
+            "HMRC: You are eligible for a tax refund. Claim now.",
+        )
+
+    private val normal =
+        listOf(
+            "Καλημέρα! Θα έρθεις το βράδυ για φαγητό;",
+            "Ο κωδικός σας για τη σύνδεση είναι 123456. Μην τον δώσετε σε κανέναν.",
+            "Το ραντεβού σας στον οδοντίατρο είναι αύριο στις 10:00.",
+            "Μαμά, θα αργήσω λίγο σήμερα.",
+            "Η παραγγελία σας από το Skroutz στάλθηκε.",
+            "Urgent: please call me back when you can",
+            "See you tomorrow at the station",
+            "Ο λογαριασμός του νερού είναι 23,40€. Ευχαριστούμε.",
+            "Χρόνια πολλά! Να είσαι πάντα καλά!",
+            "Your order has shipped and will arrive on Friday.",
+        )
+
+    @Test
+    fun `scam texts are flagged`() {
+        val missed = scams.filter { level(it) == RiskLevel.SAFE }
+        assertEquals("missed: $missed", emptyList<String>(), missed)
+    }
+
+    @Test
+    fun `normal texts are safe`() {
+        val wrong = normal.filter { level(it) != RiskLevel.SAFE }
+        assertEquals("false alarms: $wrong", emptyList<String>(), wrong)
+    }
+
+    @Test
+    fun `normalizer removes greek accents and final sigma`() {
+        assertEquals("δεμα σασ", TextNormalizer.normalize("Δέμα  σας"))
+        assertEquals("el", TextNormalizer.language("Το δέμα σας"))
+        assertEquals("en", TextNormalizer.language("Your parcel"))
+    }
+
+    @Test
+    fun `risky link plus pattern is danger`() {
+        val v =
+            MessageVerdict.combine(
+                rules.match("Το δέμα σας: πληρώστε εδώ"),
+                listOf(Verdict(RiskLevel.CAUTION, listOf(ReasonCode.LINK_NEW_DOMAIN), UserAction.DO_NOT_TAP_LINK)),
+                null,
+            )
+        assertEquals(RiskLevel.DANGER, v.level)
+        assertEquals(UserAction.DO_NOT_TAP_LINK, v.action)
+    }
+
+    @Test
+    fun `family scam asks not to reply`() {
+        val v = MessageVerdict.combine(rules.match("Μαμά χάλασε το κινητό μου, νέο νούμερο"), emptyList(), null)
+        assertEquals(RiskLevel.DANGER, v.level)
+        assertEquals(UserAction.DO_NOT_REPLY, v.action)
+    }
+
+    @Test
+    fun `ai raises one level but not alone to danger`() {
+        val ai = AiResult(isScam = true, confidence = 0.9f)
+        assertEquals(RiskLevel.CAUTION, MessageVerdict.combine(rules.match("hello"), emptyList(), ai).level)
+        assertTrue(ReasonCode.TEXT_AI_SCAM in MessageVerdict.combine(rules.match("hello"), emptyList(), ai).reasons)
+        val lowConfidence = AiResult(isScam = true, confidence = 0.5f)
+        assertEquals(RiskLevel.SAFE, MessageVerdict.combine(rules.match("hello"), emptyList(), lowConfidence).level)
+    }
+}
