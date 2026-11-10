@@ -9,6 +9,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.BarChart
+import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -19,10 +20,17 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import eu.lelaps.app.R
 import eu.lelaps.core.ui.components.EntryCard
+import eu.lelaps.feature.calls.CALLS_ROUTE
+import eu.lelaps.feature.calls.CallsScreen
 import eu.lelaps.feature.dns.ui.AdvancedDnsScreen
 import eu.lelaps.feature.dns.ui.AppControlScreen
 import eu.lelaps.feature.dns.ui.DnsRoutes
 import eu.lelaps.feature.dns.ui.PrivacyReportScreen
+import eu.lelaps.feature.messages.CheckScreen
+import eu.lelaps.feature.messages.MessageRoutes
+import eu.lelaps.feature.messages.QrScanScreen
+import eu.lelaps.feature.messages.SuspiciousMessagesScreen
+import eu.lelaps.feature.calls.R as CallsR
 import eu.lelaps.feature.dns.R as DnsR
 
 /**
@@ -34,11 +42,17 @@ object FeatureRoutes {
             DnsRoutes.APPS to { _ -> AppControlScreen() },
             DnsRoutes.REPORT to { _ -> PrivacyReportScreen() },
             DnsRoutes.ADVANCED to { _ -> AdvancedDnsScreen() },
+            CALLS_ROUTE to { _ -> CallsScreen() },
+            MessageRoutes.QR to { _ -> QrScanScreen() },
+            MessageRoutes.SUSPICIOUS to { _ -> SuspiciousMessagesScreen() },
         )
 
     @Composable
     fun CheckTab(nav: NavHostController) {
-        TabPage(R.string.tab_check) {}
+        CheckScreen(
+            onScanQr = { nav.navigate(MessageRoutes.QR) },
+            onSuspicious = { nav.navigate(MessageRoutes.SUSPICIOUS) },
+        )
     }
 
     @Composable
@@ -67,6 +81,12 @@ object FeatureRoutes {
     /** Entries at the end of the Settings screen. */
     @Composable
     fun SettingsEntries(nav: NavHostController) {
+        EntryCard(
+            stringResource(CallsR.string.calls_title),
+            stringResource(CallsR.string.calls_body),
+            Icons.Filled.Call,
+            { nav.navigate(CALLS_ROUTE) },
+        )
         EntryCard(
             stringResource(DnsR.string.adv_title),
             stringResource(DnsR.string.adv_body),

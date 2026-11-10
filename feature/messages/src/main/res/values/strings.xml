@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="msg_listener_label">Lelaps message check</string>
+    <string name="msg_component_title">Message check</string>
+    <string name="msg_status_on">Lelaps checks SMS, WhatsApp and Viber messages for scams.</string>
+    <string name="msg_status_off">Message check is off.</string>
+    <string name="msg_fix">Turn on</string>
+    <string name="msg_step_title">Check your messages</string>
+    <string name="msg_step_body">Lelaps reads new message notifications on your phone and warns you about scam messages and dangerous links.</string>
+    <string name="msg_step_notice">Android will ask to allow \"notification access\" for Lelaps. Your messages stay on your phone. Lelaps never sends them anywhere.</string>
+    <string name="msg_alert_danger">Scam message from %1$s</string>
+    <string name="msg_alert_caution">Suspicious message from %1$s</string>
+    <string name="check_share_label">Check with Lelaps</string>
+    <string name="check_title">Check something</string>
+    <string name="check_body">Paste a message, an email or a link. Or share it to Lelaps from any app.</string>
+    <string name="check_hint">Message, email or link</string>
+    <string name="check_expand">Also open short links to see where they go (sends only the link to the short-link service)</string>
+    <string name="check_button">Check</string>
+    <string name="check_result_safe">No danger found</string>
+    <string name="check_result_safe_body">Lelaps found no known danger. Still: never give codes, passwords or card details.</string>
+    <string name="check_result_caution">Be careful</string>
+    <string name="check_result_danger">This looks like a scam</string>
+    <string name="qr_title">Scan a QR code</string>
+    <string name="qr_body">Point the camera at a QR code. Lelaps checks the link before you open it.</string>
+    <string name="qr_need_camera">Lelaps needs the camera to read QR codes. Images stay on your phone.</string>
+    <string name="qr_allow_camera">Allow camera</string>
+    <string name="qr_open">Open link</string>
+    <string name="qr_again">Scan again</string>
+    <string name="susp_title">Suspicious messages</string>
+    <string name="susp_body">Messages that Lelaps found risky. They stay only on your phone.</string>
+    <string name="susp_empty">No suspicious messages.</string>
+    <string name="susp_delete">Delete</string>
+</resources>

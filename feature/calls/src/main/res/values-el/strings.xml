@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_component_title">Προστασία κλήσεων</string>
+    <string name="call_status_on">Το Lelaps ελέγχει κλήσεις από άγνωστους αριθμούς.</string>
+    <string name="call_status_off">Η προστασία κλήσεων είναι κλειστή. Το Lelaps δεν μπορεί να ελέγξει άγνωστους αριθμούς.</string>
+    <string name="call_fix">Ενεργοποίηση</string>
+    <string name="call_step_title">Έλεγχος άγνωστων κλήσεων</string>
+    <string name="call_step_body">Το Lelaps σας προειδοποιεί για κλήσεις απάτης, ακριβούς αριθμούς και κόλπα με αναπάντητες.</string>
+    <string name="call_step_notice">Το Android θα ζητήσει να γίνει το Lelaps η εφαρμογή «αναγνώρισης κλήσεων και ανεπιθύμητων». Το Lelaps βλέπει μόνο αριθμούς που δεν είναι στις επαφές σας. Δεν καταγράφει ποτέ κλήσεις.</string>
+    <string name="call_alert_scam">Κλήση απάτης: %1$s</string>
+    <string name="call_alert_blocked">Το Lelaps μπλόκαρε κλήση απάτης: %1$s</string>
+    <string name="call_alert_suspicious">Ύποπτη κλήση: %1$s</string>
+    <string name="call_alert_scam_text">Μην απαντήσετε. Αν απαντήσατε, κλείστε. Μη δίνετε ποτέ κωδικούς ή στοιχεία κάρτας στο τηλέφωνο.</string>
+    <string name="call_alert_wangiri_text">Οι απατεώνες καλούν από μακρινές χώρες και κλείνουν, για να καλέσετε πίσω έναν ακριβό αριθμό. Μην καλέσετε πίσω.</string>
+    <string name="call_report_action">Αναφορά απάτης</string>
+    <string name="calls_title">Κλήσεις</string>
+    <string name="calls_body">Άγνωστοι αριθμοί που σας κάλεσαν. Αναφέρετε έναν αριθμό και το Lelaps θα σας προειδοποιήσει την επόμενη φορά.</string>
+    <string name="calls_report_hint">Αριθμός τηλεφώνου</string>
+    <string name="calls_recent">Πρόσφατες άγνωστες κλήσεις</string>
+    <string name="calls_recent_empty">Δεν υπάρχουν άγνωστες κλήσεις ακόμη.</string>
+    <string name="calls_reported">Αριθμοί που αναφέρατε</string>
+    <string name="calls_unreport">Αφαίρεση</string>
+</resources>

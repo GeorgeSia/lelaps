@@ -1,0 +1,308 @@
+package eu.lelaps.feature.messages
+
+import android.content.Intent
+import android.os.Bundle
+import androidx.activity.compose.setContent
+import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Mail
+import androidx.compose.material.icons.filled.QrCodeScanner
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewModelScope
+import dagger.hilt.android.AndroidEntryPoint
+import dagger.hilt.android.lifecycle.HiltViewModel
+import eu.lelaps.core.common.RiskLevel
+import eu.lelaps.core.data.db.SuspiciousMessage
+import eu.lelaps.core.data.db.SuspiciousMessageDao
+import eu.lelaps.core.data.settings.SettingsRepository
+import eu.lelaps.core.ui.components.AlertCard
+import eu.lelaps.core.ui.components.EntryCard
+import eu.lelaps.core.ui.components.icon
+import eu.lelaps.core.ui.text.textRes
+import eu.lelaps.core.ui.theme.LelapsTheme
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+import java.text.DateFormat
+import java.util.Date
+import javax.inject.Inject
+
+object MessageRoutes {
+    const val QR = "check/qr"
+    const val SUSPICIOUS = "check/suspicious"
+}
+
+sealed interface CheckState {
+    data object Idle : CheckState
+
+    data object Running : CheckState
+
+    data class Done(
+        val analysis: Analysis,
+    ) : CheckState
+}
+
+@HiltViewModel
+class CheckViewModel
+    @Inject
+    constructor(
+        private val analyzer: MessageAnalyzer,
+        private val settings: SettingsRepository,
+    ) : ViewModel() {
+        private val state = MutableStateFlow<CheckState>(CheckState.Idle)
+        val result: StateFlow<CheckState> = state.asStateFlow()
+        val expand: StateFlow<Boolean> =
+            MutableStateFlow(false).also { flow ->
+                viewModelScope.launch {
+                    flow.value =
+                        settings.current().expandShortLinks
+                }
+            }
+
+        fun check(
+            text: String,
+            expandLinks: Boolean,
+        ) {
+            if (text.isBlank()) return
+            state.value = CheckState.Running
+            viewModelScope.launch {
+                if (expandLinks !=
+                    settings.current().expandShortLinks
+                ) {
+                    settings.update { it.copy(expandShortLinks = expandLinks) }
+                }
+                state.value = CheckState.Done(analyzer.analyze(text, expandLinks))
+            }
+        }
+
+        fun reset() {
+            state.value = CheckState.Idle
+        }
+    }
+
+/** plan F11: "Check this" — paste or share a message, email or link. */
+@Composable
+fun CheckScreen(
+    onScanQr: (() -> Unit)?,
+    onSuspicious: (() -> Unit)?,
+    initial: String = "",
+    viewModel: CheckViewModel = hiltViewModel(),
+) {
+    var text by rememberSaveable { mutableStateOf(initial) }
+    val expandDefault by viewModel.expand.collectAsStateWithLifecycle()
+    var expand by rememberSaveable(expandDefault) { mutableStateOf(expandDefault) }
+    val result by viewModel.result.collectAsStateWithLifecycle()
+    LaunchedEffect(initial) { if (initial.isNotBlank()) viewModel.check(initial, expand) }
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Text(stringResource(R.string.check_title), style = MaterialTheme.typography.headlineSmall)
+        Text(stringResource(R.string.check_body), style = MaterialTheme.typography.bodyMedium)
+        OutlinedTextField(
+            value = text,
+            onValueChange = {
+                text = it
+                viewModel.reset()
+            },
+            label = { Text(stringResource(R.string.check_hint)) },
+            modifier = Modifier.fillMaxWidth().heightIn(min = 120.dp),
+        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Checkbox(checked = expand, onCheckedChange = { expand = it })
+            Text(stringResource(R.string.check_expand), style = MaterialTheme.typography.bodySmall)
+        }
+        Button(onClick = {
+            viewModel.check(text, expand)
+        }, enabled = text.isNotBlank(), modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.check_button))
+        }
+        ResultView(result)
+        if (onScanQr != null) {
+            EntryCard(
+                stringResource(R.string.qr_title),
+                stringResource(R.string.qr_body),
+                Icons.Filled.QrCodeScanner,
+                onScanQr,
+            )
+        }
+        if (onSuspicious != null) {
+            EntryCard(
+                stringResource(R.string.susp_title),
+                stringResource(R.string.susp_body),
+                Icons.Filled.Mail,
+                onSuspicious,
+            )
+        }
+    }
+}
+
+@Composable
+fun ResultView(result: CheckState) {
+    when (result) {
+        CheckState.Idle -> Unit
+        CheckState.Running -> CircularProgressIndicator()
+        is CheckState.Done -> {
+            val v = result.analysis.verdict
+            val title =
+                stringResource(
+                    when (v.level) {
+                        RiskLevel.SAFE -> R.string.check_result_safe
+                        RiskLevel.CAUTION -> R.string.check_result_caution
+                        RiskLevel.DANGER -> R.string.check_result_danger
+                    },
+                )
+            val reasons = v.reasons.map { stringResource(it.textRes()) }
+            val action = v.action.textRes()?.let { stringResource(it) }
+            AlertCard(
+                level = v.level,
+                title = title,
+                body =
+                    (
+                        listOfNotNull(action) +
+                            reasons.map {
+                                "• $it"
+                            }
+                    ).joinToString("\n").ifBlank { stringResource(R.string.check_result_safe_body) },
+            )
+            result.analysis.links.forEach { l ->
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        l.verdict.level.icon(),
+                        contentDescription = null,
+                        tint = LelapsTheme.risk.main(l.verdict.level),
+                    )
+                    Text(
+                        " " + l.url.displayHost + (l.expandedTo?.let { " → " + it.displayHost } ?: ""),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** Share target: "Share → Lelaps" from any app. */
+@AndroidEntryPoint
+class CheckShareActivity : AppCompatActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        val shared =
+            listOfNotNull(
+                intent?.getStringExtra(Intent.EXTRA_SUBJECT),
+                intent?.getStringExtra(Intent.EXTRA_TEXT),
+                intent?.dataString,
+            ).joinToString("\n")
+        setContent {
+            LelapsTheme {
+                Surface(Modifier.fillMaxSize().safeDrawingPadding()) {
+                    CheckScreen(onScanQr = null, onSuspicious = null, initial = shared)
+                }
+            }
+        }
+    }
+}
+
+@HiltViewModel
+class SuspiciousViewModel
+    @Inject
+    constructor(
+        private val dao: SuspiciousMessageDao,
+    ) : ViewModel() {
+        val messages: StateFlow<List<SuspiciousMessage>> =
+            dao.all().stateIn(
+                viewModelScope,
+                SharingStarted.WhileSubscribed(5_000),
+                emptyList(),
+            )
+
+        fun delete(id: Long) = viewModelScope.launch { dao.delete(id) }
+    }
+
+/** plan §5 "Suspicious messages" list. */
+@Composable
+fun SuspiciousMessagesScreen(viewModel: SuspiciousViewModel = hiltViewModel()) {
+    val list by viewModel.messages.collectAsStateWithLifecycle()
+    LazyColumn(
+        Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        item {
+            Text(stringResource(R.string.susp_title), style = MaterialTheme.typography.headlineSmall)
+            Text(stringResource(R.string.susp_body), style = MaterialTheme.typography.bodyMedium)
+        }
+        if (list.isEmpty()) item { Text(stringResource(R.string.susp_empty)) }
+        items(list, key = { it.id }) { m ->
+            Card(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(m.level.icon(), contentDescription = null, tint = LelapsTheme.risk.main(m.level))
+                        Text(" " + m.sender, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+                        IconButton(onClick = { viewModel.delete(m.id) }) {
+                            Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.susp_delete))
+                        }
+                    }
+                    Text(
+                        DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(m.receivedAt)),
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                    Text(m.text, style = MaterialTheme.typography.bodyMedium)
+                    m.reasons.forEach {
+                        Text("• " + stringResource(it.textRes()), style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** Opened from a message alert. */
+@AndroidEntryPoint
+class SuspiciousMessagesActivity : AppCompatActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent {
+            LelapsTheme { Surface(Modifier.fillMaxSize().safeDrawingPadding()) { SuspiciousMessagesScreen() } }
+        }
+    }
+}

@@ -67,3 +67,28 @@ Built-in lists in app assets: `threats-medium.bin` (367k), `trackers.bin`, `shor
 | 3.18 | ✓ | Quick Settings tile: pause 5 min / resume. |
 
 Emulator note: Avast on the dev PC intercepts HTTPS, so DoH fails inside the emulator. The fallback chain covers it. Real phones are not affected.
+
+## Phase 4 — Link engine
+| ID | Status | Note |
+|---|---|---|
+| 4.1 | ✓ | `UrlExtractor`: with/without scheme, www, Unicode hosts, IPs, ports; skips emails and "file.txt". |
+| 4.2 | ✓ | Blocklist, new-domain Bloom, IP links. |
+| 4.3 | ✓ | Typos (edit distance, min 6 letters), homoglyphs (Greek/Cyrillic/digits skeleton), mixed script, brand name on other domains. Test set: 50 real sites → 0 false alarms; 25 scam links → all caught. |
+| 4.4 | ✓ | `HttpShortLinkExpander`: HEAD, no cookies, max 5 hops; only when the user allows it. |
+| 4.5 | ✓ | Verdict + reasons + action (`DO_NOT_TAP_LINK`). |
+
+## Phase 5 — Calls and messages
+| ID | Status | Note |
+|---|---|---|
+| 5.1 | ✓ | `NumberRules` (libphonenumber): premium prefixes, Wangiri codes (never own country), reported numbers. |
+| 5.2 | ✓ | `LelapsCallScreeningService` + role request; §5 choice (notify / silence / block); 1.5 s time limit. |
+| 5.3 | ✓ | Wangiri alert "Do not call back". |
+| 5.4 | ✓ | "Report as scam" on the alert + Calls screen (recent unknown callers, add number, remove). |
+| 5.5 | ✓ | `MessageListenerService`: MessagingStyle / big text; only apps in global pack list; dedupe. |
+| 5.6 | ✓ | `TextRules` (core/text): Greek accent/sigma normalization, pack patterns. Test: 12 scam texts caught, 10 normal texts safe. |
+| 5.7 | ~ | `GeminiNanoClassifier` (ML Kit GenAI Prompt API beta5, AICore). Falls back to rules when not available. Real check needs a supported phone (Pixel 8+/Galaxy S24+). |
+| 5.8 | ✓ | `MessageVerdict` joins links + patterns + AI; alert; "Suspicious messages" list. |
+| 5.9 | ✓ | Check tab + share target "Check with Lelaps". |
+| 5.10 | ✓ | QR scanner (CameraX + ML Kit barcode, bundled model). |
+
+Phase 5 emulator check: call from +216 → 🟡 "Suspicious call"; Greek fake-parcel SMS with elta-gr.top link → 🔴 "Scam message".
