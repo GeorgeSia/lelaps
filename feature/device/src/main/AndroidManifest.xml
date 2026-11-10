@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- F13 call state, F16 SIM/signal. No call log, no numbers. -->
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <!-- F13: which app is open during a call (special access, user grants in Settings). -->
+    <uses-permission
+        android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
+    <!-- F14, F15, F20, F21: security app scans installed apps (Play declaration needed). -->
+    <uses-permission
+        android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
+</manifest>

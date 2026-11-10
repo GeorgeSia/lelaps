@@ -1,0 +1,266 @@
+package eu.lelaps.feature.device
+
+import android.Manifest
+import android.app.Activity
+import android.app.Application
+import android.app.PendingIntent
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.net.Uri
+import android.provider.Settings
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
+import androidx.hilt.work.HiltWorker
+import androidx.work.CoroutineWorker
+import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.OneTimeWorkRequestBuilder
+import androidx.work.PeriodicWorkRequestBuilder
+import androidx.work.WorkManager
+import androidx.work.WorkerParameters
+import dagger.Module
+import dagger.Provides
+import dagger.assisted.Assisted
+import dagger.assisted.AssistedInject
+import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
+import dagger.hilt.components.SingletonComponent
+import dagger.multibindings.IntoSet
+import eu.lelaps.core.alerts.Alert
+import eu.lelaps.core.alerts.AlertAction
+import eu.lelaps.core.alerts.AlertNotifier
+import eu.lelaps.core.common.Clock
+import eu.lelaps.core.common.RiskLevel
+import eu.lelaps.core.data.db.EventDao
+import eu.lelaps.core.data.db.EventKind
+import eu.lelaps.core.data.db.ProtectionEvent
+import eu.lelaps.core.data.settings.AppResponse
+import eu.lelaps.core.data.settings.SettingsRepository
+import eu.lelaps.core.lists.HashSetFile
+import eu.lelaps.core.ui.status.ComponentStatus
+import eu.lelaps.core.ui.status.ProtectionComponent
+import eu.lelaps.core.ui.status.SetupStep
+import eu.lelaps.core.ui.status.pollingStatus
+import eu.lelaps.core.ui.text.textRes
+import kotlinx.coroutines.flow.Flow
+import java.io.File
+import java.io.IOException
+import java.util.concurrent.TimeUnit
+import javax.inject.Singleton
+
+internal fun malwareList(context: Context): HashSetFile? =
+    File(context.filesDir, "lists/apk-malware.bin").takeIf { it.isFile }?.let {
+        try {
+            HashSetFile.open(it)
+        } catch (_: IOException) {
+            null
+        }
+    }
+
+/** Daily scan + scan on new installs (plan F14, F15). Alerts once per risky app. */
+@HiltWorker
+class AppScanWorker
+    @AssistedInject
+    constructor(
+        @Assisted context: Context,
+        @Assisted params: WorkerParameters,
+        private val notifier: AlertNotifier,
+        private val settings: SettingsRepository,
+        private val events: EventDao,
+        private val clock: Clock,
+    ) : CoroutineWorker(context, params) {
+        override suspend fun doWork(): Result {
+            val ctx = applicationContext
+            val prefs = ctx.getSharedPreferences("app_scan", Context.MODE_PRIVATE)
+            val alerted = prefs.getStringSet(KEY_ALERTED, emptySet()).orEmpty()
+            val risky = AppAudit(ctx) { malwareList(ctx) }.audit().filter { it.verdict.level == RiskLevel.DANGER }
+            val guide = settings.current().responses.riskyApp == AppResponse.ALERT_AND_UNINSTALL_GUIDE
+            risky.filter { it.packageName !in alerted }.forEach { app ->
+                events.insert(
+                    ProtectionEvent(
+                        timeMillis = clock.nowMillis(),
+                        kind = EventKind.APP,
+                        level = app.verdict.level,
+                        reasons = app.verdict.reasons,
+                        action = app.verdict.action,
+                        subject = app.label,
+                        packageName = app.packageName,
+                    ),
+                )
+                val reason = app.verdict.reasons.firstOrNull()?.let { ctx.getString(it.textRes()) }.orEmpty()
+                val remove =
+                    PendingIntent.getActivity(
+                        ctx,
+                        app.packageName.hashCode(),
+                        Intent(
+                            Intent.ACTION_DELETE,
+                            Uri.parse("package:${app.packageName}"),
+                        ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                        PendingIntent.FLAG_IMMUTABLE,
+                    )
+                notifier.show(
+                    Alert(
+                        key = "app-" + app.packageName,
+                        level = RiskLevel.DANGER,
+                        title = ctx.getString(R.string.app_alert_title, app.label),
+                        text = reason + " " + ctx.getString(R.string.app_alert_text),
+                        action = if (guide) AlertAction(ctx.getString(R.string.app_alert_remove), remove) else null,
+                    ),
+                )
+            }
+            prefs.edit().putStringSet(KEY_ALERTED, alerted + risky.map { it.packageName }).apply()
+            return Result.success()
+        }
+
+        companion object {
+            private const val KEY_ALERTED = "alerted"
+            private const val NAME = "app-scan"
+
+            fun schedule(context: Context) {
+                WorkManager
+                    .getInstance(context)
+                    .enqueueUniquePeriodicWork(
+                        NAME,
+                        ExistingPeriodicWorkPolicy.KEEP,
+                        PeriodicWorkRequestBuilder<AppScanWorker>(1, TimeUnit.DAYS).build(),
+                    )
+            }
+
+            fun runNow(context: Context) {
+                WorkManager.getInstance(context).enqueue(OneTimeWorkRequestBuilder<AppScanWorker>().build())
+            }
+        }
+    }
+
+/** Starts monitors and app scans. */
+@Singleton
+class DeviceStartup
+    @javax.inject.Inject
+    constructor(
+        private val monitor: PhoneMonitor,
+    ) {
+        fun attach(app: Application) {
+            monitor.attach(app)
+            AppScanWorker.schedule(app)
+            // New apps: scan right away (dynamic receiver; the process is kept alive by website protection).
+            val filter = IntentFilter(Intent.ACTION_PACKAGE_ADDED).apply { addDataScheme("package") }
+            ContextCompat.registerReceiver(
+                app,
+                object : BroadcastReceiver() {
+                    override fun onReceive(
+                        context: Context,
+                        intent: Intent,
+                    ) = AppScanWorker.runNow(context)
+                },
+                filter,
+                ContextCompat.RECEIVER_NOT_EXPORTED,
+            )
+        }
+    }
+
+class PhoneStateStep(
+    private val monitor: PhoneMonitor,
+) : SetupStep {
+    override val id = "phone_state"
+    override val order = 40
+    override val title = R.string.step_phone_title
+    override val body = R.string.step_phone_body
+
+    override fun isDone(context: Context): Boolean {
+        val done = PhoneAccess.phoneState(context)
+        if (done) monitor.attach(context.applicationContext as Application)
+        return done
+    }
+
+    override fun start(activity: Activity) {
+        if (ActivityCompat.shouldShowRequestPermissionRationale(activity, Manifest.permission.READ_PHONE_STATE) ||
+            !activity.getSharedPreferences("setup", Context.MODE_PRIVATE).getBoolean(ASKED, false)
+        ) {
+            activity.getSharedPreferences("setup", Context.MODE_PRIVATE).edit().putBoolean(ASKED, true).apply()
+            ActivityCompat.requestPermissions(activity, arrayOf(Manifest.permission.READ_PHONE_STATE), REQUEST)
+        } else {
+            activity.startActivity(
+                Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${activity.packageName}")),
+            )
+        }
+    }
+
+    private companion object {
+        const val REQUEST = 4401
+        const val ASKED = "phone_asked"
+    }
+}
+
+class UsageAccessStep : SetupStep {
+    override val id = "usage"
+    override val order = 41
+    override val title = R.string.step_usage_title
+    override val body = R.string.step_usage_body
+
+    override fun isDone(context: Context) = PhoneAccess.usage(context)
+
+    override fun start(activity: Activity) {
+        activity.startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
+    }
+}
+
+class PhoneHealthComponent(
+    private val context: Context,
+) : ProtectionComponent {
+    override val order = 40
+    override val title = R.string.health_component_title
+
+    override val status: Flow<ComponentStatus> =
+        pollingStatus(everyMs = 30_000) {
+            val items = HealthChecker(context).run()
+            val worst = items.maxOf { it.level.ordinal }.let { RiskLevel.entries[it] }
+            when (worst) {
+                RiskLevel.SAFE -> ComponentStatus(RiskLevel.SAFE, R.string.health_status_ok)
+                else -> ComponentStatus(worst, R.string.health_status_fix)
+            }
+        }
+}
+
+class AppCheckComponent(
+    private val context: Context,
+) : ProtectionComponent {
+    override val order = 50
+    override val title = R.string.apps_component_title
+
+    override val status: Flow<ComponentStatus> =
+        pollingStatus(everyMs = 60_000) {
+            val worst =
+                AppAudit(context).audit().maxOfOrNull { it.verdict.level.ordinal }?.let { RiskLevel.entries[it] }
+                    ?: RiskLevel.SAFE
+            when (worst) {
+                RiskLevel.SAFE -> ComponentStatus(RiskLevel.SAFE, R.string.apps_status_ok)
+                RiskLevel.CAUTION -> ComponentStatus(RiskLevel.CAUTION, R.string.apps_status_caution)
+                RiskLevel.DANGER -> ComponentStatus(RiskLevel.DANGER, R.string.apps_status_danger)
+            }
+        }
+}
+
+@Module
+@InstallIn(SingletonComponent::class)
+object DeviceModule {
+    @Provides
+    @IntoSet
+    fun phoneStep(monitor: PhoneMonitor): SetupStep = PhoneStateStep(monitor)
+
+    @Provides
+    @IntoSet
+    fun usageStep(): SetupStep = UsageAccessStep()
+
+    @Provides
+    @IntoSet
+    fun health(
+        @ApplicationContext context: Context,
+    ): ProtectionComponent = PhoneHealthComponent(context)
+
+    @Provides
+    @IntoSet
+    fun apps(
+        @ApplicationContext context: Context,
+    ): ProtectionComponent = AppCheckComponent(context)
+}

@@ -6,6 +6,7 @@ import androidx.annotation.StringRes
 import eu.lelaps.core.common.RiskLevel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChangedBy
+import kotlinx.coroutines.flow.flowOn
 
 /**
  * A protection shown on the home screen (e.g. "Website protection", "Call guard").
@@ -61,3 +62,4 @@ fun pollingStatus(
                 kotlinx.coroutines.delay(everyMs)
             }
         }.distinctUntilChangedBy { it.level to it.text }
+        .flowOn(kotlinx.coroutines.Dispatchers.Default)

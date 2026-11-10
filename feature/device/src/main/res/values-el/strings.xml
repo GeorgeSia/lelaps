@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_title">Έλεγχος κινητού</string>
+    <string name="device_body">Το Lelaps ελέγχει τις ρυθμίσεις του κινητού και τις εφαρμογές σας. Πατήστε ένα κουμπί για να διορθώσετε ένα πρόβλημα.</string>
+    <string name="device_fix">Διόρθωση</string>
+    <string name="device_recheck">Νέος έλεγχος</string>
+    <string name="device_app_settings">Ρυθμίσεις εφαρμογής</string>
+
+    <string name="health_component_title">Έλεγχος κινητού</string>
+    <string name="health_status_ok">Οι ρυθμίσεις του κινητού σας είναι ασφαλείς.</string>
+    <string name="health_status_fix">Κάποιες ρυθμίσεις του κινητού θέλουν την προσοχή σας.</string>
+    <string name="health_patch_title">Ενημερώσεις ασφαλείας</string>
+    <string name="health_patch_ok">Το κινητό σας έχει πρόσφατες ενημερώσεις ασφαλείας (%1$s).</string>
+    <string name="health_patch_old">Η τελευταία ενημέρωση ασφαλείας είναι παλιά (%1$s). Εγκαταστήστε ενημερώσεις από τις Ρυθμίσεις ή ρωτήστε το κατάστημα αν το κινητό σας τις λαμβάνει ακόμη.</string>
+    <string name="health_lock_title">Κλείδωμα οθόνης</string>
+    <string name="health_lock_ok">Το κινητό σας έχει κλείδωμα οθόνης.</string>
+    <string name="health_lock_off">Το κινητό σας δεν έχει κλείδωμα οθόνης. Οποιοσδήποτε μπορεί να το ανοίξει. Ορίστε PIN ή μοτίβο.</string>
+    <string name="health_usb_title">Εντοπισμός σφαλμάτων USB</string>
+    <string name="health_usb_ok">Ο εντοπισμός σφαλμάτων USB είναι κλειστός.</string>
+    <string name="health_usb_on">Ο εντοπισμός σφαλμάτων USB είναι ανοιχτός. Κλείστε τον αν δεν είστε προγραμματιστής.</string>
+    <string name="health_root_title">Σύστημα κινητού</string>
+    <string name="health_root_ok">Δεν υπάρχουν σημάδια ότι το σύστημα του κινητού έχει αλλάξει.</string>
+    <string name="health_root_yes">Το σύστημα του κινητού φαίνεται αλλαγμένο (root). Επικίνδυνες εφαρμογές μπορούν να πάρουν πλήρη έλεγχο.</string>
+    <string name="health_sources_title">Εφαρμογές εκτός Google Play</string>
+    <string name="health_sources_ok">Καμία εφαρμογή δεν μπορεί να εγκαταστήσει άλλες εφαρμογές.</string>
+    <string name="health_sources_on">Αυτές οι εφαρμογές μπορούν να εγκαταστήσουν άλλες εφαρμογές: %1$s. Κλείστε το αν δεν το χρειάζεστε.</string>
+    <string name="health_protect_title">Google Play Protect</string>
+    <string name="health_protect_text">Βεβαιωθείτε ότι είναι ανοιχτή η επιλογή «Σάρωση εφαρμογών με το Play Protect».</string>
+
+    <string name="apps_component_title">Έλεγχος εφαρμογών</string>
+    <string name="apps_status_ok">Δεν βρέθηκαν επικίνδυνες εφαρμογές.</string>
+    <string name="apps_status_caution">Μια εφαρμογή έχει ισχυρή πρόσβαση στο κινητό σας. Ελέγξτε την.</string>
+    <string name="apps_status_danger">Υπάρχει επικίνδυνη εφαρμογή στο κινητό σας. Αφαιρέστε την.</string>
+    <string name="app_alert_title">Επικίνδυνη εφαρμογή: %1$s</string>
+    <string name="app_alert_text">Αφαιρέστε αυτή την εφαρμογή. Αν της δώσατε στοιχεία τράπεζας, καλέστε την τράπεζά σας.</string>
+    <string name="app_alert_remove">Αφαίρεση εφαρμογής</string>
+
+    <string name="step_phone_title">Προστασία τράπεζας και SIM</string>
+    <string name="step_phone_body">Επιτρέπει στο Lelaps να καταλαβαίνει κλήσεις, αλλαγή κάρτας SIM και μεγάλη απώλεια σήματος. Το Lelaps δεν βλέπει εδώ τις κλήσεις ή τους αριθμούς σας.</string>
+    <string name="step_usage_title">Προειδοποίηση όταν ανοίγει εφαρμογή τράπεζας σε κλήση</string>
+    <string name="step_usage_body">Οι απατεώνες στο τηλέφωνο συχνά ζητούν να ανοίξετε την εφαρμογή της τράπεζας. Επιτρέψτε την «πρόσβαση χρήσης» για να σας προειδοποιεί το Lelaps.</string>
+
+    <string name="bank_alert_title">Σας λέει κάποιος στο τηλέφωνο να το κάνετε αυτό;</string>
+    <string name="bank_alert_text">Οι τράπεζες δεν ζητούν ποτέ μεταφορά χρημάτων ή κωδικούς σε κλήση. Κλείστε και καλέστε εσείς την τράπεζά σας.</string>
+    <string name="sim_alert_title">Η κάρτα SIM σας άλλαξε</string>
+    <string name="sim_alert_text">Αν δεν την αλλάξατε εσείς, καλέστε τώρα την εταιρεία κινητής και την τράπεζά σας. Οι απατεώνες κλέβουν αριθμούς για να πάρουν κωδικούς τράπεζας.</string>
+    <string name="signal_alert_title">Χωρίς σήμα για πολλή ώρα</string>
+    <string name="signal_alert_text">Αν το κινητό δεν έχει σήμα εκεί που συνήθως έχει, μπορεί κάποιος να πήρε τον αριθμό σας. Καλέστε την εταιρεία κινητής από άλλο τηλέφωνο.</string>
+</resources>
