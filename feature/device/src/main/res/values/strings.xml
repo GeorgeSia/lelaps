@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_title">Phone check</string>
+    <string name="device_body">Lelaps checks your phone settings and your apps. Tap a button to fix a problem.</string>
+    <string name="device_fix">Fix</string>
+    <string name="device_recheck">Check again</string>
+    <string name="device_app_settings">App settings</string>
+
+    <string name="health_component_title">Phone check</string>
+    <string name="health_status_ok">Your phone settings are safe.</string>
+    <string name="health_status_fix">Some phone settings need your attention.</string>
+    <string name="health_patch_title">Security updates</string>
+    <string name="health_patch_ok">Your phone has recent security updates (%1$s).</string>
+    <string name="health_patch_old">Your last security update is old (%1$s). Install updates in Settings, or ask the shop if your phone still gets them.</string>
+    <string name="health_lock_title">Screen lock</string>
+    <string name="health_lock_ok">Your phone has a screen lock.</string>
+    <string name="health_lock_off">Your phone has no screen lock. Anyone can open it. Set a PIN or pattern.</string>
+    <string name="health_usb_title">USB debugging</string>
+    <string name="health_usb_ok">USB debugging is off.</string>
+    <string name="health_usb_on">USB debugging is on. Turn it off unless you are a developer.</string>
+    <string name="health_root_title">Phone system</string>
+    <string name="health_root_ok">No signs that the phone system was changed.</string>
+    <string name="health_root_yes">The phone system seems changed (root). Harmful apps can take full control.</string>
+    <string name="health_sources_title">Apps from outside Google Play</string>
+    <string name="health_sources_ok">No app may install other apps.</string>
+    <string name="health_sources_on">These apps may install other apps: %1$s. Turn this off if you do not need it.</string>
+    <string name="health_protect_title">Google Play Protect</string>
+    <string name="health_protect_text">Make sure \"Scan apps with Play Protect\" is on.</string>
+
+    <string name="apps_component_title">App check</string>
+    <string name="apps_status_ok">No risky apps found.</string>
+    <string name="apps_status_caution">An app has strong access to your phone. Check it.</string>
+    <string name="apps_status_danger">A dangerous app is on your phone. Remove it.</string>
+    <string name="app_alert_title">Dangerous app: %1$s</string>
+    <string name="app_alert_text">Remove this app. If you gave it bank details, call your bank.</string>
+    <string name="app_alert_remove">Remove app</string>
+
+    <string name="step_phone_title">Bank and SIM protection</string>
+    <string name="step_phone_body">Lets Lelaps notice phone calls, a changed SIM card and long signal loss. Lelaps never sees your calls or numbers here.</string>
+    <string name="step_usage_title">Warn when a bank app opens during a call</string>
+    <string name="step_usage_body">Scammers on the phone often ask you to open your bank app. Allow \"usage access\" so Lelaps can warn you.</string>
+
+    <string name="bank_alert_title">Is someone on the phone telling you to do this?</string>
+    <string name="bank_alert_text">Banks never ask you to move money or give codes on a call. Hang up and call your bank yourself.</string>
+    <string name="sim_alert_title">Your SIM card changed</string>
+    <string name="sim_alert_text">If you did not change it, call your mobile provider and your bank now. Scammers take over numbers to get bank codes.</string>
+    <string name="signal_alert_title">No mobile signal for a long time</string>
+    <string name="signal_alert_text">If your phone shows no signal in a place where it usually works, your number may have been taken over. Call your mobile provider from another phone.</string>
+</resources>

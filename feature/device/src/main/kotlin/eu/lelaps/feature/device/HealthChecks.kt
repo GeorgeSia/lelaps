@@ -1,0 +1,139 @@
+package eu.lelaps.feature.device
+
+import android.app.KeyguardManager
+import android.content.Context
+import android.content.Intent
+import android.os.Build
+import android.provider.Settings
+import androidx.annotation.StringRes
+import eu.lelaps.core.common.RiskLevel
+import java.io.File
+import java.time.LocalDate
+import java.time.format.DateTimeParseException
+import java.time.temporal.ChronoUnit
+
+/** One phone health check (plan F17). */
+data class HealthItem(
+    val id: String,
+    val level: RiskLevel,
+    @param:StringRes val title: Int,
+    @param:StringRes val text: Int,
+    /** Settings page that fixes it, or null (guide text only). */
+    val fix: Intent? = null,
+    val textArg: String? = null,
+)
+
+/** Pure rules, testable without Android. */
+object HealthRules {
+    /** Patch level age: < 6 months safe, < 1 year caution, older danger. */
+    fun patchLevel(
+        patch: String?,
+        today: LocalDate,
+    ): RiskLevel {
+        val date =
+            try {
+                LocalDate.parse(patch ?: return RiskLevel.CAUTION)
+            } catch (_: DateTimeParseException) {
+                return RiskLevel.CAUTION
+            }
+        val days = ChronoUnit.DAYS.between(date, today)
+        return when {
+            days <= SIX_MONTHS -> RiskLevel.SAFE
+            days <= ONE_YEAR -> RiskLevel.CAUTION
+            else -> RiskLevel.DANGER
+        }
+    }
+
+    /** Typical signs of a rooted phone. */
+    fun rootSigns(
+        tags: String?,
+        existing: (String) -> Boolean,
+    ): Boolean {
+        if (tags?.contains("test-keys") == true) return true
+        return SU_PATHS.any(existing)
+    }
+
+    private const val SIX_MONTHS = 183L
+    private const val ONE_YEAR = 366L
+    val SU_PATHS =
+        listOf(
+            "/system/bin/su",
+            "/system/xbin/su",
+            "/sbin/su",
+            "/system/su",
+            "/data/local/su",
+            "/data/local/bin/su",
+            "/data/local/xbin/su",
+            "/system/app/Superuser.apk",
+            "/system/bin/.ext/su",
+            "/su/bin/su",
+            "/data/adb/magisk",
+        )
+}
+
+class HealthChecker(
+    private val context: Context,
+) {
+    fun run(): List<HealthItem> {
+        val items = mutableListOf<HealthItem>()
+        val patch = Build.VERSION.SECURITY_PATCH
+        val patchLevel = HealthRules.patchLevel(patch, LocalDate.now())
+        items +=
+            HealthItem(
+                "patch",
+                patchLevel,
+                R.string.health_patch_title,
+                if (patchLevel == RiskLevel.SAFE) R.string.health_patch_ok else R.string.health_patch_old,
+                Intent(Settings.ACTION_DEVICE_INFO_SETTINGS),
+                textArg = patch,
+            )
+        val secure = context.getSystemService(KeyguardManager::class.java)?.isDeviceSecure == true
+        items +=
+            HealthItem(
+                "lock",
+                if (secure) RiskLevel.SAFE else RiskLevel.DANGER,
+                R.string.health_lock_title,
+                if (secure) R.string.health_lock_ok else R.string.health_lock_off,
+                Intent(Settings.ACTION_SECURITY_SETTINGS),
+            )
+        val adb = Settings.Global.getInt(context.contentResolver, Settings.Global.ADB_ENABLED, 0) == 1
+        items +=
+            HealthItem(
+                "usb",
+                if (adb) RiskLevel.CAUTION else RiskLevel.SAFE,
+                R.string.health_usb_title,
+                if (adb) R.string.health_usb_on else R.string.health_usb_ok,
+                Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS),
+            )
+        val rooted = HealthRules.rootSigns(Build.TAGS) { File(it).exists() }
+        items +=
+            HealthItem(
+                "root",
+                if (rooted) RiskLevel.DANGER else RiskLevel.SAFE,
+                R.string.health_root_title,
+                if (rooted) R.string.health_root_yes else R.string.health_root_ok,
+            )
+        val installers = AppAudit(context).appsWithInstallPermission()
+        items +=
+            HealthItem(
+                "unknown_sources",
+                if (installers.isEmpty()) RiskLevel.SAFE else RiskLevel.CAUTION,
+                R.string.health_sources_title,
+                if (installers.isEmpty()) R.string.health_sources_ok else R.string.health_sources_on,
+                Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES),
+                textArg = installers.joinToString(", "),
+            )
+        items +=
+            HealthItem(
+                "play_protect",
+                RiskLevel.SAFE,
+                R.string.health_protect_title,
+                R.string.health_protect_text,
+                Intent().setClassName(
+                    "com.google.android.gms",
+                    "com.google.android.gms.security.settings.VerifyAppsSettingsActivity",
+                ),
+            )
+        return items
+    }
+}

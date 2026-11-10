@@ -7,6 +7,7 @@ import dagger.hilt.components.SingletonComponent
 import dagger.multibindings.IntoSet
 import eu.lelaps.app.AppStartup
 import eu.lelaps.core.data.lists.ListStore
+import eu.lelaps.feature.device.DeviceStartup
 import eu.lelaps.feature.dns.service.DnsController
 import eu.lelaps.feature.wifi.WifiGuard
 import kotlinx.coroutines.CoroutineScope
@@ -31,4 +32,8 @@ object FeatureStartupModule {
     @Provides
     @IntoSet
     fun wifi(guard: WifiGuard): AppStartup = AppStartup { guard.attach(it) }
+
+    @Provides
+    @IntoSet
+    fun device(startup: DeviceStartup): AppStartup = AppStartup { startup.attach(it) }
 }

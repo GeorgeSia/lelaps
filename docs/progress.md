@@ -92,3 +92,16 @@ Emulator note: Avast on the dev PC intercepts HTTPS, so DoH fails inside the emu
 | 5.10 | ✓ | QR scanner (CameraX + ML Kit barcode, bundled model). |
 
 Phase 5 emulator check: call from +216 → 🟡 "Suspicious call"; Greek fake-parcel SMS with elta-gr.top link → 🔴 "Scam message".
+
+## Phase 6 — Banking and device safety
+| ID | Status | Note |
+|---|---|---|
+| 6.1 | ✓ | `PhoneMonitor`: call state (TelephonyCallback / PhoneStateListener) + `UsageStatsManager` events. Bank apps: pack list + name rule (bank, τράπεζ, winbank, revolut…). |
+| 6.2 | ✓ | Heads-up 🔴 "Is someone on the phone telling you to do this?" once per call. |
+| 6.3 | ✓ | `AppAudit`: accessibility, overlay (AppOps), device admin, notification access, installer (Play or not). |
+| 6.4 | ~ | APK SHA-256 check works with `lists/apk-malware.bin`; list itself waits for 2.5 (abuse.ch key). |
+| 6.5 | ✓ | New installs → scan at once (dynamic PACKAGE_ADDED receiver) + daily `AppScanWorker`. |
+| 6.6 | ✓ | SIM change (subscription fingerprint) + 15 min signal loss (not airplane mode) → 🔴. |
+| 6.7 | ✓ | Patch age, screen lock, USB debugging, root signs, apps allowed to install apps, Play Protect guide. (Play Protect state has no public API → guide only.) |
+| 6.8 | ✓ | Phone check screen with one-tap fixes. Emulator shows 🔴 (no lock, USB debugging, test-keys) as expected. |
+| 6.9 | ✓ | §5 risky-app choice: alert only / alert + "Remove app" button. |
