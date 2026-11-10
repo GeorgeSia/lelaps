@@ -56,7 +56,9 @@ object HelpRoutes {
     const val SCORE = "help/score"
 }
 
-private fun Context.lang(): String = ConfigurationCompat.getLocales(resources.configuration)[0]?.language ?: "en"
+@Composable
+private fun lang(): String =
+    ConfigurationCompat.getLocales(androidx.compose.ui.platform.LocalConfiguration.current)[0]?.language ?: "en"
 
 private fun Context.dial(number: String) {
     try {
@@ -87,7 +89,7 @@ fun ScammedScreen(
 ) {
     val rules by viewModel.rules.rules.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    val lang = context.lang()
+    val lang = lang()
     val contacts = rules?.region?.contacts
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
@@ -153,7 +155,7 @@ private fun Step(
 @Composable
 fun NewsScreen(viewModel: HelpViewModel = hiltViewModel()) {
     val rules by viewModel.rules.rules.collectAsStateWithLifecycle()
-    val lang = LocalContext.current.lang()
+    val lang = lang()
     val news = rules?.region?.news.orEmpty().sortedByDescending { it.date }
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),

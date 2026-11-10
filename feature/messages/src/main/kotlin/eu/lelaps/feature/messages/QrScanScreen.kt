@@ -98,6 +98,7 @@ fun QrScanScreen(viewModel: CheckViewModel = hiltViewModel()) {
     }
 }
 
+@androidx.annotation.OptIn(androidx.camera.core.ExperimentalGetImage::class)
 @Composable
 private fun CameraPreview(
     modifier: Modifier,

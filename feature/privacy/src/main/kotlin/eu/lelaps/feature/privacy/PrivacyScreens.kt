@@ -187,6 +187,7 @@ class UnusedViewModel
 fun UnusedPermissionsScreen(viewModel: UnusedViewModel = hiltViewModel()) {
     val list by viewModel.ui.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val res = androidx.compose.ui.platform.LocalResources.current
     LaunchedEffect(Unit) { viewModel.load() }
     LazyColumn(
         Modifier.fillMaxSize(),
@@ -215,7 +216,7 @@ fun UnusedPermissionsScreen(viewModel: UnusedViewModel = hiltViewModel()) {
                         title = a.label,
                         body =
                             a.permissions.map {
-                                context.getString(permissionName(it))
+                                res.getString(permissionName(it))
                             }.distinct().joinToString(", "),
                         actionLabel = stringResource(R.string.unused_remove),
                         onAction = { context.openSafe(appSettings(a.packageName)) },
@@ -261,7 +262,8 @@ fun AdIdGuideScreen() {
 @Composable
 fun GdprScreen() {
     val context = LocalContext.current
-    val phoneLang = ConfigurationCompat.getLocales(context.resources.configuration)[0]?.language ?: "en"
+    val phoneLang =
+        ConfigurationCompat.getLocales(androidx.compose.ui.platform.LocalConfiguration.current)[0]?.language ?: "en"
     var kind by rememberSaveable { mutableStateOf(GdprLetter.Kind.ACCESS) }
     var law by rememberSaveable { mutableStateOf(GdprLetter.Law.EU) }
     var lang by rememberSaveable { mutableStateOf(if (phoneLang == "el") "el" else "en") }
@@ -352,7 +354,8 @@ class NoCallViewModel
 fun NoCallScreen(viewModel: NoCallViewModel = hiltViewModel()) {
     val rules by viewModel.rules.rules.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    val lang = ConfigurationCompat.getLocales(context.resources.configuration)[0]?.language ?: "en"
+    val lang =
+        ConfigurationCompat.getLocales(androidx.compose.ui.platform.LocalConfiguration.current)[0]?.language ?: "en"
     val register = rules?.region?.noCallRegister
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),

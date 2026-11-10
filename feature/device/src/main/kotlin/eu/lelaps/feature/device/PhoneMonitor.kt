@@ -99,18 +99,25 @@ class PhoneMonitor
                         PhoneStateListener.LISTEN_CALL_STATE or PhoneStateListener.LISTEN_SERVICE_STATE,
                     )
                 }
-                app.getSystemService(SubscriptionManager::class.java)?.addOnSubscriptionsChangedListener(
-                    ContextCompat.getMainExecutor(app),
+                val simListener =
                     object : SubscriptionManager.OnSubscriptionsChangedListener() {
                         override fun onSubscriptionsChanged() = checkSim()
-                    },
-                )
+                    }
+                val sm = app.getSystemService(SubscriptionManager::class.java)
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                    sm?.addOnSubscriptionsChangedListener(ContextCompat.getMainExecutor(app), simListener)
+                } else {
+                    // Android 10: the old method calls back on the main thread (this is called from the main thread).
+                    @Suppress("DEPRECATION")
+                    sm?.addOnSubscriptionsChangedListener(simListener)
+                }
             } catch (e: SecurityException) {
                 Log.w(TAG, "phone state not allowed", e)
                 started = false
             }
         }
 
+        @androidx.annotation.RequiresApi(Build.VERSION_CODES.S)
         private inner class Callback :
             TelephonyCallback(),
             TelephonyCallback.CallStateListener,

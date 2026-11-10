@@ -1,18 +1,13 @@
 package eu.lelaps.feature.wifi
 
-import android.Manifest
 import android.app.Application
 import android.content.Context
-import android.content.pm.PackageManager
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
 import android.net.NetworkRequest
-import android.net.wifi.ScanResult
 import android.net.wifi.WifiInfo
-import android.net.wifi.WifiManager
 import android.os.Build
-import androidx.core.content.ContextCompat
 import dagger.hilt.android.qualifiers.ApplicationContext
 import eu.lelaps.core.alerts.Alert
 import eu.lelaps.core.alerts.AlertNotifier
@@ -150,20 +145,8 @@ class WifiGuard
                 val info = caps.transportInfo as? WifiInfo ?: return WifiSecurity.UNKNOWN
                 return WifiRules.fromSecurityType(info.currentSecurityType)
             }
-            return detectFromScan()
-        }
-
-        /** Android 10–11: only possible with location permission (development-steps §1). */
-        @Suppress("DEPRECATION")
-        private fun detectFromScan(): WifiSecurity {
-            val granted =
-                ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) ==
-                    PackageManager.PERMISSION_GRANTED
-            if (!granted) return WifiSecurity.UNKNOWN
-            val wm = context.applicationContext.getSystemService(WifiManager::class.java) ?: return WifiSecurity.UNKNOWN
-            val bssid = wm.connectionInfo?.bssid ?: return WifiSecurity.UNKNOWN
-            val match: ScanResult = wm.scanResults.firstOrNull { it.BSSID == bssid } ?: return WifiSecurity.UNKNOWN
-            return WifiRules.fromCapabilities(match.capabilities)
+            // Android 10-11 shows the security type only with location access, which Lelaps does not ask for.
+            return WifiSecurity.UNKNOWN
         }
 
         private companion object {
