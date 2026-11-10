@@ -1,0 +1,159 @@
+package eu.lelaps.feature.messages
+
+import android.app.Notification
+import android.app.PendingIntent
+import android.content.Intent
+import android.os.Bundle
+import android.service.notification.NotificationListenerService
+import android.service.notification.StatusBarNotification
+import dagger.hilt.android.AndroidEntryPoint
+import eu.lelaps.core.alerts.Alert
+import eu.lelaps.core.alerts.AlertNotifier
+import eu.lelaps.core.common.Clock
+import eu.lelaps.core.common.Log
+import eu.lelaps.core.common.RiskLevel
+import eu.lelaps.core.data.db.EventDao
+import eu.lelaps.core.data.db.EventKind
+import eu.lelaps.core.data.db.ProtectionEvent
+import eu.lelaps.core.data.db.SuspiciousMessage
+import eu.lelaps.core.data.db.SuspiciousMessageDao
+import eu.lelaps.core.data.rules.RulesProvider
+import eu.lelaps.core.data.settings.MessageResponse
+import eu.lelaps.core.data.settings.SettingsRepository
+import eu.lelaps.core.ui.text.textRes
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+
+/** Text of one message notification. */
+data class NotificationText(
+    val sender: String,
+    val text: String,
+)
+
+/** Reads the newest message text from a notification (MessagingStyle, big text, or plain text). */
+object NotificationTextReader {
+    fun read(extras: Bundle): NotificationText? {
+        val title = extras.getCharSequence(Notification.EXTRA_TITLE)?.toString().orEmpty()
+
+        @Suppress("DEPRECATION")
+        val messages = extras.getParcelableArray(Notification.EXTRA_MESSAGES)
+        if (!messages.isNullOrEmpty()) {
+            val last = (messages.last() as? Bundle)
+            val text = last?.getCharSequence("text")?.toString()
+            val sender = last?.getCharSequence("sender")?.toString() ?: title
+            if (!text.isNullOrBlank()) return NotificationText(sender, text)
+        }
+        val big = extras.getCharSequence(Notification.EXTRA_BIG_TEXT)?.toString()
+        val text = big ?: extras.getCharSequence(Notification.EXTRA_TEXT)?.toString()
+        if (text.isNullOrBlank()) return null
+        return NotificationText(title, text)
+    }
+}
+
+/**
+ * plan F7: checks SMS, WhatsApp, Viber (and other messaging apps from the global pack) through their
+ * notifications. No SMS permission. Message text stays on the phone.
+ */
+@AndroidEntryPoint
+class MessageListenerService : NotificationListenerService() {
+    @Inject lateinit var analyzer: MessageAnalyzer
+
+    @Inject lateinit var rules: RulesProvider
+
+    @Inject lateinit var settings: SettingsRepository
+
+    @Inject lateinit var notifier: AlertNotifier
+
+    @Inject lateinit var suspicious: SuspiciousMessageDao
+
+    @Inject lateinit var events: EventDao
+
+    @Inject lateinit var clock: Clock
+
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private val seen = LinkedHashMap<Int, Long>()
+
+    override fun onNotificationPosted(sbn: StatusBarNotification) {
+        if (sbn.packageName == packageName) return
+        val n = sbn.notification ?: return
+        if (n.flags and Notification.FLAG_GROUP_SUMMARY != 0) return
+        val message = NotificationTextReader.read(n.extras) ?: return
+        val key = (sbn.packageName + message.text).hashCode()
+        synchronized(seen) {
+            if (seen.containsKey(key)) return
+            seen[key] = clock.nowMillis()
+            if (seen.size > MAX_SEEN) seen.remove(seen.keys.first())
+        }
+        scope.launch { check(sbn.packageName, message) }
+    }
+
+    private suspend fun check(
+        pkg: String,
+        message: NotificationText,
+    ) {
+        val apps = rules.current().global?.messagingApps.orEmpty()
+        if (pkg !in apps) return
+        val analysis = analyzer.analyze(message.text)
+        val v = analysis.verdict
+        if (v.level == RiskLevel.SAFE) return
+        Log.i(TAG, "message from $pkg: ${v.level}")
+        val now = clock.nowMillis()
+        events.insert(
+            ProtectionEvent(
+                timeMillis = now,
+                kind = EventKind.MESSAGE,
+                level = v.level,
+                reasons = v.reasons,
+                action = v.action,
+                subject = analysis.links.firstOrNull()?.url?.host ?: "message",
+                packageName = pkg,
+            ),
+        )
+        val s = settings.current()
+        if (s.responses.riskyMessage == MessageResponse.MOVE_TO_LIST || v.level == RiskLevel.DANGER) {
+            suspicious.insert(SuspiciousMessage(0, now, pkg, message.sender, message.text, v.level, v.reasons))
+        }
+        val reason = v.reasons.firstOrNull()?.let { getString(it.textRes()) }.orEmpty()
+        val action = v.action.textRes()?.let(::getString).orEmpty()
+        val open =
+            PendingIntent.getActivity(
+                this,
+                0,
+                Intent(this, SuspiciousMessagesActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                PendingIntent.FLAG_IMMUTABLE,
+            )
+        notifier.show(
+            Alert(
+                key = "message",
+                level = v.level,
+                title =
+                    getString(
+                        if (v.level ==
+                            RiskLevel.DANGER
+                        ) {
+                            R.string.msg_alert_danger
+                        } else {
+                            R.string.msg_alert_caution
+                        },
+                        message.sender,
+                    ),
+                text = listOf(action, reason).filter { it.isNotBlank() }.joinToString(" "),
+                contentIntent = open,
+            ),
+        )
+    }
+
+    override fun onDestroy() {
+        scope.cancel()
+        super.onDestroy()
+    }
+
+    private companion object {
+        const val TAG = "Messages"
+        const val MAX_SEEN = 200
+    }
+}

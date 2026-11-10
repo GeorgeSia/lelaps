@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_component_title">Call guard</string>
+    <string name="call_status_on">Lelaps checks calls from unknown numbers.</string>
+    <string name="call_status_off">Call guard is off. Lelaps cannot check unknown callers.</string>
+    <string name="call_fix">Turn on</string>
+    <string name="call_step_title">Check unknown callers</string>
+    <string name="call_step_body">Lelaps warns you about scam calls, expensive numbers and missed-call tricks.</string>
+    <string name="call_step_notice">Android will ask to make Lelaps your \"caller ID and spam app\". Lelaps sees only numbers that are not in your contacts. It never records calls.</string>
+    <string name="call_alert_scam">Scam call: %1$s</string>
+    <string name="call_alert_blocked">Lelaps blocked a scam call: %1$s</string>
+    <string name="call_alert_suspicious">Suspicious call: %1$s</string>
+    <string name="call_alert_scam_text">Do not answer. If you answered, hang up. Never give codes or card details on the phone.</string>
+    <string name="call_alert_wangiri_text">Scammers call from far countries and hang up, so you call back an expensive number. Do not call back.</string>
+    <string name="call_report_action">Report as scam</string>
+    <string name="calls_title">Calls</string>
+    <string name="calls_body">Unknown numbers that called you. Report a number and Lelaps will warn you next time.</string>
+    <string name="calls_report_hint">Phone number</string>
+    <string name="calls_recent">Recent unknown callers</string>
+    <string name="calls_recent_empty">No unknown callers yet.</string>
+    <string name="calls_reported">Numbers you reported</string>
+    <string name="calls_unreport">Remove</string>
+</resources>

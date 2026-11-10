@@ -11,4 +11,6 @@ dependencies {
     implementation(project(":core:alerts"))
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.hilt.viewmodel.compose)
+    implementation(libs.androidx.compose.material.icons)
+    implementation(libs.libphonenumber)
 }

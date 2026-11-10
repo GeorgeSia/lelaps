@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="msg_listener_label">Έλεγχος μηνυμάτων Lelaps</string>
+    <string name="msg_component_title">Έλεγχος μηνυμάτων</string>
+    <string name="msg_status_on">Το Lelaps ελέγχει SMS, WhatsApp και Viber για απάτες.</string>
+    <string name="msg_status_off">Ο έλεγχος μηνυμάτων είναι κλειστός.</string>
+    <string name="msg_fix">Ενεργοποίηση</string>
+    <string name="msg_step_title">Έλεγχος μηνυμάτων</string>
+    <string name="msg_step_body">Το Lelaps διαβάζει τις ειδοποιήσεις νέων μηνυμάτων στο κινητό σας και σας προειδοποιεί για μηνύματα απάτης και επικίνδυνους συνδέσμους.</string>
+    <string name="msg_step_notice">Το Android θα ζητήσει να επιτρέψετε την «πρόσβαση σε ειδοποιήσεις» για το Lelaps. Τα μηνύματά σας μένουν στο κινητό σας. Το Lelaps δεν τα στέλνει πουθενά.</string>
+    <string name="msg_alert_danger">Μήνυμα απάτης από %1$s</string>
+    <string name="msg_alert_caution">Ύποπτο μήνυμα από %1$s</string>
+    <string name="check_share_label">Έλεγχος με Lelaps</string>
+    <string name="check_title">Ελέγξτε κάτι</string>
+    <string name="check_body">Επικολλήστε ένα μήνυμα, ένα email ή έναν σύνδεσμο. Ή μοιραστείτε το στο Lelaps από οποιαδήποτε εφαρμογή.</string>
+    <string name="check_hint">Μήνυμα, email ή σύνδεσμος</string>
+    <string name="check_expand">Άνοιγμα και των σύντομων συνδέσμων για να δούμε πού οδηγούν (στέλνεται μόνο ο σύνδεσμος στην υπηρεσία σύντομων συνδέσμων)</string>
+    <string name="check_button">Έλεγχος</string>
+    <string name="check_result_safe">Δεν βρέθηκε κίνδυνος</string>
+    <string name="check_result_safe_body">Το Lelaps δεν βρήκε γνωστό κίνδυνο. Ωστόσο, μη δίνετε ποτέ κωδικούς ή στοιχεία κάρτας.</string>
+    <string name="check_result_caution">Προσοχή</string>
+    <string name="check_result_danger">Μοιάζει με απάτη</string>
+    <string name="qr_title">Σάρωση κωδικού QR</string>
+    <string name="qr_body">Στρέψτε την κάμερα σε έναν κωδικό QR. Το Lelaps ελέγχει τον σύνδεσμο πριν τον ανοίξετε.</string>
+    <string name="qr_need_camera">Το Lelaps χρειάζεται την κάμερα για να διαβάσει κωδικούς QR. Οι εικόνες μένουν στο κινητό σας.</string>
+    <string name="qr_allow_camera">Άδεια κάμερας</string>
+    <string name="qr_open">Άνοιγμα συνδέσμου</string>
+    <string name="qr_again">Νέα σάρωση</string>
+    <string name="susp_title">Ύποπτα μηνύματα</string>
+    <string name="susp_body">Μηνύματα που το Lelaps βρήκε επικίνδυνα. Μένουν μόνο στο κινητό σας.</string>
+    <string name="susp_empty">Δεν υπάρχουν ύποπτα μηνύματα.</string>
+    <string name="susp_delete">Διαγραφή</string>
+</resources>
