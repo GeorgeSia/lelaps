@@ -1,0 +1,159 @@
+package eu.lelaps.feature.dns.engine
+
+import eu.lelaps.core.common.AppError
+import eu.lelaps.core.common.Outcome
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
+import okhttp3.Dns
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import okhttp3.RequestBody.Companion.toRequestBody
+import java.io.DataInputStream
+import java.io.DataOutputStream
+import java.io.IOException
+import java.net.DatagramPacket
+import java.net.DatagramSocket
+import java.net.InetAddress
+import java.net.InetSocketAddress
+import java.net.UnknownHostException
+import java.util.concurrent.TimeUnit
+import javax.net.ssl.SSLSocketFactory
+
+/** Sends a DNS query to the real DNS server and returns the answer. */
+fun interface UpstreamResolver {
+    suspend fun resolve(query: ByteArray): Outcome<ByteArray>
+}
+
+/** DNS over HTTPS (RFC 8484), POST application/dns-message. Default: Quad9. */
+class DohResolver(
+    baseClient: OkHttpClient,
+    private val url: String,
+    bootstrap: Map<String, List<InetAddress>> = QUAD9_BOOTSTRAP,
+) : UpstreamResolver {
+    private val client =
+        baseClient
+            .newBuilder()
+            .dns(BootstrapDns(bootstrap))
+            .connectTimeout(5, TimeUnit.SECONDS)
+            .readTimeout(5, TimeUnit.SECONDS)
+            .callTimeout(8, TimeUnit.SECONDS)
+            .build()
+
+    override suspend fun resolve(query: ByteArray): Outcome<ByteArray> =
+        withContext(Dispatchers.IO) {
+            try {
+                val request =
+                    Request
+                        .Builder()
+                        .url(url)
+                        .header("Accept", MEDIA)
+                        .post(query.toRequestBody(MEDIA.toMediaType()))
+                        .build()
+                client.newCall(request).execute().use { response ->
+                    if (!response.isSuccessful) {
+                        Outcome.Failure(AppError.Network("DoH HTTP ${response.code}"))
+                    } else {
+                        Outcome.Success(response.body.bytes())
+                    }
+                }
+            } catch (e: IOException) {
+                Outcome.Failure(AppError.Network("DoH failed", e))
+            }
+        }
+
+    /** System DNS first (our app is outside the VPN), then fixed addresses. */
+    private class BootstrapDns(
+        private val fixed: Map<String, List<InetAddress>>,
+    ) : Dns {
+        override fun lookup(hostname: String): List<InetAddress> =
+            try {
+                Dns.SYSTEM.lookup(hostname)
+            } catch (e: UnknownHostException) {
+                fixed[hostname] ?: throw e
+            }
+    }
+
+    companion object {
+        private const val MEDIA = "application/dns-message"
+        val QUAD9_BOOTSTRAP: Map<String, List<InetAddress>> =
+            mapOf(
+                "dns.quad9.net" to
+                    listOf("9.9.9.9", "149.112.112.112", "2620:fe::fe", "2620:fe::9").map { InetAddress.getByName(it) },
+            )
+    }
+}
+
+/** DNS over TLS (RFC 7858), port 853, 2-byte length prefix. */
+class DotResolver(
+    private val host: String,
+    private val port: Int = 853,
+    private val socketFactory: SSLSocketFactory = SSLSocketFactory.getDefault() as SSLSocketFactory,
+) : UpstreamResolver {
+    override suspend fun resolve(query: ByteArray): Outcome<ByteArray> =
+        withContext(Dispatchers.IO) {
+            try {
+                withTimeout(TIMEOUT_MS.toLong()) {
+                    socketFactory.createSocket().use { socket ->
+                        socket.connect(InetSocketAddress(host, port), TIMEOUT_MS)
+                        socket.soTimeout = TIMEOUT_MS
+                        val out = DataOutputStream(socket.getOutputStream())
+                        out.writeShort(query.size)
+                        out.write(query)
+                        out.flush()
+                        val input = DataInputStream(socket.getInputStream())
+                        val len = input.readUnsignedShort()
+                        val answer = ByteArray(len)
+                        input.readFully(answer)
+                        Outcome.Success(answer)
+                    }
+                }
+            } catch (e: IOException) {
+                Outcome.Failure(AppError.Network("DoT failed", e))
+            }
+        }
+
+    private companion object {
+        const val TIMEOUT_MS = 5000
+    }
+}
+
+/** Plain DNS over UDP to an IP address (user choice; not encrypted). */
+class PlainResolver(
+    private val server: InetAddress,
+    private val port: Int = 53,
+) : UpstreamResolver {
+    override suspend fun resolve(query: ByteArray): Outcome<ByteArray> =
+        withContext(Dispatchers.IO) {
+            try {
+                DatagramSocket().use { socket ->
+                    socket.soTimeout = TIMEOUT_MS
+                    socket.send(DatagramPacket(query, query.size, server, port))
+                    val buf = ByteArray(MAX_UDP)
+                    val packet = DatagramPacket(buf, buf.size)
+                    socket.receive(packet)
+                    Outcome.Success(buf.copyOf(packet.length))
+                }
+            } catch (e: IOException) {
+                Outcome.Failure(AppError.Network("UDP DNS failed", e))
+            }
+        }
+
+    private companion object {
+        const val TIMEOUT_MS = 4000
+        const val MAX_UDP = 4096
+    }
+}
+
+/** Tries the main resolver, then the fallback (Quad9) if the user's custom server fails (development-steps 3.13). */
+class FallbackResolver(
+    private val primary: UpstreamResolver,
+    private val fallback: UpstreamResolver?,
+) : UpstreamResolver {
+    override suspend fun resolve(query: ByteArray): Outcome<ByteArray> {
+        val first = primary.resolve(query)
+        if (first.isSuccess || fallback == null) return first
+        return fallback.resolve(query)
+    }
+}
