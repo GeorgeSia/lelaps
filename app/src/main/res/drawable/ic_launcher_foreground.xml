@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Placeholder icon: shield with check mark. Replace with final design. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFF" android:pathData="M54,30 L74,38 L74,54 C74,66 65,75 54,78 C43,75 34,66 34,54 L34,38 Z" />
+    <path android:fillColor="#1B4D3E" android:pathData="M47,54 L52,59 L62,47 L65,50 L52,64 L44,57 Z" />
+</vector>

@@ -1,0 +1,14 @@
+plugins {
+    id("lelaps.android.library")
+    id("lelaps.android.compose")
+    id("lelaps.hilt")
+}
+
+dependencies {
+    implementation(project(":core:common"))
+    implementation(project(":core:ui"))
+    implementation(project(":core:data"))
+    implementation(project(":core:alerts"))
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.hilt.navigation.compose)
+}
