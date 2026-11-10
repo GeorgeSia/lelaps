@@ -12,6 +12,7 @@ import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Key
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.PhoneAndroid
 import androidx.compose.material.icons.filled.PhoneDisabled
 import androidx.compose.material.icons.filled.Search
@@ -81,6 +82,7 @@ object FeatureRoutes {
             HelpRoutes.SCAMMED to { nav -> ScammedScreen(onPasswords = { nav.navigate(BREACH_ROUTE) }) },
             HelpRoutes.NEWS to { _ -> NewsScreen() },
             HelpRoutes.SCORE to { _ -> ScoreScreen() },
+            DATA_ROUTE to { _ -> DataScreen() },
         )
 
     @Composable
@@ -143,6 +145,7 @@ object FeatureRoutes {
     fun SettingsEntries(nav: NavHostController) {
         Entry(CallsR.string.calls_title, CallsR.string.calls_body, Icons.Filled.Call) { nav.navigate(CALLS_ROUTE) }
         Entry(DnsR.string.adv_title, DnsR.string.adv_body, Icons.Filled.Tune) { nav.navigate(DnsRoutes.ADVANCED) }
+        Entry(R.string.data_title, R.string.data_entry, Icons.Filled.Lock) { nav.navigate(DATA_ROUTE) }
     }
 
     @Composable

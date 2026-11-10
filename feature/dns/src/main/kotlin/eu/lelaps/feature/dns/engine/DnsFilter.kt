@@ -115,6 +115,10 @@ class DnsFilter(
                     return DnsMessage.errorResponse(query, q, DnsMessage.RCODE_SERVFAIL)
                 }
             }
+        if (!matches(query, answer, q)) {
+            listener.onEvent(FilterEvent(uid, q.name, Decision.FAILED, null))
+            return DnsMessage.errorResponse(query, q, DnsMessage.RCODE_SERVFAIL)
+        }
         if (cnameMatcher != null) {
             for (target in DnsMessage.cnameTargets(answer)) {
                 val hit = cnameMatcher.match(target) ?: continue
@@ -141,7 +145,25 @@ class DnsFilter(
             }
         }
 
+    /** Answer must carry the same ID and question as the query (no spoofed or mixed-up answers). */
+    private fun matches(
+        query: ByteArray,
+        answer: ByteArray,
+        q: DnsMessage.Question,
+    ): Boolean {
+        if (answer.size < HEADER_SIZE || answer.size > MAX_ANSWER) return false
+        if (answer[0] != query[0] || answer[1] != query[1]) return false
+        return try {
+            val a = DnsMessage.parseQuestion(answer)
+            a.name == q.name && a.type == q.type
+        } catch (_: IOException) {
+            false
+        }
+    }
+
     private companion object {
         const val TAG = "DnsFilter"
+        const val HEADER_SIZE = 12
+        const val MAX_ANSWER = 16_384
     }
 }

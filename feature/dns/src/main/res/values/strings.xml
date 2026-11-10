@@ -61,4 +61,5 @@
     <string name="adv_own_hint">Domain (example.com)</string>
     <string name="adv_own_bad">Not a valid domain.</string>
     <string name="adv_recent_title">Blocked today</string>
+    <string name="adv_dns_invalid">This address is not valid. DoH needs https://…, DoT a host name, plain DNS an IP address.</string>
 </resources>

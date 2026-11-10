@@ -1,0 +1,56 @@
+# Lelaps — Privacy Policy
+
+Last updated: 10 November 2026 · Draft for review before publishing at https://lelaps.eu/privacy
+
+## Summary
+
+Lelaps protects you from scams. It does all checks on your phone. You do not need an account. Lelaps has no server that receives your messages, calls, contacts, apps or browsing.
+
+## What stays on your phone
+
+- Your messages (SMS, WhatsApp, Viber and other messaging apps) — Lelaps reads new message notifications only to check them. Risky messages are kept in a "Suspicious messages" list on your phone. You can delete them.
+- Phone numbers that call you (only numbers not in your contacts) and the numbers you report.
+- The list of your apps and their permissions, and tracker results.
+- Statistics about blocked websites and trackers (per app, per day; kept 30 days).
+- Your settings.
+- Photos you clean with "Remove location" (a temporary copy in the app cache).
+
+This data is not included in cloud backups.
+
+## What leaves your phone, and why
+
+| Data | Sent to | Why |
+|---|---|---|
+| Website names that apps look up (not blocked ones) | Quad9 (Switzerland), or the DNS server you choose | To open websites. Quad9 does not log IP addresses. |
+| The first 5 characters of a code made from a password you type | Have I Been Pwned (Pwned Passwords) | To check if the password was leaked. The password itself never leaves your phone. |
+| A short link (e.g. bit.ly/…) | The short-link service | Only if you allow "open short links", to see where it leads. |
+| Your IP address | GitHub Pages (lelaps.eu) | When Lelaps downloads updated scam lists and country rules once a day. No other data is sent. |
+| Block list addresses you add yourself | The website of that list | When Lelaps downloads your extra lists. |
+| Text of a message for the AI check | Nowhere | Gemini Nano runs on your phone (only on supported phones). |
+
+Lelaps does not use analytics, advertising or crash-reporting services.
+
+## Permissions
+
+| Permission | Used for |
+|---|---|
+| VPN (local) | Block dangerous websites and trackers on the phone. Your traffic does not go to a Lelaps server. |
+| Caller ID and spam app (call screening) | Check calls from unknown numbers. |
+| Notification access | Check new messages for scams. |
+| Phone state | Notice calls (for the bank-app warning), SIM changes and signal loss. Lelaps does not read your call history. |
+| Usage access | Know if a bank app opens during a call; find apps you did not use for months. |
+| See all apps | Find risky apps, trackers and unused permissions. |
+| Camera | Scan QR codes. Images stay on your phone. |
+| Notifications | Warn you. |
+
+## Your rights (GDPR)
+
+Lelaps does not hold your personal data on any server, so there is nothing for us to give or delete. To delete all data on your phone: uninstall Lelaps or clear its storage in Android settings.
+
+## Paid version (Pro, later)
+
+The Pro version (planned) will add automatic email breach checks and a shared scam number list. These need a server. This policy will be updated before Pro starts, and Pro features will ask for your consent first.
+
+## Contact
+
+[Developer name, address and email — required for Google Play and the EU Digital Services Act trader rules.]

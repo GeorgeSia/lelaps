@@ -19,6 +19,7 @@ fun ReasonCode.textRes(): Int =
         ReasonCode.LINK_SHORTENED_TO_RISKY -> R.string.reason_link_short_risky
         ReasonCode.LINK_RISKY_TLD -> R.string.reason_link_risky_ending
         ReasonCode.LINK_HTTP_LOGIN -> R.string.reason_link_not_secure
+        ReasonCode.LINK_HIDDEN_ADDRESS -> R.string.reason_link_hidden
         ReasonCode.TEXT_PATTERN_COURIER -> R.string.reason_text_courier
         ReasonCode.TEXT_PATTERN_BANK -> R.string.reason_text_bank
         ReasonCode.TEXT_PATTERN_GOV_TAX -> R.string.reason_text_gov

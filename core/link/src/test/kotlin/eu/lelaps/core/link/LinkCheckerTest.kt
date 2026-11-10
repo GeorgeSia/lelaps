@@ -114,6 +114,8 @@ class LinkCheckerTest {
             "https://cosmote-bonus.click" to RiskLevel.DANGER,
             "https://dei-epistrofi.com/form" to RiskLevel.CAUTION,
             "https://speedex-gr.info/track" to RiskLevel.DANGER,
+            "https://paypal.com@evil.xyz/login" to RiskLevel.DANGER,
+            "www.eurobank.gr@secure-login.top" to RiskLevel.DANGER,
         )
 
     @Test
@@ -139,6 +141,13 @@ class LinkCheckerTest {
         val urls = UrlExtractor.extract(sms)
         assertEquals(listOf("elta-gr.top"), urls.map { it.host })
         assertEquals("/p?id=8", urls.single().path)
+    }
+
+    @Test
+    fun `userinfo trick shows the real host`() {
+        val u = UrlExtractor.extract("Δείτε εδώ https://paypal.com@evil.xyz/login τώρα").single()
+        assertEquals("evil.xyz", u.host)
+        assertTrue(u.hasUserInfo)
     }
 
     @Test

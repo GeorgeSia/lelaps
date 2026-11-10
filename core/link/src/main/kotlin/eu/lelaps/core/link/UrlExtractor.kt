@@ -11,6 +11,8 @@ data class FoundUrl(
     val displayHost: String,
     val path: String,
     val isIp: Boolean,
+    /** Text before "@" in the address ("paypal.com@evil.xyz"): the real site is after "@". */
+    val hasUserInfo: Boolean = false,
     val port: Int? = null,
 ) {
     val normalized: String get() = (scheme ?: "https") + "://" + host + (port?.let { ":$it" } ?: "") + path
@@ -22,7 +24,7 @@ object UrlExtractor {
     private val candidate =
         Regex(
             "(?i)(?<![\\p{L}\\p{N}@._-])" +
-                "((?:https?://)?" +
+                "((?:https?://)?(?:[^\\s/@<>\"']{1,256}@)?" +
                 "(?:(?:[\\p{L}\\p{N}](?:[\\p{L}\\p{N}-]{0,61}[\\p{L}\\p{N}])?\\.)+" +
                 "(?:\\p{L}{2,24}|xn--[a-z0-9-]{2,59})" +
                 "|(?:\\d{1,3}\\.){3}\\d{1,3})" +
@@ -116,7 +118,15 @@ object UrlExtractor {
             }
         if (scheme != null) s = s.substringAfter("://")
         val hostEnd = s.indexOfFirst { it == '/' || it == '?' || it == '#' }.let { if (it < 0) s.length else it }
-        val hostPort = s.substring(0, hostEnd).substringAfterLast('@')
+        val authority = s.substring(0, hostEnd)
+        val hasUserInfo = authority.contains('@')
+        if (hasUserInfo && scheme == null) {
+            // Without http(s) this is a link trick only if the part before "@" looks like a website name.
+            val before = authority.substringBeforeLast('@').lowercase()
+            val looksLikeSite = before.startsWith("www.") || before.substringAfterLast('.', "") in commonTlds
+            if (!looksLikeSite) return null
+        }
+        val hostPort = authority.substringAfterLast('@')
         val path = s.substring(hostEnd)
         val displayHost = hostPort.substringBefore(':').trimEnd('.').lowercase()
         if (displayHost.isEmpty()) return null
@@ -142,6 +152,6 @@ object UrlExtractor {
             if (scheme == null && labels.size == 2 && labels[0].length < 2) return null
         }
         val port = hostPort.substringAfter(':', "").toIntOrNull()?.takeIf { it in 1..65535 }
-        return FoundUrl(input, scheme, host, displayHost, path, isIp, port)
+        return FoundUrl(input, scheme, host, displayHost, path, isIp, hasUserInfo = hasUserInfo, port = port)
     }
 }

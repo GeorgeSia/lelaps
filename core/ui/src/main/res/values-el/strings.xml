@@ -14,6 +14,7 @@
     <string name="reason_link_short">Ο σύνδεσμος κρύβει την πραγματική διεύθυνση.</string>
     <string name="reason_link_short_risky">Ο σύντομος σύνδεσμος οδηγεί σε επικίνδυνη ιστοσελίδα.</string>
     <string name="reason_link_risky_ending">Το όνομα της ιστοσελίδας τελειώνει με τρόπο που χρησιμοποιούν συχνά οι απατεώνες.</string>
+    <string name="reason_link_hidden">Ο σύνδεσμος δείχνει ένα όνομα ιστοσελίδας, αλλά στην πραγματικότητα ανοίγει άλλη ιστοσελίδα.</string>
     <string name="reason_link_not_secure">Η σελίδα δεν είναι ασφαλής. Μη γράφετε κωδικούς εδώ.</string>
     <string name="reason_text_courier">Ζητά χρήματα ή στοιχεία για την παράδοση δέματος.</string>
     <string name="reason_text_bank">Λέει ότι υπάρχει πρόβλημα με τον λογαριασμό ή την κάρτα σας.</string>

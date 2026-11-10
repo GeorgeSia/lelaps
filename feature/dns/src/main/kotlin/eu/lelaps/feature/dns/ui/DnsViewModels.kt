@@ -19,6 +19,7 @@ import eu.lelaps.core.data.settings.CustomList
 import eu.lelaps.core.data.settings.DnsServer
 import eu.lelaps.core.data.settings.SettingsRepository
 import eu.lelaps.core.lists.Domains
+import eu.lelaps.feature.dns.engine.DnsAddress
 import eu.lelaps.feature.dns.engine.DnsMessage
 import eu.lelaps.feature.dns.engine.DohResolver
 import eu.lelaps.feature.dns.engine.DotResolver
@@ -213,7 +214,22 @@ class AdvancedDnsViewModel
                 .map { rows -> rows.filter { it.category != DomainCategory.APP_BLOCKED }.take(RECENT) }
                 .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-        fun setServer(server: DnsServer) = viewModelScope.launch { settings.update { it.copy(dnsServer = server) } }
+        /** Returns false (and saves nothing) if the address is not valid. */
+        fun setServer(server: DnsServer): Boolean {
+            val ok =
+                server == DnsServer.QUAD9 ||
+                    when (server.kind) {
+                        DnsServer.Kind.DOH -> DnsAddress.validDoh(server.address)
+                        DnsServer.Kind.DOT -> DnsAddress.validDot(server.address)
+                        DnsServer.Kind.PLAIN -> DnsAddress.validPlain(server.address)
+                    }
+            if (ok) {
+                viewModelScope.launch {
+                    settings.update { it.copy(dnsServer = server.copy(address = server.address.trim())) }
+                }
+            }
+            return ok
+        }
 
         fun testServer(server: DnsServer) =
             viewModelScope.launch {
@@ -223,7 +239,15 @@ class AdvancedDnsViewModel
                         when (server.kind) {
                             DnsServer.Kind.DOH -> DohResolver(client, server.address)
                             DnsServer.Kind.DOT -> DotResolver(server.address)
-                            DnsServer.Kind.PLAIN -> PlainResolver(InetAddress.getByName(server.address))
+                            DnsServer.Kind.PLAIN ->
+                                if (DnsAddress.validPlain(
+                                        server.address,
+                                    )
+                                ) {
+                                    PlainResolver(InetAddress.getByName(server.address))
+                                } else {
+                                    null
+                                }
                         }
                     } catch (_: UnknownHostException) {
                         null

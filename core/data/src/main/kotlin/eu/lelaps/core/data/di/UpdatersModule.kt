@@ -35,3 +35,42 @@ object ListsModule {
         store: eu.lelaps.core.data.lists.ListStore,
     ): DailyUpdater = eu.lelaps.core.data.lists.ListUpdater(store)
 }
+
+/** Deletes old local history (privacy policy: domain stats 30 days, events 90 days). */
+class CleanupUpdater(
+    private val events: eu.lelaps.core.data.db.EventDao,
+    private val stats: eu.lelaps.core.data.db.DomainStatDao,
+    private val clock: eu.lelaps.core.common.Clock,
+) : DailyUpdater {
+    override val name = "cleanup"
+
+    override suspend fun update(): Boolean {
+        val now = clock.nowMillis()
+        events.deleteOlderThan(now - java.util.concurrent.TimeUnit.DAYS.toMillis(EVENT_DAYS))
+        val cutoff =
+            java.time.LocalDate
+                .now()
+                .minusDays(STAT_DAYS)
+                .format(java.time.format.DateTimeFormatter.BASIC_ISO_DATE)
+                .toInt()
+        stats.deleteOlderThan(cutoff)
+        return true
+    }
+
+    private companion object {
+        const val EVENT_DAYS = 90L
+        const val STAT_DAYS = 30L
+    }
+}
+
+@Module
+@InstallIn(SingletonComponent::class)
+object CleanupModule {
+    @Provides
+    @IntoSet
+    fun cleanup(
+        events: eu.lelaps.core.data.db.EventDao,
+        stats: eu.lelaps.core.data.db.DomainStatDao,
+        clock: eu.lelaps.core.common.Clock,
+    ): DailyUpdater = CleanupUpdater(events, stats, clock)
+}
