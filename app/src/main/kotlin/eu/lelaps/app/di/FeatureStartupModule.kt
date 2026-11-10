@@ -8,6 +8,7 @@ import dagger.multibindings.IntoSet
 import eu.lelaps.app.AppStartup
 import eu.lelaps.core.data.lists.ListStore
 import eu.lelaps.feature.dns.service.DnsController
+import eu.lelaps.feature.wifi.WifiGuard
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -26,4 +27,8 @@ object FeatureStartupModule {
     @Provides
     @IntoSet
     fun dns(controller: DnsController): AppStartup = AppStartup { controller.attach(it) }
+
+    @Provides
+    @IntoSet
+    fun wifi(guard: WifiGuard): AppStartup = AppStartup { guard.attach(it) }
 }
