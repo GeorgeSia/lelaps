@@ -28,7 +28,7 @@ This data is not included in cloud backups.
 | Block list addresses you add yourself | The website of that list | When Lelaps downloads your extra lists. |
 | Text of a message for the AI check | Nowhere | Gemini Nano runs on your phone (only on supported phones). |
 
-Lelaps does not use analytics, advertising or crash-reporting services.
+Lelaps does not use analytics, advertising or crash-reporting services. The Google ML Kit libraries (QR scanner, on-device AI) can send usage statistics to Google; Lelaps switches this off.
 
 ## Permissions
 

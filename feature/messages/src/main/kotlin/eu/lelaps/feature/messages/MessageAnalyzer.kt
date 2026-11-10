@@ -82,12 +82,20 @@ class MessageAnalyzer
             val checker = LinkChecker({ ctx }, if (allowExpand ?: s.expandShortLinks) expander else null)
             val links = checker.checkText(text)
             val textMatch = textRules().match(text)
-            val aiResult = if (s.aiTextCheck && text.length >= MIN_AI_LENGTH) ai.classify(text) else null
+            val base = MessageVerdict.combine(textMatch, links.map { it.verdict }, null)
+            // The AI step can only raise the level; skip it when the rules already found danger.
+            if (base.level == eu.lelaps.core.common.RiskLevel.DANGER || !s.aiTextCheck || text.length < MIN_AI_LENGTH) {
+                return Analysis(base, links)
+            }
+            val aiResult = withTimeoutOrNull(AI_TOTAL_MS) { ai.classify(text) }
             return Analysis(MessageVerdict.combine(textMatch, links.map { it.verdict }, aiResult), links)
         }
 
         private companion object {
             const val MIN_AI_LENGTH = 20
+
+            /** Whole AI step, including the model status check (AICore can hang on some phones). */
+            const val AI_TOTAL_MS = 5_000L
         }
     }
 

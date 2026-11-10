@@ -88,7 +88,16 @@ class MessageListenerService : NotificationListenerService() {
             seen[key] = clock.nowMillis()
             if (seen.size > MAX_SEEN) seen.remove(seen.keys.first())
         }
-        scope.launch { check(sbn.packageName, message) }
+        scope.launch {
+            try {
+                check(sbn.packageName, message)
+            } catch (
+                @Suppress("TooGenericExceptionCaught") e: Throwable,
+            ) {
+                if (e is kotlinx.coroutines.CancellationException) throw e
+                Log.e(TAG, "message check failed", e)
+            }
+        }
     }
 
     private suspend fun check(

@@ -29,9 +29,11 @@ class LelapsApp :
 
     override fun onCreate() {
         super.onCreate()
-        if (BuildConfig.DEBUG) {
+        // Debug: all levels. Release: warnings and errors only. Log text never holds user data (see Redact).
+        run {
             Log.sink =
                 Log.Sink { level, tag, message, error ->
+                    if (!BuildConfig.DEBUG && level != Log.Level.WARN && level != Log.Level.ERROR) return@Sink
                     val t = "Lelaps/$tag"
                     when (level) {
                         Log.Level.DEBUG -> android.util.Log.d(t, message, error)
