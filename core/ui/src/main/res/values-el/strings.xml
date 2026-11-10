@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Επίπεδα -->
+    <string name="level_safe">Ασφαλές</string>
+    <string name="level_caution">Προσοχή</string>
+    <string name="level_danger">Κίνδυνος</string>
+
+    <!-- Αιτίες -->
+    <string name="reason_link_blocklist">Αυτή η ιστοσελίδα είναι γνωστή για απάτες ή επικίνδυνο λογισμικό.</string>
+    <string name="reason_link_new">Αυτή η ιστοσελίδα δημιουργήθηκε μόλις πριν από λίγες μέρες.</string>
+    <string name="reason_link_lookalike">Η ιστοσελίδα μοιάζει με σελίδα γνωστής εταιρείας, αλλά δεν είναι.</string>
+    <string name="reason_link_mixed_script">Η διεύθυνση έχει γράμματα που μοιάζουν ίδια αλλά είναι διαφορετικά.</string>
+    <string name="reason_link_ip">Ο σύνδεσμος δεν έχει κανονικό όνομα ιστοσελίδας.</string>
+    <string name="reason_link_short">Ο σύνδεσμος κρύβει την πραγματική διεύθυνση.</string>
+    <string name="reason_link_short_risky">Ο σύντομος σύνδεσμος οδηγεί σε επικίνδυνη ιστοσελίδα.</string>
+    <string name="reason_link_risky_ending">Το όνομα της ιστοσελίδας τελειώνει με τρόπο που χρησιμοποιούν συχνά οι απατεώνες.</string>
+    <string name="reason_link_not_secure">Η σελίδα δεν είναι ασφαλής. Μη γράφετε κωδικούς εδώ.</string>
+    <string name="reason_text_courier">Ζητά χρήματα ή στοιχεία για την παράδοση δέματος.</string>
+    <string name="reason_text_bank">Λέει ότι υπάρχει πρόβλημα με τον λογαριασμό ή την κάρτα σας.</string>
+    <string name="reason_text_gov">Λέει ότι είναι από την εφορία ή το Δημόσιο.</string>
+    <string name="reason_text_utility">Απειλεί ότι θα κόψει το ρεύμα, το νερό ή το τηλέφωνο.</string>
+    <string name="reason_text_family">Λέει ότι είναι το παιδί ή συγγενής σας με νέο νούμερο.</string>
+    <string name="reason_text_prize">Λέει ότι κερδίσατε δώρο ή βραβείο.</string>
+    <string name="reason_text_investment">Υπόσχεται εύκολα χρήματα ή κέρδη από επενδύσεις.</string>
+    <string name="reason_text_urgency">Σας πιέζει να κάνετε κάτι γρήγορα.</string>
+    <string name="reason_text_ai">Το κείμενο μοιάζει με συνηθισμένο μήνυμα απάτης.</string>
+    <string name="reason_call_premium">Αν καλέσετε πίσω αυτόν τον αριθμό, θα χρεωθείτε πολλά χρήματα.</string>
+    <string name="reason_call_wangiri">Κλήση από μακρινή χώρα που χρησιμοποιούν οι απατεώνες για αναπάντητες.</string>
+    <string name="reason_call_reported">Δηλώσατε αυτόν τον αριθμό ως απάτη.</string>
+    <string name="reason_call_shared">Άλλοι χρήστες δήλωσαν αυτόν τον αριθμό ως απάτη.</string>
+    <string name="reason_call_hidden">Ο καλών κρύβει τον αριθμό του.</string>
+    <string name="reason_app_accessibility">Η εφαρμογή μπορεί να διαβάζει την οθόνη σας και να πατάει για εσάς.</string>
+    <string name="reason_app_overlay">Η εφαρμογή μπορεί να εμφανίζει παράθυρα πάνω από άλλες εφαρμογές.</string>
+    <string name="reason_app_admin">Η εφαρμογή έχει πλήρη έλεγχο του κινητού σας.</string>
+    <string name="reason_app_notifications">Η εφαρμογή μπορεί να διαβάζει όλες τις ειδοποιήσεις και τους κωδικούς σας.</string>
+    <string name="reason_app_not_play">Η εφαρμογή δεν εγκαταστάθηκε από το Google Play.</string>
+    <string name="reason_app_malware">Η εφαρμογή είναι γνωστό επικίνδυνο λογισμικό.</string>
+    <string name="reason_bank_during_call">Ανοίξατε εφαρμογή τράπεζας κατά τη διάρκεια κλήσης.</string>
+    <string name="reason_sim_changed">Η κάρτα SIM σας άλλαξε.</string>
+    <string name="reason_signal_lost">Το κινητό σας έμεινε χωρίς σήμα για πολλή ώρα.</string>
+    <string name="reason_wifi_open">Αυτό το Wi-Fi δεν έχει κωδικό. Άλλοι μπορούν να δουν τι στέλνετε.</string>
+
+    <!-- Ενέργειες -->
+    <string name="action_do_not_tap">Μην πατήσετε τον σύνδεσμο.</string>
+    <string name="action_hang_up">Κλείστε το τηλέφωνο.</string>
+    <string name="action_do_not_call_back">Μην καλέσετε πίσω.</string>
+    <string name="action_do_not_reply">Μην απαντήσετε.</string>
+    <string name="action_delete_message">Διαγράψτε το μήνυμα.</string>
+    <string name="action_uninstall">Αφαιρέστε την εφαρμογή.</string>
+    <string name="action_review_app">Ελέγξτε αυτή την εφαρμογή.</string>
+    <string name="action_change_password">Αλλάξτε τον κωδικό σας.</string>
+    <string name="action_call_bank">Καλέστε την τράπεζά σας.</string>
+    <string name="action_trusted_wifi">Χρησιμοποιήστε δεδομένα κινητής ή Wi-Fi που εμπιστεύεστε.</string>
+    <string name="action_open_settings">Άνοιγμα ρυθμίσεων.</string>
+
+    <!-- Κοινά -->
+    <string name="common_ok">OK</string>
+    <string name="common_cancel">Ακύρωση</string>
+    <string name="common_next">Επόμενο</string>
+    <string name="common_back">Πίσω</string>
+    <string name="common_done">Τέλος</string>
+    <string name="common_learn_more">Μάθετε περισσότερα</string>
+    <string name="common_not_now">Όχι τώρα</string>
+    <string name="common_allow">Επιτρέπω</string>
+    <string name="common_open">Άνοιγμα</string>
+    <string name="common_close">Κλείσιμο</string>
+    <string name="common_report">Αναφορά</string>
+    <string name="common_details">Λεπτομέρειες</string>
+</resources>

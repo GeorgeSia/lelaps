@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_danger">Ειδοποιήσεις κινδύνου</string>
+    <string name="channel_caution">Προειδοποιήσεις</string>
+    <string name="channel_info">Πληροφορίες</string>
+    <string name="channel_service">Η προστασία λειτουργεί</string>
+</resources>

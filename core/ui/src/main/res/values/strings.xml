@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Levels -->
+    <string name="level_safe">Safe</string>
+    <string name="level_caution">Be careful</string>
+    <string name="level_danger">Danger</string>
+
+    <!-- Reasons: short, plain, no technical words -->
+    <string name="reason_link_blocklist">This website is known for scams or harmful software.</string>
+    <string name="reason_link_new">This website was created only a few days ago.</string>
+    <string name="reason_link_lookalike">This website looks like a real company\'s website, but it is not.</string>
+    <string name="reason_link_mixed_script">The address uses letters that look the same but are different.</string>
+    <string name="reason_link_ip">The link has no normal website name.</string>
+    <string name="reason_link_short">The link hides the real website address.</string>
+    <string name="reason_link_short_risky">The short link leads to a dangerous website.</string>
+    <string name="reason_link_risky_ending">The website name ends in a way that scammers often use.</string>
+    <string name="reason_link_not_secure">This page is not secure. Do not type passwords here.</string>
+    <string name="reason_text_courier">Asks for money or details for a parcel delivery.</string>
+    <string name="reason_text_bank">Says there is a problem with your bank account or card.</string>
+    <string name="reason_text_gov">Claims to be from the tax office or the government.</string>
+    <string name="reason_text_utility">Threatens to cut your electricity, water or phone.</string>
+    <string name="reason_text_family">Claims to be your child or relative with a new number.</string>
+    <string name="reason_text_prize">Says you won a prize or a gift.</string>
+    <string name="reason_text_investment">Promises easy money or investment profits.</string>
+    <string name="reason_text_urgency">Pushes you to act fast.</string>
+    <string name="reason_text_ai">The text looks like a typical scam message.</string>
+    <string name="reason_call_premium">Calling this number back costs a lot of money.</string>
+    <string name="reason_call_wangiri">A call from a far country that scammers often use for missed calls.</string>
+    <string name="reason_call_reported">You reported this number as a scam.</string>
+    <string name="reason_call_shared">Other people reported this number as a scam.</string>
+    <string name="reason_call_hidden">The caller hides their number.</string>
+    <string name="reason_app_accessibility">This app can read your screen and tap for you.</string>
+    <string name="reason_app_overlay">This app can show windows over other apps.</string>
+    <string name="reason_app_admin">This app has full control of your phone.</string>
+    <string name="reason_app_notifications">This app can read all your notifications and codes.</string>
+    <string name="reason_app_not_play">This app did not come from Google Play.</string>
+    <string name="reason_app_malware">This app is known harmful software.</string>
+    <string name="reason_bank_during_call">You opened a bank app during a phone call.</string>
+    <string name="reason_sim_changed">Your SIM card changed.</string>
+    <string name="reason_signal_lost">Your phone lost signal for a long time.</string>
+    <string name="reason_wifi_open">This Wi-Fi has no password. Others can see what you send.</string>
+
+    <!-- Actions -->
+    <string name="action_do_not_tap">Do not tap the link.</string>
+    <string name="action_hang_up">Hang up.</string>
+    <string name="action_do_not_call_back">Do not call back.</string>
+    <string name="action_do_not_reply">Do not reply.</string>
+    <string name="action_delete_message">Delete the message.</string>
+    <string name="action_uninstall">Remove the app.</string>
+    <string name="action_review_app">Check this app.</string>
+    <string name="action_change_password">Change your password.</string>
+    <string name="action_call_bank">Call your bank.</string>
+    <string name="action_trusted_wifi">Use mobile data or a Wi-Fi you trust.</string>
+    <string name="action_open_settings">Open settings.</string>
+
+    <!-- Common -->
+    <string name="common_ok">OK</string>
+    <string name="common_cancel">Cancel</string>
+    <string name="common_next">Next</string>
+    <string name="common_back">Back</string>
+    <string name="common_done">Done</string>
+    <string name="common_learn_more">Learn more</string>
+    <string name="common_not_now">Not now</string>
+    <string name="common_allow">Allow</string>
+    <string name="common_open">Open</string>
+    <string name="common_close">Close</string>
+    <string name="common_report">Report</string>
+    <string name="common_details">Details</string>
+</resources>

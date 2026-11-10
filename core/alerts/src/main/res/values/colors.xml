@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="alert_safe">#1E7D32</color>
+    <color name="alert_caution">#8A5300</color>
+    <color name="alert_danger">#B3261E</color>
+</resources>

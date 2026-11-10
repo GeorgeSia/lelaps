@@ -24,6 +24,8 @@ class AndroidComposeConventionPlugin : Plugin<Project> {
                 add("debugImplementation", libs.lib("androidx-compose-ui-tooling"))
                 add("debugImplementation", libs.lib("androidx-compose-ui-test-manifest"))
                 add("testImplementation", libs.lib("androidx-compose-ui-test-junit4"))
+                // Newer Espresso fixes input injection on Robolectric SDK 36.
+                add("testImplementation", libs.lib("androidx-test-espresso"))
                 add("androidTestImplementation", libs.lib("androidx-compose-ui-test-junit4"))
             }
         }

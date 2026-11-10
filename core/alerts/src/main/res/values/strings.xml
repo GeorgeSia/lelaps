@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_danger">Danger alerts</string>
+    <string name="channel_caution">Warnings</string>
+    <string name="channel_info">Information</string>
+    <string name="channel_service">Protection running</string>
+</resources>
