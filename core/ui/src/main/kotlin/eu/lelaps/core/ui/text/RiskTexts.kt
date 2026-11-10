@@ -1,0 +1,63 @@
+package eu.lelaps.core.ui.text
+
+import androidx.annotation.StringRes
+import eu.lelaps.core.common.ReasonCode
+import eu.lelaps.core.common.UserAction
+import eu.lelaps.core.ui.R
+
+/** Short, plain reason text for users. No technical words. */
+@StringRes
+fun ReasonCode.textRes(): Int =
+    when (this) {
+        ReasonCode.LINK_ON_BLOCKLIST -> R.string.reason_link_blocklist
+        ReasonCode.LINK_NEW_DOMAIN -> R.string.reason_link_new
+        ReasonCode.LINK_LOOKALIKE_BRAND -> R.string.reason_link_lookalike
+        ReasonCode.LINK_MIXED_SCRIPT -> R.string.reason_link_mixed_script
+        ReasonCode.LINK_PUNYCODE -> R.string.reason_link_mixed_script
+        ReasonCode.LINK_IP_ADDRESS -> R.string.reason_link_ip
+        ReasonCode.LINK_SHORTENED -> R.string.reason_link_short
+        ReasonCode.LINK_SHORTENED_TO_RISKY -> R.string.reason_link_short_risky
+        ReasonCode.LINK_RISKY_TLD -> R.string.reason_link_risky_ending
+        ReasonCode.LINK_HTTP_LOGIN -> R.string.reason_link_not_secure
+        ReasonCode.TEXT_PATTERN_COURIER -> R.string.reason_text_courier
+        ReasonCode.TEXT_PATTERN_BANK -> R.string.reason_text_bank
+        ReasonCode.TEXT_PATTERN_GOV_TAX -> R.string.reason_text_gov
+        ReasonCode.TEXT_PATTERN_UTILITY -> R.string.reason_text_utility
+        ReasonCode.TEXT_PATTERN_FAMILY_NEW_NUMBER -> R.string.reason_text_family
+        ReasonCode.TEXT_PATTERN_PRIZE -> R.string.reason_text_prize
+        ReasonCode.TEXT_PATTERN_INVESTMENT -> R.string.reason_text_investment
+        ReasonCode.TEXT_URGENCY -> R.string.reason_text_urgency
+        ReasonCode.TEXT_AI_SCAM -> R.string.reason_text_ai
+        ReasonCode.CALL_PREMIUM_RATE -> R.string.reason_call_premium
+        ReasonCode.CALL_WANGIRI_COUNTRY -> R.string.reason_call_wangiri
+        ReasonCode.CALL_USER_REPORTED -> R.string.reason_call_reported
+        ReasonCode.CALL_SHARED_LIST -> R.string.reason_call_shared
+        ReasonCode.CALL_HIDDEN_NUMBER -> R.string.reason_call_hidden
+        ReasonCode.APP_ACCESSIBILITY -> R.string.reason_app_accessibility
+        ReasonCode.APP_OVERLAY -> R.string.reason_app_overlay
+        ReasonCode.APP_DEVICE_ADMIN -> R.string.reason_app_admin
+        ReasonCode.APP_NOTIFICATION_ACCESS -> R.string.reason_app_notifications
+        ReasonCode.APP_NOT_FROM_PLAY -> R.string.reason_app_not_play
+        ReasonCode.APP_KNOWN_MALWARE -> R.string.reason_app_malware
+        ReasonCode.BANK_APP_DURING_CALL -> R.string.reason_bank_during_call
+        ReasonCode.SIM_CHANGED -> R.string.reason_sim_changed
+        ReasonCode.SIGNAL_LOST -> R.string.reason_signal_lost
+        ReasonCode.WIFI_OPEN -> R.string.reason_wifi_open
+    }
+
+@StringRes
+fun UserAction.textRes(): Int? =
+    when (this) {
+        UserAction.NONE -> null
+        UserAction.DO_NOT_TAP_LINK -> R.string.action_do_not_tap
+        UserAction.HANG_UP -> R.string.action_hang_up
+        UserAction.DO_NOT_CALL_BACK -> R.string.action_do_not_call_back
+        UserAction.DO_NOT_REPLY -> R.string.action_do_not_reply
+        UserAction.DELETE_MESSAGE -> R.string.action_delete_message
+        UserAction.UNINSTALL_APP -> R.string.action_uninstall
+        UserAction.REVIEW_APP -> R.string.action_review_app
+        UserAction.CHANGE_PASSWORD -> R.string.action_change_password
+        UserAction.CALL_YOUR_BANK -> R.string.action_call_bank
+        UserAction.USE_TRUSTED_WIFI -> R.string.action_trusted_wifi
+        UserAction.OPEN_SETTINGS -> R.string.action_open_settings
+    }
