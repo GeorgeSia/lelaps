@@ -30,3 +30,16 @@ Step IDs from `development-steps.md`. ✓ done · ~ partly · ⏸ waiting for us
 | 1.12 | ~ | Onboarding: welcome, language, §5 choices, setup steps, done. Features add their setup steps in later phases. Checked on API 36 emulator. |
 
 Data URL: `https://lelaps.eu/data/` (domain bought after v1; until then app uses built-in packs).
+
+## Phase 2 — List pipeline
+| ID | Status | Note |
+|---|---|---|
+| 2.1 | ✓ | `docs/lists.md`. OpenPhish dropped (non-commercial). URLhaus/MalwareBazaar free exports gone (410). Main source: Hagezi TIF (GPL-3.0). |
+| 2.2 | ✓ | `build-lists`: download, parse (hosts/adblock/plain), never-block list, min-entry guard. |
+| 2.3 | ✓ | `HashSetFile`: sorted 64-bit SHA-256-prefix hashes, mmap lookup (<1 ms at 1.5M). |
+| 2.4 | ✓ | NRD 7 days as Bloom filter (2.8M → 3.3 MB, 1% FP). |
+| 2.5 | ⏸ | APK malware hashes need abuse.ch Auth-Key (user: free account → secret `ABUSE_CH_AUTH_KEY`). |
+| 2.6 | ✓ | Signed `manifest.pack` (SHA-256 per file) + daily diffs. |
+| 2.7 | ~ | `.github/workflows/data.yml` (daily cron → gh-pages). Needs GitHub repo + secret `LELAPS_SIGNING_KEY` (user). |
+
+Built-in lists in app assets: `threats-medium.bin` (367k), `trackers.bin`, `shorteners.bin`. Full `threats.bin` and `nrd.bloom` download daily.

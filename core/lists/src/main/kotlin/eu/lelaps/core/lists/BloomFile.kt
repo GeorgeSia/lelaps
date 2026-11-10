@@ -1,0 +1,93 @@
+package eu.lelaps.core.lists
+
+import java.io.DataOutputStream
+import java.io.File
+import java.io.IOException
+import java.io.RandomAccessFile
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
+import java.nio.channels.FileChannel
+import kotlin.math.ceil
+import kotlin.math.ln
+import kotlin.math.roundToInt
+
+/**
+ * Bloom filter for very large lists where a rare false "yes" is acceptable (new domains -> CAUTION only).
+ * Header (32 bytes): magic "LLPB" | format u16 | k u16 | bits i64 | version i64 | count u32 | reserved 4.
+ */
+class BloomFile private constructor(
+    private val bits: ByteBuffer,
+    private val bitCount: Long,
+    private val k: Int,
+    val version: Long,
+    val count: Int,
+) {
+    fun mightContain(normalized: String): Boolean {
+        val (h1, h2) = Domains.hash2(normalized)
+        for (i in 0 until k) {
+            val bit = Math.floorMod(h1 + i * h2, bitCount)
+            val byte = bits.get((bit ushr 3).toInt()).toInt()
+            if (byte and (1 shl (bit and 7).toInt()) == 0) return false
+        }
+        return true
+    }
+
+    fun asDomainSet(): DomainSet =
+        object : DomainSet {
+            override fun containsExact(normalized: String) = mightContain(normalized)
+        }
+
+    companion object {
+        const val MAGIC = 0x4C4C5042 // "LLPB"
+        const val HEADER = 32
+
+        fun build(
+            domains: Collection<String>,
+            falsePositiveRate: Double,
+            version: Long,
+            file: File,
+        ) {
+            val n = domains.size.coerceAtLeast(1)
+            val m = ceil(-n * ln(falsePositiveRate) / (ln(2.0) * ln(2.0))).toLong().coerceAtLeast(64)
+            val k = (m.toDouble() / n * ln(2.0)).roundToInt().coerceIn(1, 16)
+            val bytes = ByteArray(((m + 7) / 8).toInt())
+            for (d in domains) {
+                val (h1, h2) = Domains.hash2(d)
+                for (i in 0 until k) {
+                    val bit = Math.floorMod(h1 + i * h2, m)
+                    val idx = (bit ushr 3).toInt()
+                    bytes[idx] = (bytes[idx].toInt() or (1 shl (bit and 7).toInt())).toByte()
+                }
+            }
+            DataOutputStream(file.outputStream().buffered()).use { out ->
+                out.writeInt(MAGIC)
+                out.writeShort(1)
+                out.writeShort(k)
+                out.writeLong(m)
+                out.writeLong(version)
+                out.writeInt(domains.size)
+                out.writeInt(0)
+                out.write(bytes)
+            }
+        }
+
+        fun open(file: File): BloomFile =
+            RandomAccessFile(file, "r").use { raf ->
+                parse(raf.channel.map(FileChannel.MapMode.READ_ONLY, 0, raf.length()))
+            }
+
+        fun parse(bytes: ByteArray): BloomFile = parse(ByteBuffer.wrap(bytes))
+
+        private fun parse(buf: ByteBuffer): BloomFile {
+            buf.order(ByteOrder.BIG_ENDIAN)
+            if (buf.capacity() < HEADER || buf.getInt(0) != MAGIC) throw IOException("not a Lelaps bloom file")
+            val k = buf.getShort(6).toInt()
+            val m = buf.getLong(8)
+            val version = buf.getLong(16)
+            val count = buf.getInt(24)
+            if (buf.capacity().toLong() != HEADER + (m + 7) / 8) throw IOException("bloom size mismatch")
+            buf.position(HEADER)
+            return BloomFile(buf.slice(), m, k, version, count)
+        }
+    }
+}
