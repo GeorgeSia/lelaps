@@ -18,7 +18,14 @@ import java.nio.ByteBuffer
 
 class DnsFilterTest {
     private val events = mutableListOf<FilterEvent>()
-    private val upstreamAnswer = byteArrayOf(9, 9, 9)
+
+    /** A real answer to query("…") with ID 1: built per name in [answerFor]. */
+    private fun answerFor(name: String): ByteArray {
+        val q = DnsMessage.buildQuery(1, name, DnsMessage.TYPE_A)
+        return DnsMessage.errorResponse(q, DnsMessage.parseQuestion(q), DnsMessage.RCODE_NOERROR)
+    }
+
+    private var lastName = ""
     private var calls = 0
 
     private fun filter(
@@ -27,7 +34,7 @@ class DnsFilterTest {
         upstream: UpstreamResolver =
             UpstreamResolver {
                 calls++
-                Outcome.Success(upstreamAnswer)
+                Outcome.Success(answerFor(DnsMessage.parseQuestion(it).name))
             },
     ) = DnsFilter(
         matcher = {
@@ -60,7 +67,7 @@ class DnsFilterTest {
     fun `warn mode forwards threat and reports warning`() =
         runTest {
             val resp = filter(FilterMode(blockThreats = false)).handle(query("evil.example"), 10100)
-            assertArrayEquals(upstreamAnswer, resp)
+            assertArrayEquals(answerFor("evil.example"), resp)
             assertEquals(Decision.WARNED, events.single().decision)
         }
 
@@ -68,7 +75,7 @@ class DnsFilterTest {
     fun `tracker allowed for excepted app`() =
         runTest {
             val f = filter(rules = AppRules(trackersAllowedUids = setOf(10200)))
-            assertArrayEquals(upstreamAnswer, f.handle(query("track.example"), 10200))
+            assertArrayEquals(answerFor("track.example"), f.handle(query("track.example"), 10200))
             assertEquals(1, f.handle(query("track.example"), 10300)!!.answerCount())
         }
 
@@ -83,7 +90,10 @@ class DnsFilterTest {
     @Test
     fun `paused forwards everything`() =
         runTest {
-            assertArrayEquals(upstreamAnswer, filter(FilterMode(active = false)).handle(query("evil.example"), 1))
+            assertArrayEquals(
+                answerFor("evil.example"),
+                filter(FilterMode(active = false)).handle(query("evil.example"), 1),
+            )
         }
 
     @Test

@@ -39,6 +39,7 @@ enum class ReasonCode {
     LINK_SHORTENED_TO_RISKY,
     LINK_RISKY_TLD,
     LINK_HTTP_LOGIN,
+    LINK_HIDDEN_ADDRESS,
 
     // Messages
     TEXT_PATTERN_COURIER,

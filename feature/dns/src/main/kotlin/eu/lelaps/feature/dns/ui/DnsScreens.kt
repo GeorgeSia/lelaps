@@ -253,11 +253,12 @@ fun AdvancedDnsScreen(viewModel: AdvancedDnsViewModel = hiltViewModel()) {
 private fun DnsServerSection(
     current: DnsServer,
     test: TestResult?,
-    onSave: (DnsServer) -> Unit,
+    onSave: (DnsServer) -> Boolean,
     onTest: (DnsServer) -> Unit,
 ) {
     var kind by remember(current) { mutableStateOf(if (current == DnsServer.QUAD9) null else current.kind) }
     var address by remember(current) { mutableStateOf(if (current == DnsServer.QUAD9) "" else current.address) }
+    var invalid by remember { mutableStateOf(false) }
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(stringResource(R.string.adv_dns_title), style = MaterialTheme.typography.titleMedium)
         listOf(
@@ -275,7 +276,12 @@ private fun DnsServerSection(
         if (kind != null) {
             OutlinedTextField(
                 value = address,
-                onValueChange = { address = it.trim() },
+                onValueChange = {
+                    address = it.trim()
+                    invalid = false
+                },
+                isError = invalid,
+                supportingText = if (invalid) ({ Text(stringResource(R.string.adv_dns_invalid)) }) else null,
                 label = { Text(stringResource(R.string.adv_dns_address)) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),

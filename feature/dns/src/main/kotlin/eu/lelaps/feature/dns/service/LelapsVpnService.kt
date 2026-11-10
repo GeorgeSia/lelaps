@@ -25,6 +25,7 @@ import eu.lelaps.core.data.settings.SettingsRepository
 import eu.lelaps.feature.dns.R
 import eu.lelaps.feature.dns.engine.AppRules
 import eu.lelaps.feature.dns.engine.CircuitResolver
+import eu.lelaps.feature.dns.engine.DnsAddress
 import eu.lelaps.feature.dns.engine.DnsFilter
 import eu.lelaps.feature.dns.engine.DohResolver
 import eu.lelaps.feature.dns.engine.DotResolver
@@ -70,7 +71,14 @@ class LelapsVpnService : VpnService() {
     @Inject lateinit var clock: Clock
 
     @OptIn(ExperimentalCoroutinesApi::class)
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO.limitedParallelism(MAX_PARALLEL))
+    private val scope =
+        CoroutineScope(
+            SupervisorJob() + Dispatchers.IO.limitedParallelism(MAX_PARALLEL) +
+                kotlinx.coroutines.CoroutineExceptionHandler { _, e -> Log.e(TAG, "filter task failed", e) },
+        )
+
+    /** Limits queries in flight, so a flood of DNS packets cannot use up memory. */
+    private val inFlight = kotlinx.coroutines.sync.Semaphore(MAX_IN_FLIGHT)
     private var tun: ParcelFileDescriptor? = null
     private var reader: Thread? = null
 
@@ -198,7 +206,15 @@ class LelapsVpnService : VpnService() {
             while (!Thread.currentThread().isInterrupted) {
                 val n = input.read(buffer)
                 if (n <= 0) continue
-                val packet = IpPacket.parseUdp(buffer, n) ?: continue
+                val packet =
+                    try {
+                        IpPacket.parseUdp(buffer, n)
+                    } catch (
+                        @Suppress("TooGenericExceptionCaught") e: RuntimeException,
+                    ) {
+                        Log.w(TAG, "bad packet", e)
+                        null
+                    } ?: continue
                 if (packet.destinationPort != DNS_PORT) continue
                 val uid =
                     try {
@@ -208,12 +224,20 @@ class LelapsVpnService : VpnService() {
                                 InetSocketAddress(packet.source, packet.sourcePort),
                                 InetSocketAddress(packet.destination, packet.destinationPort),
                             )?.takeIf { it >= 0 }
-                    } catch (e: SecurityException) {
-                        Log.w(TAG, "uid lookup denied", e)
+                    } catch (
+                        @Suppress("TooGenericExceptionCaught") e: RuntimeException,
+                    ) {
+                        Log.w(TAG, "uid lookup failed", e)
                         null
                     }
+                if (!inFlight.tryAcquire()) continue // overloaded: drop, the app will retry
                 scope.launch {
-                    val reply = filter.handle(packet.payload, uid) ?: return@launch
+                    val reply =
+                        try {
+                            filter.handle(packet.payload, uid)
+                        } finally {
+                            inFlight.release()
+                        } ?: return@launch
                     val bytes = IpPacket.buildReply(packet, reply)
                     synchronized(output) {
                         try {
@@ -235,21 +259,24 @@ class LelapsVpnService : VpnService() {
      * The last steps keep the internet working on networks that block encrypted DNS.
      */
     private fun buildUpstream(server: DnsServer): UpstreamResolver {
-        val primary =
-            when (server.kind) {
-                DnsServer.Kind.DOH ->
-                    if (server ==
-                        DnsServer.QUAD9
-                    ) {
-                        DohResolver(client, DnsServer.QUAD9_DOH)
-                    } else {
-                        DohResolver(client, server.address, emptyMap())
-                    }
-                DnsServer.Kind.DOT -> DotResolver(server.address)
-                DnsServer.Kind.PLAIN -> PlainResolver(InetAddress.getByName(server.address))
+        val quad9 = DohResolver(client, DnsServer.QUAD9_DOH)
+        val primary: UpstreamResolver =
+            when {
+                server == DnsServer.QUAD9 -> quad9
+                server.kind == DnsServer.Kind.DOH && DnsAddress.validDoh(server.address) ->
+                    FallbackResolver(DohResolver(client, server.address.trim(), emptyMap()), quad9)
+                server.kind == DnsServer.Kind.DOT && DnsAddress.validDot(server.address) ->
+                    FallbackResolver(DotResolver(server.address.trim()), quad9)
+                server.kind == DnsServer.Kind.PLAIN && DnsAddress.validPlain(server.address) ->
+                    FallbackResolver(PlainResolver(InetAddress.getByName(server.address.trim())), quad9)
+                else -> {
+                    Log.w(TAG, "custom DNS server not valid; using Quad9")
+                    quad9
+                }
             }
-        val networkDns = MultiPlainResolver { underlyingDnsServers() }
+        // Keeps the internet working where encrypted DNS is blocked. Blocking still happens on the phone first.
         val plainQuad9 = MultiPlainResolver { QUAD9_PLAIN }
+        val networkDns = MultiPlainResolver { underlyingDnsServers() }
         return CircuitResolver(primary, FallbackResolver(plainQuad9, networkDns))
     }
 
@@ -327,6 +354,7 @@ class LelapsVpnService : VpnService() {
         private const val DNS_PORT = 53
         private const val MTU = 1500
         private const val MAX_PARALLEL = 32
+        private const val MAX_IN_FLIGHT = 256
         private const val NOTICE_ID = 4201
         private const val FLUSH_MS = 30_000L
         private val QUAD9_PLAIN = listOf("9.9.9.9", "149.112.112.112").map { InetAddress.getByName(it) }

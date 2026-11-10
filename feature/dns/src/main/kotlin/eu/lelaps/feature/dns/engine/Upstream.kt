@@ -60,6 +60,8 @@ class DohResolver(
                 }
             } catch (e: IOException) {
                 Outcome.Failure(AppError.Network("DoH failed", e))
+            } catch (e: IllegalArgumentException) {
+                Outcome.Failure(AppError.Invalid("bad DoH address", e))
             }
         }
 
@@ -95,15 +97,26 @@ class DotResolver(
         withContext(Dispatchers.IO) {
             try {
                 withTimeout(TIMEOUT_MS.toLong()) {
-                    socketFactory.createSocket().use { socket ->
-                        socket.connect(InetSocketAddress(host, port), TIMEOUT_MS)
+                    val plain = java.net.Socket()
+                    plain.connect(InetSocketAddress(host, port), TIMEOUT_MS)
+                    // Wrap with the host name so SNI is sent, then check the certificate name (not only the chain).
+                    (socketFactory.createSocket(plain, host, port, true) as javax.net.ssl.SSLSocket).use { socket ->
                         socket.soTimeout = TIMEOUT_MS
+                        socket.startHandshake()
+                        if (!javax.net.ssl.HttpsURLConnection.getDefaultHostnameVerifier().verify(
+                                host,
+                                socket.session,
+                            )
+                        ) {
+                            throw javax.net.ssl.SSLPeerUnverifiedException("DoT certificate does not match $host")
+                        }
                         val out = DataOutputStream(socket.getOutputStream())
                         out.writeShort(query.size)
                         out.write(query)
                         out.flush()
                         val input = DataInputStream(socket.getInputStream())
                         val len = input.readUnsignedShort()
+                        if (len > MAX_ANSWER) throw IOException("DoT answer too large")
                         val answer = ByteArray(len)
                         input.readFully(answer)
                         Outcome.Success(answer)
@@ -111,11 +124,16 @@ class DotResolver(
                 }
             } catch (e: IOException) {
                 Outcome.Failure(AppError.Network("DoT failed", e))
+            } catch (e: IllegalArgumentException) {
+                Outcome.Failure(AppError.Invalid("bad DoT address", e))
+            } catch (e: kotlinx.coroutines.TimeoutCancellationException) {
+                Outcome.Failure(AppError.Network("DoT timeout", e))
             }
         }
 
     private companion object {
         const val TIMEOUT_MS = 5000
+        const val MAX_ANSWER = 16_384
     }
 }
 
@@ -129,6 +147,7 @@ class PlainResolver(
             try {
                 DatagramSocket().use { socket ->
                     socket.soTimeout = TIMEOUT_MS
+                    socket.connect(server, port)
                     socket.send(DatagramPacket(query, query.size, server, port))
                     val buf = ByteArray(MAX_UDP)
                     val packet = DatagramPacket(buf, buf.size)
@@ -200,4 +219,23 @@ class FallbackResolver(
         if (first.isSuccess || fallback == null) return first
         return fallback.resolve(query)
     }
+}
+
+/** Checks a custom DNS server address before it is saved (development-steps 3.13). */
+object DnsAddress {
+    private val ipv4 = Regex("^((25[0-5]|2[0-4]\\d|1?\\d?\\d)\\.){3}(25[0-5]|2[0-4]\\d|1?\\d?\\d)$")
+    private val host = Regex("^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,}$")
+
+    fun validDoh(url: String): Boolean {
+        val u = url.trim().lowercase()
+        if (!u.startsWith("https://")) return false
+        val h = u.removePrefix("https://").substringBefore('/').substringBefore(':')
+        return host.matches(h) || ipv4.matches(h)
+    }
+
+    fun validDot(name: String): Boolean = host.matches(name.trim().lowercase())
+
+    /** Plain DNS needs an IP address: no name lookup (that would need DNS itself). */
+    fun validPlain(ip: String): Boolean =
+        ipv4.matches(ip.trim()) || (ip.contains(':') && ip.trim().all { it.isLetterOrDigit() || it == ':' })
 }
