@@ -1,7 +1,53 @@
 package eu.lelaps.app
 
 import android.app.Application
+import androidx.hilt.work.HiltWorkerFactory
+import androidx.work.Configuration
 import dagger.hilt.android.HiltAndroidApp
+import eu.lelaps.core.common.Log
+import eu.lelaps.core.data.rules.DailyUpdateWorker
+import eu.lelaps.core.data.rules.RulesProvider
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 @HiltAndroidApp
-class LelapsApp : Application()
+class LelapsApp :
+    Application(),
+    Configuration.Provider {
+    @Inject lateinit var workerFactory: HiltWorkerFactory
+
+    @Inject lateinit var rules: RulesProvider
+
+    @Inject lateinit var startup: Set<@JvmSuppressWildcards AppStartup>
+
+    val appScope = CoroutineScope(SupervisorJob())
+
+    override val workManagerConfiguration: Configuration
+        get() = Configuration.Builder().setWorkerFactory(workerFactory).build()
+
+    override fun onCreate() {
+        super.onCreate()
+        if (BuildConfig.DEBUG) {
+            Log.sink =
+                Log.Sink { level, tag, message, error ->
+                    val t = "Lelaps/$tag"
+                    when (level) {
+                        Log.Level.DEBUG -> android.util.Log.d(t, message, error)
+                        Log.Level.INFO -> android.util.Log.i(t, message, error)
+                        Log.Level.WARN -> android.util.Log.w(t, message, error)
+                        Log.Level.ERROR -> android.util.Log.e(t, message, error)
+                    }
+                }
+        }
+        appScope.launch { rules.load() }
+        DailyUpdateWorker.schedule(this)
+        startup.forEach { it.onStart(this) }
+    }
+}
+
+/** Features that must start something at app start (monitors, workers). */
+fun interface AppStartup {
+    fun onStart(app: Application)
+}

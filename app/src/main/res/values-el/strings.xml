@@ -1,4 +1,59 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Lelaps</string>
+    <!-- Καρτέλες -->
+    <string name="tab_home">Αρχική</string>
+    <string name="tab_check">Έλεγχος</string>
+    <string name="tab_privacy">Ιδιωτικότητα</string>
+    <string name="tab_help">Βοήθεια</string>
+
+    <!-- Αρχική -->
+    <string name="home_status_safe">Είστε προστατευμένοι</string>
+    <string name="home_status_safe_sub">Όλες οι προστασίες είναι ενεργές.</string>
+    <string name="home_status_caution">Ελέγξτε κάτι</string>
+    <string name="home_status_caution_sub">Κάποια προστασία είναι κλειστή ή θέλει την προσοχή σας.</string>
+    <string name="home_status_danger">Ενεργήστε τώρα</string>
+    <string name="home_status_danger_sub">Το Lelaps βρήκε σοβαρό πρόβλημα.</string>
+
+    <!-- Πρώτη εκκίνηση -->
+    <string name="onb_welcome_title">Καλώς ήρθατε στο Lelaps</string>
+    <string name="onb_welcome_body">Το Lelaps σας προειδοποιεί για κλήσεις και μηνύματα απάτης, επικίνδυνους συνδέσμους και επικίνδυνες εφαρμογές.</string>
+    <string name="onb_welcome_privacy">Όλοι οι έλεγχοι γίνονται στο κινητό σας. Δεν χρειάζεστε λογαριασμό. Τα μηνύματα και οι κλήσεις σας δεν φεύγουν ποτέ από το κινητό σας.</string>
+    <string name="onb_language_title">Επιλέξτε γλώσσα</string>
+    <string name="onb_choices_title">Τι να κάνει το Lelaps;</string>
+    <string name="onb_choices_body">Μπορείτε να τα αλλάξετε αργότερα στις Ρυθμίσεις.</string>
+    <string name="onb_setup_title">Ενεργοποιήστε την προστασία</string>
+    <string name="onb_setup_body">Το Lelaps χρειάζεται την άδειά σας για κάθε προστασία. Πατήστε «Επιτρέπω» σε καθεμία.</string>
+    <string name="onb_done_title">Είστε έτοιμοι</string>
+    <string name="onb_done_body">Το Lelaps σας προστατεύει. Θα σας ειδοποιούμε όταν κάτι φαίνεται επικίνδυνο και θα σας λέμε τι να κάνετε.</string>
+    <string name="setup_done">Έγινε</string>
+
+    <!-- Επιλογές -->
+    <string name="resp_known_call">Γνωστή κλήση απάτης</string>
+    <string name="resp_suspicious_call">Ύποπτη κλήση</string>
+    <string name="resp_call_notify">Να χτυπά και να με ειδοποιεί</string>
+    <string name="resp_call_silence">Να γίνεται αθόρυβη και να με ειδοποιεί</string>
+    <string name="resp_call_block">Να μπλοκάρεται</string>
+    <string name="resp_link">Επικίνδυνη ιστοσελίδα</string>
+    <string name="resp_link_warn">Να με ειδοποιεί</string>
+    <string name="resp_link_block">Να μπλοκάρεται</string>
+    <string name="resp_message">Επικίνδυνο μήνυμα</string>
+    <string name="resp_msg_mark">Να με ειδοποιεί</string>
+    <string name="resp_msg_list">Να με ειδοποιεί και να το κρατά σε λίστα ύποπτων μηνυμάτων</string>
+    <string name="resp_app">Επικίνδυνη εφαρμογή</string>
+    <string name="resp_app_alert">Να με ειδοποιεί</string>
+    <string name="resp_app_guide">Να με ειδοποιεί και να μου δείχνει πώς να την αφαιρέσω</string>
+
+    <!-- Ρυθμίσεις -->
+    <string name="settings_title">Ρυθμίσεις</string>
+    <string name="settings_language">Γλώσσα</string>
+    <string name="lang_phone">Γλώσσα κινητού</string>
+    <string name="lang_el">Ελληνικά</string>
+    <string name="lang_en">English</string>
+    <string name="settings_country">Χώρα</string>
+    <string name="country_auto">Από την κάρτα SIM</string>
+    <string name="country_gr">Ελλάδα</string>
+
+    <!-- Βήματα -->
+    <string name="step_notifications_title">Ειδοποιήσεις</string>
+    <string name="step_notifications_body">Επιτρέπει στο Lelaps να σας προειδοποιεί αμέσως όταν βρίσκει κίνδυνο.</string>
 </resources>

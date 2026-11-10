@@ -23,6 +23,11 @@ android {
 
     androidResources {
         localeFilters += listOf("en", "el")
+        generateLocaleConfig = true
+    }
+
+    buildFeatures {
+        buildConfig = true
     }
 }
 
@@ -45,10 +50,13 @@ dependencies {
     implementation(project(":feature:help"))
 
     implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.compose.material.icons)
+    implementation(libs.okhttp)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.navigation.compose)
-    implementation(libs.androidx.hilt.navigation.compose)
+    implementation(libs.androidx.hilt.viewmodel.compose)
     implementation(libs.androidx.hilt.work)
     ksp(libs.androidx.hilt.compiler)
     implementation(libs.androidx.work.runtime.ktx)
