@@ -82,6 +82,7 @@ private fun Context.open(intent: Intent?) {
 fun DeviceScreen(viewModel: DeviceViewModel = hiltViewModel()) {
     val ui by viewModel.ui.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val res = androidx.compose.ui.platform.LocalResources.current
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.refresh() }
     LazyColumn(
         Modifier.fillMaxSize(),
@@ -119,7 +120,7 @@ fun DeviceScreen(viewModel: DeviceViewModel = hiltViewModel()) {
                     AlertCard(
                         level = app.verdict.level,
                         title = app.label,
-                        body = app.verdict.reasons.joinToString("\n") { "• " + context.getString(it.textRes()) },
+                        body = app.verdict.reasons.joinToString("\n") { "• " + res.getString(it.textRes()) },
                         actionLabel =
                             stringResource(
                                 if (app.verdict.level ==

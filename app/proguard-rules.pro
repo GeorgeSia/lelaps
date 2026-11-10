@@ -15,3 +15,6 @@
 -keep,includedescriptorclasses class eu.lelaps.**$$serializer { *; }
 -keepclassmembers class eu.lelaps.** { *** Companion; }
 -keepclasseswithmembers class eu.lelaps.** { kotlinx.serialization.KSerializer serializer(...); }
+# ML Kit / Firebase components are created by reflection (barcode scanner, GenAI).
+-keep class * implements com.google.firebase.components.ComponentRegistrar { <init>(); }
+-keep class com.google.mlkit.**.*Registrar { <init>(); }

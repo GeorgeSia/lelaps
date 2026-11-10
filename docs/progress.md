@@ -130,3 +130,29 @@ Phase 5 emulator check: call from +216 → 🟡 "Suspicious call"; Greek fake-pa
 | 9.1 | ✓ | "I got scammed": 6 steps; police / cyber crime / consumer contacts from pack (tap to call). |
 | 9.2 | ✓ | Score = 100 − 10 per 🟡 − 25 per 🔴 over all home components; top 2 fixes; weekly notification. |
 | 9.3 | ✓ | Scam news from pack. |
+
+## Phase 10 — Greek content
+| ID | Status | Note |
+|---|---|---|
+| 10.1 | ⏸ | +30901, +30909 in pack; user must confirm with EETT plan (`docs/gr-content-review.md`). |
+| 10.2 | ~ | 27 scam + 18 normal texts in tests (all correct). Needs ≥20 real Greek samples from the user. |
+| 10.3 | ~ | Bank app IDs from Google Play GR added (13 apps). Contacts in pack; user check (Attica Bank → CrediaBank?). |
+| 10.4 | ⏸ | Native-speaker review of all `values-el/strings.xml`. |
+
+## Phase 11 — Hardening
+| ID | Status | Note |
+|---|---|---|
+| 11.1 | ✓ | Independent security review: 3 HIGH, 6 MEDIUM, 7 LOW. All fixed (userinfo link trick, DoT hostname check, safe custom DNS, pack type binding, list rollback guard, size caps, safe short-link expansion, photo metadata, message expiry, answer ID check, bounded DNS work, regex fix, device-transfer rules). DNS plain fallback kept and documented. |
+| 11.2 | ~ | Android Lint passes; text scales with system font; risk colors AA. Full TalkBack walk-through needs a real phone. |
+| 11.3 | ~ | Battery: VPN reads only DNS packets; DB writes batched (30 s); home statuses poll only while visible. 24 h battery measurement needs a real phone. |
+| 11.4 | ~ | Debug build on API 36 and **release build on API 29 (Android 10)**: onboarding, VPN blocking, normal browsing, suspicious call, scam SMS all work. Lint clean in all modules (fixed 2 real Android 10 API bugs found by lint). R8: ML Kit keep rules added. Real phones (Samsung, Xiaomi) not tested yet. |
+| 11.5 | ✓ | `docs/privacy-policy.md` (draft; needs developer contact) + in-app "What leaves my phone". |
+
+## Phase 12 — Release build
+| ID | Status | Note |
+|---|---|---|
+| 12.1 | ⏸ | User: Google Play developer account (organization recommended). |
+| 12.2 | ✓ | Release APK builds with R8 + resource shrinking. Upload key: `C:/Users/giorg/lelaps-env/keys/upload.jks`, passwords in `keystore.properties` (not in git). **Back them up.** |
+| 12.3 | ⏸ | Play forms (Data safety, QUERY_ALL_PACKAGES, VPN, call screening, notification access, trader status) — user submits. |
+| 12.4 | ⏸ | Store listing text + screenshots. |
+| 12.5 | ⏸ | Closed test → production. Before: replace dev signing key `dev1` with a release key in `TrustedKeys`, set GitHub secrets, buy `lelaps.eu`. |
