@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="breach_title">Διαρροές κωδικών και email</string>
+    <string name="breach_entry_body">Ελέγξτε αν ένας κωδικός έχει διαρρεύσει. Λάβετε ειδοποίηση αν το email σας εμφανιστεί σε διαρροή.</string>
+    <string name="pw_title">Έχει διαρρεύσει ο κωδικός μου;</string>
+    <string name="pw_body">Γράψτε έναν κωδικό. Το Lelaps τον μετατρέπει σε κωδικοποίηση στο κινητό σας και στέλνει μόνο τους πρώτους 5 χαρακτήρες της. Ο κωδικός σας δεν φεύγει ποτέ από το κινητό και δεν αποθηκεύεται.</string>
+    <string name="pw_hint">Κωδικός</string>
+    <string name="pw_check">Έλεγχος κωδικού</string>
+    <string name="pw_found_title">Αυτός ο κωδικός έχει διαρρεύσει</string>
+    <string name="pw_found_text">Εμφανίζεται %1$d φορές σε γνωστές διαρροές. Οι εγκληματίες δοκιμάζουν πρώτα τους κωδικούς που έχουν διαρρεύσει. Αλλάξτε τον παντού όπου τον χρησιμοποιείτε και βάλτε διαφορετικό κωδικό σε κάθε λογαριασμό.</string>
+    <string name="pw_ok_title">Δεν βρέθηκε σε γνωστές διαρροές</string>
+    <string name="pw_ok_text">Ωραία. Συνεχίστε να βάζετε διαφορετικό κωδικό σε κάθε λογαριασμό.</string>
+    <string name="pw_error_title">Ο έλεγχος δεν έγινε</string>
+    <string name="pw_error_text">Ελέγξτε τη σύνδεση στο ίντερνετ και δοκιμάστε ξανά.</string>
+    <string name="email_title">Ειδοποιήσεις για το email μου</string>
+    <string name="email_body">Αυτές οι δωρεάν υπηρεσίες σας στέλνουν email όταν η διεύθυνσή σας εμφανιστεί σε νέα διαρροή. Η εγγραφή γίνεται στην ιστοσελίδα τους.</string>
+    <string name="email_hibp">Have I Been Pwned: Ειδοποίησέ με</string>
+    <string name="email_mozilla">Mozilla Monitor</string>
+</resources>

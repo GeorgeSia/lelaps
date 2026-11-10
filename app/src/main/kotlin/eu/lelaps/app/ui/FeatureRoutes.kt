@@ -10,17 +10,28 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.Call
+import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.Key
 import androidx.compose.material.icons.filled.PhoneAndroid
+import androidx.compose.material.icons.filled.PhoneDisabled
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import eu.lelaps.app.R
+import eu.lelaps.core.common.RiskLevel
+import eu.lelaps.core.ui.components.AlertCard
 import eu.lelaps.core.ui.components.EntryCard
+import eu.lelaps.feature.breach.BREACH_ROUTE
+import eu.lelaps.feature.breach.BreachScreen
 import eu.lelaps.feature.calls.CALLS_ROUTE
 import eu.lelaps.feature.calls.CallsScreen
 import eu.lelaps.feature.device.DEVICE_ROUTE
@@ -29,17 +40,28 @@ import eu.lelaps.feature.dns.ui.AdvancedDnsScreen
 import eu.lelaps.feature.dns.ui.AppControlScreen
 import eu.lelaps.feature.dns.ui.DnsRoutes
 import eu.lelaps.feature.dns.ui.PrivacyReportScreen
+import eu.lelaps.feature.help.HelpHome
+import eu.lelaps.feature.help.HelpRoutes
+import eu.lelaps.feature.help.NewsScreen
+import eu.lelaps.feature.help.ScammedScreen
+import eu.lelaps.feature.help.ScoreScreen
 import eu.lelaps.feature.messages.CheckScreen
 import eu.lelaps.feature.messages.MessageRoutes
 import eu.lelaps.feature.messages.QrScanScreen
 import eu.lelaps.feature.messages.SuspiciousMessagesScreen
+import eu.lelaps.feature.privacy.AdIdGuideScreen
+import eu.lelaps.feature.privacy.GdprScreen
+import eu.lelaps.feature.privacy.NoCallScreen
+import eu.lelaps.feature.privacy.PrivacyRoutes
+import eu.lelaps.feature.privacy.TrackerScanScreen
+import eu.lelaps.feature.privacy.UnusedPermissionsScreen
+import eu.lelaps.feature.breach.R as BreachR
 import eu.lelaps.feature.calls.R as CallsR
 import eu.lelaps.feature.device.R as DeviceR
 import eu.lelaps.feature.dns.R as DnsR
+import eu.lelaps.feature.privacy.R as PrivacyR
 
-/**
- * Wires feature screens into the app. Each phase adds its screens here.
- */
+/** Wires feature screens into the app. */
 object FeatureRoutes {
     val screens: ScreenRegistry =
         mapOf(
@@ -50,6 +72,15 @@ object FeatureRoutes {
             DEVICE_ROUTE to { _ -> DeviceScreen() },
             MessageRoutes.QR to { _ -> QrScanScreen() },
             MessageRoutes.SUSPICIOUS to { _ -> SuspiciousMessagesScreen() },
+            BREACH_ROUTE to { _ -> BreachScreen() },
+            PrivacyRoutes.TRACKERS to { _ -> TrackerScanScreen() },
+            PrivacyRoutes.UNUSED to { _ -> UnusedPermissionsScreen() },
+            PrivacyRoutes.AD_ID to { _ -> AdIdGuideScreen() },
+            PrivacyRoutes.GDPR to { _ -> GdprScreen() },
+            PrivacyRoutes.NO_CALL to { _ -> NoCallScreen() },
+            HelpRoutes.SCAMMED to { nav -> ScammedScreen(onPasswords = { nav.navigate(BREACH_ROUTE) }) },
+            HelpRoutes.NEWS to { _ -> NewsScreen() },
+            HelpRoutes.SCORE to { _ -> ScoreScreen() },
         )
 
     @Composable
@@ -63,48 +94,64 @@ object FeatureRoutes {
     @Composable
     fun PrivacyTab(nav: NavHostController) {
         TabPage(R.string.tab_privacy) {
-            EntryCard(
-                stringResource(DeviceR.string.device_title),
-                stringResource(DeviceR.string.device_body),
-                Icons.Filled.PhoneAndroid,
-                { nav.navigate(DEVICE_ROUTE) },
-            )
-            EntryCard(
-                stringResource(DnsR.string.report_title),
-                stringResource(DnsR.string.report_body),
-                Icons.Filled.BarChart,
-                { nav.navigate(DnsRoutes.REPORT) },
-            )
-            EntryCard(
-                stringResource(DnsR.string.apps_title),
-                stringResource(DnsR.string.apps_body),
-                Icons.Filled.Apps,
-                { nav.navigate(DnsRoutes.APPS) },
+            Entry(DeviceR.string.device_title, DeviceR.string.device_body, Icons.Filled.PhoneAndroid) {
+                nav.navigate(DEVICE_ROUTE)
+            }
+            Entry(DnsR.string.report_title, DnsR.string.report_body, Icons.Filled.BarChart) {
+                nav.navigate(DnsRoutes.REPORT)
+            }
+            Entry(PrivacyR.string.trackers_title, PrivacyR.string.trackers_body, Icons.Filled.Search) {
+                nav.navigate(PrivacyRoutes.TRACKERS)
+            }
+            Entry(DnsR.string.apps_title, DnsR.string.apps_body, Icons.Filled.Apps) { nav.navigate(DnsRoutes.APPS) }
+            Entry(PrivacyR.string.unused_title, PrivacyR.string.unused_body, Icons.Filled.Warning) {
+                nav.navigate(PrivacyRoutes.UNUSED)
+            }
+            Entry(BreachR.string.breach_title, BreachR.string.breach_entry_body, Icons.Filled.Key) {
+                nav.navigate(BREACH_ROUTE)
+            }
+            Entry(PrivacyR.string.adid_title, PrivacyR.string.adid_body, Icons.Filled.VisibilityOff) {
+                nav.navigate(PrivacyRoutes.AD_ID)
+            }
+            Entry(PrivacyR.string.gdpr_title, PrivacyR.string.gdpr_body, Icons.Filled.Email) {
+                nav.navigate(PrivacyRoutes.GDPR)
+            }
+            Entry(PrivacyR.string.nocall_title, PrivacyR.string.nocall_body, Icons.Filled.PhoneDisabled) {
+                nav.navigate(PrivacyRoutes.NO_CALL)
+            }
+            AlertCard(
+                RiskLevel.SAFE,
+                stringResource(PrivacyR.string.photo_title),
+                stringResource(PrivacyR.string.photo_entry_body),
             )
         }
     }
 
     @Composable
     fun HelpTab(nav: NavHostController) {
-        TabPage(R.string.tab_help) {}
+        TabPage(R.string.tab_help) {
+            HelpHome(
+                onScammed = { nav.navigate(HelpRoutes.SCAMMED) },
+                onNews = { nav.navigate(HelpRoutes.NEWS) },
+                onScore = { nav.navigate(HelpRoutes.SCORE) },
+            )
+        }
     }
 
     /** Entries at the end of the Settings screen. */
     @Composable
     fun SettingsEntries(nav: NavHostController) {
-        EntryCard(
-            stringResource(CallsR.string.calls_title),
-            stringResource(CallsR.string.calls_body),
-            Icons.Filled.Call,
-            { nav.navigate(CALLS_ROUTE) },
-        )
-        EntryCard(
-            stringResource(DnsR.string.adv_title),
-            stringResource(DnsR.string.adv_body),
-            Icons.Filled.Tune,
-            { nav.navigate(DnsRoutes.ADVANCED) },
-        )
+        Entry(CallsR.string.calls_title, CallsR.string.calls_body, Icons.Filled.Call) { nav.navigate(CALLS_ROUTE) }
+        Entry(DnsR.string.adv_title, DnsR.string.adv_body, Icons.Filled.Tune) { nav.navigate(DnsRoutes.ADVANCED) }
     }
+
+    @Composable
+    private fun Entry(
+        title: Int,
+        body: Int,
+        icon: ImageVector,
+        onClick: () -> Unit,
+    ) = EntryCard(stringResource(title), stringResource(body), icon, onClick)
 }
 
 @Composable

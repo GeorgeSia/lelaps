@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_app_settings">App settings</string>
+    <string name="trackers_title">Trackers in my apps</string>
+    <string name="trackers_body">Lelaps looks inside each app for known tracking and advertising code. The check runs on your phone.</string>
+    <string name="trackers_none">No known trackers.</string>
+    <string name="trackers_count">%1$d trackers found:</string>
+    <string name="unused_title">Unused access</string>
+    <string name="unused_body">Apps that can use your camera, microphone or location, but that you have not opened for 3 months.</string>
+    <string name="unused_none">Nothing to review</string>
+    <string name="unused_none_note">If this list stays empty, allow \"usage access\" for Lelaps in the setup steps.</string>
+    <string name="unused_remove">Remove access</string>
+    <string name="perm_camera">Camera</string>
+    <string name="perm_mic">Microphone</string>
+    <string name="perm_location">Location</string>
+    <string name="adid_title">Advertising ID</string>
+    <string name="adid_body">Your phone has an advertising ID. Apps use it to follow you across apps. You can delete it.</string>
+    <string name="adid_steps_new">1. Open Settings.\n2. Tap Privacy (or Security and privacy), then Ads.\n3. Tap \"Delete advertising ID\" and confirm.</string>
+    <string name="adid_steps_old">1. Open Settings.\n2. Tap Google, then Ads.\n3. Turn on \"Opt out of Ads Personalization\" and tap \"Reset advertising ID\".</string>
+    <string name="adid_open">Open ad settings</string>
+    <string name="gdpr_title">Ask a company about my data</string>
+    <string name="gdpr_body">The law (GDPR) gives you the right to see your data or to have it deleted. Lelaps writes the letter; you send it by email.</string>
+    <string name="gdpr_access">Show me my data (Article 15)</string>
+    <string name="gdpr_erasure">Delete my data (Article 17)</string>
+    <string name="gdpr_eu">EU</string>
+    <string name="gdpr_uk">UK</string>
+    <string name="gdpr_lang_el">Greek letter</string>
+    <string name="gdpr_lang_en">English letter</string>
+    <string name="gdpr_company">Company name</string>
+    <string name="gdpr_company_email">Company email (privacy / DPO)</string>
+    <string name="gdpr_name">Your full name</string>
+    <string name="gdpr_contact">Your email or phone</string>
+    <string name="gdpr_extra">Customer number or account (optional)</string>
+    <string name="gdpr_send">Write the email</string>
+    <string name="nocall_title">Stop marketing calls</string>
+    <string name="nocall_body">Many countries have a free list that stops marketing calls.</string>
+    <string name="nocall_none">No guide for your country yet.</string>
+    <string name="photo_share_label">Remove location (Lelaps)</string>
+    <string name="photo_title">Remove location from photos</string>
+    <string name="photo_done">Done: location and camera details removed from %1$d photos.</string>
+    <string name="photo_share">Share clean photos</string>
+    <string name="photo_entry_body">Share a photo to \"Remove location (Lelaps)\" from the gallery. Lelaps removes where it was taken, then you share it.</string>
+</resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scammed_button">Έπεσα θύμα απάτης</string>
+    <string name="scammed_title">Έπεσα θύμα απάτης: τι κάνω τώρα</string>
+    <string name="scammed_body">Μείνετε ψύχραιμοι. Κάντε αυτά τα βήματα με αυτή τη σειρά. Η γρήγορη αντίδραση μπορεί να σταματήσει τα χρήματα.</string>
+    <string name="scammed_step_bank">Καλέστε αμέσως την τράπεζά σας</string>
+    <string name="scammed_step_bank_text">Χρησιμοποιήστε τον αριθμό στο πίσω μέρος της κάρτας ή στην επίσημη ιστοσελίδα της τράπεζας. Ζητήστε να σταματήσουν την πληρωμή και να μπλοκάρουν την κάρτα. Μη χρησιμοποιείτε ποτέ αριθμό από το μήνυμα ή την κλήση.</string>
+    <string name="scammed_step_cards">Μπλοκάρετε κάρτες και e-banking</string>
+    <string name="scammed_step_cards_text">Αλλάξτε τον κωδικό του e-banking. Αν δώσατε κωδικό μίας χρήσης, πείτε το στην τράπεζα.</string>
+    <string name="scammed_step_passwords">Αλλάξτε τους κωδικούς σας</string>
+    <string name="scammed_step_passwords_text">Ξεκινήστε από το email, μετά την τράπεζα και τα ηλεκτρονικά καταστήματα. Βάλτε διαφορετικό κωδικό σε κάθε λογαριασμό.</string>
+    <string name="scammed_check_passwords">Έλεγχος κωδικών</string>
+    <string name="scammed_step_police">Καταγγείλτε το στην αστυνομία</string>
+    <string name="scammed_step_police_text">Η καταγγελία σας βοηθά με την τράπεζα και βοηθά να πιαστούν οι απατεώνες.</string>
+    <string name="scammed_step_evidence">Κρατήστε τα στοιχεία</string>
+    <string name="scammed_step_evidence_text">Μη διαγράψετε μηνύματα, ιστορικό κλήσεων ή email. Τραβήξτε στιγμιότυπα οθόνης από μηνύματα, συνδέσμους και πληρωμές.</string>
+    <string name="scammed_step_family">Πείτε το σε κάποιον που εμπιστεύεστε</string>
+    <string name="scammed_step_family_text">Οι απατεώνες συχνά ξαναδοκιμάζουν. Ενημερώστε την οικογένειά σας για να προσέχουν κι εκείνοι.</string>
+    <string name="scammed_more">Περισσότερη βοήθεια</string>
+    <string name="scammed_call">Κλήση %1$s</string>
+    <string name="news_title">Νέα για απάτες</string>
+    <string name="news_entry">Νέα κύματα απάτης στη χώρα σας.</string>
+    <string name="news_empty">Δεν υπάρχουν νέα τώρα.</string>
+    <string name="score_title">Βαθμός ασφάλειας</string>
+    <string name="score_entry">Ένας αριθμός για την προστασία σας και τι να διορθώσετε πρώτα.</string>
+    <string name="score_value">Ο βαθμός σας: %1$d</string>
+    <string name="score_sub">Διορθώστε τα παρακάτω για να ανεβεί ο βαθμός.</string>
+    <string name="score_notice_title">Ο εβδομαδιαίος βαθμός ασφάλειας: %1$d</string>
+    <string name="score_notice_all_good">Όλα είναι ενεργά. Μπράβο.</string>
+    <string name="score_notice_fix">Για να ανέβει: %1$s.</string>
+</resources>

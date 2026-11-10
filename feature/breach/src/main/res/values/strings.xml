@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="breach_title">Leaked passwords and emails</string>
+    <string name="breach_entry_body">Check if a password was leaked. Get an alert if your email appears in a leak.</string>
+    <string name="pw_title">Is my password leaked?</string>
+    <string name="pw_body">Type a password. Lelaps turns it into a code on your phone and sends only the first 5 characters of the code. Your password never leaves your phone and is not saved.</string>
+    <string name="pw_hint">Password</string>
+    <string name="pw_check">Check password</string>
+    <string name="pw_found_title">This password was leaked</string>
+    <string name="pw_found_text">It appears %1$d times in known leaks. Criminals try leaked passwords first. Change it everywhere you use it, and use a different password for each account.</string>
+    <string name="pw_ok_title">Not found in known leaks</string>
+    <string name="pw_ok_text">Good. Still use a different password for each account.</string>
+    <string name="pw_error_title">Could not check now</string>
+    <string name="pw_error_text">Check your internet connection and try again.</string>
+    <string name="email_title">Alerts for my email</string>
+    <string name="email_body">These free services email you when your address appears in a new leak. You sign up on their website.</string>
+    <string name="email_hibp">Have I Been Pwned: Notify me</string>
+    <string name="email_mozilla">Mozilla Monitor</string>
+</resources>
