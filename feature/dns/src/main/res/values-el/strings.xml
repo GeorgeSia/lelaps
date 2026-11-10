@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dns_component_title">Προστασία ιστοσελίδων</string>
+    <string name="dns_status_running">Οι επικίνδυνες ιστοσελίδες και οι ιχνηλάτες μπλοκάρονται.</string>
+    <string name="dns_status_off">Η προστασία ιστοσελίδων είναι κλειστή.</string>
+    <string name="dns_status_paused">Η προστασία ιστοσελίδων σταμάτησε για λίγα λεπτά.</string>
+    <string name="dns_status_other_vpn">Η προστασία ιστοσελίδων σταμάτησε επειδή είναι ανοιχτό άλλο VPN.</string>
+    <string name="dns_status_private_dns">Η ρύθμιση «Ιδιωτικό DNS» του κινητού ίσως παρακάμπτει το Lelaps. Ορίστε την σε «Αυτόματο».</string>
+    <string name="dns_status_needs_permission">Το Lelaps χρειάζεται την άδειά σας για να μπλοκάρει επικίνδυνες ιστοσελίδες.</string>
+    <string name="dns_status_stopped">Η προστασία ιστοσελίδων δεν λειτουργεί.</string>
+    <string name="dns_fix_turn_on">Ενεργοποίηση</string>
+    <string name="dns_fix_open">Άνοιγμα ρυθμίσεων</string>
+    <string name="dns_step_title">Μπλοκάρισμα επικίνδυνων ιστοσελίδων</string>
+    <string name="dns_step_body">Το Lelaps ελέγχει, πάνω στο κινητό σας, κάθε ιστοσελίδα που ανοίγουν οι εφαρμογές σας. Οι επικίνδυνες ιστοσελίδες και οι ιχνηλάτες μπλοκάρονται.</string>
+    <string name="dns_step_notice">Το Android θα ζητήσει να επιτρέψετε ένα «VPN». Το Lelaps χρησιμοποιεί τη θέση VPN του κινητού μόνο για αυτόν τον έλεγχο. Η κίνησή σας δεν πηγαίνει σε κανέναν διακομιστή του Lelaps. Αν ανοίξετε άλλο VPN, η προστασία ιστοσελίδων σταματά. Οι άλλες προστασίες συνεχίζουν.</string>
+    <string name="dns_notice_title">Το Lelaps σας προστατεύει</string>
+    <string name="dns_notice_text">Οι επικίνδυνες ιστοσελίδες μπλοκάρονται.</string>
+    <string name="dns_alert_blocked_title">Το Lelaps μπλόκαρε επικίνδυνη ιστοσελίδα</string>
+    <string name="dns_alert_warn_title">Προσοχή: επικίνδυνη ιστοσελίδα</string>
+    <string name="dns_alert_text">Η %1$s είναι γνωστή για απάτες ή επικίνδυνο λογισμικό. Μη δώσετε κανένα στοιχείο.</string>
+    <string name="dns_tile_on">Προστατευμένο</string>
+    <string name="dns_tile_paused">Παύση 5 λεπτά</string>
+</resources>

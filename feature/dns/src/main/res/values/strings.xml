@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dns_session_name" translatable="false">Lelaps</string>
+    <string name="dns_component_title">Website protection</string>
+    <string name="dns_status_running">Dangerous websites and trackers are blocked.</string>
+    <string name="dns_status_off">Website protection is off.</string>
+    <string name="dns_status_paused">Website protection is paused for a few minutes.</string>
+    <string name="dns_status_other_vpn">Website protection is paused because another VPN is on.</string>
+    <string name="dns_status_private_dns">Your phone\'s \"Private DNS\" setting may skip Lelaps. Set it to \"Automatic\".</string>
+    <string name="dns_status_needs_permission">Lelaps needs your permission to block dangerous websites.</string>
+    <string name="dns_status_stopped">Website protection is not running.</string>
+    <string name="dns_fix_turn_on">Turn on</string>
+    <string name="dns_fix_open">Open settings</string>
+    <string name="dns_step_title">Block dangerous websites</string>
+    <string name="dns_step_body">Lelaps checks every website your apps open, on your phone. Dangerous websites and trackers are blocked.</string>
+    <string name="dns_step_notice">Android will ask to allow a \"VPN\". Lelaps uses the phone\'s VPN slot only for this check. Your traffic does not go to any Lelaps server. If you turn on another VPN, website protection pauses. Other protections keep working.</string>
+    <string name="dns_notice_title">Lelaps is protecting you</string>
+    <string name="dns_notice_text">Dangerous websites are blocked.</string>
+    <string name="dns_alert_blocked_title">Lelaps blocked a dangerous website</string>
+    <string name="dns_alert_warn_title">Warning: dangerous website</string>
+    <string name="dns_alert_text">%1$s is known for scams or harmful software. Do not enter any details.</string>
+    <string name="dns_tile_label">Lelaps</string>
+    <string name="dns_tile_on">Protected</string>
+    <string name="dns_tile_paused">Paused 5 min</string>
+</resources>

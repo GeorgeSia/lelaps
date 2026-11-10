@@ -1,0 +1,143 @@
+package eu.lelaps.feature.dns.service
+
+import android.content.Context
+import android.content.pm.PackageManager
+import dagger.hilt.android.qualifiers.ApplicationContext
+import eu.lelaps.core.alerts.Alert
+import eu.lelaps.core.alerts.AlertNotifier
+import eu.lelaps.core.common.Clock
+import eu.lelaps.core.common.Log
+import eu.lelaps.core.common.ReasonCode
+import eu.lelaps.core.common.RiskLevel
+import eu.lelaps.core.common.UserAction
+import eu.lelaps.core.data.db.DomainCategory
+import eu.lelaps.core.data.db.DomainStatDao
+import eu.lelaps.core.data.db.EventDao
+import eu.lelaps.core.data.db.EventKind
+import eu.lelaps.core.data.db.ProtectionEvent
+import eu.lelaps.core.data.db.count
+import eu.lelaps.core.lists.BlockCategory
+import eu.lelaps.feature.dns.R
+import eu.lelaps.feature.dns.engine.Decision
+import eu.lelaps.feature.dns.engine.FilterEvent
+import eu.lelaps.feature.dns.engine.FilterListener
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.util.concurrent.ConcurrentHashMap
+import javax.inject.Inject
+import javax.inject.Singleton
+
+/**
+ * Turns filter events into the privacy report (F3) and danger alerts.
+ * Counts are kept in memory and written to the database in batches (battery).
+ */
+@Singleton
+class DnsEventRecorder
+    @Inject
+    constructor(
+        @param:ApplicationContext private val context: Context,
+        private val stats: DomainStatDao,
+        private val events: EventDao,
+        private val notifier: AlertNotifier,
+        private val clock: Clock,
+    ) : FilterListener {
+        private data class Key(
+            val day: Int,
+            val pkg: String,
+            val domain: String,
+            val category: DomainCategory,
+        )
+
+        private val pending = ConcurrentHashMap<Key, Int>()
+        private val lastAlert = ConcurrentHashMap<String, Long>()
+        private val packageCache = ConcurrentHashMap<Int, String>()
+
+        @Volatile var scope: CoroutineScope? = null
+
+        override fun onEvent(event: FilterEvent) {
+            val category =
+                when {
+                    event.appBlocked -> DomainCategory.APP_BLOCKED
+                    event.category == BlockCategory.TRACKER -> DomainCategory.TRACKER
+                    event.category == BlockCategory.THREAT -> DomainCategory.SCAM
+                    event.category == BlockCategory.CUSTOM -> DomainCategory.CUSTOM
+                    event.category == BlockCategory.OWN_BLOCK -> DomainCategory.CUSTOM
+                    else -> null
+                } ?: return
+            if (event.decision != Decision.BLOCKED && event.decision != Decision.WARNED) return
+            val pkg = packageOf(event.uid)
+            pending.merge(Key(today(), pkg, event.domain, category), 1, Int::plus)
+            if (event.category == BlockCategory.THREAT) alertThreat(event, pkg)
+            if (pending.size > FLUSH_SIZE) scope?.launch { flush() }
+        }
+
+        suspend fun flush() {
+            val snapshot = HashMap(pending)
+            snapshot.keys.forEach { pending.remove(it) }
+            snapshot.forEach { (k, n) -> stats.count(k.day, k.pkg, k.domain, k.category, n) }
+        }
+
+        private fun alertThreat(
+            event: FilterEvent,
+            pkg: String,
+        ) {
+            val now = clock.nowMillis()
+            val last = lastAlert[event.domain]
+            if (last != null && now - last < ALERT_EVERY_MS) return
+            lastAlert[event.domain] = now
+            val blocked = event.decision == Decision.BLOCKED
+            scope?.launch {
+                events.insert(
+                    ProtectionEvent(
+                        timeMillis = now,
+                        kind = EventKind.WEB,
+                        level = RiskLevel.DANGER,
+                        reasons = listOf(ReasonCode.LINK_ON_BLOCKLIST),
+                        action = UserAction.DO_NOT_TAP_LINK,
+                        subject = event.domain,
+                        packageName = pkg,
+                    ),
+                )
+            }
+            notifier.show(
+                Alert(
+                    key = "web-threat",
+                    level = RiskLevel.DANGER,
+                    title =
+                        context.getString(
+                            if (blocked) R.string.dns_alert_blocked_title else R.string.dns_alert_warn_title,
+                        ),
+                    text = context.getString(R.string.dns_alert_text, event.domain),
+                ),
+            )
+            Log.i(TAG, "threat ${if (blocked) "blocked" else "warned"}")
+        }
+
+        private fun packageOf(uid: Int?): String {
+            if (uid == null || uid < 0) return UNKNOWN
+            return packageCache.getOrPut(uid) {
+                context.packageManager.getPackagesForUid(uid)?.firstOrNull() ?: systemName(uid)
+            }
+        }
+
+        private fun systemName(uid: Int): String =
+            try {
+                context.packageManager.getNameForUid(uid) ?: UNKNOWN
+            } catch (_: PackageManager.NameNotFoundException) {
+                UNKNOWN
+            }
+
+        private fun today(): Int =
+            DAY.format(Instant.ofEpochMilli(clock.nowMillis()).atZone(ZoneId.systemDefault())).toInt()
+
+        companion object {
+            const val UNKNOWN = "unknown"
+            private const val TAG = "DnsEvents"
+            private const val FLUSH_SIZE = 200
+            private const val ALERT_EVERY_MS = 60 * 60 * 1000L
+            private val DAY = DateTimeFormatter.ofPattern("yyyyMMdd")
+        }
+    }
