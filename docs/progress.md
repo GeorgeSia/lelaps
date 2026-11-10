@@ -105,3 +105,28 @@ Phase 5 emulator check: call from +216 → 🟡 "Suspicious call"; Greek fake-pa
 | 6.7 | ✓ | Patch age, screen lock, USB debugging, root signs, apps allowed to install apps, Play Protect guide. (Play Protect state has no public API → guide only.) |
 | 6.8 | ✓ | Phone check screen with one-tap fixes. Emulator shows 🔴 (no lock, USB debugging, test-keys) as expected. |
 | 6.9 | ✓ | §5 risky-app choice: alert only / alert + "Remove app" button. |
+
+## Phase 7 — Breach checks
+| ID | Status | Note |
+|---|---|---|
+| 7.1 | ✓ | `PwnedPasswords`: SHA-1 on phone, 5-char prefix, `Add-Padding`, compare on phone. Tested with mock server. |
+| 7.2 | ✓ | Password field: no save, no log, FLAG_SECURE while on screen. |
+| 7.3 | ✓ | Buttons to HIBP "Notify me" and Mozilla Monitor. |
+
+## Phase 8 — Privacy tools
+| ID | Status | Note |
+|---|---|---|
+| 8.1 | ✓ | 46 tracker SDK signatures (package names; own list, no Exodus data copied). |
+| 8.2 | ✓ | DEX string-table reader → tracker list per app, with progress. |
+| 8.3 | ✓ | Camera/mic/location granted + not used for 90 days (UsageStats) → "Remove access" opens app page. |
+| 8.4 | ✓ | Share target "Remove location (Lelaps)": strips GPS + device EXIF tags, shares clean copy via FileProvider. |
+| 8.5 | ✓ | Advertising ID guide (Android 12+ and older) + open ad settings. |
+| 8.6 | ✓ | GDPR letters: Art. 15 / Art. 17, EU / UK, Greek / English, via email app. |
+| 8.7 | ✓ | No-call guide from pack (GR Article 11 register). |
+
+## Phase 9 — Help and engagement
+| ID | Status | Note |
+|---|---|---|
+| 9.1 | ✓ | "I got scammed": 6 steps; police / cyber crime / consumer contacts from pack (tap to call). |
+| 9.2 | ✓ | Score = 100 − 10 per 🟡 − 25 per 🔴 over all home components; top 2 fixes; weekly notification. |
+| 9.3 | ✓ | Scam news from pack. |

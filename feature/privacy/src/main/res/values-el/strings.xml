@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_app_settings">Ρυθμίσεις εφαρμογής</string>
+    <string name="trackers_title">Ιχνηλάτες στις εφαρμογές μου</string>
+    <string name="trackers_body">Το Lelaps ψάχνει μέσα σε κάθε εφαρμογή για γνωστό κώδικα παρακολούθησης και διαφημίσεων. Ο έλεγχος γίνεται στο κινητό σας.</string>
+    <string name="trackers_none">Δεν υπάρχουν γνωστοί ιχνηλάτες.</string>
+    <string name="trackers_count">Βρέθηκαν %1$d ιχνηλάτες:</string>
+    <string name="unused_title">Άδειες που δεν χρησιμοποιούνται</string>
+    <string name="unused_body">Εφαρμογές που μπορούν να χρησιμοποιούν την κάμερα, το μικρόφωνο ή την τοποθεσία σας, αλλά δεν τις έχετε ανοίξει για 3 μήνες.</string>
+    <string name="unused_none">Δεν υπάρχει κάτι για έλεγχο</string>
+    <string name="unused_none_note">Αν η λίστα μένει άδεια, επιτρέψτε την «πρόσβαση χρήσης» για το Lelaps στα βήματα ενεργοποίησης.</string>
+    <string name="unused_remove">Αφαίρεση άδειας</string>
+    <string name="perm_camera">Κάμερα</string>
+    <string name="perm_mic">Μικρόφωνο</string>
+    <string name="perm_location">Τοποθεσία</string>
+    <string name="adid_title">Αναγνωριστικό διαφήμισης</string>
+    <string name="adid_body">Το κινητό σας έχει ένα αναγνωριστικό διαφήμισης. Οι εφαρμογές το χρησιμοποιούν για να σας ακολουθούν από εφαρμογή σε εφαρμογή. Μπορείτε να το διαγράψετε.</string>
+    <string name="adid_steps_new">1. Ανοίξτε τις Ρυθμίσεις.\n2. Πατήστε Απόρρητο (ή Ασφάλεια και απόρρητο) και μετά Διαφημίσεις.\n3. Πατήστε «Διαγραφή αναγνωριστικού διαφήμισης» και επιβεβαιώστε.</string>
+    <string name="adid_steps_old">1. Ανοίξτε τις Ρυθμίσεις.\n2. Πατήστε Google και μετά Διαφημίσεις.\n3. Ενεργοποιήστε «Εξαίρεση από την εξατομίκευση διαφημίσεων» και πατήστε «Επαναφορά αναγνωριστικού διαφήμισης».</string>
+    <string name="adid_open">Άνοιγμα ρυθμίσεων διαφήμισης</string>
+    <string name="gdpr_title">Ρωτήστε μια εταιρεία για τα δεδομένα σας</string>
+    <string name="gdpr_body">Ο νόμος (ΓΚΠΔ) σας δίνει το δικαίωμα να δείτε τα δεδομένα σας ή να ζητήσετε να διαγραφούν. Το Lelaps γράφει την επιστολή και εσείς τη στέλνετε με email.</string>
+    <string name="gdpr_access">Δείξτε μου τα δεδομένα μου (άρθρο 15)</string>
+    <string name="gdpr_erasure">Διαγράψτε τα δεδομένα μου (άρθρο 17)</string>
+    <string name="gdpr_eu">ΕΕ</string>
+    <string name="gdpr_uk">Ηνωμένο Βασίλειο</string>
+    <string name="gdpr_lang_el">Επιστολή στα ελληνικά</string>
+    <string name="gdpr_lang_en">Επιστολή στα αγγλικά</string>
+    <string name="gdpr_company">Όνομα εταιρείας</string>
+    <string name="gdpr_company_email">Email εταιρείας (για προσωπικά δεδομένα)</string>
+    <string name="gdpr_name">Ονοματεπώνυμο</string>
+    <string name="gdpr_contact">Email ή τηλέφωνό σας</string>
+    <string name="gdpr_extra">Αριθμός πελάτη ή λογαριασμού (προαιρετικό)</string>
+    <string name="gdpr_send">Σύνταξη email</string>
+    <string name="nocall_title">Σταματήστε τις διαφημιστικές κλήσεις</string>
+    <string name="nocall_body">Πολλές χώρες έχουν δωρεάν μητρώο που σταματά τις διαφημιστικές κλήσεις.</string>
+    <string name="nocall_none">Δεν υπάρχει ακόμη οδηγός για τη χώρα σας.</string>
+    <string name="photo_share_label">Αφαίρεση τοποθεσίας (Lelaps)</string>
+    <string name="photo_title">Αφαίρεση τοποθεσίας από φωτογραφίες</string>
+    <string name="photo_done">Έγινε: αφαιρέθηκαν η τοποθεσία και τα στοιχεία κάμερας από %1$d φωτογραφίες.</string>
+    <string name="photo_share">Κοινοποίηση καθαρών φωτογραφιών</string>
+    <string name="photo_entry_body">Από τη Συλλογή, μοιραστείτε μια φωτογραφία στο «Αφαίρεση τοποθεσίας (Lelaps)». Το Lelaps αφαιρεί το πού τραβήχτηκε και μετά τη στέλνετε.</string>
+</resources>

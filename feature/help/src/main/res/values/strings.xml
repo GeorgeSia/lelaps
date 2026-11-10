@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scammed_button">I got scammed</string>
+    <string name="scammed_title">I got scammed: what to do now</string>
+    <string name="scammed_body">Stay calm. Do these steps in this order. Fast action can stop the money.</string>
+    <string name="scammed_step_bank">Call your bank now</string>
+    <string name="scammed_step_bank_text">Use the number on the back of your card or on the bank\'s official website. Ask them to stop the payment and block your card. Never use a number from the message or the call.</string>
+    <string name="scammed_step_cards">Block cards and online banking</string>
+    <string name="scammed_step_cards_text">Change your online banking password. If you gave a one-time code, tell the bank.</string>
+    <string name="scammed_step_passwords">Change your passwords</string>
+    <string name="scammed_step_passwords_text">Start with your email, then banking and shopping accounts. Use a different password for each account.</string>
+    <string name="scammed_check_passwords">Check my passwords</string>
+    <string name="scammed_step_police">Report it to the police</string>
+    <string name="scammed_step_police_text">Reporting helps you with the bank and helps catch the scammers.</string>
+    <string name="scammed_step_evidence">Keep the evidence</string>
+    <string name="scammed_step_evidence_text">Do not delete messages, call history or emails. Take screenshots of messages, links and payments.</string>
+    <string name="scammed_step_family">Tell someone you trust</string>
+    <string name="scammed_step_family_text">Scammers often try again. Tell your family, so they are careful too.</string>
+    <string name="scammed_more">More help</string>
+    <string name="scammed_call">Call %1$s</string>
+    <string name="news_title">Scam news</string>
+    <string name="news_entry">New scam waves in your country.</string>
+    <string name="news_empty">No news right now.</string>
+    <string name="score_title">Security score</string>
+    <string name="score_entry">One number for your protection, and what to fix first.</string>
+    <string name="score_value">Your score: %1$d</string>
+    <string name="score_sub">Fix the items below to get a higher score.</string>
+    <string name="score_notice_title">Your weekly security score: %1$d</string>
+    <string name="score_notice_all_good">Everything is on. Well done.</string>
+    <string name="score_notice_fix">To improve it: %1$s.</string>
+</resources>
