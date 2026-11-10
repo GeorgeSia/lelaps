@@ -1,0 +1,79 @@
+package eu.lelaps.tools.listbuilder
+
+import eu.lelaps.core.lists.HashSetFile
+import eu.lelaps.core.lists.asDomainSet
+import eu.lelaps.core.rules.EnvelopeSigner
+import eu.lelaps.core.rules.EnvelopeVerifier
+import kotlinx.serialization.json.Json
+import mockwebserver3.MockResponse
+import mockwebserver3.MockWebServer
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
+import java.io.File
+import java.util.Base64
+
+class BuildListsTest {
+    @get:Rule val tmp = TemporaryFolder()
+
+    @Test
+    fun `builds lists, diff and signed manifest`() {
+        val server = MockWebServer()
+        server.start()
+        server.enqueue(MockResponse.Builder().body("0.0.0.0 evil.example\n||phish.example^\ngoogle.com\n").build())
+        server.enqueue(MockResponse.Builder().body("evil.example\nnew.example\n").build())
+        val root = tmp.newFolder("repo")
+        File(root, "settings.gradle.kts").writeText("")
+        File(root, "own.txt").writeText("mine.example\n")
+        val config =
+            File(root, "lists.json").apply {
+                writeText(
+                    """
+                    {"outputs":[{"file":"threats.bin","kind":"THREATS","sources":["${server.url(
+                        "/a",
+                    )}","file:own.txt"]}],
+                     "neverBlock":["google.com"]}
+                    """.trimIndent(),
+                )
+            }
+        val (priv, pub) = EnvelopeSigner.generateKeyPair()
+        val keyFile = File(root, "k").apply { writeText(Base64.getEncoder().encodeToString(priv)) }
+        val out1 = File(root, "out1")
+        withSigningKey(keyFile) { assertEquals(0, BuildListsCommand.run(listOf(config.path, out1.path))) }
+
+        val set = HashSetFile.open(File(out1, "threats.bin")).asDomainSet()
+        assertNotNull(set.match("login.evil.example"))
+        assertNotNull(set.match("mine.example"))
+        assertNull(set.match("google.com"))
+
+        // Second build with a changed source creates a diff (same hour -> same version is fine for the test).
+        config.writeText(config.readText().replace("/a", "/b"))
+        val out2 = File(root, "out2")
+        withSigningKey(keyFile) { assertEquals(0, BuildListsCommand.run(listOf(config.path, out2.path, out1.path))) }
+        val payload = EnvelopeVerifier(mapOf("test" to pub)).verify(File(out2, "manifest.pack").readBytes())
+        assertTrue(payload.isSuccess)
+        val manifest = Json.decodeFromString(Manifest.serializer(), payload.getOrNull()!!.decodeToString())
+        val entry = manifest.files.single()
+        assertEquals(BuildListsCommand.sha256(File(out2, "threats.bin")), entry.sha256)
+        assertEquals(1, entry.diffs.size)
+        server.close()
+    }
+
+    private fun withSigningKey(
+        key: File,
+        block: () -> Unit,
+    ) {
+        System.setProperty("lelaps.signing.key.file", key.path)
+        System.setProperty("lelaps.signing.key.id", "test")
+        try {
+            block()
+        } finally {
+            System.clearProperty("lelaps.signing.key.file")
+            System.clearProperty("lelaps.signing.key.id")
+        }
+    }
+}

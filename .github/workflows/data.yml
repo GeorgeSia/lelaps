@@ -1,0 +1,65 @@
+name: Daily data
+
+# Builds blocklists + packs, signs them, publishes to the gh-pages branch (served at https://lelaps.eu/data/).
+# Secrets: LELAPS_SIGNING_KEY (base64 Ed25519 private key), LELAPS_SIGNING_KEY_ID (e.g. "rel1").
+# Optional: ABUSE_CH_AUTH_KEY (MalwareBazaar APK hashes, plan F15).
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Get previous data (for diffs)
+        run: |
+          git fetch origin gh-pages --depth=1 || true
+          mkdir -p previous
+          if git rev-parse --verify origin/gh-pages >/dev/null 2>&1; then
+            git --work-tree=previous checkout origin/gh-pages -- data/lists || true
+          fi
+
+      - name: Build and sign
+        env:
+          LELAPS_SIGNING_KEY: ${{ secrets.LELAPS_SIGNING_KEY }}
+          LELAPS_SIGNING_KEY_ID: ${{ secrets.LELAPS_SIGNING_KEY_ID }}
+          JAVA_OPTS: -Xmx4g
+        run: |
+          umask 077
+          echo "$LELAPS_SIGNING_KEY" > "$RUNNER_TEMP/signing.key"
+          export LELAPS_SIGNING_KEY_FILE="$RUNNER_TEMP/signing.key"
+          ./gradlew -q :tools:list-builder:installDist
+          BIN=tools/list-builder/build/install/list-builder/bin/list-builder
+          mkdir -p site/data/lists site/data/packs
+          "$BIN" build-lists packs/lists.json site/data/lists previous/data/lists
+          "$BIN" sign-pack global packs/src/global.json site/data/packs/global.pack
+          for f in packs/src/region-*.json; do
+            "$BIN" sign-pack region "$f" "site/data/packs/$(basename "$f" .json).pack"
+          done
+          rm -f "$RUNNER_TEMP/signing.key"
+          echo "lelaps.eu" > site/CNAME
+
+      - name: Publish
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: site
+          force_orphan: true
+          commit_message: "data: daily build"

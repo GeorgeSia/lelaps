@@ -1,0 +1,69 @@
+{
+  "outputs": [
+    {
+      "file": "threats.bin",
+      "kind": "THREATS",
+      "format": "hashset",
+      "minEntries": 100000,
+      "sources": [
+        "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/tif-onlydomains.txt",
+        "file:packs/src/own-threats.txt"
+      ]
+    },
+    {
+      "file": "threats-medium.bin",
+      "kind": "THREATS",
+      "format": "hashset",
+      "minEntries": 50000,
+      "sources": [
+        "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/tif.medium-onlydomains.txt",
+        "file:packs/src/own-threats.txt"
+      ]
+    },
+    {
+      "file": "trackers.bin",
+      "kind": "TRACKERS",
+      "format": "hashset",
+      "minEntries": 100,
+      "sources": [
+        "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/native.samsung-onlydomains.txt",
+        "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/native.xiaomi-onlydomains.txt",
+        "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/native.huawei-onlydomains.txt",
+        "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/native.oppo-realme-onlydomains.txt",
+        "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/native.vivo-onlydomains.txt",
+        "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/native.tiktok-onlydomains.txt",
+        "file:packs/src/trackers.txt"
+      ]
+    },
+    {
+      "file": "shorteners.bin",
+      "kind": "SHORTENERS",
+      "format": "hashset",
+      "minEntries": 1000,
+      "sources": [
+        "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/urlshortener-onlydomains.txt"
+      ]
+    },
+    {
+      "file": "nrd.bloom",
+      "kind": "THREATS",
+      "format": "bloom",
+      "falsePositiveRate": 0.01,
+      "minEntries": 100000,
+      "sources": [
+        "https://cdn.jsdelivr.net/gh/hagezi/nrd@latest/domains/nrd7.txt"
+      ]
+    }
+  ],
+  "neverBlock": [
+    "google.com", "google.gr", "googleapis.com", "gstatic.com", "youtube.com", "android.com", "gmail.com",
+    "apple.com", "icloud.com", "microsoft.com", "live.com", "outlook.com", "office.com", "windows.net",
+    "facebook.com", "instagram.com", "whatsapp.com", "whatsapp.net", "viber.com", "telegram.org",
+    "amazon.com", "amazonaws.com", "cloudflare.com", "github.com", "githubusercontent.com", "wikipedia.org",
+    "blogspot.com", "blogger.com", "sites.google.com", "drive.google.com", "docs.google.com", "forms.gle",
+    "gov.gr", "aade.gr", "gsis.gr", "efka.gov.gr", "elta.gr", "acscourier.net", "taxydromiki.com", "speedex.gr",
+    "boxnow.gr", "nbg.gr", "eurobank.gr", "piraeusbank.gr", "winbank.gr", "alpha.gr", "atticabank.gr",
+    "dei.gr", "eydap.gr", "cosmote.gr", "vodafone.gr", "nova.gr", "skroutz.gr", "vivawallet.com", "viva.com",
+    "quad9.net", "lelaps.eu"
+  ]
+}

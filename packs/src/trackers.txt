@@ -1,0 +1,27 @@
+# Lelaps app tracker list (GPL-3.0). Analytics, attribution and session-recording SDKs.
+# Rules: no ad networks; never add domains that apps need to work (login, push, deep links, payments).
+app-measurement.com
+appsflyer.com
+appsflyersdk.com
+adjust.com
+adjust.net.in
+kochava.com
+mixpanel.com
+api.amplitude.com
+api2.amplitude.com
+api.segment.io
+data.flurry.com
+mobile-collector.newrelic.com
+wzrkt.com
+clevertap-prod.com
+analytics.localytics.com
+nativesdks.mparticle.com
+in.appcenter.ms
+appmetrica.yandex.net
+report.appmetrica.yandex.net
+alog.umeng.com
+ulogs.umeng.com
+singular.net
+track.tenjin.com
+smartlook.com
+uxcam.com

@@ -48,8 +48,11 @@ private fun keygen(args: List<String>): Int {
 }
 
 internal fun loadSigner(): EnvelopeSigner {
-    val path = System.getenv("LELAPS_SIGNING_KEY_FILE") ?: error("LELAPS_SIGNING_KEY_FILE not set")
-    val keyId = System.getenv("LELAPS_SIGNING_KEY_ID") ?: "dev1"
+    val path =
+        System.getProperty("lelaps.signing.key.file")
+            ?: System.getenv("LELAPS_SIGNING_KEY_FILE")
+            ?: error("LELAPS_SIGNING_KEY_FILE not set")
+    val keyId = System.getProperty("lelaps.signing.key.id") ?: System.getenv("LELAPS_SIGNING_KEY_ID") ?: "dev1"
     val priv = Base64.getDecoder().decode(File(path).readText().trim())
     return EnvelopeSigner(keyId, priv)
 }
