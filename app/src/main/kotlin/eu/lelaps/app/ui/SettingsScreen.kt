@@ -46,7 +46,8 @@ fun SettingsScreen(
         HorizontalDivider()
         Text(stringResource(R.string.onb_setup_title), style = MaterialTheme.typography.titleLarge)
         SetupStepList(viewModel.steps)
-        FeatureSettings.Content(nav)
+        HorizontalDivider()
+        FeatureRoutes.SettingsEntries(nav)
     }
 }
 
@@ -55,9 +56,3 @@ private fun countryName(code: String): Int =
         "GR" -> R.string.country_gr
         else -> R.string.country_auto
     }
-
-/** Feature settings sections (advanced DNS settings etc.) are added here per phase. */
-object FeatureSettings {
-    @Composable
-    fun Content(nav: NavHostController) = Unit
-}
