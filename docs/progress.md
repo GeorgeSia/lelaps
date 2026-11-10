@@ -43,3 +43,27 @@ Data URL: `https://lelaps.eu/data/` (domain bought after v1; until then app uses
 | 2.7 | ~ | `.github/workflows/data.yml` (daily cron → gh-pages). Needs GitHub repo + secret `LELAPS_SIGNING_KEY` (user). |
 
 Built-in lists in app assets: `threats-medium.bin` (367k), `trackers.bin`, `shorteners.bin`. Full `threats.bin` and `nrd.bloom` download daily.
+
+## Phase 3 — Network protection
+| ID | Status | Note |
+|---|---|---|
+| 3.1 | ✓ | In Phase 2 (`core/lists`). |
+| 3.2 | ✓ | `ListStore` (core/data): signed manifest, diffs, SHA-256 check, atomic swap; daily via `DailyUpdateWorker`. |
+| 3.3 | ✓ | `DnsMessage`, `IpPacket` (IPv4 + IPv6, checksums). |
+| 3.4 | ✓ | `DohResolver` (Quad9, bootstrap IPs), `DotResolver`, `PlainResolver`; chain with `CircuitResolver` → plain Quad9 → network DNS (internet keeps working where DoH is blocked). |
+| 3.5 | ✓ | `LelapsVpnService`: DNS-only routes, own app excluded, foreground notice. Emulator: threat domain blocked, normal names resolve. |
+| 3.6 | ✓ | Threat → alert (1/h per domain) + event; tracker → silent count. WARN mode forwards + alerts. |
+| 3.7 | ✓ | `onRevoke` → OTHER_VPN (🟡). Private DNS strict → 🟡 + settings link. |
+| 3.8 | ✓ | UID via `getConnectionOwnerUid`; no-internet and tracker exceptions per app. |
+| 3.9 | ✓ | Apps screen (launcher apps; `<queries>` only). |
+| 3.10 | ✓ | Privacy report (7 days, per app, top trackers). |
+| 3.11 | ✓ | Wi-Fi guard (API 31+: security type; API 29–30: scan result if location granted). Emulator: open Wi-Fi detected. |
+| 3.12 | ⏸ | Battery test moved to Phase 11.3 (needs long emulator run / real phone). |
+| 3.13 | ✓ | Custom DNS (DoH/DoT/IP) + Test button + fallback. |
+| 3.14 | ✓ | Custom list URLs (hosts / plain / Adblock), built on phone into `custom.bin`. |
+| 3.15 | ✓ | Own block/allow; allow wins. |
+| 3.16 | ✓ | Advanced screen from Settings. |
+| 3.17 | ✓ | CNAME chain check. |
+| 3.18 | ✓ | Quick Settings tile: pause 5 min / resume. |
+
+Emulator note: Avast on the dev PC intercepts HTTPS, so DoH fails inside the emulator. The fallback chain covers it. Real phones are not affected.

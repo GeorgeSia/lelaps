@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wifi_component_title">Έλεγχος Wi-Fi</string>
+    <string name="wifi_status_ok">Το Lelaps σας προειδοποιεί σε Wi-Fi χωρίς κωδικό.</string>
+    <string name="wifi_status_open">Είστε σε Wi-Fi χωρίς κωδικό. Μη χρησιμοποιείτε εφαρμογές τράπεζας εδώ.</string>
+    <string name="wifi_status_off">Ο έλεγχος Wi-Fi είναι κλειστός.</string>
+    <string name="wifi_alert_title">Αυτό το Wi-Fi δεν έχει κωδικό</string>
+    <string name="wifi_alert_text">Άλλοι σε αυτό το Wi-Fi μπορεί να δουν τι στέλνετε. Μη χρησιμοποιείτε εφαρμογές τράπεζας και μη γράφετε κωδικούς. Χρησιμοποιήστε δεδομένα κινητής ή Wi-Fi που εμπιστεύεστε.</string>
+</resources>

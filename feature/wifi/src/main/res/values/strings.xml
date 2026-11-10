@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wifi_component_title">Wi-Fi check</string>
+    <string name="wifi_status_ok">Lelaps warns you on Wi-Fi without a password.</string>
+    <string name="wifi_status_open">You are on a Wi-Fi without a password. Do not use banking apps here.</string>
+    <string name="wifi_status_off">Wi-Fi check is off.</string>
+    <string name="wifi_alert_title">This Wi-Fi has no password</string>
+    <string name="wifi_alert_text">Others on this Wi-Fi may see what you send. Do not use banking apps or type passwords. Use mobile data or a Wi-Fi you trust.</string>
+</resources>
