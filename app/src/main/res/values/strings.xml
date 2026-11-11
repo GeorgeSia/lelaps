@@ -6,15 +6,8 @@
     <string name="tab_home">Home</string>
     <string name="tab_check">Check</string>
     <string name="tab_privacy">Privacy</string>
-    <string name="tab_help">Help</string>
 
     <!-- Home -->
-    <string name="home_status_safe">You are protected</string>
-    <string name="home_status_safe_sub">All protections are on.</string>
-    <string name="home_status_caution">Check one thing</string>
-    <string name="home_status_caution_sub">Some protection is off or needs your attention.</string>
-    <string name="home_status_danger">Act now</string>
-    <string name="home_status_danger_sub">Lelaps found a serious problem.</string>
 
     <!-- Onboarding -->
     <string name="onb_welcome_title">Welcome to Lelaps</string>
@@ -72,4 +65,19 @@
     <string name="data_lists_title">Daily list updates</string>
     <string name="data_lists_text">Lelaps downloads new scam lists once a day. Only your internet address is visible to the download server.</string>
     <string name="data_none">No analytics, no ads, no crash reports.</string>
+    <string name="tab_donate">Donate</string>
+    <string name="home_of_100">of 100</string>
+    <string name="home_score_good">Your phone is well protected.</string>
+    <string name="home_score_ok">A few things need a look.</string>
+    <string name="home_score_low">Some important things need your attention.</string>
+    <string name="home_score_a11y">Security score %1$d of 100. Protections that are fine: %2$d of %3$d.</string>
+    <string name="home_attention_title">Needs your attention</string>
+    <string name="home_attention_none">Nothing needs your attention right now.</string>
+    <string name="home_show_all">Show all (%1$d)</string>
+    <string name="home_show_less">Show less</string>
+    <string name="home_protection_title">Your protection</string>
+    <string name="home_help_title">Help</string>
+    <string name="home_scammed_body">Lost money or gave your details? We guide you step by step.</string>
+    <string name="home_news_title">Latest scam warning</string>
+    <string name="home_news_all">All scam warnings</string>
 </resources>

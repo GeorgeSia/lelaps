@@ -103,6 +103,7 @@ class WebProtectionComponent(
 ) : ProtectionComponent {
     override val order = 10
     override val title = R.string.dns_component_title
+    override val route = eu.lelaps.feature.dns.ui.DnsRoutes.ADVANCED
 
     override val status: Flow<ComponentStatus> =
         combine(holder.status, settings.settings.map { it.webProtection }) { s, on ->

@@ -19,13 +19,10 @@
     <string name="scammed_more">More help</string>
     <string name="scammed_call">Call %1$s</string>
     <string name="news_title">Scam news</string>
-    <string name="news_entry">New scam waves in your country.</string>
     <string name="news_empty">No news right now.</string>
     <string name="score_title">Security score</string>
-    <string name="score_entry">One number for your protection, and what to fix first.</string>
-    <string name="score_value">Your score: %1$d</string>
-    <string name="score_sub">Fix the items below to get a higher score.</string>
     <string name="score_notice_title">Your weekly security score: %1$d</string>
     <string name="score_notice_all_good">Everything is on. Well done.</string>
     <string name="score_notice_fix">To improve it: %1$s.</string>
+    <string name="dashboard_fix">Fix</string>
 </resources>

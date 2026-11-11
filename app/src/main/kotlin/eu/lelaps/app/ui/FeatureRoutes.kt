@@ -41,11 +41,9 @@ import eu.lelaps.feature.dns.ui.AdvancedDnsScreen
 import eu.lelaps.feature.dns.ui.AppControlScreen
 import eu.lelaps.feature.dns.ui.DnsRoutes
 import eu.lelaps.feature.dns.ui.PrivacyReportScreen
-import eu.lelaps.feature.help.HelpHome
 import eu.lelaps.feature.help.HelpRoutes
 import eu.lelaps.feature.help.NewsScreen
 import eu.lelaps.feature.help.ScammedScreen
-import eu.lelaps.feature.help.ScoreScreen
 import eu.lelaps.feature.messages.CheckScreen
 import eu.lelaps.feature.messages.MessageRoutes
 import eu.lelaps.feature.messages.QrScanScreen
@@ -81,7 +79,6 @@ object FeatureRoutes {
             PrivacyRoutes.NO_CALL to { _ -> NoCallScreen() },
             HelpRoutes.SCAMMED to { nav -> ScammedScreen(onPasswords = { nav.navigate(BREACH_ROUTE) }) },
             HelpRoutes.NEWS to { _ -> NewsScreen() },
-            HelpRoutes.SCORE to { _ -> ScoreScreen() },
             DATA_ROUTE to { _ -> DataScreen() },
         )
 
@@ -125,17 +122,6 @@ object FeatureRoutes {
                 RiskLevel.SAFE,
                 stringResource(PrivacyR.string.photo_title),
                 stringResource(PrivacyR.string.photo_entry_body),
-            )
-        }
-    }
-
-    @Composable
-    fun HelpTab(nav: NavHostController) {
-        TabPage(R.string.tab_help) {
-            HelpHome(
-                onScammed = { nav.navigate(HelpRoutes.SCAMMED) },
-                onNews = { nav.navigate(HelpRoutes.NEWS) },
-                onScore = { nav.navigate(HelpRoutes.SCORE) },
             )
         }
     }
