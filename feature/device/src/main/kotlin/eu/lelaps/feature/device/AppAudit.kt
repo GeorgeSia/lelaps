@@ -15,6 +15,7 @@ import eu.lelaps.core.common.ReasonCode
 import eu.lelaps.core.common.RiskLevel
 import eu.lelaps.core.common.UserAction
 import eu.lelaps.core.common.Verdict
+import eu.lelaps.core.data.settings.TrustedApp
 import eu.lelaps.core.lists.HashSetFile
 import java.io.File
 import java.io.IOException
@@ -29,36 +30,113 @@ data class AppPowers(
     val notificationAccess: Boolean = false,
 )
 
+/** Where an app came from (v1.1: phone-maker apps and stores count as trusted sources). */
+enum class InstallSource {
+    /** Google Play. */
+    PLAY,
+
+    /** Signed by the same company as apps that came with the phone (e.g. Samsung, Google). */
+    PHONE_MAKER,
+
+    /** The phone maker's own app store (e.g. Galaxy Store), preinstalled. */
+    MAKER_STORE,
+
+    /** Anywhere else (website, file, unknown store). */
+    OTHER,
+}
+
 data class AuditedApp(
     val packageName: String,
     val label: String,
-    val fromPlay: Boolean,
+    val source: InstallSource,
     val powers: AppPowers,
     val knownMalware: Boolean,
+    val userTrusted: Boolean,
+    /** SHA-256 (hex) of the app's signing key; used for "I trust this app". */
+    val signer: String?,
     val verdict: Verdict,
 )
+
+/** Pure trust rules: testable without Android. */
+object MakerTrust {
+    /**
+     * True when the app's key equals the key of an app that came with the phone.
+     * [excluded] holds the platform key: leaked platform keys signed malware in 2022.
+     * Builds with public test keys trust nothing.
+     */
+    fun isMakerApp(
+        appSigners: Set<String>,
+        systemSigners: Set<String>,
+        excluded: Set<String>,
+        testKeys: Boolean,
+    ): Boolean = !testKeys && appSigners.any { it in systemSigners && it !in excluded }
+
+    fun isMakerStore(
+        installer: String?,
+        makerStores: Set<String>,
+        isPreinstalled: (String) -> Boolean,
+    ): Boolean = installer != null && installer in makerStores && isPreinstalled(installer)
+
+    fun source(
+        isPlay: Boolean,
+        isMakerApp: Boolean,
+        isMakerStore: Boolean,
+    ): InstallSource =
+        when {
+            isPlay -> InstallSource.PLAY
+            isMakerApp -> InstallSource.PHONE_MAKER
+            isMakerStore -> InstallSource.MAKER_STORE
+            else -> InstallSource.OTHER
+        }
+
+    fun isUserTrusted(
+        packageName: String,
+        appSigners: Set<String>,
+        trusted: List<TrustedApp>,
+    ): Boolean = trusted.any { it.packageName == packageName && it.signer in appSigners }
+
+    /** Used when the global pack has no list yet. */
+    val DEFAULT_MAKER_STORES =
+        setOf(
+            "com.sec.android.app.samsungapps",
+            "com.huawei.appmarket",
+            "com.hihonor.appmarket",
+            "com.xiaomi.market",
+            "com.xiaomi.mipicks",
+            "com.heytap.market",
+            "com.oppo.market",
+            "com.bbk.appstore",
+        )
+}
 
 /** Pure rule for one app: testable without Android. */
 object AuditRules {
     fun verdict(
-        fromPlay: Boolean,
+        source: InstallSource,
         powers: AppPowers,
         knownMalware: Boolean,
+        userTrusted: Boolean = false,
     ): Verdict {
+        if (knownMalware) {
+            return Verdict(RiskLevel.DANGER, listOf(ReasonCode.APP_KNOWN_MALWARE), UserAction.UNINSTALL_APP)
+        }
+        if (userTrusted || source == InstallSource.PHONE_MAKER) {
+            return Verdict(RiskLevel.SAFE, emptyList(), UserAction.NONE)
+        }
+        val trustedSource = source == InstallSource.PLAY || source == InstallSource.MAKER_STORE
         val reasons = mutableListOf<ReasonCode>()
-        if (knownMalware) reasons += ReasonCode.APP_KNOWN_MALWARE
         if (powers.accessibility) reasons += ReasonCode.APP_ACCESSIBILITY
         if (powers.deviceAdmin) reasons += ReasonCode.APP_DEVICE_ADMIN
         if (powers.notificationAccess) reasons += ReasonCode.APP_NOTIFICATION_ACCESS
         if (powers.overlay) reasons += ReasonCode.APP_OVERLAY
-        val strongPower = powers.accessibility || powers.deviceAdmin || powers.notificationAccess
-        if (!fromPlay && (strongPower || powers.overlay)) reasons += ReasonCode.APP_NOT_FROM_PLAY
+        val controlPower = powers.accessibility || powers.deviceAdmin
+        val anyPower = controlPower || powers.notificationAccess || powers.overlay
+        if (!trustedSource && anyPower) reasons += ReasonCode.APP_NOT_FROM_PLAY
         val level =
             when {
-                knownMalware -> RiskLevel.DANGER
-                !fromPlay && strongPower -> RiskLevel.DANGER
-                !fromPlay && powers.overlay -> RiskLevel.CAUTION
-                fromPlay && (powers.accessibility || powers.deviceAdmin) -> RiskLevel.CAUTION
+                !trustedSource && controlPower -> RiskLevel.DANGER
+                !trustedSource && anyPower -> RiskLevel.CAUTION
+                trustedSource && controlPower -> RiskLevel.CAUTION
                 else -> RiskLevel.SAFE
             }
         val action =
@@ -75,6 +153,8 @@ object AuditRules {
 class AppAudit(
     private val context: Context,
     private val malwareList: () -> HashSetFile? = { null },
+    private val trustedApps: List<TrustedApp> = emptyList(),
+    private val makerStores: Set<String> = MakerTrust.DEFAULT_MAKER_STORES,
 ) {
     private val pm = context.packageManager
 
@@ -89,8 +169,15 @@ class AppAudit(
                 .map { it.packageName }
                 .toSet()
         val malware = malwareList()
-        return userApps().map { info ->
-            val pkg = info.packageName
+        val all = installedPackages(PackageManager.GET_SIGNING_CERTIFICATES)
+        val systemSigners = systemSigners(all)
+        val excluded = all.firstOrNull { it.packageName == PLATFORM_PACKAGE }?.let(::signers).orEmpty()
+        val testKeys = Build.TAGS?.contains("test-keys") == true
+        val preinstalled = all.filter { it.isSystem() }.map { it.packageName }.toSet()
+        return all.filter { !it.isSystem() && it.packageName != context.packageName }.mapNotNull { p ->
+            val info = p.applicationInfo ?: return@mapNotNull null
+            val pkg = p.packageName
+            val keys = signers(p)
             val powers =
                 AppPowers(
                     accessibility = pkg in accessibility,
@@ -98,17 +185,37 @@ class AppAudit(
                     deviceAdmin = pkg in admins,
                     notificationAccess = pkg in listeners,
                 )
-            val fromPlay = installer(pkg) in PLAY_INSTALLERS
+            val installer = installer(pkg)
+            val source =
+                MakerTrust.source(
+                    isPlay = installer in PLAY_INSTALLERS,
+                    isMakerApp = MakerTrust.isMakerApp(keys, systemSigners, excluded, testKeys),
+                    isMakerStore = MakerTrust.isMakerStore(installer, makerStores) { it in preinstalled },
+                )
+            val trusted = MakerTrust.isUserTrusted(pkg, keys, trustedApps)
             val bad = malware != null && apkHash(info)?.let { malware.containsHash(it) } == true
-            AuditedApp(pkg, label(info), fromPlay, powers, bad, AuditRules.verdict(fromPlay, powers, bad))
+            AuditedApp(
+                packageName = pkg,
+                label = label(info),
+                source = source,
+                powers = powers,
+                knownMalware = bad,
+                userTrusted = trusted,
+                signer = keys.minOrNull(),
+                verdict = AuditRules.verdict(source, powers, bad, trusted),
+            )
         }
     }
 
-    /** User apps (not system apps), except Lelaps. */
-    fun userApps(): List<ApplicationInfo> =
-        installedPackages(PackageManager.GET_PERMISSIONS)
-            .mapNotNull { it.applicationInfo }
-            .filter { it.flags and ApplicationInfo.FLAG_SYSTEM == 0 && it.packageName != context.packageName }
+    /** Keys of apps that came with the phone. Cached: they change only with a system update. */
+    private fun systemSigners(all: List<PackageInfo>): Set<String> =
+        cachedSystemSigners ?: all
+            .filter { it.isSystem() }
+            .flatMap { signers(it) }
+            .toSet()
+            .also { cachedSystemSigners = it }
+
+    private fun PackageInfo.isSystem(): Boolean = (applicationInfo?.flags ?: 0) and ApplicationInfo.FLAG_SYSTEM != 0
 
     /** Apps the user allowed to install other apps ("unknown sources", plan F17). */
     fun appsWithInstallPermission(): List<String> {
@@ -169,6 +276,20 @@ class AppAudit(
             .orEmpty()
 
     companion object {
+        private const val PLATFORM_PACKAGE = "android"
+
+        @Volatile private var cachedSystemSigners: Set<String>? = null
+
+        /** SHA-256 (hex) of each signing key of the app. */
+        fun signers(p: PackageInfo): Set<String> {
+            val info = p.signingInfo ?: return emptySet()
+            val md = MessageDigest.getInstance("SHA-256")
+            return info.apkContentsSigners
+                .orEmpty()
+                .map { cert -> md.digest(cert.toByteArray()).joinToString("") { "%02x".format(it) } }
+                .toSet()
+        }
+
         private const val ACCESSIBILITY_KEY = Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES
         private const val OPSTR_INSTALL = "android:request_install_packages"
         val PLAY_INSTALLERS = setOf("com.android.vending", "com.google.android.packageinstaller.playstore")

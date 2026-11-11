@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "type": "global",
-  "version": 2026111003,
-  "issuedAt": "2026-11-10",
+  "version": 2026111101,
+  "issuedAt": "2026-11-11",
   "wangiriCallingCodes": [
     "+216",
     "+222",
@@ -384,5 +384,17 @@
       ],
       "weight": 1
     }
+  ],
+  "makerStores": [
+    "com.sec.android.app.samsungapps",
+    "com.huawei.appmarket",
+    "com.hihonor.appmarket",
+    "com.xiaomi.market",
+    "com.xiaomi.mipicks",
+    "com.heytap.market",
+    "com.oppo.market",
+    "com.bbk.appstore",
+    "com.lenovo.leos.appstore",
+    "com.asus.appstore"
   ]
 }

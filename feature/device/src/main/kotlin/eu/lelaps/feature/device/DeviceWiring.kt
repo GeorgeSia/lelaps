@@ -43,7 +43,12 @@ import eu.lelaps.core.ui.status.ProtectionComponent
 import eu.lelaps.core.ui.status.SetupStep
 import eu.lelaps.core.ui.status.pollingStatus
 import eu.lelaps.core.ui.text.textRes
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
 import java.io.File
 import java.io.IOException
 import java.util.concurrent.TimeUnit
@@ -58,6 +63,23 @@ internal fun malwareList(context: Context): HashSetFile? =
         }
     }
 
+/** Which apps to alert about: once per app while it stays dangerous. */
+object AlertBook {
+    data class Changes(
+        /** Dangerous now and not alerted before. */
+        val fresh: Set<String>,
+        /** Alerted before but no longer dangerous. */
+        val cleared: Set<String>,
+        /** New "already alerted" set to store. */
+        val alerted: Set<String>,
+    )
+
+    fun update(
+        alertedBefore: Set<String>,
+        dangerNow: Set<String>,
+    ): Changes = Changes(dangerNow - alertedBefore, alertedBefore - dangerNow, dangerNow)
+}
+
 /** Daily scan + scan on new installs (plan F14, F15). Alerts once per risky app. */
 @HiltWorker
 class AppScanWorker
@@ -69,14 +91,18 @@ class AppScanWorker
         private val settings: SettingsRepository,
         private val events: EventDao,
         private val clock: Clock,
+        private val checker: AppChecker,
     ) : CoroutineWorker(context, params) {
         override suspend fun doWork(): Result {
             val ctx = applicationContext
             val prefs = ctx.getSharedPreferences("app_scan", Context.MODE_PRIVATE)
             val alerted = prefs.getStringSet(KEY_ALERTED, emptySet()).orEmpty()
-            val risky = AppAudit(ctx) { malwareList(ctx) }.audit().filter { it.verdict.level == RiskLevel.DANGER }
+            val risky = checker.audit().filter { it.verdict.level == RiskLevel.DANGER }
+            val book = AlertBook.update(alerted, risky.map { it.packageName }.toSet())
+            // Apps that are no longer dangerous (trusted, fixed, removed): clear their old alert.
+            book.cleared.forEach { notifier.cancel("app-$it") }
             val guide = settings.current().responses.riskyApp == AppResponse.ALERT_AND_UNINSTALL_GUIDE
-            risky.filter { it.packageName !in alerted }.forEach { app ->
+            risky.filter { it.packageName in book.fresh }.forEach { app ->
                 events.insert(
                     ProtectionEvent(
                         timeMillis = clock.nowMillis(),
@@ -109,7 +135,7 @@ class AppScanWorker
                     ),
                 )
             }
-            prefs.edit().putStringSet(KEY_ALERTED, alerted + risky.map { it.packageName }).apply()
+            prefs.edit().putStringSet(KEY_ALERTED, book.alerted).apply()
             return Result.success()
         }
 
@@ -223,22 +249,35 @@ class PhoneHealthComponent(
 }
 
 class AppCheckComponent(
-    private val context: Context,
+    private val checker: AppChecker,
 ) : ProtectionComponent {
     override val order = 50
     override val title = R.string.apps_component_title
 
+    @OptIn(ExperimentalCoroutinesApi::class)
     override val status: Flow<ComponentStatus> =
-        pollingStatus(everyMs = 60_000) {
-            val worst =
-                AppAudit(context).audit().maxOfOrNull { it.verdict.level.ordinal }?.let { RiskLevel.entries[it] }
-                    ?: RiskLevel.SAFE
-            when (worst) {
-                RiskLevel.SAFE -> ComponentStatus(RiskLevel.SAFE, R.string.apps_status_ok)
-                RiskLevel.CAUTION -> ComponentStatus(RiskLevel.CAUTION, R.string.apps_status_caution)
-                RiskLevel.DANGER -> ComponentStatus(RiskLevel.DANGER, R.string.apps_status_danger)
-            }
+        checker.trustChanges
+            .flatMapLatest {
+                flow {
+                    while (true) {
+                        emit(statusOf(checker.audit()))
+                        delay(POLL_MS)
+                    }
+                }
+            }.distinctUntilChanged()
+
+    private fun statusOf(apps: List<AuditedApp>): ComponentStatus {
+        val worst = apps.maxOfOrNull { it.verdict.level.ordinal }?.let { RiskLevel.entries[it] } ?: RiskLevel.SAFE
+        return when (worst) {
+            RiskLevel.SAFE -> ComponentStatus(RiskLevel.SAFE, R.string.apps_status_ok)
+            RiskLevel.CAUTION -> ComponentStatus(RiskLevel.CAUTION, R.string.apps_status_caution)
+            RiskLevel.DANGER -> ComponentStatus(RiskLevel.DANGER, R.string.apps_status_danger)
         }
+    }
+
+    private companion object {
+        const val POLL_MS = 60_000L
+    }
 }
 
 @Module
@@ -260,7 +299,5 @@ object DeviceModule {
 
     @Provides
     @IntoSet
-    fun apps(
-        @ApplicationContext context: Context,
-    ): ProtectionComponent = AppCheckComponent(context)
+    fun apps(checker: AppChecker): ProtectionComponent = AppCheckComponent(checker)
 }

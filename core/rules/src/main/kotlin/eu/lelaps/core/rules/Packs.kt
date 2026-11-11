@@ -51,6 +51,8 @@ data class GlobalPack(
     val riskyTlds: List<String> = emptyList(),
     val brands: List<Brand> = emptyList(),
     val scamPatterns: List<ScamPattern> = emptyList(),
+    /** App stores of phone makers (package names). Trusted like Google Play when preinstalled. */
+    val makerStores: List<String> = emptyList(),
 )
 
 @Serializable

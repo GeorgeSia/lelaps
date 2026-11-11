@@ -46,4 +46,8 @@
     <string name="sim_alert_text">If you did not change it, call your mobile provider and your bank now. Scammers take over numbers to get bank codes.</string>
     <string name="signal_alert_title">No mobile signal for a long time</string>
     <string name="signal_alert_text">If your phone shows no signal in a place where it usually works, your number may have been taken over. Call your mobile provider from another phone.</string>
+    <string name="app_trust">I trust this app</string>
+    <string name="app_trusted_title">Apps you trust</string>
+    <string name="app_trusted_body">Lelaps does not warn you about these apps, unless they are known harmful software.</string>
+    <string name="app_untrust">Stop trusting</string>
 </resources>
