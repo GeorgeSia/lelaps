@@ -9,6 +9,7 @@ import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.os.Build
+import android.os.Process
 import android.provider.Settings
 import androidx.core.app.NotificationManagerCompat
 import eu.lelaps.core.common.ReasonCode
@@ -38,6 +39,12 @@ enum class InstallSource {
     /** Signed by the same company as apps that came with the phone (e.g. Samsung, Google). */
     PHONE_MAKER,
 
+    /**
+     * Signed with the phone's shared system key and named like a maker app (e.g. Galaxy Buds, Galaxy Watch,
+     * Samsung Email). Samsung still uses its 2022-leaked key for these, so accessibility stays a caution.
+     */
+    PHONE_MAKER_SHARED_KEY,
+
     /** The phone maker's own app store (e.g. Galaxy Store), preinstalled. */
     MAKER_STORE,
 
@@ -57,19 +64,42 @@ data class AuditedApp(
     val verdict: Verdict,
 )
 
+enum class MakerKind {
+    NONE,
+
+    /** Same key as a preinstalled app, not the shared system key. */
+    OWN_KEY,
+
+    /** The shared system (platform) key, with a maker package name and without full system rights. */
+    SHARED_KEY,
+}
+
 /** Pure trust rules: testable without Android. */
 object MakerTrust {
     /**
-     * True when the app's key equals the key of an app that came with the phone.
-     * [excluded] holds the platform key: leaked platform keys signed malware in 2022.
+     * Is the app made by the phone maker?
+     * - Same key as a preinstalled app (not the platform key): [MakerKind.OWN_KEY].
+     * - Platform key: leaked platform keys signed malware in 2022, but Samsung still signs Buds, Watch and Email
+     *   with it. Counts only with a maker package name and when the app does not run with full system rights.
      * Builds with public test keys trust nothing.
      */
-    fun isMakerApp(
+    fun makerKind(
         appSigners: Set<String>,
         systemSigners: Set<String>,
-        excluded: Set<String>,
+        platformSigners: Set<String>,
         testKeys: Boolean,
-    ): Boolean = !testKeys && appSigners.any { it in systemSigners && it !in excluded }
+        packageName: String,
+        makerPrefixes: Set<String>,
+        systemUid: Boolean,
+    ): MakerKind =
+        when {
+            testKeys -> MakerKind.NONE
+            appSigners.any { it in systemSigners && it !in platformSigners } -> MakerKind.OWN_KEY
+            appSigners.any { it in platformSigners } &&
+                !systemUid &&
+                makerPrefixes.any { packageName.startsWith(it) } -> MakerKind.SHARED_KEY
+            else -> MakerKind.NONE
+        }
 
     fun isMakerStore(
         installer: String?,
@@ -79,12 +109,13 @@ object MakerTrust {
 
     fun source(
         isPlay: Boolean,
-        isMakerApp: Boolean,
+        makerKind: MakerKind,
         isMakerStore: Boolean,
     ): InstallSource =
         when {
+            makerKind == MakerKind.OWN_KEY -> InstallSource.PHONE_MAKER
+            makerKind == MakerKind.SHARED_KEY -> InstallSource.PHONE_MAKER_SHARED_KEY
             isPlay -> InstallSource.PLAY
-            isMakerApp -> InstallSource.PHONE_MAKER
             isMakerStore -> InstallSource.MAKER_STORE
             else -> InstallSource.OTHER
         }
@@ -107,6 +138,30 @@ object MakerTrust {
             "com.oppo.market",
             "com.bbk.appstore",
         )
+
+    /** Package name starts of phone-maker apps; used only for apps signed with the shared system key. */
+    val DEFAULT_MAKER_PREFIXES =
+        setOf(
+            "com.samsung.",
+            "com.sec.",
+            "com.huawei.",
+            "com.hihonor.",
+            "com.miui.",
+            "com.xiaomi.",
+            "com.oppo.",
+            "com.coloros.",
+            "com.heytap.",
+            "com.oplus.",
+            "com.oneplus.",
+            "com.vivo.",
+            "com.bbk.",
+            "com.motorola.",
+            "com.lge.",
+            "com.sonymobile.",
+            "com.asus.",
+            "com.lenovo.",
+            "com.nothing.",
+        )
 }
 
 /** Pure rule for one app: testable without Android. */
@@ -122,6 +177,13 @@ object AuditRules {
         }
         if (userTrusted || source == InstallSource.PHONE_MAKER) {
             return Verdict(RiskLevel.SAFE, emptyList(), UserAction.NONE)
+        }
+        if (source == InstallSource.PHONE_MAKER_SHARED_KEY) {
+            return if (powers.accessibility) {
+                Verdict(RiskLevel.CAUTION, listOf(ReasonCode.APP_ACCESSIBILITY), UserAction.REVIEW_APP)
+            } else {
+                Verdict(RiskLevel.SAFE, emptyList(), UserAction.NONE)
+            }
         }
         val trustedSource = source == InstallSource.PLAY || source == InstallSource.MAKER_STORE
         val reasons = mutableListOf<ReasonCode>()
@@ -155,6 +217,7 @@ class AppAudit(
     private val malwareList: () -> HashSetFile? = { null },
     private val trustedApps: List<TrustedApp> = emptyList(),
     private val makerStores: Set<String> = MakerTrust.DEFAULT_MAKER_STORES,
+    private val makerPrefixes: Set<String> = MakerTrust.DEFAULT_MAKER_PREFIXES,
 ) {
     private val pm = context.packageManager
 
@@ -171,7 +234,7 @@ class AppAudit(
         val malware = malwareList()
         val all = installedPackages(PackageManager.GET_SIGNING_CERTIFICATES)
         val systemSigners = systemSigners(all)
-        val excluded = all.firstOrNull { it.packageName == PLATFORM_PACKAGE }?.let(::signers).orEmpty()
+        val platform = all.firstOrNull { it.packageName == PLATFORM_PACKAGE }?.let(::signers).orEmpty()
         val testKeys = Build.TAGS?.contains("test-keys") == true
         val preinstalled = all.filter { it.isSystem() }.map { it.packageName }.toSet()
         return all.filter { !it.isSystem() && it.packageName != context.packageName }.mapNotNull { p ->
@@ -189,7 +252,16 @@ class AppAudit(
             val source =
                 MakerTrust.source(
                     isPlay = installer in PLAY_INSTALLERS,
-                    isMakerApp = MakerTrust.isMakerApp(keys, systemSigners, excluded, testKeys),
+                    makerKind =
+                        MakerTrust.makerKind(
+                            appSigners = keys,
+                            systemSigners = systemSigners,
+                            platformSigners = platform,
+                            testKeys = testKeys,
+                            packageName = pkg,
+                            makerPrefixes = makerPrefixes,
+                            systemUid = info.uid == Process.SYSTEM_UID,
+                        ),
                     isMakerStore = MakerTrust.isMakerStore(installer, makerStores) { it in preinstalled },
                 )
             val trusted = MakerTrust.isUserTrusted(pkg, keys, trustedApps)
