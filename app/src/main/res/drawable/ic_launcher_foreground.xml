@@ -1,8 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Placeholder icon: shield with check mark. Replace with final design. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#FFFFFF" android:pathData="M54,30 L74,38 L74,54 C74,66 65,75 54,78 C43,75 34,66 34,54 L34,38 Z" />
-    <path android:fillColor="#1B4D3E" android:pathData="M47,54 L52,59 L62,47 L65,50 L52,64 L44,57 Z" />
+    <group android:translateX="25" android:translateY="20.65" android:scaleX="0.29" android:scaleY="0.29">
+        <path android:fillColor="#C08A4A" android:pathData="M100,8 L184,36 V110 C184,162 148,200 100,222 C52,200 16,162 16,110 V36 Z"/>
+        <path android:fillColor="#0F1B2A" android:pathData="M100,28 L166,50 V110 C166,152 138,184 100,202 C62,184 34,152 34,110 V50 Z"/>
+        <group android:translateX="14" android:translateY="22" android:scaleX="0.86" android:scaleY="0.86">
+            <path android:fillColor="#C08A4A" android:pathData="M58,176 L66,128 L80,96 L56,62 L98,70 L120,63 L138,70 L178,84 L186,92 L182,97 L150,100 L172,116 L166,122 L136,120 L120,130 L123,176 Z"/>
+            <path android:fillColor="#C08A4A" android:pathData="M167,97.9 L172,113 L178,97.3 Z"/>
+            <path android:fillColor="#C08A4A" android:pathData="M157,106 L163,99.5 L166.5,111.8 Z"/>
+            <path android:fillColor="#0F1B2A" android:pathData="M116,74 L140,80 L124,85 Z"/>
+            <path android:strokeColor="#0F1B2A" android:strokeWidth="5" android:strokeLineCap="round" android:pathData="M110,67 L142,78"/>
+            <path android:strokeColor="#0F1B2A" android:strokeWidth="4" android:strokeLineCap="round" android:pathData="M156,82 L164,90"/>
+        </group>
+    </group>
 </vector>
