@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "type": "global",
-  "version": 2026111102,
-  "issuedAt": "2026-11-11",
+  "version": 2026111201,
+  "issuedAt": "2026-11-12",
   "wangiriCallingCodes": [
     "+216",
     "+222",
@@ -417,5 +417,875 @@
     "com.asus.",
     "com.lenovo.",
     "com.nothing."
+  ],
+  "trackerCompanies": [
+    {
+      "id": "google-analytics",
+      "name": "Google Analytics (Firebase)",
+      "kind": "analytics",
+      "domains": [
+        "app-measurement.com",
+        "google-analytics.com",
+        "googletagmanager.com",
+        "analytics.google.com"
+      ],
+      "sdkPackages": [
+        "com.google.firebase.analytics",
+        "com.google.android.gms.analytics",
+        "com.google.android.gms.tagmanager"
+      ],
+      "collects": [
+        "ad_id",
+        "device_id",
+        "device_info",
+        "approx_location",
+        "app_usage",
+        "purchases"
+      ],
+      "source": "https://support.google.com/firebase/answer/6318039"
+    },
+    {
+      "id": "google-ads",
+      "name": "Google Ads (AdMob)",
+      "kind": "ads",
+      "domains": [
+        "doubleclick.net",
+        "googlesyndication.com",
+        "googleadservices.com",
+        "admob.com"
+      ],
+      "sdkPackages": [
+        "com.google.android.gms.ads"
+      ],
+      "collects": [
+        "ad_id",
+        "device_info",
+        "approx_location",
+        "app_usage"
+      ],
+      "source": "https://developers.google.com/admob/android/privacy/play-data-disclosure"
+    },
+    {
+      "id": "google-crashlytics",
+      "name": "Google Crashlytics",
+      "kind": "crash",
+      "domains": [
+        "crashlytics.com"
+      ],
+      "sdkPackages": [
+        "com.google.firebase.crashlytics",
+        "com.crashlytics"
+      ],
+      "collects": [
+        "device_id",
+        "device_info",
+        "crash_logs"
+      ],
+      "source": "https://firebase.google.com/support/privacy"
+    },
+    {
+      "id": "meta",
+      "name": "Meta (Facebook)",
+      "kind": "ads",
+      "domains": [
+        "graph.facebook.com",
+        "an.facebook.com",
+        "connect.facebook.net"
+      ],
+      "sdkPackages": [
+        "com.facebook.appevents",
+        "com.facebook.ads"
+      ],
+      "collects": [
+        "ad_id",
+        "device_info",
+        "approx_location",
+        "app_usage",
+        "purchases",
+        "contact_info"
+      ],
+      "source": "https://www.facebook.com/privacy/policy/"
+    },
+    {
+      "id": "appsflyer",
+      "name": "AppsFlyer",
+      "kind": "attribution",
+      "domains": [
+        "appsflyer.com",
+        "appsflyersdk.com"
+      ],
+      "sdkPackages": [
+        "com.appsflyer"
+      ],
+      "collects": [
+        "ad_id",
+        "device_info",
+        "approx_location",
+        "app_usage",
+        "purchases"
+      ],
+      "source": "https://www.appsflyer.com/legal/services-privacy-policy/"
+    },
+    {
+      "id": "adjust",
+      "name": "Adjust",
+      "kind": "attribution",
+      "domains": [
+        "adjust.com",
+        "adjust.io"
+      ],
+      "sdkPackages": [
+        "com.adjust.sdk"
+      ],
+      "collects": [
+        "ad_id",
+        "device_info",
+        "approx_location",
+        "app_usage",
+        "purchases"
+      ],
+      "source": "https://www.adjust.com/terms/privacy-policy/"
+    },
+    {
+      "id": "branch",
+      "name": "Branch",
+      "kind": "attribution",
+      "domains": [
+        "branch.io"
+      ],
+      "sdkPackages": [
+        "io.branch"
+      ],
+      "collects": [
+        "ad_id",
+        "device_info",
+        "approx_location",
+        "app_usage",
+        "purchases"
+      ],
+      "source": "https://www.branch.io/policies/privacy-policy/"
+    },
+    {
+      "id": "kochava",
+      "name": "Kochava",
+      "kind": "attribution",
+      "domains": [
+        "kochava.com"
+      ],
+      "sdkPackages": [
+        "com.kochava"
+      ],
+      "collects": [
+        "ad_id",
+        "device_info",
+        "approx_location",
+        "app_usage",
+        "purchases"
+      ],
+      "source": "https://www.kochava.com/privacy-policy/"
+    },
+    {
+      "id": "singular",
+      "name": "Singular",
+      "kind": "attribution",
+      "domains": [
+        "singular.net"
+      ],
+      "sdkPackages": [
+        "com.singular.sdk"
+      ],
+      "collects": [
+        "ad_id",
+        "device_info",
+        "approx_location",
+        "app_usage",
+        "purchases"
+      ],
+      "source": "https://www.singular.net/privacy-policy/"
+    },
+    {
+      "id": "tenjin",
+      "name": "Tenjin",
+      "kind": "attribution",
+      "domains": [
+        "tenjin.com",
+        "tenjin.io"
+      ],
+      "sdkPackages": [
+        "com.tenjin"
+      ],
+      "collects": [
+        "ad_id",
+        "device_info",
+        "approx_location",
+        "app_usage",
+        "purchases"
+      ],
+      "source": "https://tenjin.com/privacy/"
+    },
+    {
+      "id": "mixpanel",
+      "name": "Mixpanel",
+      "kind": "analytics",
+      "domains": [
+        "mixpanel.com"
+      ],
+      "sdkPackages": [
+        "com.mixpanel"
+      ],
+      "collects": [
+        "device_id",
+        "device_info",
+        "approx_location",
+        "app_usage"
+      ],
+      "source": "https://mixpanel.com/legal/privacy-policy/"
+    },
+    {
+      "id": "amplitude",
+      "name": "Amplitude",
+      "kind": "analytics",
+      "domains": [
+        "amplitude.com"
+      ],
+      "sdkPackages": [
+        "com.amplitude"
+      ],
+      "collects": [
+        "device_id",
+        "device_info",
+        "approx_location",
+        "app_usage"
+      ],
+      "source": "https://amplitude.com/privacy"
+    },
+    {
+      "id": "segment",
+      "name": "Segment (Twilio)",
+      "kind": "analytics",
+      "domains": [
+        "segment.io",
+        "segment.com"
+      ],
+      "sdkPackages": [
+        "com.segment.analytics"
+      ],
+      "collects": [
+        "device_id",
+        "device_info",
+        "approx_location",
+        "app_usage"
+      ],
+      "source": "https://www.twilio.com/en-us/legal/privacy"
+    },
+    {
+      "id": "flurry",
+      "name": "Flurry (Yahoo)",
+      "kind": "analytics",
+      "domains": [
+        "flurry.com"
+      ],
+      "sdkPackages": [
+        "com.flurry"
+      ],
+      "collects": [
+        "device_id",
+        "device_info",
+        "approx_location",
+        "app_usage"
+      ],
+      "source": "https://legal.yahoo.com/us/en/yahoo/privacy/index.html"
+    },
+    {
+      "id": "appmetrica",
+      "name": "Yandex AppMetrica",
+      "kind": "analytics",
+      "domains": [
+        "appmetrica.yandex.net",
+        "appmetrica.yandex.com"
+      ],
+      "sdkPackages": [
+        "com.yandex.metrica",
+        "io.appmetrica"
+      ],
+      "collects": [
+        "device_id",
+        "device_info",
+        "approx_location",
+        "app_usage"
+      ],
+      "source": "https://yandex.com/legal/confidential/"
+    },
+    {
+      "id": "huawei-analytics",
+      "name": "Huawei Analytics",
+      "kind": "analytics",
+      "domains": [],
+      "sdkPackages": [
+        "com.huawei.hms.analytics"
+      ],
+      "collects": [
+        "device_id",
+        "device_info",
+        "approx_location",
+        "app_usage"
+      ],
+      "source": "https://developer.huawei.com/consumer/en/doc/development/HMSCore-Guides/android-data-security-0000001050745153"
+    },
+    {
+      "id": "heap",
+      "name": "Heap",
+      "kind": "analytics",
+      "domains": [
+        "heapanalytics.com"
+      ],
+      "sdkPackages": [
+        "com.heapanalytics"
+      ],
+      "collects": [
+        "device_id",
+        "device_info",
+        "approx_location",
+        "app_usage"
+      ],
+      "source": "https://www.heap.io/privacy"
+    },
+    {
+      "id": "mparticle",
+      "name": "mParticle",
+      "kind": "analytics",
+      "domains": [
+        "mparticle.com"
+      ],
+      "sdkPackages": [
+        "com.mparticle"
+      ],
+      "collects": [
+        "device_id",
+        "device_info",
+        "approx_location",
+        "app_usage"
+      ],
+      "source": "https://www.mparticle.com/privacy/"
+    },
+    {
+      "id": "localytics",
+      "name": "Localytics",
+      "kind": "analytics",
+      "domains": [
+        "localytics.com"
+      ],
+      "sdkPackages": [
+        "com.localytics"
+      ],
+      "collects": [
+        "device_id",
+        "device_info",
+        "approx_location",
+        "app_usage"
+      ],
+      "source": "https://uplandsoftware.com/privacy/"
+    },
+    {
+      "id": "appcenter",
+      "name": "Microsoft App Center",
+      "kind": "analytics",
+      "domains": [
+        "appcenter.ms"
+      ],
+      "sdkPackages": [
+        "com.microsoft.appcenter"
+      ],
+      "collects": [
+        "device_id",
+        "device_info",
+        "approx_location",
+        "app_usage",
+        "crash_logs"
+      ],
+      "source": "https://privacy.microsoft.com/privacystatement"
+    },
+    {
+      "id": "newrelic",
+      "name": "New Relic",
+      "kind": "analytics",
+      "domains": [
+        "newrelic.com",
+        "nr-data.net"
+      ],
+      "sdkPackages": [
+        "com.newrelic.agent"
+      ],
+      "collects": [
+        "device_id",
+        "device_info",
+        "app_usage",
+        "crash_logs"
+      ],
+      "source": "https://newrelic.com/termsandconditions/privacy"
+    },
+    {
+      "id": "sentry",
+      "name": "Sentry",
+      "kind": "crash",
+      "domains": [
+        "sentry.io"
+      ],
+      "sdkPackages": [
+        "io.sentry"
+      ],
+      "collects": [
+        "device_id",
+        "device_info",
+        "crash_logs"
+      ],
+      "source": "https://sentry.io/privacy/"
+    },
+    {
+      "id": "bugsnag",
+      "name": "Bugsnag",
+      "kind": "crash",
+      "domains": [
+        "bugsnag.com"
+      ],
+      "sdkPackages": [
+        "com.bugsnag"
+      ],
+      "collects": [
+        "device_id",
+        "device_info",
+        "crash_logs"
+      ],
+      "source": "https://smartbear.com/privacy/"
+    },
+    {
+      "id": "instabug",
+      "name": "Instabug",
+      "kind": "crash",
+      "domains": [
+        "instabug.com"
+      ],
+      "sdkPackages": [
+        "com.instabug"
+      ],
+      "collects": [
+        "device_id",
+        "device_info",
+        "crash_logs",
+        "screen_content"
+      ],
+      "source": "https://www.instabug.com/privacy"
+    },
+    {
+      "id": "onesignal",
+      "name": "OneSignal",
+      "kind": "marketing",
+      "domains": [
+        "onesignal.com"
+      ],
+      "sdkPackages": [
+        "com.onesignal"
+      ],
+      "collects": [
+        "device_id",
+        "device_info",
+        "approx_location",
+        "app_usage",
+        "contact_info"
+      ],
+      "source": "https://onesignal.com/privacy_policy"
+    },
+    {
+      "id": "braze",
+      "name": "Braze",
+      "kind": "marketing",
+      "domains": [
+        "braze.com",
+        "braze.eu",
+        "appboy.com"
+      ],
+      "sdkPackages": [
+        "com.braze",
+        "com.appboy"
+      ],
+      "collects": [
+        "device_id",
+        "device_info",
+        "approx_location",
+        "app_usage",
+        "contact_info"
+      ],
+      "source": "https://www.braze.com/company/legal/privacy"
+    },
+    {
+      "id": "clevertap",
+      "name": "CleverTap",
+      "kind": "marketing",
+      "domains": [
+        "clevertap-prod.com",
+        "wzrkt.com"
+      ],
+      "sdkPackages": [
+        "com.clevertap"
+      ],
+      "collects": [
+        "device_id",
+        "device_info",
+        "approx_location",
+        "app_usage",
+        "contact_info"
+      ],
+      "source": "https://clevertap.com/privacy-policy/"
+    },
+    {
+      "id": "moengage",
+      "name": "MoEngage",
+      "kind": "marketing",
+      "domains": [
+        "moengage.com"
+      ],
+      "sdkPackages": [
+        "com.moengage"
+      ],
+      "collects": [
+        "device_id",
+        "device_info",
+        "approx_location",
+        "app_usage",
+        "contact_info"
+      ],
+      "source": "https://www.moengage.com/privacy-policy/"
+    },
+    {
+      "id": "airship",
+      "name": "Airship",
+      "kind": "marketing",
+      "domains": [
+        "urbanairship.com"
+      ],
+      "sdkPackages": [
+        "com.urbanairship"
+      ],
+      "collects": [
+        "device_id",
+        "device_info",
+        "approx_location",
+        "app_usage",
+        "contact_info"
+      ],
+      "source": "https://www.airship.com/legal/privacy/"
+    },
+    {
+      "id": "batch",
+      "name": "Batch",
+      "kind": "marketing",
+      "domains": [
+        "batch.com"
+      ],
+      "sdkPackages": [
+        "com.batch.android"
+      ],
+      "collects": [
+        "device_id",
+        "device_info",
+        "approx_location",
+        "app_usage",
+        "contact_info"
+      ],
+      "source": "https://batch.com/privacy-policy"
+    },
+    {
+      "id": "smartlook",
+      "name": "Smartlook",
+      "kind": "session_recording",
+      "domains": [
+        "smartlook.com",
+        "smartlook.cloud"
+      ],
+      "sdkPackages": [
+        "com.smartlook"
+      ],
+      "collects": [
+        "device_id",
+        "device_info",
+        "app_usage",
+        "screen_content"
+      ],
+      "source": "https://www.smartlook.com/privacy/"
+    },
+    {
+      "id": "uxcam",
+      "name": "UXCam",
+      "kind": "session_recording",
+      "domains": [
+        "uxcam.com"
+      ],
+      "sdkPackages": [
+        "com.uxcam"
+      ],
+      "collects": [
+        "device_id",
+        "device_info",
+        "app_usage",
+        "screen_content"
+      ],
+      "source": "https://uxcam.com/privacy-policy"
+    },
+    {
+      "id": "unity-ads",
+      "name": "Unity Ads",
+      "kind": "ads",
+      "domains": [
+        "unityads.unity3d.com"
+      ],
+      "sdkPackages": [
+        "com.unity3d.ads",
+        "com.unity3d.services"
+      ],
+      "collects": [
+        "ad_id",
+        "device_info",
+        "approx_location",
+        "app_usage"
+      ],
+      "source": "https://unity.com/legal/privacy-policy"
+    },
+    {
+      "id": "applovin",
+      "name": "AppLovin",
+      "kind": "ads",
+      "domains": [
+        "applovin.com",
+        "applvn.com"
+      ],
+      "sdkPackages": [
+        "com.applovin"
+      ],
+      "collects": [
+        "ad_id",
+        "device_info",
+        "approx_location",
+        "app_usage"
+      ],
+      "source": "https://www.applovin.com/privacy/"
+    },
+    {
+      "id": "ironsource",
+      "name": "ironSource (Unity)",
+      "kind": "ads",
+      "domains": [
+        "supersonicads.com",
+        "ironsrc.com",
+        "ironsrc.mobi"
+      ],
+      "sdkPackages": [
+        "com.ironsource"
+      ],
+      "collects": [
+        "ad_id",
+        "device_info",
+        "approx_location",
+        "app_usage"
+      ],
+      "source": "https://unity.com/legal/privacy-policy"
+    },
+    {
+      "id": "liftoff",
+      "name": "Liftoff (Vungle)",
+      "kind": "ads",
+      "domains": [
+        "vungle.com",
+        "liftoff.io"
+      ],
+      "sdkPackages": [
+        "com.vungle"
+      ],
+      "collects": [
+        "ad_id",
+        "device_info",
+        "approx_location",
+        "app_usage"
+      ],
+      "source": "https://liftoff.io/privacy-policy/"
+    },
+    {
+      "id": "chartboost",
+      "name": "Chartboost",
+      "kind": "ads",
+      "domains": [
+        "chartboost.com"
+      ],
+      "sdkPackages": [
+        "com.chartboost"
+      ],
+      "collects": [
+        "ad_id",
+        "device_info",
+        "approx_location",
+        "app_usage"
+      ],
+      "source": "https://www.chartboost.com/privacy/"
+    },
+    {
+      "id": "inmobi",
+      "name": "InMobi",
+      "kind": "ads",
+      "domains": [
+        "inmobi.com"
+      ],
+      "sdkPackages": [
+        "com.inmobi"
+      ],
+      "collects": [
+        "ad_id",
+        "device_info",
+        "approx_location",
+        "app_usage"
+      ],
+      "source": "https://www.inmobi.com/privacy-policy"
+    },
+    {
+      "id": "mintegral",
+      "name": "Mintegral",
+      "kind": "ads",
+      "domains": [
+        "mintegral.com",
+        "rayjump.com"
+      ],
+      "sdkPackages": [
+        "com.mbridge"
+      ],
+      "collects": [
+        "ad_id",
+        "device_info",
+        "approx_location",
+        "app_usage"
+      ],
+      "source": "https://www.mintegral.com/en/privacy"
+    },
+    {
+      "id": "pangle",
+      "name": "Pangle (ByteDance)",
+      "kind": "ads",
+      "domains": [
+        "pangle.io",
+        "pangleglobal.com"
+      ],
+      "sdkPackages": [
+        "com.bytedance.sdk.openadsdk"
+      ],
+      "collects": [
+        "ad_id",
+        "device_info",
+        "approx_location",
+        "app_usage"
+      ],
+      "source": "https://www.pangleglobal.com/privacy"
+    },
+    {
+      "id": "criteo",
+      "name": "Criteo",
+      "kind": "ads",
+      "domains": [
+        "criteo.com",
+        "criteo.net"
+      ],
+      "sdkPackages": [
+        "com.criteo"
+      ],
+      "collects": [
+        "ad_id",
+        "device_info",
+        "approx_location",
+        "app_usage"
+      ],
+      "source": "https://www.criteo.com/privacy/"
+    },
+    {
+      "id": "taboola",
+      "name": "Taboola",
+      "kind": "ads",
+      "domains": [
+        "taboola.com"
+      ],
+      "sdkPackages": [
+        "com.taboola"
+      ],
+      "collects": [
+        "ad_id",
+        "device_info",
+        "approx_location",
+        "app_usage"
+      ],
+      "source": "https://www.taboola.com/policies/privacy-policy"
+    },
+    {
+      "id": "outbrain",
+      "name": "Outbrain",
+      "kind": "ads",
+      "domains": [
+        "outbrain.com"
+      ],
+      "sdkPackages": [
+        "com.outbrain"
+      ],
+      "collects": [
+        "ad_id",
+        "device_info",
+        "approx_location",
+        "app_usage"
+      ],
+      "source": "https://www.outbrain.com/privacy/"
+    },
+    {
+      "id": "amazon-ads",
+      "name": "Amazon Ads",
+      "kind": "ads",
+      "domains": [
+        "amazon-adsystem.com"
+      ],
+      "sdkPackages": [],
+      "collects": [
+        "ad_id",
+        "device_info",
+        "approx_location",
+        "app_usage"
+      ],
+      "source": "https://advertising.amazon.com/legal/privacy-notice"
+    },
+    {
+      "id": "comscore",
+      "name": "Comscore",
+      "kind": "analytics",
+      "domains": [
+        "scorecardresearch.com"
+      ],
+      "sdkPackages": [],
+      "collects": [
+        "device_id",
+        "device_info",
+        "approx_location",
+        "app_usage"
+      ],
+      "source": "https://www.comscore.com/About/Privacy-Policy"
+    },
+    {
+      "id": "tiktok-ads",
+      "name": "TikTok (ads)",
+      "kind": "ads",
+      "domains": [
+        "analytics.tiktok.com",
+        "business-api.tiktok.com"
+      ],
+      "sdkPackages": [],
+      "collects": [
+        "ad_id",
+        "device_info",
+        "approx_location",
+        "app_usage",
+        "purchases"
+      ],
+      "source": "https://www.tiktok.com/legal/page/global/privacy-policy-for-tiktok-for-business/en"
+    }
   ]
 }

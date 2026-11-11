@@ -13,6 +13,7 @@ import eu.lelaps.core.rules.PackRepository
 import eu.lelaps.core.rules.PackSource
 import eu.lelaps.core.rules.PackStore
 import eu.lelaps.core.rules.RegionPack
+import eu.lelaps.core.rules.TrackerCatalog
 import eu.lelaps.core.rules.TrustedKeys
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -117,6 +118,9 @@ class RulesProvider(
 
     /** Current rules, loading them first if needed. */
     suspend fun current(): Rules = state.value ?: load()
+
+    /** Tracker companies from the global pack (the built-in pack until an update arrives). */
+    suspend fun trackers(): TrackerCatalog = TrackerCatalog(current().global?.trackerCompanies.orEmpty())
 
     private fun <T> Outcome<T>.onError(what: String): T? {
         errorOrNull()?.let { Log.error("Rules/$what", it) }

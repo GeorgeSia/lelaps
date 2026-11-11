@@ -2,6 +2,7 @@ package eu.lelaps.tools.listbuilder
 
 import eu.lelaps.core.rules.PackCodec
 import eu.lelaps.core.rules.ScamPattern
+import eu.lelaps.core.rules.TrackerCompany
 import java.util.regex.PatternSyntaxException
 
 /** Checks a pack before signing. Returns a list of problems (empty = valid). */
@@ -43,6 +44,29 @@ object PackValidator {
         pack.shortenerDomains.filterNot { domain.matches(it) }.forEach { problems += "bad shortener $it" }
         pack.brands.flatMap { it.domains }.filterNot { domain.matches(it) }.forEach { problems += "bad domain $it" }
         problems += checkPatterns(pack.scamPatterns)
+        problems += checkTrackers(pack.trackerCompanies)
+        return problems
+    }
+
+    private val sdkPackage = Regex("^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$")
+
+    private fun checkTrackers(companies: List<TrackerCompany>): List<String> {
+        val problems = mutableListOf<String>()
+        val ids = mutableSetOf<String>()
+        val owners = mutableMapOf<String, String>()
+        companies.forEach { c ->
+            if (!ids.add(c.id)) problems += "duplicate tracker id ${c.id}"
+            if (c.name.isBlank()) problems += "${c.id}: no name"
+            if (!c.source.startsWith("https://")) problems += "${c.id}: source must be https"
+            if (c.domains.isEmpty() && c.sdkPackages.isEmpty()) problems += "${c.id}: no domains or SDK packages"
+            if (c.collects.isEmpty()) problems += "${c.id}: no collected data"
+            c.domains.filterNot { domain.matches(it) }.forEach { problems += "${c.id}: bad domain $it" }
+            c.domains.forEach { d ->
+                val other = owners.putIfAbsent(d, c.id)
+                if (other != null && other != c.id) problems += "domain $d in two companies ($other, ${c.id})"
+            }
+            c.sdkPackages.filterNot { sdkPackage.matches(it) }.forEach { problems += "${c.id}: bad SDK package $it" }
+        }
         return problems
     }
 

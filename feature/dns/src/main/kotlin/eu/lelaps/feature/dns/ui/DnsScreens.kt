@@ -1,5 +1,8 @@
 package eu.lelaps.feature.dns.ui
 
+import android.content.Intent
+import android.net.Uri
+import android.provider.Settings
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -39,15 +42,32 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toBitmap
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import eu.lelaps.core.common.RiskLevel
+import eu.lelaps.core.data.apps.AppAccess
 import eu.lelaps.core.data.settings.DnsServer
+import eu.lelaps.core.rules.CollectedData
+import eu.lelaps.core.rules.TrackerKind
+import eu.lelaps.core.ui.components.CardButton
+import eu.lelaps.core.ui.components.FindingCard
+import eu.lelaps.core.ui.status.openSafely
 import eu.lelaps.feature.dns.R
 import eu.lelaps.feature.dns.engine.DnsPresets
+import eu.lelaps.feature.dns.report.AppReport
+import eu.lelaps.feature.dns.report.CompanyHits
 
 object DnsRoutes {
     const val APPS = "dns/apps"
@@ -132,7 +152,7 @@ private fun SwitchRow(
     }
 }
 
-/** F3: which app contacts which tracker, and how often (last 7 days). */
+/** F3: which app contacts which tracker company, what it collects, what the app can see (7 days). */
 @Composable
 fun PrivacyReportScreen(viewModel: PrivacyReportViewModel = hiltViewModel()) {
     val reports by viewModel.reports.collectAsStateWithLifecycle()
@@ -152,22 +172,133 @@ fun PrivacyReportScreen(viewModel: PrivacyReportViewModel = hiltViewModel()) {
                 item {
                     Text(stringResource(R.string.report_empty), style = MaterialTheme.typography.bodyLarge)
                 }
-            else ->
-                items(list, key = { it.packageName }) { r ->
-                    Card(Modifier.fillMaxWidth()) {
-                        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text(r.label, style = MaterialTheme.typography.titleMedium)
-                            if (r.trackerHits > 0) Text(stringResource(R.string.report_trackers, r.trackerHits))
-                            if (r.blockedThreats > 0) Text(stringResource(R.string.report_threats, r.blockedThreats))
-                            r.topTrackers.forEach { (d, n) ->
-                                Text("• $d ($n)", style = MaterialTheme.typography.bodySmall)
-                            }
-                        }
-                    }
+            else -> {
+                items(list, key = { it.packageName }) { r -> ReportCard(r) }
+                item {
+                    Text(stringResource(R.string.report_source_hint), style = MaterialTheme.typography.bodySmall)
                 }
+            }
         }
     }
 }
+
+/** One app: who it tried to reach, what they collect, what the app can see, one action. */
+@Composable
+private fun ReportCard(r: AppReport) {
+    val context = LocalContext.current
+    val reasons =
+        buildList {
+            if (r.level == RiskLevel.CAUTION && r.trackerHits > 0 && r.access.any { it.personal }) {
+                add(stringResource(R.string.report_caution_ads))
+            }
+            if (r.blockedThreats >
+                0
+            ) {
+                add(pluralStringResource(R.plurals.report_threats, r.blockedThreats, r.blockedThreats))
+            }
+        }
+    FindingCard(
+        level = r.level,
+        title = r.label,
+        subtitle =
+            if (r.trackerHits >
+                0
+            ) {
+                pluralStringResource(R.plurals.report_trackers, r.trackerHits, r.trackerHits)
+            } else {
+                null
+            },
+        reasons = reasons,
+        primary =
+            CardButton(stringResource(R.string.report_action_permissions)) {
+                context.openSafely(
+                    Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", r.packageName, null)),
+                )
+            },
+    ) {
+        r.companies.forEach { CompanyLine(it) }
+        if (r.collects.isNotEmpty()) {
+            Text(stringResource(R.string.report_collects_title), style = MaterialTheme.typography.labelLarge)
+            Text(
+                r.collects.map { stringResource(collectedLabel(it)) }.joinToString(", "),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        }
+        if (r.access.isNotEmpty()) {
+            Text(stringResource(R.string.report_access_title), style = MaterialTheme.typography.labelLarge)
+            Text(
+                r.access.map { stringResource(accessLabel(it)) }.joinToString(", "),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        }
+    }
+}
+
+@Composable
+private fun CompanyLine(hits: CompanyHits) {
+    val c = hits.company
+    val rest =
+        if (c == null) {
+            " · " + stringResource(R.string.report_times, hits.count)
+        } else {
+            " · " + stringResource(kindLabel(c.kind)) + " · " + stringResource(R.string.report_times, hits.count)
+        }
+    val linkColor = MaterialTheme.colorScheme.primary
+    val text =
+        buildAnnotatedString {
+            if (c == null) {
+                append(stringResource(R.string.report_other_trackers))
+            } else {
+                withLink(
+                    LinkAnnotation.Url(
+                        c.source,
+                        TextLinkStyles(SpanStyle(color = linkColor, textDecoration = TextDecoration.Underline)),
+                    ),
+                ) { append(c.name) }
+            }
+            append(rest)
+        }
+    Text(text, style = MaterialTheme.typography.bodyMedium)
+}
+
+private fun kindLabel(kind: TrackerKind): Int =
+    when (kind) {
+        TrackerKind.ANALYTICS -> R.string.report_kind_analytics
+        TrackerKind.ADS -> R.string.report_kind_ads
+        TrackerKind.ATTRIBUTION -> R.string.report_kind_attribution
+        TrackerKind.CRASH -> R.string.report_kind_crash
+        TrackerKind.SESSION_RECORDING -> R.string.report_kind_recording
+        TrackerKind.MARKETING -> R.string.report_kind_marketing
+    }
+
+private fun collectedLabel(d: CollectedData): Int =
+    when (d) {
+        CollectedData.AD_ID -> R.string.report_data_ad_id
+        CollectedData.DEVICE_ID -> R.string.report_data_device_id
+        CollectedData.DEVICE_INFO -> R.string.report_data_device_info
+        CollectedData.APP_USAGE -> R.string.report_data_app_usage
+        CollectedData.APPROX_LOCATION -> R.string.report_data_approx_location
+        CollectedData.PRECISE_LOCATION -> R.string.report_data_precise_location
+        CollectedData.PURCHASES -> R.string.report_data_purchases
+        CollectedData.CONTACT_INFO -> R.string.report_data_contact_info
+        CollectedData.CRASH_LOGS -> R.string.report_data_crash_logs
+        CollectedData.SCREEN_CONTENT -> R.string.report_data_screen
+    }
+
+private fun accessLabel(a: AppAccess): Int =
+    when (a) {
+        AppAccess.PRECISE_LOCATION -> R.string.report_access_precise_location
+        AppAccess.APPROX_LOCATION -> R.string.report_access_approx_location
+        AppAccess.BACKGROUND_LOCATION -> R.string.report_access_background_location
+        AppAccess.CONTACTS -> R.string.report_access_contacts
+        AppAccess.MICROPHONE -> R.string.report_access_microphone
+        AppAccess.CAMERA -> R.string.report_access_camera
+        AppAccess.SMS -> R.string.report_access_sms
+        AppAccess.CALL_LOG -> R.string.report_access_call_log
+        AppAccess.CALENDAR -> R.string.report_access_calendar
+        AppAccess.PHOTOS_FILES -> R.string.report_access_photos
+        AppAccess.NEARBY_DEVICES -> R.string.report_access_nearby
+    }
 
 /** 3.13–3.16: advanced settings (Pi-hole style). Not on the main screens. */
 @Composable

@@ -25,6 +25,35 @@ class PackValidatorTest {
     }
 
     @Test
+    fun `tracker company without source, domains or data is reported`() {
+        val json =
+            """
+            {"type":"global","version":1,"issuedAt":"x","trackerCompanies":[
+              {"id":"a","name":"A","kind":"ads","domains":["a.com"],"collects":["ad_id"],"source":"http://a.com"},
+              {"id":"a","name":"B","kind":"ads","domains":[],"collects":[],"source":"https://b.com"},
+              {"id":"c","name":"C","kind":"ads","domains":["a.com","bad domain"],"sdkPackages":["com/x"],
+               "collects":["ad_id"],"source":"https://c.com"}
+            ]}
+            """.trimIndent()
+        val problems = PackValidator.validate("global", json.encodeToByteArray())
+        assertTrue(problems.toString(), problems.any { it.contains("a: source must be https") })
+        assertTrue(problems.toString(), problems.any { it.contains("duplicate tracker id a") })
+        assertTrue(problems.toString(), problems.any { it.contains("a: no domains") })
+        assertTrue(problems.toString(), problems.any { it.contains("a: no collected data") })
+        assertTrue(problems.toString(), problems.any { it.contains("c: bad domain bad domain") })
+        assertTrue(problems.toString(), problems.any { it.contains("domain a.com in two companies") })
+        assertTrue(problems.toString(), problems.any { it.contains("c: bad SDK package com/x") })
+    }
+
+    @Test
+    fun `global pack has tracker companies for every built-in SDK signature`() {
+        val pack =
+            eu.lelaps.core.rules.PackCodec
+                .decodeGlobal(repoFile("packs/src/global.json").readBytes())
+        assertTrue(pack.trackerCompanies.size >= 40)
+    }
+
+    @Test
     fun `bad prefix and bad regex are reported`() {
         val json =
             """

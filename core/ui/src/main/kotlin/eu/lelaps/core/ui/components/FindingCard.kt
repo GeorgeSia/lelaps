@@ -2,6 +2,7 @@ package eu.lelaps.core.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -46,6 +47,7 @@ fun FindingCard(
     subtitle: String? = null,
     primary: CardButton? = null,
     secondary: List<CardButton> = emptyList(),
+    content: @Composable ColumnScope.() -> Unit = {},
 ) {
     val risk = LelapsTheme.risk
     val levelLabel = level.label()
@@ -67,6 +69,7 @@ fun FindingCard(
                 }
             }
             reasons.forEach { Text("• $it", style = MaterialTheme.typography.bodyMedium) }
+            content()
             if (primary != null || secondary.isNotEmpty()) {
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
