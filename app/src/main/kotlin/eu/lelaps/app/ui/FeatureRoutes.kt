@@ -103,6 +103,7 @@ object FeatureRoutes {
                 nav.navigate(PrivacyRoutes.TRACKERS)
             }
             Entry(DnsR.string.apps_title, DnsR.string.apps_body, Icons.Filled.Apps) { nav.navigate(DnsRoutes.APPS) }
+            Entry(DnsR.string.adv_title, DnsR.string.adv_body, Icons.Filled.Tune) { nav.navigate(DnsRoutes.ADVANCED) }
             Entry(PrivacyR.string.unused_title, PrivacyR.string.unused_body, Icons.Filled.Warning) {
                 nav.navigate(PrivacyRoutes.UNUSED)
             }

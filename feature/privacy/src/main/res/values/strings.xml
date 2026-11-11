@@ -14,9 +14,9 @@
     <string name="perm_mic">Microphone</string>
     <string name="perm_location">Location</string>
     <string name="adid_title">Advertising ID</string>
-    <string name="adid_body">Your phone has an advertising ID. Apps use it to follow you across apps. You can delete it.</string>
-    <string name="adid_steps_new">1. Open Settings.\n2. Tap Privacy (or Security and privacy), then Ads.\n3. Tap \"Delete advertising ID\" and confirm.</string>
-    <string name="adid_steps_old">1. Open Settings.\n2. Tap Google, then Ads.\n3. Turn on \"Opt out of Ads Personalization\" and tap \"Reset advertising ID\".</string>
+    <string name="adid_body">Your phone has an advertising ID. Apps use it to follow you across apps. Depending on your phone, you can delete it, or tell apps not to use it for ads based on your interests.</string>
+    <string name="adid_steps_new">1. Open Settings.\n2. Tap Google (on some phones: Privacy, or Security and privacy), then Ads.\n3. Tap \"Delete advertising ID\" and confirm.</string>
+    <string name="adid_steps_old">1. Open Settings, then Google, then Ads.\n2. Turn on \"Opt out of Ads Personalization\".\n3. Tap \"Reset advertising ID\".\nOn these phones the ID cannot be deleted. With the switch on, you still see ads, but apps are told not to use your interests. This is the best setting your phone allows.</string>
     <string name="adid_open">Open ad settings</string>
     <string name="gdpr_title">Ask a company about my data</string>
     <string name="gdpr_body">The law (GDPR) gives you the right to see your data or to have it deleted. Lelaps writes the letter; you send it by email.</string>
@@ -40,4 +40,7 @@
     <string name="photo_done">Done: location and camera details removed from %1$d photos.</string>
     <string name="photo_share">Share clean photos</string>
     <string name="photo_entry_body">Share a photo to \"Remove location (Lelaps)\" from the gallery. Lelaps removes where it was taken, then you share it.</string>
+    <string name="adid_delete_title">If you see \"Delete advertising ID\"</string>
+    <string name="adid_switch_title">If you see only a switch (for example on Samsung Galaxy phones)</string>
+    <string name="adid_maker">Some phone makers have their own ad setting too. On Samsung, search Settings for \"Customization Service\" and turn it off.</string>
 </resources>
