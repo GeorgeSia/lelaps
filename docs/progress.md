@@ -202,12 +202,12 @@ Phase 5 emulator check: call from +216 → 🟡 "Suspicious call"; Greek fake-pa
 | ID | Status | Note |
 |---|---|---|
 | 18.1 | ✓ | `TrackerCompany` / `TrackerKind` / `CollectedData` in `core/rules`, `GlobalPack.trackerCompanies`. Validator: unique ids, https source, domains or SDK packages, collected data, no domain in two companies. |
-| 18.2 | ✓ | 46 companies in `packs/src/global.json` (own list, no third-party tracker database). Source links checked: 36 load; Adjust answered "too many requests"; 7 could not be checked from the dev PC because its network blocks those sites (Criteo, Mixpanel, AppLovin, mParticle, Outbrain, Taboola, Chartboost). "Collects" uses coarse kinds; the card says "usually collect" and links each company's own page. |
+| 18.2 | ✓ | 48 companies (46 + Samsung, Xiaomi after the phone check) in `packs/src/global.json` (own list, no third-party tracker database). Source links checked: 36 load; Adjust answered "too many requests"; 7 could not be checked from the dev PC because its network blocks those sites (Criteo, Mixpanel, AppLovin, mParticle, Outbrain, Taboola, Chartboost). "Collects" uses coarse kinds; the card says "usually collect" and links each company's own page. |
 | 18.3 | ✓ | `TrackerCatalog.companyFor` (longest parent-address match) and `sdksIn`. |
 | 18.4 | ✓ | SDK scan (F20) uses the pack's list via `RulesProvider.trackers()`; the built-in code list is removed (the built-in pack is the fallback). |
 | 18.5 | ✓ | `AppAccess` + `AppAccessReader` in `core/data` (granted permissions only). |
 | 18.6 | ✓ | Report card: companies with counts (name links to its page), "These companies usually collect", "This app can see", one action (Open app permissions). Yellow only for ad/attribution trackers + personal access, or blocked dangerous sites. Plurals for counts. el/en. |
-| 18.7 | ◐ | `ktlintCheck lintDebug test` pass (only older warnings). Emulator API 36 with sample rows: yellow / green cards, link opens browser, no crashes. Galaxy Z Fold 3 check pending (phone disconnected). |
+| 18.7 | ✓ | `ktlintCheck lintDebug test` pass (only older warnings). Emulator API 36 with sample rows. Galaxy Z Fold 3 with real data (2026-11-12): Viber and Box yellow (ad trackers + personal access), others green; dark theme readable. Fix after the phone check: blocked addresses shown again under each company (top 3); added Samsung (usage data), Xiaomi (messages) and the TikTok US address (48 companies). |
 
 ## Brand — new app icon (2026-11-12)
 | Item | Status | Note |

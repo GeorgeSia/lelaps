@@ -13,6 +13,8 @@ import eu.lelaps.core.rules.TrackerKind
 data class CompanyHits(
     val company: TrackerCompany?,
     val count: Int,
+    /** Blocked web addresses, most attempts first (at most [PrivacyReportRules.TOP_DOMAINS]). */
+    val domains: List<String> = emptyList(),
 )
 
 /**
@@ -33,6 +35,7 @@ data class AppReport(
 
 /** Pure rules for the report card. */
 object PrivacyReportRules {
+    const val TOP_DOMAINS = 3
     private val adKinds = setOf(TrackerKind.ADS, TrackerKind.ATTRIBUTION)
 
     fun build(
@@ -46,7 +49,15 @@ object PrivacyReportRules {
         val companies =
             trackers
                 .groupBy { catalog.companyFor(it.domain) }
-                .map { (c, list) -> CompanyHits(c, list.sumOf { it.count }) }
+                .map { (c, list) ->
+                    val byDomain =
+                        list
+                            .groupBy { it.domain }
+                            .mapValues { (_, l) -> l.sumOf { it.count } }
+                            .entries
+                            .sortedByDescending { it.value }
+                    CompanyHits(c, list.sumOf { it.count }, byDomain.take(TOP_DOMAINS).map { it.key })
+                }
                 .sortedWith(compareBy<CompanyHits> { it.company == null }.thenByDescending { it.count })
         val known = companies.mapNotNull { it.company }
         val collects = known.flatMap { it.collects }.toSet().sortedBy { it.ordinal }
