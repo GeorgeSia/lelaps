@@ -324,7 +324,7 @@ class LelapsVpnService : VpnService() {
         val notification: Notification =
             NotificationCompat
                 .Builder(this, AlertChannel.SERVICE.id)
-                .setSmallIcon(AndroidAlertNotifier.iconFor(eu.lelaps.core.common.RiskLevel.SAFE))
+                .setSmallIcon(R.drawable.ic_stat_lelaps)
                 .setContentTitle(getString(R.string.dns_notice_title))
                 .setContentText(getString(R.string.dns_notice_text))
                 .setOngoing(true)

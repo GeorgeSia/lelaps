@@ -96,7 +96,7 @@ object FeatureRoutes {
             Entry(DeviceR.string.device_title, DeviceR.string.device_body, Icons.Filled.PhoneAndroid) {
                 nav.navigate(DEVICE_ROUTE)
             }
-            Entry(DnsR.string.report_title, DnsR.string.report_body, Icons.Filled.BarChart) {
+            Entry(DnsR.string.report_title, DnsR.string.report_entry, Icons.Filled.BarChart) {
                 nav.navigate(DnsRoutes.REPORT)
             }
             Entry(PrivacyR.string.trackers_title, PrivacyR.string.trackers_body, Icons.Filled.Search) {
