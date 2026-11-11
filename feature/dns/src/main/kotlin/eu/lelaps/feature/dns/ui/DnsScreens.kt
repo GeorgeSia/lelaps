@@ -258,7 +258,12 @@ private fun CompanyLine(hits: CompanyHits) {
             }
             append(rest)
         }
-    Text(text, style = MaterialTheme.typography.bodyMedium)
+    Column {
+        Text(text, style = MaterialTheme.typography.bodyMedium)
+        if (hits.domains.isNotEmpty()) {
+            Text(hits.domains.joinToString(", "), style = MaterialTheme.typography.bodySmall)
+        }
+    }
 }
 
 private fun kindLabel(kind: TrackerKind): Int =

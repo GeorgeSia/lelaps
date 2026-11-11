@@ -101,6 +101,21 @@ class PrivacyReportRulesTest {
     }
 
     @Test
+    fun `each company lists its blocked addresses, most attempts first, at most three`() {
+        val r =
+            build(
+                listOf(
+                    row("a.facebook.net", 1),
+                    row("b.facebook.net", 5),
+                    row("c.facebook.net", 3),
+                    row("d.facebook.net", 2),
+                    row("b.facebook.net", 1, day = 20261110),
+                ),
+            )
+        assertEquals(listOf("b.facebook.net", "c.facebook.net", "d.facebook.net"), r.companies.single().domains)
+    }
+
+    @Test
     fun `other trackers have no company`() {
         assertNull(build(listOf(row("a.b.c", 1))).companies.single().company)
     }

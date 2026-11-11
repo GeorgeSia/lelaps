@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "type": "global",
-  "version": 2026111201,
+  "version": 2026111202,
   "issuedAt": "2026-11-12",
   "wangiriCallingCodes": [
     "+216",
@@ -1275,6 +1275,7 @@
       "kind": "ads",
       "domains": [
         "analytics.tiktok.com",
+        "analytics.us.tiktok.com",
         "business-api.tiktok.com"
       ],
       "sdkPackages": [],
@@ -1286,6 +1287,40 @@
         "purchases"
       ],
       "source": "https://www.tiktok.com/legal/page/global/privacy-policy-for-tiktok-for-business/en"
+    },
+    {
+      "id": "samsung-analytics",
+      "name": "Samsung (usage data)",
+      "kind": "analytics",
+      "domains": [
+        "di.atlas.samsung.com",
+        "dqa.samsung.com",
+        "ureca.samsungapps.com"
+      ],
+      "sdkPackages": [],
+      "collects": [
+        "device_id",
+        "device_info",
+        "approx_location",
+        "app_usage"
+      ],
+      "source": "https://www.samsung.com/uk/info/privacy/"
+    },
+    {
+      "id": "xiaomi-push",
+      "name": "Xiaomi (messages)",
+      "kind": "marketing",
+      "domains": [
+        "msg.global.xiaomi.net"
+      ],
+      "sdkPackages": [],
+      "collects": [
+        "device_id",
+        "device_info",
+        "approx_location",
+        "app_usage"
+      ],
+      "source": "https://privacy.mi.com/all/en_US/"
     }
   ]
 }
