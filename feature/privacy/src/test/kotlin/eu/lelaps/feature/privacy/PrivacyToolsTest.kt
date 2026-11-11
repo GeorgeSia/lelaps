@@ -1,15 +1,25 @@
 package eu.lelaps.feature.privacy
 
+import eu.lelaps.core.rules.PackCodec
+import eu.lelaps.core.rules.TrackerCatalog
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.ByteArrayOutputStream
+import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.util.concurrent.TimeUnit
 
 class PrivacyToolsTest {
+    /** The real tracker list from the global pack source. */
+    private val catalog: TrackerCatalog by lazy {
+        var dir = File("").absoluteFile
+        while (!File(dir, "settings.gradle.kts").exists()) dir = dir.parentFile
+        TrackerCatalog(PackCodec.decodeGlobal(File(dir, "packs/src/global.json").readBytes()).trackerCompanies)
+    }
+
     /** Builds a minimal DEX with a string table only. */
     private fun fakeDex(strings: List<String>): ByteArray {
         val header = 0x70
@@ -45,15 +55,15 @@ class PrivacyToolsTest {
             )
         val found = HashSet<String>()
         DexReader.readStrings(dex.inputStream(), found)
-        val names = TrackerSignatures.match(found).map { it.name }.toSet()
-        assertEquals(setOf("AppsFlyer", "Google Firebase Analytics"), names)
+        val ids = catalog.sdksIn(found).map { it.id }.toSet()
+        assertEquals(setOf("appsflyer", "google-analytics"), ids)
     }
 
     @Test
     fun `no trackers in clean app`() {
         val found = HashSet<String>()
         DexReader.readStrings(fakeDex(listOf("Lorg/example/Clean;")).inputStream(), found)
-        assertTrue(TrackerSignatures.match(found).isEmpty())
+        assertTrue(catalog.sdksIn(found).isEmpty())
     }
 
     @Test

@@ -17,7 +17,7 @@ Prepared 2026-11-10 for the first release (Greece). Check each answer against th
 | Government app | No |
 | Financial features | None |
 | Health | None |
-| Countries | Greece first. Add EU + UK later (development-steps Phase 20). |
+| Countries | Greece first. Add EU + UK later (development-steps Phase 21). |
 | Privacy policy URL | https://lelaps.eu/privacy (publish `docs/privacy-policy.md` there first; add developer contact) |
 | ⚠ Trader status (EU DSA) | The app sells in-app products (donations) → declare as **trader**. Your name/company, address, email and phone become public on the listing. |
 

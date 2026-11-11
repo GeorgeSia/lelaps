@@ -10,20 +10,25 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import eu.lelaps.core.common.DispatcherProvider
 import eu.lelaps.core.common.Outcome
+import eu.lelaps.core.data.apps.AppAccessReader
 import eu.lelaps.core.data.db.DomainCategory
 import eu.lelaps.core.data.db.DomainStat
 import eu.lelaps.core.data.db.DomainStatDao
 import eu.lelaps.core.data.lists.ListStore
+import eu.lelaps.core.data.rules.RulesProvider
 import eu.lelaps.core.data.settings.AppSettings
 import eu.lelaps.core.data.settings.CustomList
 import eu.lelaps.core.data.settings.DnsServer
 import eu.lelaps.core.data.settings.SettingsRepository
 import eu.lelaps.core.lists.Domains
+import eu.lelaps.core.rules.TrackerCatalog
 import eu.lelaps.feature.dns.engine.DnsAddress
 import eu.lelaps.feature.dns.engine.DnsMessage
 import eu.lelaps.feature.dns.engine.DohResolver
 import eu.lelaps.feature.dns.engine.DotResolver
 import eu.lelaps.feature.dns.engine.PlainResolver
+import eu.lelaps.feature.dns.report.AppReport
+import eu.lelaps.feature.dns.report.PrivacyReportRules
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -130,51 +135,40 @@ class AppControlViewModel
         }
     }
 
-data class AppReport(
-    val packageName: String,
-    val label: String,
-    val trackerHits: Int,
-    val blockedThreats: Int,
-    val topTrackers: List<Pair<String, Int>>,
-)
-
+/** F3 privacy report, last 7 days, with tracker company details (v1.2). */
 @HiltViewModel
 class PrivacyReportViewModel
     @Inject
     constructor(
         @param:ApplicationContext private val context: Context,
         stats: DomainStatDao,
+        private val rules: RulesProvider,
+        private val dispatchers: DispatcherProvider,
     ) : ViewModel() {
         private val weekAgo = LocalDate.now().minusDays(6).format(DateTimeFormatter.BASIC_ISO_DATE).toInt()
+        private val access = AppAccessReader(context)
 
         val reports: StateFlow<List<AppReport>?> =
             stats
                 .since(weekAgo)
-                .map { rows -> group(rows) }
+                .map { rows -> withContext(dispatchers.io) { group(rows, rules.trackers()) } }
                 .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
-        private fun group(rows: List<DomainStat>): List<AppReport> =
+        private fun group(
+            rows: List<DomainStat>,
+            catalog: TrackerCatalog,
+        ): List<AppReport> =
             rows
                 .groupBy { it.packageName }
                 .map { (pkg, list) ->
-                    val trackers = list.filter { it.category == DomainCategory.TRACKER }
-                    AppReport(
-                        packageName = pkg,
-                        label = appLabel(context, pkg),
-                        trackerHits = trackers.sumOf { it.count },
-                        blockedThreats = list.filter { it.category == DomainCategory.SCAM }.sumOf { it.count },
-                        topTrackers =
-                            trackers
-                                .groupBy { it.domain }
-                                .map { (d, l) -> d to l.sumOf { it.count } }
-                                .sortedByDescending { it.second }
-                                .take(TOP),
-                    )
+                    PrivacyReportRules.build(pkg, appLabel(context, pkg), list, catalog, access.accessOf(pkg))
                 }.filter { it.trackerHits + it.blockedThreats > 0 }
-                .sortedByDescending { it.trackerHits + it.blockedThreats * THREAT_WEIGHT }
+                .sortedWith(
+                    compareByDescending<AppReport> { it.level.ordinal }
+                        .thenByDescending { it.trackerHits + it.blockedThreats * THREAT_WEIGHT },
+                )
 
         private companion object {
-            const val TOP = 5
             const val THREAT_WEIGHT = 100
         }
     }

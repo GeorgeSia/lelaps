@@ -55,6 +55,8 @@ data class GlobalPack(
     val makerStores: List<String> = emptyList(),
     /** Package name starts of phone-maker apps (e.g. "com.samsung."). Used only for apps on the shared system key. */
     val makerPrefixes: List<String> = emptyList(),
+    /** Tracker companies: who they are and what they collect (v1.2 privacy report, SDK scan). */
+    val trackerCompanies: List<TrackerCompany> = emptyList(),
 )
 
 @Serializable

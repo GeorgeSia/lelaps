@@ -12,13 +12,13 @@ Source: `plan.md` · Date: 2026-11-10 · Status: waiting for approval · Complex
 | DNS (Pi-hole style) | Custom DNS server + user-added lists in advanced settings. Not promoted as ad blocker. |
 | V1 scope | All features in `plan.md`, except family mode (F27). |
 | Distribution | Google Play only. No F-Droid build. |
-| Family mode | Later (Phase 19, free). |
+| Family mode | Later (Phase 20, free). |
 | Builder | Claude (AI agent). Each step = 1 small, tested, reviewable commit. |
 | Income | Donations (Google Play billing) + EU grants. Everything free, no subscription (user decision 2026-11-11). |
 | AI scam text (F9) | Gemini Nano via AICore (ML Kit GenAI Prompt API). Fallback: rule patterns (F10). |
 | License | GPL-3.0. |
 | Static hosting | GitHub Pages + GitHub Releases (lists, region packs). |
-| Server | EU host (Hetzner or OVH). Needed for Phase 18 only. |
+| Server | EU host (Hetzner or OVH). Needed for Phase 19 only. |
 
 ## 1. Plan changes caused by "Google Play only"
 
@@ -43,8 +43,8 @@ Source: `plan.md` · Date: 2026-11-10 · Status: waiting for approval · Complex
 | First 5 characters of password hash | HIBP | F18. Password never leaves phone. |
 | Short link URL | Link short service | F8 expand short links. Only after user taps "Check". |
 | IP address | GitHub | Daily list and pack download. |
-| Email address (Phase 18, opt-in) | Lelaps server → HIBP | F19 auto checks. Server does not store it. |
-| Hashed reported number (Phase 18, opt-in) | Lelaps server | F6 shared list. |
+| Email address (Phase 19, opt-in) | Lelaps server → HIBP | F19 auto checks. Server does not store it. |
+| Hashed reported number (Phase 19, opt-in) | Lelaps server | F6 shared list. |
 | Donation payment | Google Play | Donate tab. Google handles payment; Lelaps gets no name or card data. |
 
 Not leaving: messages, call numbers, app list, APK hashes (compared to a downloaded list), photos.
@@ -63,7 +63,7 @@ Not leaving: messages, call numbers, app list, APK hashes (compared to a downloa
 - Billing (v1.1): Play Billing Library (donations only).
 - Tests: JUnit, MockK, Turbine, Robolectric, Compose UI tests, emulator tests.
 - Quality: ktlint, detekt, Android Lint, GitHub Actions CI.
-- Server (Phase 18): Kotlin + Ktor, Docker, EU host.
+- Server (Phase 19): Kotlin + Ktor, Docker, EU host.
 
 ## 4. Module layout
 
@@ -86,7 +86,7 @@ feature/breach            F18, F19
 feature/privacy           F20–F25
 feature/help              F26, F28, F29
 tools/list-builder        Kotlin CLI: builds and signs lists + packs (runs in GitHub Actions)
-server/ (Phase 18)        server for opt-in features
+server/ (Phase 19)        server for opt-in features
 ```
 
 ## 5. Work rules
@@ -312,31 +312,46 @@ Size: S = under 1 session · M = 1–2 sessions · L = 3+ sessions.
 | 17.1 | `ktlintCheck lintDebug test`, emulators API 29 + 36, release build. | S | All pass. |
 | 17.2 | Real phone (Galaxy Z Fold 3): Galaxy Buds / Watch apps no longer red. | S | User check. |
 
-### Phase 18 — Server features (free, later)
+### Phase 18 — Tracker details in the privacy report (v1.2, user review 2026-11-11)
+
+The report cannot show what an app tried to send: blocked requests send nothing, and other traffic is encrypted.
+Instead it shows who the tracker company is, what that company says it collects, and which data the app can reach.
+
+| ID | Step | Size | Done when |
+|---|---|---|---|
+| 18.1 | Tracker companies in the global pack: name, kind, web domains, SDK packages, data it collects, source link (company's own page). Pack validator: every company has an https source, domains and data. | S | Tests. |
+| 18.2 | Fill the list (~45 companies, same as the SDK scan), own words from each company's own documents. No third-party tracker database copied. | M | Validator passes. |
+| 18.3 | Matcher (pure Kotlin): blocked domain → company (longest suffix). Unknown → "Other tracker". | S | Tests. |
+| 18.4 | SDK scan (F20) uses the company list from the pack; built-in list only as fallback. | S | Tests. |
+| 18.5 | Sensitive access per app (granted only): location, contacts, microphone, camera, SMS, call log, calendar, photos/files, nearby devices. | M | Tests. |
+| 18.6 | Privacy report card: companies + counts, "usually collects", "this app can see", one level (CAUTION only for ads/attribution trackers + sensitive access), one action (open app permissions), source link. el/en. | M | Emulator check. |
+| 18.7 | v1.2 check: lint + tests, emulator, Galaxy Z Fold 3. Privacy policy unchanged (no new data collected or sent). | S | All pass. |
+
+### Phase 19 — Server features (free, later)
 
 All features stay free. Server cost paid by donations and grants.
 
 | ID | Step | Size | Done when |
 |---|---|---|---|
-| 18.1 | Server: Ktor app, Docker, EU host, TLS, no request logs with user data. | M | Health check live. |
-| 18.2 | F19 auto: phone sends email weekly → server checks HIBP with paid key → result to phone. Server stores nothing. Opt-in. | M | Tests + log check. |
-| 18.3 | F6 shared list: opt-in reports (keyed hash of number), min report count per country, daily export to phone. | L | Tests + legal note (GDPR) checked by user. |
-| 18.4 | Update privacy policy + Data safety form. | S | Published. |
+| 19.1 | Server: Ktor app, Docker, EU host, TLS, no request logs with user data. | M | Health check live. |
+| 19.2 | F19 auto: phone sends email weekly → server checks HIBP with paid key → result to phone. Server stores nothing. Opt-in. | M | Tests + log check. |
+| 19.3 | F6 shared list: opt-in reports (keyed hash of number), min report count per country, daily export to phone. | L | Tests + legal note (GDPR) checked by user. |
+| 19.4 | Update privacy policy + Data safety form. | S | Published. |
 
-### Phase 19 — Family mode (free, later)
-
-| ID | Step | Size | Done when |
-|---|---|---|---|
-| 19.1 | Decide transport (E2E push relay) and open question: can trusted person set choices? | S | User decision. |
-| 19.2 | Pairing (QR, no account), E2E keys, alert relay, trusted-person screen. | L | Two-emulator test. |
-
-### Phase 20 — EU + UK rollout
+### Phase 20 — Family mode (free, later)
 
 | ID | Step | Size | Done when |
 |---|---|---|---|
-| 20.1 | Region packs: UK, DE, FR, ES, IT, then rest of EU. | L | Packs signed + tested. |
-| 20.2 | UI languages: German, French, Spanish, Italian. | M | Native review done. |
-| 20.3 | Play release in each country. | S | Live. |
+| 20.1 | Decide transport (E2E push relay) and open question: can trusted person set choices? | S | User decision. |
+| 20.2 | Pairing (QR, no account), E2E keys, alert relay, trusted-person screen. | L | Two-emulator test. |
+
+### Phase 21 — EU + UK rollout
+
+| ID | Step | Size | Done when |
+|---|---|---|---|
+| 21.1 | Region packs: UK, DE, FR, ES, IT, then rest of EU. | L | Packs signed + tested. |
+| 21.2 | UI languages: German, French, Spanish, Italian. | M | Native review done. |
+| 21.3 | Play release in each country. | S | Live. |
 
 ### Parallel track — Funding
 
@@ -348,7 +363,7 @@ All features stay free. Server cost paid by donations and grants.
 
 ## 7. Free for everyone
 
-All features are free. No subscription, no Pro tier, nothing locked. Income: voluntary donations (Google Play billing) and EU grants. Server features (Phase 18) start when funding covers the server.
+All features are free. No subscription, no Pro tier, nothing locked. Income: voluntary donations (Google Play billing) and EU grants. Server features (Phase 19) start when funding covers the server.
 
 ## 8. Order and dependencies
 
@@ -356,7 +371,7 @@ All features are free. No subscription, no Pro tier, nothing locked. Income: vol
 Phase 0 → 1 → 2 ─┬→ 3 (DNS)
                  └→ 4 (link engine) → 5 (calls + messages)
 Phase 1 → 6, 7, 8, 9 (any order, after 1)
-Phases 3–10 → 11 → 12 (v1.0) → 13–17 (v1.1) → 18 → 19 → 20
+Phases 3–10 → 11 → 12 (v1.0) → 13–17 (v1.1) → 18 (v1.2) → 19 → 20 → 21
 ```
 
 ## 9. Risks
@@ -370,7 +385,7 @@ Phases 3–10 → 11 → 12 (v1.0) → 13–17 (v1.1) → 18 → 19 → 20
 | Apps with own DoH bypass DNS filter. | Medium | Known limit. Show in help. |
 | Private DNS (strict) bypasses VPN DNS. | Medium | Detect + guide (3.7). |
 | Phone vendors kill background service (Xiaomi, Samsung). | Medium | Battery-optimization guide per vendor in onboarding. |
-| Hashed phone numbers are still personal data. | Medium | Keyed hash, min report count, legal check (18.3). |
+| Hashed phone numbers are still personal data. | Medium | Keyed hash, min report count, legal check (19.3). |
 | New personal Play account needs 12 testers for 14 days. | Low | Organization account (12.1). |
 | GPL-3.0 + Google Play libraries. | Low | Add GPL linking exception for Play libraries in `LICENSE` notice. |
 
@@ -378,7 +393,7 @@ Phases 3–10 → 11 → 12 (v1.0) → 13–17 (v1.1) → 18 → 19 → 20
 
 1. ✓ Name = Lelaps, package ID = `eu.lelaps.app`. User checked: name free. Domains (`lelaps.eu`, `.gr`, `.app`): user buys after v1 is done, before Phase 12 (Play upload fixes package ID). Phase 0.3 can use `eu.lelaps.app` now. Checked 2026-11-10: Aspida ✗ (Play app "Aspida Metras", `com.aspida.app`, same field: DNS malware/phishing/tracker filter). Vigil ✗ (many Play apps, some security). Pausa ~ (breath-work apps use it). Prosexe ✓ on Play (no match). Wary not checked. Round 2: Fylakto ✓ (Play + `.eu/.app/.com/.gr` free), Proseho ✓ (Play + domains free), Pronoia ~ (Play free, all domains taken), Telamon ~ (Play free, domains taken), Wardly ✗. Round 3 (guardian myths): Lelaps ✓ (Play free; `.eu/.app/.gr` free), Molossos ✓ (Play free; `.eu/.app` free), Panoptis ~ (`.app` only), Akritas ~ (Akritas S.A. brand on Play), Orthros ✗ (Greek word for morning prayer), Ladon ✗ (domains taken), Kerberos ✗ (MIT auth protocol), ScamGuard ✗ (3+ Play apps with same name). Competitor details: `competitors.md`. Before final choice: check EUIPO TMview (class 9), Google Play, domain. Package ID = reverse of owned domain (e.g. `eu.aspida.app`). Package ID cannot change after first Play upload.
 2. GitHub repo owner (user or organization).
-3. Family mode: can trusted person set response choices? (Phase 19.)
+3. Family mode: can trusted person set response choices? (Phase 20.)
 4. ✓ No Pro. Donations only (2026-11-11).
 5. Who reviews Greek text and Greek scam samples (Phase 10).
 

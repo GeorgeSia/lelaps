@@ -197,3 +197,14 @@ Phase 5 emulator check: call from +216 → 🟡 "Suspicious call"; Greek fake-pa
 |---|---|---|
 | 17.1 | ✓ | `ktlintCheck lintDebug test` pass (only older warnings). Debug on API 36: Home, Donate, website filter. Release (R8) on API 29: onboarding, Home dashboard, Donate ("not available" until Play products exist), ad ID guide; no crashes. |
 | 17.2 | ⏸ | User: install on Galaxy Z Fold 3 and check Galaxy Buds Live / Galaxy Watch apps are no longer red (emulators have test-keys, so the phone-maker rule cannot be shown there). |
+
+## Phase 18 — Tracker details in the privacy report (v1.2)
+| ID | Status | Note |
+|---|---|---|
+| 18.1 | ✓ | `TrackerCompany` / `TrackerKind` / `CollectedData` in `core/rules`, `GlobalPack.trackerCompanies`. Validator: unique ids, https source, domains or SDK packages, collected data, no domain in two companies. |
+| 18.2 | ✓ | 46 companies in `packs/src/global.json` (own list, no third-party tracker database). Source links checked: 36 load; Adjust answered "too many requests"; 7 could not be checked from the dev PC because its network blocks those sites (Criteo, Mixpanel, AppLovin, mParticle, Outbrain, Taboola, Chartboost). "Collects" uses coarse kinds; the card says "usually collect" and links each company's own page. |
+| 18.3 | ✓ | `TrackerCatalog.companyFor` (longest parent-address match) and `sdksIn`. |
+| 18.4 | ✓ | SDK scan (F20) uses the pack's list via `RulesProvider.trackers()`; the built-in code list is removed (the built-in pack is the fallback). |
+| 18.5 | ✓ | `AppAccess` + `AppAccessReader` in `core/data` (granted permissions only). |
+| 18.6 | ✓ | Report card: companies with counts (name links to its page), "These companies usually collect", "This app can see", one action (Open app permissions). Yellow only for ad/attribution trackers + personal access, or blocked dangerous sites. Plurals for counts. el/en. |
+| 18.7 | ◐ | `ktlintCheck lintDebug test` pass (only older warnings). Emulator API 36 with sample rows: yellow / green cards, link opens browser, no crashes. Galaxy Z Fold 3 check pending (phone disconnected). |

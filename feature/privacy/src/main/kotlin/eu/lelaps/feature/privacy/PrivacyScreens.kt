@@ -52,8 +52,10 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.AndroidEntryPoint
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import eu.lelaps.core.common.DispatcherProvider
 import eu.lelaps.core.common.RiskLevel
 import eu.lelaps.core.data.rules.RulesProvider
+import eu.lelaps.core.rules.TrackerCompany
 import eu.lelaps.core.rules.localized
 import eu.lelaps.core.ui.components.AlertCard
 import eu.lelaps.core.ui.theme.LelapsTheme
@@ -87,7 +89,7 @@ internal fun appSettings(pkg: String) = Intent(Settings.ACTION_APPLICATION_DETAI
 data class AppTrackers(
     val packageName: String,
     val label: String,
-    val trackers: List<TrackerSignature>,
+    val trackers: List<TrackerCompany>,
 )
 
 data class ScanState(
@@ -100,6 +102,8 @@ class TrackerScanViewModel
     @Inject
     constructor(
         @param:ApplicationContext private val context: Context,
+        private val rules: RulesProvider,
+        private val dispatchers: DispatcherProvider,
     ) : ViewModel() {
         private val state = MutableStateFlow(ScanState())
         val ui: StateFlow<ScanState> = state.asStateFlow()
@@ -108,8 +112,9 @@ class TrackerScanViewModel
             if (state.value.progress in 0.01f..0.99f) return
             viewModelScope.launch {
                 val pm = context.packageManager
+                val catalog = rules.trackers()
                 val apps =
-                    withContext(Dispatchers.IO) {
+                    withContext(dispatchers.io) {
                         @Suppress("DEPRECATION")
                         pm.getInstalledApplications(0).filter {
                             it.flags and ApplicationInfo.FLAG_SYSTEM == 0 &&
@@ -119,8 +124,8 @@ class TrackerScanViewModel
                 val out = mutableListOf<AppTrackers>()
                 apps.forEachIndexed { i, app ->
                     val found =
-                        withContext(Dispatchers.IO) {
-                            TrackerSignatures.match(DexReader.packagesOf(File(app.sourceDir)))
+                        withContext(dispatchers.io) {
+                            catalog.sdksIn(DexReader.packagesOf(File(app.sourceDir)))
                         }
                     out += AppTrackers(app.packageName, pm.getApplicationLabel(app).toString(), found)
                     state.value = ScanState(progress = (i + 1f) / apps.size.coerceAtLeast(1))
