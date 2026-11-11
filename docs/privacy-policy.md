@@ -47,9 +47,13 @@ Lelaps does not use analytics, advertising or crash-reporting services. The Goog
 
 Lelaps does not hold your personal data on any server, so there is nothing for us to give or delete. To delete all data on your phone: uninstall Lelaps or clear its storage in Android settings.
 
-## Paid version (Pro, later)
+## Donations
 
-The Pro version (planned) will add automatic email breach checks and a shared scam number list. These need a server. This policy will be updated before Pro starts, and Pro features will ask for your consent first.
+Lelaps is free. Every feature is free. You can donate in the Donate tab. Google Play handles the payment: Lelaps does not get your name, card or account details. Google Play's privacy policy applies to the payment. Lelaps keeps only a "thank you" note on your phone.
+
+## Future features with a server
+
+Later versions will add automatic email breach checks and a shared scam number list. They will stay free. They need a server, so they will be off until you turn them on, and this policy will be updated before they start.
 
 ## Contact
 

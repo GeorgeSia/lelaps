@@ -7,7 +7,7 @@ Prepared 2026-11-10 for the first release (Greece). Check each answer against th
 | Console section | Answer |
 |---|---|
 | App or game | App |
-| Free or paid | Free (Pro subscription comes later as in-app purchase) |
+| Free or paid | Free. In-app products: optional donations only (nothing unlocked). |
 | Category | Tools |
 | Ads | No, the app has no ads |
 | App access | All features work without an account. Add the reviewer note in §6. |
@@ -17,9 +17,9 @@ Prepared 2026-11-10 for the first release (Greece). Check each answer against th
 | Government app | No |
 | Financial features | None |
 | Health | None |
-| Countries | Greece first. Add EU + UK later (development-steps Phase 15). |
+| Countries | Greece first. Add EU + UK later (development-steps Phase 20). |
 | Privacy policy URL | https://lelaps.eu/privacy (publish `docs/privacy-policy.md` there first; add developer contact) |
-| ⚠ Trader status (EU DSA) | Plan includes paid Pro → declare as **trader**. Your name/company, address, email and phone become public on the listing. |
+| ⚠ Trader status (EU DSA) | The app sells in-app products (donations) → declare as **trader**. Your name/company, address, email and phone become public on the listing. |
 
 ## 2. Data safety form
 
@@ -38,6 +38,7 @@ Play definition: "collected" = sent off the device. Data that never leaves the p
 | Is all user data encrypted in transit? | ⚠ **No** | Normally encrypted (DoH). If a network blocks encrypted DNS, Lelaps falls back to plain DNS so the internet keeps working. If you want to answer "Yes", the plain fallback must be removed first (then some networks lose internet while protection is on). |
 | Can users request data deletion? | Not applicable / No account | Nothing is stored on a server. Users delete local data by clearing app storage or uninstalling. |
 | Independent security review | No (optional MASA review later) | |
+| ⚠ Purchase history (donations) | Check current Console help: payment data handled only by Google Play billing is normally not declared by the app. Lelaps keeps no purchase data except an on-phone "thank you" flag. | |
 
 ## 3. Sensitive permissions
 
