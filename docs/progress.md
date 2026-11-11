@@ -208,3 +208,11 @@ Phase 5 emulator check: call from +216 → 🟡 "Suspicious call"; Greek fake-pa
 | 18.5 | ✓ | `AppAccess` + `AppAccessReader` in `core/data` (granted permissions only). |
 | 18.6 | ✓ | Report card: companies with counts (name links to its page), "These companies usually collect", "This app can see", one action (Open app permissions). Yellow only for ad/attribution trackers + personal access, or blocked dangerous sites. Plurals for counts. el/en. |
 | 18.7 | ◐ | `ktlintCheck lintDebug test` pass (only older warnings). Emulator API 36 with sample rows: yellow / green cards, link opens browser, no crashes. Galaxy Z Fold 3 check pending (phone disconnected). |
+
+## Brand — new app icon (2026-11-12)
+| Item | Status | Note |
+|---|---|---|
+| Launcher icon | ✓ | Lelaps lynx shield (bronze `#C08A4A` on navy `#0F1B2A`), adaptive icon + round icon. Sources in `docs/brand/`. No legacy PNGs (minSdk 29 always uses the adaptive icon). |
+| Themed icon (Android 13+) | ✓ | `ic_launcher_monochrome` layer. Checked on emulator API 36 with "Themed icons" on (home screen). |
+| Play assets | ✓ | `tools/play-assets.py` now uses `docs/brand/lelaps_icon_512.png`; icon and feature graphics (el/en) regenerated. |
+| In-app colours | — | App theme is still green `#1B4D3E` (not changed). |
