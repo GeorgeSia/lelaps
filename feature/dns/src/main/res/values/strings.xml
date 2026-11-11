@@ -108,4 +108,5 @@
         <item quantity="one">%1$d dangerous website blocked</item>
         <item quantity="other">%1$d dangerous websites blocked</item>
     </plurals>
+    <string name="report_entry">Which apps tried to reach tracking companies in the last 7 days, and what those companies collect.</string>
 </resources>

@@ -215,4 +215,6 @@ Phase 5 emulator check: call from +216 → 🟡 "Suspicious call"; Greek fake-pa
 | Launcher icon | ✓ | Lelaps lynx shield (bronze `#C08A4A` on navy `#0F1B2A`), adaptive icon + round icon. Sources in `docs/brand/`. No legacy PNGs (minSdk 29 always uses the adaptive icon). |
 | Themed icon (Android 13+) | ✓ | `ic_launcher_monochrome` layer. Checked on emulator API 36 with "Themed icons" on (home screen). |
 | Play assets | ✓ | `tools/play-assets.py` now uses `docs/brand/lelaps_icon_512.png`; icon and feature graphics (el/en) regenerated. |
-| In-app colours | — | App theme is still green `#1B4D3E` (not changed). |
+| In-app colours | ✓ | Branch `brand-polish`: light = navy primary, bronze accents, warm off-white; dark = navy background, bronze primary. All text pairs ≥ 5.6:1. Risk colours unchanged. Backup: tag `before-brand-polish` + `backups/lelaps-before-brand-polish.apk`. |
+| Status bar icon | ✓ | Protection notification uses the lynx shield (`ic_stat_lelaps`); alerts keep their level icons. |
+| Play screenshots | ⏸ | Retake after the wording patch (texts on screen will change). |

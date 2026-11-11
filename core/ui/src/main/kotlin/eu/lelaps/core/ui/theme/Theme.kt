@@ -14,29 +14,64 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import eu.lelaps.core.common.RiskLevel
 
-private val Brand = Color(0xFF1B4D3E)
-private val BrandLight = Color(0xFF8FD1B8)
+/** Brand: navy #0F1B2A and bronze #C08A4A (app icon, docs/brand). Text pairs meet WCAG AA (4.5:1). */
+private val Navy = Color(0xFF0F1B2A)
+private val Bronze = Color(0xFFC08A4A)
+private val BronzeDark = Color(0xFF8A5A1F)
+private val BronzeLight = Color(0xFFD6A564)
 
 private val LightColors =
     lightColorScheme(
-        primary = Brand,
+        primary = Navy,
         onPrimary = Color.White,
-        primaryContainer = Color(0xFFCDEBDF),
-        onPrimaryContainer = Color(0xFF00201A),
-        secondary = Color(0xFF4A635A),
-        background = Color(0xFFFBFDFA),
-        surface = Color(0xFFFBFDFA),
+        primaryContainer = Color(0xFFDCE4EE),
+        onPrimaryContainer = Navy,
+        secondary = BronzeDark,
+        onSecondary = Color.White,
+        secondaryContainer = Color(0xFFF6E6D2),
+        onSecondaryContainer = Color(0xFF3A2408),
+        tertiary = BronzeDark,
+        onTertiary = Color.White,
+        background = Color(0xFFFBFAF8),
+        onBackground = Color(0xFF15191F),
+        surface = Color(0xFFFBFAF8),
+        onSurface = Color(0xFF15191F),
+        surfaceVariant = Color(0xFFE4E1DC),
+        onSurfaceVariant = Color(0xFF4A4F57),
+        surfaceContainerLowest = Color.White,
+        surfaceContainerLow = Color(0xFFF7F5F2),
+        surfaceContainer = Color(0xFFF1EEEA),
+        surfaceContainerHigh = Color(0xFFEBE8E3),
+        surfaceContainerHighest = Color(0xFFE5E1DC),
+        outline = Color(0xFF7A7F87),
+        outlineVariant = Color(0xFFCBC7C1),
     )
 
 private val DarkColors =
     darkColorScheme(
-        primary = BrandLight,
-        onPrimary = Color(0xFF00382B),
-        primaryContainer = Color(0xFF0F5140),
-        onPrimaryContainer = Color(0xFFCDEBDF),
-        secondary = Color(0xFFB1CCC1),
-        background = Color(0xFF101413),
-        surface = Color(0xFF101413),
+        primary = BronzeLight,
+        onPrimary = Color(0xFF2B1A05),
+        primaryContainer = Color(0xFF5A3D17),
+        onPrimaryContainer = Color(0xFFF6E0C2),
+        secondary = Bronze,
+        onSecondary = Color(0xFF2B1A05),
+        secondaryContainer = Color(0xFF233A53),
+        onSecondaryContainer = Color(0xFFDCE4EE),
+        tertiary = BronzeLight,
+        onTertiary = Color(0xFF2B1A05),
+        background = Navy,
+        onBackground = Color(0xFFE6E9EE),
+        surface = Navy,
+        onSurface = Color(0xFFE6E9EE),
+        surfaceVariant = Color(0xFF2A3D52),
+        onSurfaceVariant = Color(0xFFB8C2CF),
+        surfaceContainerLowest = Color(0xFF0A131E),
+        surfaceContainerLow = Color(0xFF132234),
+        surfaceContainer = Color(0xFF172A3F),
+        surfaceContainerHigh = Color(0xFF1D3249),
+        surfaceContainerHighest = Color(0xFF233A53),
+        outline = Color(0xFF8592A3),
+        outlineVariant = Color(0xFF2A3D52),
     )
 
 /** Colors for 🟢 🟡 🔴. Text on container meets WCAG AA (4.5:1). */

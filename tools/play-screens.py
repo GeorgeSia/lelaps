@@ -15,7 +15,7 @@ ORDER = {
     "04-privacy": "06-privacy",
     "07-scammed": "07-i-got-scammed",
 }
-BG = (251, 253, 250)  # app background (theme)
+BG = (251, 250, 248)  # app background (theme, #FBFAF8)
 
 
 def main(raw, out):
