@@ -243,15 +243,11 @@ fun AdIdGuideScreen() {
     ) {
         Text(stringResource(R.string.adid_title), style = MaterialTheme.typography.headlineSmall)
         Text(stringResource(R.string.adid_body), style = MaterialTheme.typography.bodyMedium)
-        val steps =
-            if (Build.VERSION.SDK_INT >=
-                Build.VERSION_CODES.S
-            ) {
-                R.string.adid_steps_new
-            } else {
-                R.string.adid_steps_old
-            }
-        Text(stringResource(steps), style = MaterialTheme.typography.bodyLarge)
+        Text(stringResource(R.string.adid_delete_title), style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.adid_steps_new), style = MaterialTheme.typography.bodyLarge)
+        Text(stringResource(R.string.adid_switch_title), style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.adid_steps_old), style = MaterialTheme.typography.bodyLarge)
+        Text(stringResource(R.string.adid_maker), style = MaterialTheme.typography.bodyMedium)
         Button(onClick = {
             context.openSafe(Intent("com.google.android.gms.settings.ADS_PRIVACY"))
         }) { Text(stringResource(R.string.adid_open)) }

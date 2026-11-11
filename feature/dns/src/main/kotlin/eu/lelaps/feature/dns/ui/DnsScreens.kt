@@ -4,6 +4,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -20,6 +21,7 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -45,6 +47,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import eu.lelaps.core.data.settings.DnsServer
 import eu.lelaps.feature.dns.R
+import eu.lelaps.feature.dns.engine.DnsPresets
 
 object DnsRoutes {
     const val APPS = "dns/apps"
@@ -194,6 +197,21 @@ fun AdvancedDnsScreen(viewModel: AdvancedDnsViewModel = hiltViewModel()) {
         item {
             Text(stringResource(R.string.adv_lists_title), style = MaterialTheme.typography.titleMedium)
             Text(stringResource(R.string.adv_lists_body), style = MaterialTheme.typography.bodySmall)
+            Text(
+                stringResource(R.string.adv_lists_quick),
+                style = MaterialTheme.typography.labelLarge,
+                modifier = Modifier.padding(top = 8.dp),
+            )
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                DnsPresets.lists.forEach { l ->
+                    val added = s.customLists.any { it.url == l.url }
+                    FilterChip(
+                        selected = added,
+                        onClick = { if (added) viewModel.removeList(l.url) else viewModel.addList(l.url) },
+                        label = { Text(stringResource(listLabel(l.id))) },
+                    )
+                }
+            }
             AddField(R.string.adv_lists_hint, R.string.adv_lists_bad, KeyboardType.Uri) { viewModel.addList(it) }
             if (updating) CircularProgressIndicator(Modifier.size(24.dp))
             Text(stringResource(R.string.adv_lists_count, snap.customCount), style = MaterialTheme.typography.bodySmall)
@@ -261,6 +279,40 @@ private fun DnsServerSection(
     var invalid by remember { mutableStateOf(false) }
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(stringResource(R.string.adv_dns_title), style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.adv_dns_quick), style = MaterialTheme.typography.bodySmall)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            DnsPresets.servers.forEach { p ->
+                val selected =
+                    if (p.server ==
+                        DnsServer.QUAD9
+                    ) {
+                        kind == null
+                    } else {
+                        kind == p.server.kind && address == p.server.address
+                    }
+                FilterChip(
+                    selected = selected,
+                    onClick = {
+                        kind = if (p.server == DnsServer.QUAD9) null else p.server.kind
+                        address = if (p.server == DnsServer.QUAD9) "" else p.server.address
+                        invalid = false
+                    },
+                    label = { Text(p.name) },
+                )
+            }
+            FilterChip(
+                selected = kind == DnsServer.Kind.PLAIN,
+                onClick = {
+                    if (kind != DnsServer.Kind.PLAIN) address = ""
+                    kind = DnsServer.Kind.PLAIN
+                    invalid = false
+                },
+                label = { Text(stringResource(R.string.adv_dns_pihole)) },
+            )
+        }
+        if (kind == DnsServer.Kind.PLAIN) {
+            Text(stringResource(R.string.adv_dns_pihole_hint), style = MaterialTheme.typography.bodySmall)
+        }
         listOf(
             null to R.string.adv_dns_quad9,
             DnsServer.Kind.DOH to R.string.adv_dns_doh,
@@ -314,6 +366,12 @@ private fun DnsServerSection(
         Text(stringResource(R.string.adv_dns_fallback), style = MaterialTheme.typography.bodySmall)
     }
 }
+
+private fun listLabel(id: String): Int =
+    when (id) {
+        "fake" -> R.string.adv_list_fake
+        else -> R.string.adv_list_gambling
+    }
 
 @Composable
 private fun AddField(

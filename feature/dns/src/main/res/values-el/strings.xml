@@ -60,4 +60,10 @@
     <string name="adv_own_bad">Μη έγκυρο domain.</string>
     <string name="adv_recent_title">Μπλοκαρίστηκαν σήμερα</string>
     <string name="adv_dns_invalid">Η διεύθυνση δεν είναι έγκυρη. Το DoH θέλει https://…, το DoT όνομα διακομιστή, το απλό DNS διεύθυνση IP.</string>
+    <string name="adv_dns_quick">Γρήγορες επιλογές</string>
+    <string name="adv_dns_pihole">Το Pi-hole μου</string>
+    <string name="adv_dns_pihole_hint">Pi-hole στο σπίτι: γράψτε τη διεύθυνση IP του (π.χ. 192.168.1.2). Απαντά μόνο στο Wi-Fi του σπιτιού σας. Αλλού το Lelaps χρησιμοποιεί το Quad9, ώστε το ίντερνετ να λειτουργεί.</string>
+    <string name="adv_lists_quick">Έτοιμες λίστες</string>
+    <string name="adv_list_fake">Ψεύτικα καταστήματα και απάτες</string>
+    <string name="adv_list_gambling">Ιστότοποι τυχερών παιχνιδιών</string>
 </resources>

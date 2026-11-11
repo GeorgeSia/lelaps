@@ -62,4 +62,10 @@
     <string name="adv_own_bad">Not a valid domain.</string>
     <string name="adv_recent_title">Blocked today</string>
     <string name="adv_dns_invalid">This address is not valid. DoH needs https://…, DoT a host name, plain DNS an IP address.</string>
+    <string name="adv_dns_quick">Quick choices</string>
+    <string name="adv_dns_pihole">My Pi-hole</string>
+    <string name="adv_dns_pihole_hint">Pi-hole at home: type its IP address (for example 192.168.1.2). It answers only on your home Wi-Fi. Elsewhere Lelaps uses Quad9, so the internet keeps working.</string>
+    <string name="adv_lists_quick">Ready lists</string>
+    <string name="adv_list_fake">Fake shops and scams</string>
+    <string name="adv_list_gambling">Gambling sites</string>
 </resources>

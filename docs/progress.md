@@ -156,3 +156,38 @@ Phase 5 emulator check: call from +216 → 🟡 "Suspicious call"; Greek fake-pa
 | 12.3 | ⏸ | Play forms (Data safety, QUERY_ALL_PACKAGES, VPN, call screening, notification access, trader status) — user submits. |
 | 12.4 | ⏸ | Store listing text + screenshots. |
 | 12.5 | ⏸ | Closed test → production. Before: replace dev signing key `dev1` with a release key in `TrustedKeys`, set GitHub secrets, buy `lelaps.eu`. |
+
+## v1.1 — user review 2026-11-11
+
+## Phase 13 — Fewer false alarms in app check
+| ID | Status | Note |
+|---|---|---|
+| 13.1 | ✓ | App signed with the key of a preinstalled app = phone-maker app → safe (Galaxy Buds / Galaxy Watch plugins). Platform key excluded; test-keys builds trust nothing. |
+| 13.2 | ✓ | Preinstalled maker stores (Galaxy Store, AppGallery, GetApps, …) count like Play. List in global pack (`makerStores`), built-in default. |
+| 13.3 | ✓ | Unknown source + notification access or overlay only → 🟡; + accessibility / device admin → 🔴. |
+| 13.4 | ✓ | "I trust this app" (package + signing key) on Home and Phone check; "Apps you trust" list with undo on Phone check. Known malware still alerts. |
+| 13.5 | ✓ | Alerts for apps that became safe are cleared; they alert again only if they become dangerous again. |
+
+## Phase 14 — Dashboard home
+| ID | Status | Note |
+|---|---|---|
+| 14.1 | ✓ | `ComponentStatus.findings` (`Finding`, `UiText`, `FindingAction`); app check and phone check fill them; other protections give one finding from their status. |
+| 14.2 | ✓ | `ScoreRing` (Canvas, one slice per protection, animated, TalkBack text). |
+| 14.3 | ✓ | "Needs your attention": first 3 + "Show all". App cards: Remove / Open app settings / I trust this app. |
+| 14.4 | ✓ | "Your protection" grid (2 columns, 3 on wide screens such as an unfolded Fold); tap opens the protection's screen. |
+| 14.5 | ✓ | Help tab removed. Home has "I got scammed" and the latest scam warning. Score screen removed (score is on Home). |
+
+## Phase 15 — Donations
+| ID | Status | Note |
+|---|---|---|
+| 15.1 | ✓ | `feature/donate`, Donate tab. User types any whole amount 1–100 €, or taps €2/5/10/20/50. |
+| 15.2 | ✓ | Play Billing 8.3.0, consumable product per amount `donate_eur_N`; consumed after payment; pending payments handled. No name collected (would need a server). `tools/play-donation-products.py` creates the 100 products. |
+| 15.3 | ✓ | Docs: no Pro anywhere, privacy policy "Donations", Play declarations (trader status, purchase note). |
+| 15.4 | ⏸ | User: create products (script or Console) after 12.1, test with license testers. Until then the tab says donations are not available. |
+
+## Phase 16 — Ad ID guide + website filter
+| ID | Status | Note |
+|---|---|---|
+| 16.1 | ✓ | Ad ID guide shows both paths (delete button / only a switch, e.g. Galaxy Z Fold 3) + Samsung "Customization Service" tip. |
+| 16.2 | ✓ | Website filter reachable from the Home protection tile, the Privacy tab and Settings. |
+| 16.3 | ✓ | Server quick choices: Quad9, Cloudflare Security, AdGuard, Mullvad, My Pi-hole (IP). Ready lists: fake shops/scams, gambling (Hagezi). No one-tap ad lists (Play rule); users can paste any Pi-hole list link. |
