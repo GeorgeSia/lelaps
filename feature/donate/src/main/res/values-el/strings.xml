@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="donate_title">Δωρεά</string>
+    <string name="donate_message">Πιστεύουμε ότι όλοι έχουν δικαίωμα στην ιδιωτικότητά τους, γι\' αυτό το Lelaps είναι δωρεάν. Αν σας αρέσει η δουλειά μας, μπορείτε να κάνετε μια δωρεά εδώ.</string>
+    <string name="donate_thanked_before">Έχετε ήδη στηρίξει το Lelaps. Σας ευχαριστούμε!</string>
+    <string name="donate_choose">Επιλέξτε ποσό</string>
+    <string name="donate_preset">%1$d €</string>
+    <string name="donate_amount_label">Ποσό σε ευρώ</string>
+    <string name="donate_amount_error">Γράψτε ένα ακέραιο ποσό από 1 έως 100 ευρώ.</string>
+    <string name="donate_price">Θα πληρώσετε %1$s μέσω Google Play.</string>
+    <string name="donate_button">Δωρεά %1$d €</string>
+    <string name="donate_thanks">Ευχαριστούμε! Η στήριξή σας κρατά το Lelaps δωρεάν για όλους.</string>
+    <string name="donate_pending">Η πληρωμή σας περιμένει έγκριση. Ευχαριστούμε!</string>
+    <string name="donate_cancelled">Η πληρωμή ακυρώθηκε.</string>
+    <string name="donate_failed">Η πληρωμή δεν ολοκληρώθηκε. Δοκιμάστε ξανά αργότερα.</string>
+    <string name="donate_unavailable">Οι δωρεές δεν είναι διαθέσιμες αυτή τη στιγμή. Δοκιμάστε ξανά αργότερα.</string>
+    <string name="donate_note">Η πληρωμή γίνεται μέσω Google Play (Google Wallet, κάρτα, PayPal κ.ά.). Το Lelaps δεν λαμβάνει το όνομα ή τα στοιχεία της κάρτας σας. Δεν ξεκλειδώνει τίποτα: όλες οι λειτουργίες μένουν δωρεάν για όλους.</string>
+</resources>

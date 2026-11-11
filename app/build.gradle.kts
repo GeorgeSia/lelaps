@@ -69,6 +69,7 @@ dependencies {
     implementation(project(":feature:breach"))
     implementation(project(":feature:privacy"))
     implementation(project(":feature:help"))
+    implementation(project(":feature:donate"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)

@@ -37,5 +37,6 @@ include(
     ":feature:breach",
     ":feature:privacy",
     ":feature:help",
+    ":feature:donate",
 )
 include(":tools:list-builder")
