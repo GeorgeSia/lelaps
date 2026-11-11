@@ -191,3 +191,9 @@ Phase 5 emulator check: call from +216 → 🟡 "Suspicious call"; Greek fake-pa
 | 16.1 | ✓ | Ad ID guide shows both paths (delete button / only a switch, e.g. Galaxy Z Fold 3) + Samsung "Customization Service" tip. |
 | 16.2 | ✓ | Website filter reachable from the Home protection tile, the Privacy tab and Settings. |
 | 16.3 | ✓ | Server quick choices: Quad9, Cloudflare Security, AdGuard, Mullvad, My Pi-hole (IP). Ready lists: fake shops/scams, gambling (Hagezi). No one-tap ad lists (Play rule); users can paste any Pi-hole list link. |
+
+## Phase 17 — v1.1 check
+| ID | Status | Note |
+|---|---|---|
+| 17.1 | ✓ | `ktlintCheck lintDebug test` pass (only older warnings). Debug on API 36: Home, Donate, website filter. Release (R8) on API 29: onboarding, Home dashboard, Donate ("not available" until Play products exist), ad ID guide; no crashes. |
+| 17.2 | ⏸ | User: install on Galaxy Z Fold 3 and check Galaxy Buds Live / Galaxy Watch apps are no longer red (emulators have test-keys, so the phone-maker rule cannot be shown there). |
