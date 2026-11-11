@@ -12,7 +12,7 @@ import java.time.LocalDate
 class DeviceRulesTest {
     @Test
     fun `sideloaded app with accessibility is danger`() {
-        val v = AuditRules.verdict(fromPlay = false, powers = AppPowers(accessibility = true), knownMalware = false)
+        val v = AuditRules.verdict(InstallSource.OTHER, AppPowers(accessibility = true), knownMalware = false)
         assertEquals(RiskLevel.DANGER, v.level)
         assertTrue(ReasonCode.APP_NOT_FROM_PLAY in v.reasons)
         assertEquals(UserAction.UNINSTALL_APP, v.action)
@@ -20,18 +20,25 @@ class DeviceRulesTest {
 
     @Test
     fun `play app with accessibility is caution, with overlay only is safe`() {
-        assertEquals(RiskLevel.CAUTION, AuditRules.verdict(true, AppPowers(accessibility = true), false).level)
-        assertEquals(RiskLevel.SAFE, AuditRules.verdict(true, AppPowers(overlay = true), false).level)
+        assertEquals(
+            RiskLevel.CAUTION,
+            AuditRules.verdict(InstallSource.PLAY, AppPowers(accessibility = true), false).level,
+        )
+        assertEquals(RiskLevel.SAFE, AuditRules.verdict(InstallSource.PLAY, AppPowers(overlay = true), false).level)
     }
 
     @Test
     fun `known malware is always danger`() {
-        assertEquals(RiskLevel.DANGER, AuditRules.verdict(true, AppPowers(), true).level)
+        assertEquals(RiskLevel.DANGER, AuditRules.verdict(InstallSource.PLAY, AppPowers(), true).level)
+        assertEquals(
+            RiskLevel.DANGER,
+            AuditRules.verdict(InstallSource.PHONE_MAKER, AppPowers(), true, userTrusted = true).level,
+        )
     }
 
     @Test
     fun `plain sideloaded app is safe`() {
-        assertEquals(RiskLevel.SAFE, AuditRules.verdict(false, AppPowers(), false).level)
+        assertEquals(RiskLevel.SAFE, AuditRules.verdict(InstallSource.OTHER, AppPowers(), false).level)
     }
 
     @Test

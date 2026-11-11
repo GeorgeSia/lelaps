@@ -34,7 +34,7 @@
     <string name="reason_app_overlay">This app can show windows over other apps.</string>
     <string name="reason_app_admin">This app has full control of your phone.</string>
     <string name="reason_app_notifications">This app can read all your notifications and codes.</string>
-    <string name="reason_app_not_play">This app did not come from Google Play.</string>
+    <string name="reason_app_not_play">This app did not come from Google Play or from your phone maker\'s app store.</string>
     <string name="reason_app_malware">This app is known harmful software.</string>
     <string name="reason_bank_during_call">You opened a bank app during a phone call.</string>
     <string name="reason_sim_changed">Your SIM card changed.</string>

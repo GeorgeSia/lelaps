@@ -46,6 +46,13 @@ data class CustomList(
     val enabled: Boolean = true,
 )
 
+/** An app the user marked "I trust this app". Bound to its signing key (SHA-256, hex). */
+@Serializable
+data class TrustedApp(
+    val packageName: String,
+    val signer: String,
+)
+
 /** All user settings. Stored as one JSON value. New fields need defaults. */
 @Serializable
 data class AppSettings(
@@ -74,4 +81,6 @@ data class AppSettings(
     val weeklyScore: Boolean = true,
     /** Epoch millis until when web protection is paused (Quick Settings "pause 5 min"). */
     val pausedUntil: Long = 0,
+    /** Apps the user trusts. Known malware still alerts. */
+    val trustedApps: List<TrustedApp> = emptyList(),
 )

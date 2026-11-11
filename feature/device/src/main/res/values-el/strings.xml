@@ -46,4 +46,8 @@
     <string name="sim_alert_text">Αν δεν την αλλάξατε εσείς, καλέστε τώρα την εταιρεία κινητής και την τράπεζά σας. Οι απατεώνες κλέβουν αριθμούς για να πάρουν κωδικούς τράπεζας.</string>
     <string name="signal_alert_title">Χωρίς σήμα για πολλή ώρα</string>
     <string name="signal_alert_text">Αν το κινητό δεν έχει σήμα εκεί που συνήθως έχει, μπορεί κάποιος να πήρε τον αριθμό σας. Καλέστε την εταιρεία κινητής από άλλο τηλέφωνο.</string>
+    <string name="app_trust">Εμπιστεύομαι αυτή την εφαρμογή</string>
+    <string name="app_trusted_title">Εφαρμογές που εμπιστεύεστε</string>
+    <string name="app_trusted_body">Το Lelaps δεν σας προειδοποιεί για αυτές τις εφαρμογές, εκτός αν είναι γνωστό επικίνδυνο λογισμικό.</string>
+    <string name="app_untrust">Κατάργηση εμπιστοσύνης</string>
 </resources>

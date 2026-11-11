@@ -15,8 +15,10 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -31,6 +33,8 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import eu.lelaps.core.common.RiskLevel
 import eu.lelaps.core.ui.components.AlertCard
+import eu.lelaps.core.ui.components.CardButton
+import eu.lelaps.core.ui.components.FindingCard
 import eu.lelaps.core.ui.text.textRes
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -45,6 +49,8 @@ const val DEVICE_ROUTE = "device"
 data class DeviceState(
     val health: List<HealthItem> = emptyList(),
     val apps: List<AuditedApp>? = null,
+    /** Apps the user marked as trusted (can be undone). */
+    val trusted: List<AuditedApp> = emptyList(),
 )
 
 @HiltViewModel
@@ -52,6 +58,7 @@ class DeviceViewModel
     @Inject
     constructor(
         @param:ApplicationContext private val context: Context,
+        private val checker: AppChecker,
     ) : ViewModel() {
         private val state = MutableStateFlow(DeviceState())
         val ui: StateFlow<DeviceState> = state.asStateFlow()
@@ -60,11 +67,27 @@ class DeviceViewModel
             viewModelScope.launch {
                 val health = withContext(Dispatchers.Default) { HealthChecker(context).run() }
                 state.value = state.value.copy(health = health)
-                val apps =
-                    withContext(Dispatchers.IO) {
-                        AppAudit(context) { malwareList(context) }.audit().filter { it.verdict.level != RiskLevel.SAFE }
-                    }
-                state.value = state.value.copy(apps = apps.sortedByDescending { it.verdict.level.ordinal })
+                val all = checker.audit()
+                state.value =
+                    state.value.copy(
+                        apps =
+                            all.filter {
+                                it.verdict.level != RiskLevel.SAFE
+                            }.sortedByDescending { it.verdict.level.ordinal },
+                        trusted = all.filter { it.userTrusted }.sortedBy { it.label },
+                    )
+            }
+
+        fun trust(app: AuditedApp) =
+            viewModelScope.launch {
+                checker.trust(app.packageName, app.signer)
+                refresh()
+            }
+
+        fun untrust(app: AuditedApp) =
+            viewModelScope.launch {
+                checker.untrust(app.packageName)
+                refresh()
             }
     }
 
@@ -117,50 +140,52 @@ fun DeviceScreen(viewModel: DeviceViewModel = hiltViewModel()) {
             apps.isEmpty() -> item { AlertCard(RiskLevel.SAFE, stringResource(R.string.apps_status_ok), null) }
             else ->
                 items(apps, key = { it.packageName }) { app ->
-                    AlertCard(
+                    val danger = app.verdict.level == RiskLevel.DANGER
+                    val settingsIntent =
+                        Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${app.packageName}"))
+                    FindingCard(
                         level = app.verdict.level,
                         title = app.label,
-                        body = app.verdict.reasons.joinToString("\n") { "• " + res.getString(it.textRes()) },
-                        actionLabel =
-                            stringResource(
-                                if (app.verdict.level ==
-                                    RiskLevel.DANGER
-                                ) {
-                                    R.string.app_alert_remove
+                        reasons = app.verdict.reasons.map { res.getString(it.textRes()) },
+                        primary =
+                            if (danger) {
+                                CardButton(stringResource(R.string.app_alert_remove)) {
+                                    context.open(Intent(Intent.ACTION_DELETE, Uri.parse("package:${app.packageName}")))
+                                }
+                            } else {
+                                CardButton(stringResource(R.string.device_app_settings)) {
+                                    context.open(settingsIntent)
+                                }
+                            },
+                        secondary =
+                            listOfNotNull(
+                                if (danger) {
+                                    CardButton(stringResource(R.string.device_app_settings)) {
+                                        context.open(settingsIntent)
+                                    }
                                 } else {
-                                    R.string.device_app_settings
+                                    null
+                                },
+                                if (!app.knownMalware && app.signer != null) {
+                                    CardButton(stringResource(R.string.app_trust)) { viewModel.trust(app) }
+                                } else {
+                                    null
                                 },
                             ),
-                        onAction = {
-                            context.open(
-                                if (app.verdict.level == RiskLevel.DANGER) {
-                                    Intent(Intent.ACTION_DELETE, Uri.parse("package:${app.packageName}"))
-                                } else {
-                                    Intent(
-                                        Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                                        Uri.parse("package:${app.packageName}"),
-                                    )
-                                },
-                            )
-                        },
-                        secondaryLabel =
-                            if (app.verdict.level ==
-                                RiskLevel.DANGER
-                            ) {
-                                stringResource(R.string.device_app_settings)
-                            } else {
-                                null
-                            },
-                        onSecondary = {
-                            context.open(
-                                Intent(
-                                    Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                                    Uri.parse("package:${app.packageName}"),
-                                ),
-                            )
-                        },
                     )
                 }
+        }
+        if (ui.trusted.isNotEmpty()) {
+            item {
+                Text(stringResource(R.string.app_trusted_title), style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.app_trusted_body), style = MaterialTheme.typography.bodySmall)
+            }
+            items(ui.trusted, key = { "t-" + it.packageName }) { app ->
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(app.label, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+                    TextButton(onClick = { viewModel.untrust(app) }) { Text(stringResource(R.string.app_untrust)) }
+                }
+            }
         }
         item { Row {} }
         item { OutlinedButton(onClick = { viewModel.refresh() }) { Text(stringResource(R.string.device_recheck)) } }

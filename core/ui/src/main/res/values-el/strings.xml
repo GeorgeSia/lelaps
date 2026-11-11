@@ -34,7 +34,7 @@
     <string name="reason_app_overlay">Η εφαρμογή μπορεί να εμφανίζει παράθυρα πάνω από άλλες εφαρμογές.</string>
     <string name="reason_app_admin">Η εφαρμογή έχει πλήρη έλεγχο του κινητού σας.</string>
     <string name="reason_app_notifications">Η εφαρμογή μπορεί να διαβάζει όλες τις ειδοποιήσεις και τους κωδικούς σας.</string>
-    <string name="reason_app_not_play">Η εφαρμογή δεν εγκαταστάθηκε από το Google Play.</string>
+    <string name="reason_app_not_play">Η εφαρμογή δεν εγκαταστάθηκε από το Google Play ή από το κατάστημα εφαρμογών του κατασκευαστή του κινητού σας.</string>
     <string name="reason_app_malware">Η εφαρμογή είναι γνωστό επικίνδυνο λογισμικό.</string>
     <string name="reason_bank_during_call">Ανοίξατε εφαρμογή τράπεζας κατά τη διάρκεια κλήσης.</string>
     <string name="reason_sim_changed">Η κάρτα SIM σας άλλαξε.</string>
