@@ -1,11 +1,9 @@
 package eu.lelaps.feature.help
 
-import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -13,18 +11,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Campaign
-import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -34,26 +26,17 @@ import androidx.core.os.ConfigurationCompat
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import eu.lelaps.core.common.RiskLevel
 import eu.lelaps.core.data.rules.RulesProvider
 import eu.lelaps.core.rules.Contact
 import eu.lelaps.core.rules.localized
 import eu.lelaps.core.ui.components.AlertCard
-import eu.lelaps.core.ui.components.StatusHeader
-import eu.lelaps.core.ui.status.ProtectionComponent
-import eu.lelaps.core.ui.theme.LelapsTheme
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 object HelpRoutes {
     const val SCAMMED = "help/scammed"
     const val NEWS = "help/news"
-    const val SCORE = "help/score"
 }
 
 @Composable
@@ -73,13 +56,7 @@ class HelpViewModel
     @Inject
     constructor(
         val rules: RulesProvider,
-        private val components: Set<@JvmSuppressWildcards ProtectionComponent>,
-    ) : ViewModel() {
-        private val state = MutableStateFlow<SecurityScore?>(null)
-        val score: StateFlow<SecurityScore?> = state.asStateFlow()
-
-        fun loadScore() = viewModelScope.launch { state.value = ScoreRules.current(components) }
-    }
+    ) : ViewModel()
 
 /** plan F26: "I got scammed" — steps in order, with local contacts from the country pack. */
 @Composable
@@ -166,70 +143,5 @@ fun NewsScreen(viewModel: HelpViewModel = hiltViewModel()) {
         news.forEach { n ->
             AlertCard(RiskLevel.CAUTION, n.title.localized(lang), n.date + "\n" + n.body.localized(lang))
         }
-    }
-}
-
-/** plan F28: security score with the top fixes. */
-@Composable
-fun ScoreScreen(viewModel: HelpViewModel = hiltViewModel()) {
-    val score by viewModel.score.collectAsStateWithLifecycle()
-    val activity: Activity? = LocalActivity.current
-    LaunchedEffect(Unit) { viewModel.loadScore() }
-    Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        Text(stringResource(R.string.score_title), style = MaterialTheme.typography.headlineSmall)
-        val s = score
-        if (s == null) {
-            CircularProgressIndicator()
-        } else {
-            val level =
-                when {
-                    s.score >= 90 -> RiskLevel.SAFE
-                    s.score >= 60 -> RiskLevel.CAUTION
-                    else -> RiskLevel.DANGER
-                }
-            StatusHeader(level, stringResource(R.string.score_value, s.score), stringResource(R.string.score_sub))
-            if (s.fixes.isEmpty()) Text(stringResource(R.string.score_notice_all_good))
-            s.fixes.forEach { (c, st) ->
-                AlertCard(
-                    level = st.level,
-                    title = stringResource(c.title),
-                    body = stringResource(st.text),
-                    actionLabel = st.fixLabel?.let { stringResource(it) },
-                    onAction = st.fix?.let { f -> { activity?.let(f) } },
-                )
-            }
-        }
-    }
-}
-
-/** Help tab content. */
-@Composable
-fun HelpHome(
-    onScammed: () -> Unit,
-    onNews: () -> Unit,
-    onScore: () -> Unit,
-) {
-    val risk = LelapsTheme.risk
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Button(
-            onClick = onScammed,
-            colors = ButtonDefaults.buttonColors(containerColor = risk.danger, contentColor = risk.onDanger),
-            modifier = Modifier.fillMaxWidth(),
-        ) { Text(stringResource(R.string.scammed_button), style = MaterialTheme.typography.titleMedium) }
-        eu.lelaps.core.ui.components.EntryCard(
-            stringResource(R.string.score_title),
-            stringResource(R.string.score_entry),
-            Icons.Filled.Shield,
-            onScore,
-        )
-        eu.lelaps.core.ui.components.EntryCard(
-            stringResource(R.string.news_title),
-            stringResource(R.string.news_entry),
-            Icons.Filled.Campaign,
-            onNews,
-        )
     }
 }

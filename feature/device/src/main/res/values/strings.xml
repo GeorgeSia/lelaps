@@ -29,8 +29,8 @@
 
     <string name="apps_component_title">App check</string>
     <string name="apps_status_ok">No risky apps found.</string>
-    <string name="apps_status_caution">An app has strong access to your phone. Check it.</string>
-    <string name="apps_status_danger">A dangerous app is on your phone. Remove it.</string>
+    <string name="apps_status_caution">An app has strong access to your phone. See which one below.</string>
+    <string name="apps_status_danger">An app on your phone may be harmful. See which one below.</string>
     <string name="app_alert_title">Dangerous app: %1$s</string>
     <string name="app_alert_text">Remove this app. If you gave it bank details, call your bank.</string>
     <string name="app_alert_remove">Remove app</string>

@@ -46,7 +46,7 @@ import eu.lelaps.core.ui.text.textRes
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.distinctUntilChangedBy
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import java.io.File
@@ -236,6 +236,7 @@ class PhoneHealthComponent(
 ) : ProtectionComponent {
     override val order = 40
     override val title = R.string.health_component_title
+    override val route = DEVICE_ROUTE
 
     override val status: Flow<ComponentStatus> =
         pollingStatus(everyMs = 30_000) {
@@ -243,7 +244,7 @@ class PhoneHealthComponent(
             val worst = items.maxOf { it.level.ordinal }.let { RiskLevel.entries[it] }
             when (worst) {
                 RiskLevel.SAFE -> ComponentStatus(RiskLevel.SAFE, R.string.health_status_ok)
-                else -> ComponentStatus(worst, R.string.health_status_fix)
+                else -> ComponentStatus(worst, R.string.health_status_fix, findings = HealthFindings.from(items))
             }
         }
 }
@@ -253,6 +254,7 @@ class AppCheckComponent(
 ) : ProtectionComponent {
     override val order = 50
     override val title = R.string.apps_component_title
+    override val route = DEVICE_ROUTE
 
     @OptIn(ExperimentalCoroutinesApi::class)
     override val status: Flow<ComponentStatus> =
@@ -264,14 +266,15 @@ class AppCheckComponent(
                         delay(POLL_MS)
                     }
                 }
-            }.distinctUntilChanged()
+            }.distinctUntilChangedBy { it.key }
 
     private fun statusOf(apps: List<AuditedApp>): ComponentStatus {
         val worst = apps.maxOfOrNull { it.verdict.level.ordinal }?.let { RiskLevel.entries[it] } ?: RiskLevel.SAFE
+        val findings = AppFindings.from(apps) { app -> checker.trust(app.packageName, app.signer) }
         return when (worst) {
             RiskLevel.SAFE -> ComponentStatus(RiskLevel.SAFE, R.string.apps_status_ok)
-            RiskLevel.CAUTION -> ComponentStatus(RiskLevel.CAUTION, R.string.apps_status_caution)
-            RiskLevel.DANGER -> ComponentStatus(RiskLevel.DANGER, R.string.apps_status_danger)
+            RiskLevel.CAUTION -> ComponentStatus(RiskLevel.CAUTION, R.string.apps_status_caution, findings = findings)
+            RiskLevel.DANGER -> ComponentStatus(RiskLevel.DANGER, R.string.apps_status_danger, findings = findings)
         }
     }
 

@@ -1,5 +1,6 @@
 package eu.lelaps.app.ui
 
+import android.app.Activity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.ViewModel
@@ -8,12 +9,18 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import eu.lelaps.core.common.RiskLevel
 import eu.lelaps.core.data.country.CountryDetector
 import eu.lelaps.core.data.country.SupportedCountries
+import eu.lelaps.core.data.rules.RulesProvider
 import eu.lelaps.core.data.settings.AppSettings
 import eu.lelaps.core.data.settings.ResponseSettings
 import eu.lelaps.core.data.settings.SettingsRepository
+import eu.lelaps.core.rules.NewsItem
 import eu.lelaps.core.ui.status.ComponentStatus
+import eu.lelaps.core.ui.status.Finding
+import eu.lelaps.core.ui.status.FindingAction
 import eu.lelaps.core.ui.status.ProtectionComponent
 import eu.lelaps.core.ui.status.SetupStep
+import eu.lelaps.feature.help.DashboardRules
+import eu.lelaps.feature.help.ScoreRules
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -40,8 +47,13 @@ data class HomeItem(
 )
 
 data class HomeState(
+    val loading: Boolean = true,
     val overall: RiskLevel = RiskLevel.SAFE,
+    val score: Int = 100,
+    val scoreLevel: RiskLevel = RiskLevel.SAFE,
     val items: List<HomeItem> = emptyList(),
+    val findings: List<Finding> = emptyList(),
+    val news: NewsItem? = null,
 )
 
 @HiltViewModel
@@ -49,20 +61,39 @@ class HomeViewModel
     @Inject
     constructor(
         components: Set<@JvmSuppressWildcards ProtectionComponent>,
+        rules: RulesProvider,
     ) : ViewModel() {
         private val sorted = components.sortedBy { it.order }
 
-        val state: StateFlow<HomeState> =
+        private val itemsFlow =
             if (sorted.isEmpty()) {
-                flowOf(HomeState())
+                flowOf(emptyList())
             } else {
-                combine(sorted.map { c -> c.status.map { HomeItem(c, it) } }) { items ->
-                    HomeState(
-                        overall = items.maxOfOrNull { it.status.level } ?: RiskLevel.SAFE,
-                        items = items.toList(),
-                    )
-                }
+                combine(sorted.map { c -> c.status.map { HomeItem(c, it) } }) { it.toList() }
+            }
+
+        val state: StateFlow<HomeState> =
+            combine(itemsFlow, rules.rules.map { r -> r?.region?.news?.maxByOrNull { it.date } }) { items, news ->
+                val pairs = items.map { it.component to it.status }
+                val score = ScoreRules.compute(pairs).score
+                HomeState(
+                    loading = false,
+                    overall = items.maxOfOrNull { it.status.level } ?: RiskLevel.SAFE,
+                    score = score,
+                    scoreLevel = ScoreRules.level(score),
+                    items = items,
+                    findings = DashboardRules.findings(pairs),
+                    news = news,
+                )
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeState())
+
+        /** Runs a finding's button (e.g. "Remove app", "I trust this app"). */
+        fun run(
+            action: FindingAction,
+            activity: Activity,
+        ) {
+            viewModelScope.launch { action.run(activity) }
+        }
     }
 
 @HiltViewModel

@@ -29,8 +29,8 @@
 
     <string name="apps_component_title">Έλεγχος εφαρμογών</string>
     <string name="apps_status_ok">Δεν βρέθηκαν επικίνδυνες εφαρμογές.</string>
-    <string name="apps_status_caution">Μια εφαρμογή έχει ισχυρή πρόσβαση στο κινητό σας. Ελέγξτε την.</string>
-    <string name="apps_status_danger">Υπάρχει επικίνδυνη εφαρμογή στο κινητό σας. Αφαιρέστε την.</string>
+    <string name="apps_status_caution">Μια εφαρμογή έχει ισχυρή πρόσβαση στο κινητό σας. Δείτε ποια παρακάτω.</string>
+    <string name="apps_status_danger">Μια εφαρμογή στο κινητό σας μπορεί να είναι επικίνδυνη. Δείτε ποια παρακάτω.</string>
     <string name="app_alert_title">Επικίνδυνη εφαρμογή: %1$s</string>
     <string name="app_alert_text">Αφαιρέστε αυτή την εφαρμογή. Αν της δώσατε στοιχεία τράπεζας, καλέστε την τράπεζά σας.</string>
     <string name="app_alert_remove">Αφαίρεση εφαρμογής</string>

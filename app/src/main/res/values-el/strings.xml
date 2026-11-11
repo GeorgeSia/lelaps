@@ -4,15 +4,8 @@
     <string name="tab_home">Αρχική</string>
     <string name="tab_check">Έλεγχος</string>
     <string name="tab_privacy">Ιδιωτικότητα</string>
-    <string name="tab_help">Βοήθεια</string>
 
     <!-- Αρχική -->
-    <string name="home_status_safe">Είστε προστατευμένοι</string>
-    <string name="home_status_safe_sub">Όλες οι προστασίες είναι ενεργές.</string>
-    <string name="home_status_caution">Ελέγξτε κάτι</string>
-    <string name="home_status_caution_sub">Κάποια προστασία είναι κλειστή ή θέλει την προσοχή σας.</string>
-    <string name="home_status_danger">Ενεργήστε τώρα</string>
-    <string name="home_status_danger_sub">Το Lelaps βρήκε σοβαρό πρόβλημα.</string>
 
     <!-- Πρώτη εκκίνηση -->
     <string name="onb_welcome_title">Καλώς ήρθατε στο Lelaps</string>
@@ -70,4 +63,19 @@
     <string name="data_lists_title">Καθημερινή ενημέρωση λιστών</string>
     <string name="data_lists_text">Το Lelaps κατεβάζει νέες λίστες απάτης μία φορά τη μέρα. Ο διακομιστής βλέπει μόνο τη διεύθυνση ίντερνετ σας.</string>
     <string name="data_none">Χωρίς στατιστικά χρήσης, χωρίς διαφημίσεις, χωρίς αναφορές σφαλμάτων.</string>
+    <string name="tab_donate">Δωρεά</string>
+    <string name="home_of_100">από 100</string>
+    <string name="home_score_good">Το κινητό σας είναι καλά προστατευμένο.</string>
+    <string name="home_score_ok">Λίγα πράγματα θέλουν έναν έλεγχο.</string>
+    <string name="home_score_low">Κάποια σημαντικά πράγματα χρειάζονται την προσοχή σας.</string>
+    <string name="home_score_a11y">Βαθμός ασφάλειας %1$d από 100. Προστασίες σε καλή κατάσταση: %2$d από %3$d.</string>
+    <string name="home_attention_title">Χρειάζεται την προσοχή σας</string>
+    <string name="home_attention_none">Τίποτα δεν χρειάζεται την προσοχή σας αυτή τη στιγμή.</string>
+    <string name="home_show_all">Εμφάνιση όλων (%1$d)</string>
+    <string name="home_show_less">Εμφάνιση λιγότερων</string>
+    <string name="home_protection_title">Η προστασία σας</string>
+    <string name="home_help_title">Βοήθεια</string>
+    <string name="home_scammed_body">Χάσατε χρήματα ή δώσατε τα στοιχεία σας; Σας καθοδηγούμε βήμα βήμα.</string>
+    <string name="home_news_title">Τελευταία προειδοποίηση απάτης</string>
+    <string name="home_news_all">Όλες οι προειδοποιήσεις</string>
 </resources>

@@ -59,6 +59,7 @@ class MessagesComponent(
 ) : ProtectionComponent {
     override val order = 30
     override val title = R.string.msg_component_title
+    override val route = MessageRoutes.SUSPICIOUS
 
     override val status: Flow<ComponentStatus> =
         pollingStatus {

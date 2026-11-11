@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Help
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.PrivacyTip
 import androidx.compose.material.icons.filled.Search
@@ -36,7 +35,6 @@ object Routes {
     const val HOME = "home"
     const val CHECK = "check"
     const val PRIVACY = "privacy"
-    const val HELP = "help"
     const val SETTINGS = "settings"
 }
 
@@ -51,7 +49,6 @@ private val tabs =
         Tab(Routes.HOME, R.string.tab_home, Icons.Filled.Home),
         Tab(Routes.CHECK, R.string.tab_check, Icons.Filled.Search),
         Tab(Routes.PRIVACY, R.string.tab_privacy, Icons.Filled.PrivacyTip),
-        Tab(Routes.HELP, R.string.tab_help, Icons.AutoMirrored.Filled.Help),
     )
 
 /** Extra screens contributed by features. Filled in [FeatureRoutes]. */
@@ -102,7 +99,6 @@ private fun MainScaffold(featureScreens: ScreenRegistry) {
             composable(Routes.HOME) { HomeScreen(nav) }
             composable(Routes.CHECK) { FeatureRoutes.CheckTab(nav) }
             composable(Routes.PRIVACY) { FeatureRoutes.PrivacyTab(nav) }
-            composable(Routes.HELP) { FeatureRoutes.HelpTab(nav) }
             composable(Routes.SETTINGS) { SettingsScreen(nav) }
             featureScreens.forEach { (route, screen) -> composable(route) { screen(nav) } }
         }

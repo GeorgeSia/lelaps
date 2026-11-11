@@ -52,6 +52,17 @@ object ScoreRules {
         return SecurityScore((100 - cost).coerceIn(0, 100), fixes)
     }
 
+    /** 90+ good, 60+ needs a look, below 60 needs action. */
+    fun level(score: Int): RiskLevel =
+        when {
+            score >= GOOD_SCORE -> RiskLevel.SAFE
+            score >= OK_SCORE -> RiskLevel.CAUTION
+            else -> RiskLevel.DANGER
+        }
+
+    private const val GOOD_SCORE = 90
+    private const val OK_SCORE = 60
+
     suspend fun current(components: Set<ProtectionComponent>): SecurityScore =
         compute(
             components.sortedBy { it.order }.mapNotNull { c ->

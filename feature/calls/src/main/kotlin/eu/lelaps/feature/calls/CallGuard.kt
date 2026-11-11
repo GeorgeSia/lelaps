@@ -225,6 +225,7 @@ class CallComponent(
 ) : ProtectionComponent {
     override val order = 20
     override val title = R.string.call_component_title
+    override val route = CALLS_ROUTE
 
     override val status: Flow<ComponentStatus> =
         pollingStatus {
