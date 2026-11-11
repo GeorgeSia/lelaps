@@ -28,13 +28,11 @@ class AppChecker
 
         suspend fun audit(): List<AuditedApp> =
             withContext(dispatchers.io) {
-                val stores =
-                    rules.rules.value
-                        ?.global
-                        ?.makerStores
-                        ?.takeIf { it.isNotEmpty() }
-                        ?.toSet() ?: MakerTrust.DEFAULT_MAKER_STORES
-                AppAudit(context, { malwareList(context) }, settings.current().trustedApps, stores).audit()
+                val global = rules.rules.value?.global
+                val stores = global?.makerStores?.takeIf { it.isNotEmpty() }?.toSet() ?: MakerTrust.DEFAULT_MAKER_STORES
+                val prefixes =
+                    global?.makerPrefixes?.takeIf { it.isNotEmpty() }?.toSet() ?: MakerTrust.DEFAULT_MAKER_PREFIXES
+                AppAudit(context, { malwareList(context) }, settings.current().trustedApps, stores, prefixes).audit()
             }
 
         /** "I trust this app". Bound to the app's signing key, so a different app with the same name is not trusted. */

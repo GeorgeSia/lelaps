@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "type": "global",
-  "version": 2026111101,
+  "version": 2026111102,
   "issuedAt": "2026-11-11",
   "wangiriCallingCodes": [
     "+216",
@@ -396,5 +396,26 @@
     "com.bbk.appstore",
     "com.lenovo.leos.appstore",
     "com.asus.appstore"
+  ],
+  "makerPrefixes": [
+    "com.samsung.",
+    "com.sec.",
+    "com.huawei.",
+    "com.hihonor.",
+    "com.miui.",
+    "com.xiaomi.",
+    "com.oppo.",
+    "com.coloros.",
+    "com.heytap.",
+    "com.oplus.",
+    "com.oneplus.",
+    "com.vivo.",
+    "com.bbk.",
+    "com.motorola.",
+    "com.lge.",
+    "com.sonymobile.",
+    "com.asus.",
+    "com.lenovo.",
+    "com.nothing."
   ]
 }

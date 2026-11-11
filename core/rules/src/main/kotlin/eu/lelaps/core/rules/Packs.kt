@@ -53,6 +53,8 @@ data class GlobalPack(
     val scamPatterns: List<ScamPattern> = emptyList(),
     /** App stores of phone makers (package names). Trusted like Google Play when preinstalled. */
     val makerStores: List<String> = emptyList(),
+    /** Package name starts of phone-maker apps (e.g. "com.samsung."). Used only for apps on the shared system key. */
+    val makerPrefixes: List<String> = emptyList(),
 )
 
 @Serializable

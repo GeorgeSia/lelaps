@@ -16,29 +16,48 @@ class AppTrustTest {
     private val googleKey = "gg22"
     private val systemSigners = setOf(samsungKey, platformKey, googleKey)
 
+    private val prefixes = MakerTrust.DEFAULT_MAKER_PREFIXES
+
+    private fun kind(
+        keys: Set<String>,
+        pkg: String = "com.samsung.accessory.neobeanmgr",
+        testKeys: Boolean = false,
+        systemUid: Boolean = false,
+    ) = MakerTrust.makerKind(keys, systemSigners, setOf(platformKey), testKeys, pkg, prefixes, systemUid)
+
     @Test
     fun `app signed like a preinstalled maker app is a phone maker app`() {
-        assertTrue(
-            MakerTrust.isMakerApp(setOf(samsungKey), systemSigners, excluded = setOf(platformKey), testKeys = false),
-        )
+        assertEquals(MakerKind.OWN_KEY, kind(setOf(samsungKey), pkg = "com.example.any"))
     }
 
     @Test
-    fun `platform key never counts (leaked platform keys signed malware in 2022)`() {
-        assertFalse(
-            MakerTrust.isMakerApp(setOf(platformKey), systemSigners, excluded = setOf(platformKey), testKeys = false),
-        )
+    fun `shared system key counts only with a maker package name (fold 3 - buds, watch, email)`() {
+        assertEquals(MakerKind.SHARED_KEY, kind(setOf(platformKey), pkg = "com.samsung.accessory.neobeanmgr"))
+        assertEquals(MakerKind.SHARED_KEY, kind(setOf(platformKey), pkg = "com.samsung.wearable.watch7plugin"))
+        assertEquals(MakerKind.SHARED_KEY, kind(setOf(platformKey), pkg = "com.sec.android.app.voicenote"))
+    }
+
+    @Test
+    fun `shared system key with any other name is not trusted (leaked keys signed malware in 2022)`() {
+        assertEquals(MakerKind.NONE, kind(setOf(platformKey), pkg = "com.android.power"))
+        assertEquals(MakerKind.NONE, kind(setOf(platformKey), pkg = "com.samsungx.fake"))
+    }
+
+    @Test
+    fun `shared system key app running with full system rights is not trusted`() {
+        assertEquals(MakerKind.NONE, kind(setOf(platformKey), systemUid = true))
     }
 
     @Test
     fun `test-keys builds trust no maker key (public AOSP keys)`() {
-        assertFalse(MakerTrust.isMakerApp(setOf(samsungKey), systemSigners, excluded = emptySet(), testKeys = true))
+        assertEquals(MakerKind.NONE, kind(setOf(samsungKey), testKeys = true))
+        assertEquals(MakerKind.NONE, kind(setOf(platformKey), testKeys = true))
     }
 
     @Test
     fun `unknown key or no key is not a maker app`() {
-        assertFalse(MakerTrust.isMakerApp(setOf("ff99"), systemSigners, emptySet(), false))
-        assertFalse(MakerTrust.isMakerApp(emptySet(), systemSigners, emptySet(), false))
+        assertEquals(MakerKind.NONE, kind(setOf("ff99")))
+        assertEquals(MakerKind.NONE, kind(emptySet()))
     }
 
     @Test
@@ -51,11 +70,42 @@ class AppTrustTest {
     }
 
     @Test
-    fun `install source order - play, then maker app, then maker store, else other`() {
-        assertEquals(InstallSource.PLAY, MakerTrust.source(isPlay = true, isMakerApp = true, isMakerStore = true))
-        assertEquals(InstallSource.PHONE_MAKER, MakerTrust.source(false, true, true))
-        assertEquals(InstallSource.MAKER_STORE, MakerTrust.source(false, false, true))
-        assertEquals(InstallSource.OTHER, MakerTrust.source(false, false, false))
+    fun `install source order - maker app, then play, then maker store, else other`() {
+        assertEquals(InstallSource.PHONE_MAKER, MakerTrust.source(true, MakerKind.OWN_KEY, true))
+        assertEquals(InstallSource.PHONE_MAKER_SHARED_KEY, MakerTrust.source(true, MakerKind.SHARED_KEY, true))
+        assertEquals(
+            InstallSource.PLAY,
+            MakerTrust.source(isPlay = true, makerKind = MakerKind.NONE, isMakerStore = true),
+        )
+        assertEquals(InstallSource.MAKER_STORE, MakerTrust.source(false, MakerKind.NONE, true))
+        assertEquals(InstallSource.OTHER, MakerTrust.source(false, MakerKind.NONE, false))
+    }
+
+    @Test
+    fun `shared key maker app is safe with notification access or device admin`() {
+        val v =
+            AuditRules.verdict(
+                InstallSource.PHONE_MAKER_SHARED_KEY,
+                AppPowers(notificationAccess = true, deviceAdmin = true, overlay = true),
+                false,
+            )
+        assertEquals(RiskLevel.SAFE, v.level)
+    }
+
+    @Test
+    fun `shared key maker app with accessibility is caution, not danger`() {
+        val v = AuditRules.verdict(InstallSource.PHONE_MAKER_SHARED_KEY, AppPowers(accessibility = true), false)
+        assertEquals(RiskLevel.CAUTION, v.level)
+        assertEquals(listOf(ReasonCode.APP_ACCESSIBILITY), v.reasons)
+        assertEquals(UserAction.REVIEW_APP, v.action)
+    }
+
+    @Test
+    fun `shared key maker app that is known malware is danger`() {
+        assertEquals(
+            RiskLevel.DANGER,
+            AuditRules.verdict(InstallSource.PHONE_MAKER_SHARED_KEY, AppPowers(), knownMalware = true).level,
+        )
     }
 
     @Test
