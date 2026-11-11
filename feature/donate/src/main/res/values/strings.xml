@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="donate_title">Donate</string>
+    <string name="donate_message">We believe that everyone has the right to their privacy, and therefore Lelaps is free. If you like our work, you can donate here.</string>
+    <string name="donate_thanked_before">You have supported Lelaps before. Thank you!</string>
+    <string name="donate_choose">Choose an amount</string>
+    <string name="donate_preset">€%1$d</string>
+    <string name="donate_amount_label">Amount in euros</string>
+    <string name="donate_amount_error">Enter a whole amount from 1 to 100 euros.</string>
+    <string name="donate_price">You pay %1$s with Google Play.</string>
+    <string name="donate_button">Donate €%1$d</string>
+    <string name="donate_thanks">Thank you! Your support keeps Lelaps free for everyone.</string>
+    <string name="donate_pending">Your payment is waiting for approval. Thank you!</string>
+    <string name="donate_cancelled">The payment was cancelled.</string>
+    <string name="donate_failed">The payment did not work. Please try again later.</string>
+    <string name="donate_unavailable">Donations are not available right now. Please try again later.</string>
+    <string name="donate_note">Payment is made with Google Play (Google Wallet, card, PayPal and more). Lelaps does not get your name or card details. Nothing is unlocked: all features stay free for everyone.</string>
+</resources>

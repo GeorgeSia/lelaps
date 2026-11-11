@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.PrivacyTip
 import androidx.compose.material.icons.filled.Search
@@ -29,6 +30,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import eu.lelaps.app.R
+import eu.lelaps.feature.donate.DonateScreen
 
 object Routes {
     const val ONBOARDING = "onboarding"
@@ -36,6 +38,7 @@ object Routes {
     const val CHECK = "check"
     const val PRIVACY = "privacy"
     const val SETTINGS = "settings"
+    const val DONATE = "donate"
 }
 
 private data class Tab(
@@ -49,6 +52,7 @@ private val tabs =
         Tab(Routes.HOME, R.string.tab_home, Icons.Filled.Home),
         Tab(Routes.CHECK, R.string.tab_check, Icons.Filled.Search),
         Tab(Routes.PRIVACY, R.string.tab_privacy, Icons.Filled.PrivacyTip),
+        Tab(Routes.DONATE, R.string.tab_donate, Icons.Filled.Favorite),
     )
 
 /** Extra screens contributed by features. Filled in [FeatureRoutes]. */
@@ -100,6 +104,7 @@ private fun MainScaffold(featureScreens: ScreenRegistry) {
             composable(Routes.CHECK) { FeatureRoutes.CheckTab(nav) }
             composable(Routes.PRIVACY) { FeatureRoutes.PrivacyTab(nav) }
             composable(Routes.SETTINGS) { SettingsScreen(nav) }
+            composable(Routes.DONATE) { DonateScreen() }
             featureScreens.forEach { (route, screen) -> composable(route) { screen(nav) } }
         }
     }
