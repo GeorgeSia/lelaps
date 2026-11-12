@@ -157,6 +157,7 @@ class LelapsVpnService : VpnService() {
             return
         }
         tun = pfd
+        running = true
         setStatus(if (VpnChecks.privateDnsStrict(this)) DnsStatus.PRIVATE_DNS else DnsStatus.RUNNING)
         observeSettings()
         watchPrivateDns()
@@ -353,6 +354,7 @@ class LelapsVpnService : VpnService() {
             Log.w(TAG, "close failed", e)
         }
         tun = null
+        running = false
         runBlocking { recorder.flush() }
         status.set(newStatus)
         ProtectionTile.refresh(this)
@@ -418,6 +420,11 @@ class LelapsVpnService : VpnService() {
     }
 
     companion object {
+        /** Our filter holds the VPN slot right now (same process as the app). */
+        @Volatile
+        var running = false
+            private set
+
         private const val TAG = "Vpn"
         const val ACTION_START = "eu.lelaps.dns.START"
         const val ACTION_STOP = "eu.lelaps.dns.STOP"
