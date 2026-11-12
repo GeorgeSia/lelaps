@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.net.VpnService
+import android.os.Build
 import android.os.Process
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -50,14 +51,19 @@ object VpnChecks {
      */
     fun hasConsent(context: Context): Boolean = VpnService.prepare(context) == null
 
-    /** True if a VPN network is up that another app owns. Our own network reports our uid as owner. */
+    /**
+     * True if a VPN network is up that another app owns. Android 11+: our own network reports our uid as owner.
+     * Android 10 has no owner; only one VPN can be up, so it is ours exactly when our filter runs.
+     */
     fun otherVpnActive(context: Context): Boolean {
         val cm = context.getSystemService(ConnectivityManager::class.java) ?: return false
         val me = Process.myUid()
         @Suppress("DEPRECATION")
         return cm.allNetworks.any { n ->
             val caps = cm.getNetworkCapabilities(n)
-            caps != null && caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN) && caps.ownerUid != me
+            caps != null &&
+                caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN) &&
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) caps.ownerUid != me else !LelapsVpnService.running
         }
     }
 
