@@ -82,10 +82,17 @@ class PhoneMonitor
         private var bankWatch: Job? = null
         private var signalWatch: Job? = null
         private var started = false
+        private var audioStarted = false
+
+        // Two independent "in a call" signals (QA D12): phone state (default SIM only) and audio mode.
+        @Volatile private var telephonyActive = false
+
+        @Volatile private var audioMode = 0
         private val prefs by lazy { context.getSharedPreferences("phone_monitor", Context.MODE_PRIVATE) }
 
         /** Safe to call many times; starts listening once the permission is there. */
         fun attach(app: Application) {
+            attachAudio(app)
             if (started || !PhoneAccess.phoneState(app)) return
             started = true
             val tm = app.getSystemService(TelephonyManager::class.java) ?: return
@@ -142,8 +149,26 @@ class PhoneMonitor
                 )
         }
 
+        /** Audio mode is set for every call (any SIM, WhatsApp, Viber…) and needs no permission. Android 12+. */
+        private fun attachAudio(app: Application) {
+            if (audioStarted || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
+            val audio = app.getSystemService(android.media.AudioManager::class.java) ?: return
+            audioStarted = true
+            audioMode = audio.mode
+            audio.addOnModeChangedListener(Executors.newSingleThreadExecutor()) { mode ->
+                audioMode = mode
+                updateCall()
+            }
+        }
+
         private fun onCall(state: Int) {
-            if (state == TelephonyManager.CALL_STATE_IDLE) {
+            telephonyActive = state != TelephonyManager.CALL_STATE_IDLE
+            updateCall()
+        }
+
+        @Synchronized
+        private fun updateCall() {
+            if (!CallRules.inCall(telephonyActive, audioMode)) {
                 bankWatch?.cancel()
                 bankWatch = null
                 return
@@ -192,6 +217,11 @@ class PhoneMonitor
 
         private suspend fun warnBank() {
             record(EventKind.DEVICE, RiskLevel.DANGER, ReasonCode.BANK_APP_DURING_CALL, UserAction.HANG_UP)
+            // User design: a question over the bank app. Without "Display over other apps": a notification.
+            if (BankOverlay.allowed(context)) {
+                BankOverlay.show(context)
+                return
+            }
             notifier.show(
                 Alert(
                     key = "bank-call",

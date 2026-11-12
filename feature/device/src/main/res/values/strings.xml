@@ -50,4 +50,14 @@
     <string name="app_trusted_title">Apps you trust</string>
     <string name="app_trusted_body">Lelaps does not warn you about these apps, unless they are known harmful software.</string>
     <string name="app_untrust">Stop trusting</string>
+    <string name="bank_overlay_question">Did someone on the phone tell you to open your bank app?</string>
+    <string name="bank_overlay_question_hint">Lelaps noticed that you opened a bank app during a call.</string>
+    <string name="bank_overlay_yes">Yes</string>
+    <string name="bank_overlay_no">No</string>
+    <string name="bank_overlay_warning_title">This is very likely a scam</string>
+    <string name="bank_overlay_warning_text">Banks never ask you to move money or give codes on a call. Hang up and call your bank yourself. If you continue, it is at your own risk.</string>
+    <string name="bank_overlay_close_bank">Close the bank app</string>
+    <string name="bank_overlay_continue">Continue anyway</string>
+    <string name="step_overlay_title">Show the bank warning on top</string>
+    <string name="step_overlay_body">Lets Lelaps ask you right over the bank app if someone on the phone told you to open it. Allow \"Display over other apps\" for Lelaps.</string>
 </resources>

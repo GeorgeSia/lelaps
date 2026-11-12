@@ -8,6 +8,9 @@
     <uses-permission
         android:name="android.permission.PACKAGE_USAGE_STATS"
         tools:ignore="ProtectedPermissions" />
+    <!-- F13: ask "did someone on the phone tell you to open your bank app?" over the bank app.
+         Optional; the user turns it on in Settings. Without it Lelaps shows a notification. -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <!-- F14, F15, F20, F21: security app scans installed apps (Play declaration needed). -->
     <uses-permission
         android:name="android.permission.QUERY_ALL_PACKAGES"
