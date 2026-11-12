@@ -19,7 +19,7 @@ import android.widget.TextView
 import eu.lelaps.core.common.Log
 
 /**
- * Panel over the lower part of the screen when a bank app opens during a call (user design after QA D12):
+ * Panel over the upper part of the screen when a bank app opens during a call (user design after QA D12):
  * "Did someone on the phone tell you to open your bank app?" Yes → scam warning + "Close the bank app".
  * Needs "Display over other apps"; without it the caller shows a notification instead.
  */
@@ -43,9 +43,11 @@ object BankOverlay {
                     WindowManager.LayoutParams.MATCH_PARENT,
                     WindowManager.LayoutParams.WRAP_CONTENT,
                     WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
-                    WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
+                    // Window fits below the status bar (default insets).
+                    WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,
                     PixelFormat.TRANSLUCENT,
-                ).apply { gravity = Gravity.BOTTOM }
+                    // Top: bank apps show their fingerprint / face login at the bottom (user feedback, Fold 3).
+                ).apply { gravity = Gravity.TOP }
             try {
                 wm.addView(panel, params)
                 shown = panel
@@ -113,7 +115,7 @@ object BankOverlay {
             GradientDrawable().apply {
                 setColor(DANGER)
                 cornerRadii =
-                    floatArrayOf(dp(24).toFloat(), dp(24).toFloat(), dp(24).toFloat(), dp(24).toFloat(), 0f, 0f, 0f, 0f)
+                    floatArrayOf(0f, 0f, 0f, 0f, dp(24).toFloat(), dp(24).toFloat(), dp(24).toFloat(), dp(24).toFloat())
             }
 
         fun text(
