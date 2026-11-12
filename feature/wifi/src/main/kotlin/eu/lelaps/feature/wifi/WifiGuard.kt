@@ -39,6 +39,31 @@ enum class WifiSecurity { NONE_CONNECTED, SECURED, OPEN, UNKNOWN }
 
 /** Pure decision, easy to test: Android security type codes → our level. */
 object WifiRules {
+    private const val REPEAT_MS = 6 * 60 * 60 * 1000L
+
+    /**
+     * QA F3: one open-Wi-Fi alert per 6 hours. Reconnects get a new connection object, so we cannot use it.
+     * A different Wi-Fi alerts at once only when both names are known (Android hides them without location access).
+     */
+    fun shouldAlert(
+        identity: String?,
+        lastIdentity: String?,
+        lastAt: Long,
+        now: Long,
+    ): Boolean =
+        when {
+            lastAt <= 0L || now - lastAt >= REPEAT_MS -> true
+            identity != null && lastIdentity != null && identity != lastIdentity -> true
+            else -> false
+        }
+
+    /** Fingerprint of the Wi-Fi name, kept only on the phone; null when Android hides the name. */
+    fun identity(ssid: String?): String? {
+        if (ssid.isNullOrBlank() || ssid == "<unknown ssid>") return null
+        val digest = java.security.MessageDigest.getInstance("SHA-256").digest(ssid.toByteArray())
+        return digest.take(8).joinToString("") { "%02x".format(it) }
+    }
+
     /** WifiInfo.SECURITY_TYPE_OPEN = 0, OWE ("Enhanced Open", encrypted) = 6, UNKNOWN = -1. */
     fun fromSecurityType(type: Int): WifiSecurity =
         when (type) {
@@ -69,8 +94,7 @@ class WifiGuard
         private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
         private val state = MutableStateFlow(WifiSecurity.NONE_CONNECTED)
         val security: StateFlow<WifiSecurity> = state.asStateFlow()
-        private var lastAlertNetwork: Network? = null
-        private var lastAlertAt = 0L
+        private val prefs by lazy { context.getSharedPreferences("wifi_guard", Context.MODE_PRIVATE) }
 
         fun attach(app: Application) {
             val cm = app.getSystemService(ConnectivityManager::class.java) ?: return
@@ -81,7 +105,7 @@ class WifiGuard
                         override fun onCapabilitiesChanged(
                             network: Network,
                             caps: NetworkCapabilities,
-                        ) = onWifi(network, caps)
+                        ) = onWifi(caps)
 
                         override fun onLost(network: Network) = onWifiLost()
                     }
@@ -90,7 +114,7 @@ class WifiGuard
                         override fun onCapabilitiesChanged(
                             network: Network,
                             caps: NetworkCapabilities,
-                        ) = onWifi(network, caps)
+                        ) = onWifi(caps)
 
                         override fun onLost(network: Network) = onWifiLost()
                     }
@@ -103,10 +127,7 @@ class WifiGuard
             notifier.cancel(ALERT_KEY)
         }
 
-        private fun onWifi(
-            network: Network,
-            caps: NetworkCapabilities,
-        ) {
+        private fun onWifi(caps: NetworkCapabilities) {
             val security = detect(caps)
             state.value = security
             if (security != WifiSecurity.OPEN) {
@@ -114,9 +135,12 @@ class WifiGuard
                 return
             }
             val now = clock.nowMillis()
-            if (network == lastAlertNetwork && now - lastAlertAt < REPEAT_MS) return
-            lastAlertNetwork = network
-            lastAlertAt = now
+
+            @Suppress("DEPRECATION") // SSID is only readable with location access; null otherwise
+            val identity = WifiRules.identity((caps.transportInfo as? WifiInfo)?.ssid)
+            val lastAt = prefs.getLong(KEY_LAST_AT, 0L)
+            if (!WifiRules.shouldAlert(identity, prefs.getString(KEY_LAST_ID, null), lastAt, now)) return
+            prefs.edit().putLong(KEY_LAST_AT, now).putString(KEY_LAST_ID, identity).apply()
             scope.launch {
                 if (!settings.current().wifiWarning) return@launch
                 events.insert(
@@ -151,7 +175,8 @@ class WifiGuard
 
         private companion object {
             const val ALERT_KEY = "wifi-open"
-            const val REPEAT_MS = 6 * 60 * 60 * 1000L
+            const val KEY_LAST_AT = "last_alert_at"
+            const val KEY_LAST_ID = "last_alert_id"
         }
     }
 
