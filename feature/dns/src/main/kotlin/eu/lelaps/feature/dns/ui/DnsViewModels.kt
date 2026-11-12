@@ -11,7 +11,6 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import eu.lelaps.core.common.DispatcherProvider
 import eu.lelaps.core.common.Outcome
 import eu.lelaps.core.data.apps.AppAccessReader
-import eu.lelaps.core.data.db.DomainCategory
 import eu.lelaps.core.data.db.DomainStat
 import eu.lelaps.core.data.db.DomainStatDao
 import eu.lelaps.core.data.lists.ListStore
@@ -202,10 +201,10 @@ class AdvancedDnsViewModel
         private val updating = MutableStateFlow(false)
         val isUpdating: StateFlow<Boolean> = updating.asStateFlow()
 
-        val recentBlocked: StateFlow<List<DomainStat>> =
+        val recentBlocked: StateFlow<List<eu.lelaps.feature.dns.report.BlockedAddress>> =
             stats
                 .since(LocalDate.now().format(DateTimeFormatter.BASIC_ISO_DATE).toInt())
-                .map { rows -> rows.filter { it.category != DomainCategory.APP_BLOCKED }.take(RECENT) }
+                .map { rows -> eu.lelaps.feature.dns.report.BlockedToday.merge(rows, RECENT) }
                 .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
         /** Returns false (and saves nothing) if the address is not valid. */
