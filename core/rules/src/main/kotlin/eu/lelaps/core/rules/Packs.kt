@@ -29,6 +29,8 @@ data class RegionPack(
     val contacts: Contacts,
     val noCallRegister: NoCallRegister? = null,
     val news: List<NewsItem> = emptyList(),
+    /** Companies that often call (telecom, energy, banks): quick picks for "Protect the community" (Phase 19a). */
+    val companies: List<String> = emptyList(),
 ) {
     companion object {
         const val SCHEMA = 1

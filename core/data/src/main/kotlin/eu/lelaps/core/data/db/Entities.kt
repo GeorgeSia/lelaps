@@ -34,6 +34,21 @@ data class ReportedNumber(
     val isScam: Boolean = true,
 )
 
+enum class CommunityStatus { PENDING, SENT, FAILED }
+
+/**
+ * A number the user chose to share with "Protect the community" (Phase 19a).
+ * [reason] = eu.lelaps.core.community.Reason.code. Kept on the phone to show "Sent".
+ */
+@Entity(tableName = "community_reports")
+data class CommunityReport(
+    @PrimaryKey val number: String,
+    val reason: Int,
+    val company: String?,
+    val createdAt: Long,
+    val status: CommunityStatus,
+)
+
 /** Tracker or blocked-domain counts per app per day (plan F3). */
 @Entity(tableName = "domain_stats", primaryKeys = ["day", "packageName", "domain"], indices = [Index("day")])
 data class DomainStat(

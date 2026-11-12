@@ -13,4 +13,11 @@ dependencies {
     implementation(libs.androidx.hilt.viewmodel.compose)
     implementation(libs.androidx.compose.material.icons)
     implementation(libs.libphonenumber)
+    implementation(project(":core:community"))
+    implementation(libs.kotlinx.serialization.json)
+    implementation(libs.okhttp)
+    implementation(libs.play.integrity)
+    implementation(libs.androidx.work.runtime.ktx)
+    implementation(libs.androidx.hilt.work)
+    ksp(libs.androidx.hilt.compiler)
 }

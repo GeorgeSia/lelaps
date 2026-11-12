@@ -97,6 +97,9 @@ fun ResponseChoices(
         RadioGroup(R.string.resp_suspicious_call, callOptions, responses.suspiciousCall) { v ->
             update { it.copy(suspiciousCall = v) }
         }
+        RadioGroup(R.string.resp_unwanted_call, callOptions, responses.unwantedCall) { v ->
+            update { it.copy(unwantedCall = v) }
+        }
         RadioGroup(
             R.string.resp_link,
             listOf(LinkResponse.WARN to R.string.resp_link_warn, LinkResponse.BLOCK to R.string.resp_link_block),

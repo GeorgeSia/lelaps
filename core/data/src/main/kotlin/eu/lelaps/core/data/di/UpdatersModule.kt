@@ -36,6 +36,31 @@ object ListsModule {
     ): DailyUpdater = eu.lelaps.core.data.lists.ListUpdater(store)
 }
 
+@Module
+@InstallIn(SingletonComponent::class)
+object CommunityModule {
+    @Provides
+    @javax.inject.Singleton
+    fun sharedNumbers(
+        @dagger.hilt.android.qualifiers.ApplicationContext context: android.content.Context,
+        client: okhttp3.OkHttpClient,
+        config: eu.lelaps.core.data.community.CommunityConfig,
+    ): eu.lelaps.core.data.community.SharedNumbers =
+        eu.lelaps.core.data.community.SharedNumbers(
+            java.io.File(context.filesDir, "community"),
+            eu.lelaps.core.data.community.HttpSharedListSource(client, config),
+            eu.lelaps.core.rules.TrustedKeys.verifier(),
+        )
+
+    @Provides
+    @IntoSet
+    fun sharedNumbersUpdater(
+        shared: eu.lelaps.core.data.community.SharedNumbers,
+        rules: RulesProvider,
+        config: eu.lelaps.core.data.community.CommunityConfig,
+    ): DailyUpdater = eu.lelaps.core.data.community.SharedNumbersUpdater(shared, rules, config)
+}
+
 /** Deletes old local history (privacy policy: domain stats 30 days, events 90 days). */
 class CleanupUpdater(
     private val messages: eu.lelaps.core.data.db.SuspiciousMessageDao,

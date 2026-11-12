@@ -29,6 +29,7 @@
     <string name="reason_call_wangiri">Κλήση από μακρινή χώρα που χρησιμοποιούν οι απατεώνες για αναπάντητες.</string>
     <string name="reason_call_reported">Δηλώσατε αυτόν τον αριθμό ως απάτη.</string>
     <string name="reason_call_shared">Άλλοι χρήστες δήλωσαν αυτόν τον αριθμό ως απάτη.</string>
+    <string name="reason_call_shared_unwanted">Άλλοι χρήστες δήλωσαν αυτόν τον αριθμό για διαφημίσεις ή ενοχλητικές κλήσεις.</string>
     <string name="reason_call_hidden">Ο καλών κρύβει τον αριθμό του.</string>
     <string name="reason_app_accessibility">Η εφαρμογή μπορεί να διαβάζει την οθόνη σας και να πατάει για εσάς.</string>
     <string name="reason_app_overlay">Η εφαρμογή μπορεί να εμφανίζει παράθυρα πάνω από άλλες εφαρμογές.</string>

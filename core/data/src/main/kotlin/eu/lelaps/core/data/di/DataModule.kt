@@ -44,6 +44,8 @@ object DataModule {
 
     @Provides fun suspiciousMessages(db: LelapsDatabase) = db.suspiciousMessages()
 
+    @Provides fun communityReports(db: LelapsDatabase) = db.communityReports()
+
     @Provides
     @Singleton
     fun countryDetector(

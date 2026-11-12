@@ -5,6 +5,8 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import eu.lelaps.core.common.ReasonCode
 import eu.lelaps.core.common.RiskLevel
+import eu.lelaps.core.data.db.CommunityReport
+import eu.lelaps.core.data.db.CommunityStatus
 import eu.lelaps.core.data.db.DomainCategory
 import eu.lelaps.core.data.db.EventKind
 import eu.lelaps.core.data.db.LelapsDatabase
@@ -94,5 +96,17 @@ class DatabaseTest {
             assertEquals(5L, db.reportedNumbers().find("+306900000000")?.reportedAt)
             db.reportedNumbers().delete("+306900000000")
             assertNull(db.reportedNumbers().find("+306900000000"))
+        }
+
+    @Test
+    fun `community report keeps its send state`() =
+        runTest {
+            val dao = db.communityReports()
+            dao.upsert(CommunityReport("+306912345678", 0, null, 10, CommunityStatus.PENDING))
+            dao.upsert(CommunityReport("+302101234567", 1, "Cosmote", 11, CommunityStatus.SENT))
+            assertEquals(listOf("+306912345678"), dao.pending().map { it.number })
+            dao.setStatus("+306912345678", CommunityStatus.SENT)
+            assertEquals(emptyList<CommunityReport>(), dao.pending())
+            assertEquals("Cosmote", dao.all().first().first { it.number == "+302101234567" }.company)
         }
 }

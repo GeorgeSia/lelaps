@@ -57,6 +57,9 @@ enum class ReasonCode {
     CALL_WANGIRI_COUNTRY,
     CALL_USER_REPORTED,
     CALL_SHARED_LIST,
+
+    /** On the shared list for sales, a company or other unwanted calls (Phase 19a). */
+    CALL_SHARED_UNWANTED,
     CALL_HIDDEN_NUMBER,
 
     // Device / apps

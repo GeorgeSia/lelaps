@@ -6,6 +6,8 @@ import eu.lelaps.core.common.ReasonCode
 import eu.lelaps.core.common.RiskLevel
 import eu.lelaps.core.common.UserAction
 import eu.lelaps.core.common.Verdict
+import eu.lelaps.core.community.ListEntry
+import eu.lelaps.core.community.Reason
 import eu.lelaps.core.rules.GlobalPack
 import eu.lelaps.core.rules.RegionPack
 
@@ -49,7 +51,8 @@ object NumberRules {
         }
 
     /**
-     * DANGER = "known scam call" (user reported or premium rate). CAUTION = "suspicious call" (Wangiri country).
+     * DANGER = "known scam call" (user reported, scam on the shared list, premium rate).
+     * CAUTION = "suspicious call" (Wangiri country) or "unwanted call" (shared list: sales, company, other).
      * Calls from your own country code are never marked Wangiri.
      */
     fun check(
@@ -57,12 +60,17 @@ object NumberRules {
         region: RegionPack?,
         global: GlobalPack?,
         reported: Boolean,
-        sharedListHit: Boolean = false,
+        shared: ListEntry? = null,
     ): Verdict {
         if (reported) return Verdict(RiskLevel.DANGER, listOf(ReasonCode.CALL_USER_REPORTED), UserAction.HANG_UP)
-        if (sharedListHit) return Verdict(RiskLevel.DANGER, listOf(ReasonCode.CALL_SHARED_LIST), UserAction.HANG_UP)
+        if (shared?.reason == Reason.SCAM) {
+            return Verdict(RiskLevel.DANGER, listOf(ReasonCode.CALL_SHARED_LIST), UserAction.HANG_UP)
+        }
         val premium = region?.premiumPrefixes.orEmpty().any { number.e164.startsWith(it) }
         if (premium) return Verdict(RiskLevel.DANGER, listOf(ReasonCode.CALL_PREMIUM_RATE), UserAction.DO_NOT_CALL_BACK)
+        if (shared != null) {
+            return Verdict(RiskLevel.CAUTION, listOf(ReasonCode.CALL_SHARED_UNWANTED), UserAction.DO_NOT_CALL_BACK)
+        }
         val own = region?.callingCode
         val wangiri =
             number.callingCode != own &&

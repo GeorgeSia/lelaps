@@ -51,9 +51,23 @@ Lelaps does not hold your personal data on any server, so there is nothing for u
 
 Lelaps is free. Every feature is free. You can donate in the Donate tab. Google Play handles the payment: Lelaps does not get your name, card or account details. Google Play's privacy policy applies to the payment. Lelaps keeps only a "thank you" note on your phone.
 
+## Shared number list ("Protect the community")
+
+Draft for v1.3 — becomes active only when the Lelaps server starts (see `docs/legal/shared-numbers.md`).
+
+- **Only if you tap "Protect the community"** for a number that called you, Lelaps sends to the Lelaps server
+  (EU): that phone number, the reason you chose, a company name if you gave one, your country, and a random code
+  made by the app (the server keeps only a scrambled form of it). Google Play checks that the report comes from the
+  real Lelaps app; Lelaps does not get your name, account or phone number. The server keeps no record of your
+  internet address.
+- When several different phones report the same number, it goes on a shared list. Every Lelaps phone downloads
+  this list and checks calls **on the phone**. Numbers that call you are never sent to check them.
+- Reports and list entries are deleted 1 year after the last report.
+- **If your number is on the list** and you think it should not be, contact us (address below) and we remove it.
+
 ## Future features with a server
 
-Later versions will add automatic email breach checks and a shared scam number list. They will stay free. They need a server, so they will be off until you turn them on, and this policy will be updated before they start.
+Later versions will add automatic email breach checks. They will stay free. They need a server, so they will be off until you turn them on, and this policy will be updated before they start.
 
 ## Contact
 

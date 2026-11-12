@@ -249,7 +249,7 @@ Phase 5 emulator check: call from +216 → 🟡 "Suspicious call"; Greek fake-pa
 | 19a.3 | ✓ | Token bound to the report (request hash), Play-recognized app, device integrity, 10-min age, optional certificate check. Google decode via service account. `local-test:` tokens refused in production config. |
 | 19a.4 | ✓ | `POST /v1/reports`: 202/400/401/429; 10 per phone per day; protected numbers silently ignored. |
 | 19a.5 | ✓ | Export every 6 h + on demand: per country code and per-region "abroad" lists, old files rewritten so expired numbers vanish. `admin.sh`: names / approve / reject / remove / export. 23 server tests. |
-| 19a.6 | … | App: Protect the community. |
-| 19a.7 | … | App: shared list in call guard. |
-| 19a.8 | … | Privacy texts + legal note. |
+| 19a.6 | ✓ | Calls screen: "Protect the community" button (only numbers that called this phone), reason dialog (scam / advertising / company with Greek quick picks or typed name / other), "Sending…" / "Sent", background send with retry, Play Integrity token (or `local-test:` token in `-Plelaps.localServer=true` builds). Off in builds without `-Plelaps.cloudProject`. |
+| 19a.7 | ✓ | Daily download of `numbers-<code>.bin` + `numbers-abroad-<country>.bin`, signature + version check, kept on the phone. Call guard: shared scam → "Known scam call" setting; advertising / company / other → new "Advertising or unwanted call" setting; alert shows the company name. |
+| 19a.8 | ✓ | §2 row, "What leaves my phone" card, privacy policy draft section, `docs/legal/shared-numbers.md` (for the lawyer). QA rows D15–D19. |
 | 19a.9 | … | Full check. |

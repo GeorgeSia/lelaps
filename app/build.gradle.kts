@@ -13,6 +13,15 @@ val keystoreProps =
         if (f.isFile) f.inputStream().use { load(it) }
     }
 
+/**
+ * Phase 19a "Protect the community".
+ * -Plelaps.cloudProject=<Google Cloud project number> turns on Play Integrity (needed for the real server).
+ * -Plelaps.localServer=true: test build that talks to the server on the dev PC (adb reverse tcp:8080 tcp:8080)
+ *  and sends test tokens. Never for Play: bundleRelease refuses it.
+ */
+val localServer = findProperty("lelaps.localServer") == "true"
+val cloudProject = (findProperty("lelaps.cloudProject") as String?)?.toLongOrNull() ?: 0L
+
 android {
     namespace = "eu.lelaps.app"
 
@@ -20,6 +29,15 @@ android {
         applicationId = "eu.lelaps.app"
         versionCode = 1
         versionName = "0.1.0"
+        buildConfigField(
+            "String",
+            "COMMUNITY_URL",
+            if (localServer) "\"http://127.0.0.1:8080/\"" else "\"https://api.lelaps.eu/\"",
+        )
+        buildConfigField("long", "PLAY_CLOUD_PROJECT", "${cloudProject}L")
+        buildConfigField("boolean", "COMMUNITY_LOCAL_TEST", localServer.toString())
+        manifestPlaceholders["networkSecurityConfig"] =
+            if (localServer) "@xml/network_local_server" else "@xml/network_default"
     }
 
     signingConfigs {
@@ -50,6 +68,10 @@ android {
     buildFeatures {
         buildConfig = true
     }
+}
+
+tasks.matching { it.name == "bundleRelease" }.configureEach {
+    doFirst { check(!localServer) { "lelaps.localServer=true builds must never go to Play" } }
 }
 
 dependencies {

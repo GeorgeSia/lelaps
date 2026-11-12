@@ -241,6 +241,11 @@ What happens (Settings): known scam call = Make it silent and warn me (default) 
 | D12 | P1 | **Bank app during a call**: allow phone state + usage access; during a call (emulator: `adb emu gsm call` then `adb emu gsm accept <n>`) open a banking app (name contains bank/τράπεζ/winbank/viva wallet/revolut/paypal…) | within ~2 s: 🔴 "Is someone on the phone telling you to do this?" — once per call |
 | D13 | P2 | Open a non-bank app during a call | nothing |
 | D14 | P2 | Open a bank app with no call | nothing |
+| D15 | P1 | **Protect the community** (local test build `-Plelaps.localServer=true`, server on the PC, `adb reverse tcp:8080 tcp:8080`): a number that called you → Report → dialog → choose a reason → Send | "Sending…" then "Sent to the community"; server answers 202. Typed numbers that never called you have no share button |
+| D16 | P2 | Share dialog: choose "A company", pick Cosmote or type a name; type `<b>` | name accepted; `<b>` shows "Use only letters and numbers" and Send is off |
+| D17 | P1 | Shared list: 3 test phones report the same number as Scam → `server/admin.sh export` → phone daily update (or app restart + update) → that number calls | 🔴 known scam call, follows "A known scam call" setting |
+| D18 | P2 | Shared list: number reported 5× as Advertising / Company (approved name) → calls | 🟡 "Advertising call" / "Call from Cosmote", follows the new "An advertising or unwanted call" setting |
+| D19 | P2 | Release build without `-Plelaps.cloudProject` | no "Protect the community" button anywhere; nothing is sent |
 
 ## E. SIM change and signal loss (`feature/device/PhoneMonitor.kt`)
 Needs phone state permission. Runs while the protection service keeps Lelaps alive.

@@ -21,4 +21,26 @@
     <string name="calls_reported">Αριθμοί που αναφέρατε</string>
     <string name="calls_unreport">Αφαίρεση</string>
     <string name="call_alert_blocked_text">Το Lelaps απέρριψε την κλήση για εσάς. Αν ξανακαλέσουν, μην απαντήσετε. Μη δίνετε ποτέ κωδικούς ή στοιχεία κάρτας στο τηλέφωνο.</string>
+    <string name="call_alert_sales">Διαφημιστική κλήση: %1$s</string>
+    <string name="call_alert_company">Κλήση από %2$s: %1$s</string>
+    <string name="call_alert_company_unknown">Κλήση από εταιρεία: %1$s</string>
+    <string name="call_alert_unwanted">Ενοχλητική κλήση: %1$s</string>
+    <string name="call_alert_unwanted_blocked">Το Lelaps μπλόκαρε ενοχλητική κλήση: %1$s</string>
+    <string name="call_alert_unwanted_text">Άλλοι χρήστες του Lelaps ανέφεραν αυτόν τον αριθμό. Αν δεν σας ενδιαφέρει, μην απαντήσετε.</string>
+    <string name="call_alert_unwanted_blocked_text">Άλλοι χρήστες του Lelaps ανέφεραν αυτόν τον αριθμό, γι’ αυτό το Lelaps απέρριψε την κλήση. Μπορείτε να το αλλάξετε στις Ρυθμίσεις.</string>
+    <string name="share_action">Προστατέψτε την κοινότητα</string>
+    <string name="share_title">Προστατέψτε την κοινότητα</string>
+    <string name="share_body">Στείλτε τον αριθμό στο Lelaps χωρίς το όνομά σας. Όταν αρκετοί χρήστες αναφέρουν τον ίδιο αριθμό, όλοι οι χρήστες του Lelaps προειδοποιούνται.</string>
+    <string name="share_question">Γιατί ήταν ανεπιθύμητη η κλήση;</string>
+    <string name="share_reason_scam">Απάτη</string>
+    <string name="share_reason_sales">Διαφήμιση ή πωλήσεις</string>
+    <string name="share_reason_company">Εταιρεία (π.χ. εταιρεία τηλεφωνίας ή ρεύματος)</string>
+    <string name="share_reason_other">Άλλη ενοχλητική κλήση</string>
+    <string name="share_company_hint">Όνομα εταιρείας (προαιρετικό)</string>
+    <string name="share_company_bad">Μόνο γράμματα και αριθμοί (έως 40).</string>
+    <string name="share_what">Στέλνονται μόνο: ο αριθμός, ο λόγος, το όνομα της εταιρείας αν το δώσατε, η χώρα σας και ένας τυχαίος κωδικός της εφαρμογής. Ποτέ το όνομά σας, οι επαφές σας ή άλλοι αριθμοί.</string>
+    <string name="share_send">Αποστολή</string>
+    <string name="share_not_now">Όχι τώρα</string>
+    <string name="share_sent">Στάλθηκε στην κοινότητα. Ευχαριστούμε!</string>
+    <string name="share_pending">Αποστέλλεται…</string>
 </resources>
