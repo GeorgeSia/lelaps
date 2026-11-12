@@ -1,0 +1,9 @@
+# HTTPS in front of the Lelaps server. Caddy gets the certificate automatically.
+# No access log (Caddy writes none unless a "log" line is added): no IP addresses are kept.
+api.lelaps.eu {
+	# Operator commands only from the server itself (ssh in, then use admin.sh).
+	@admin path /admin/*
+	respond @admin 404
+
+	reverse_proxy lelaps:8080
+}
