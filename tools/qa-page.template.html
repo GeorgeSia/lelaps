@@ -1,0 +1,580 @@
+<title>Lelaps QA Checklist</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: a test-run log. Sticky run bar on top, then one column of test sections; each test is a row
+   with its ID, priority, input, expected result and a three-way verdict. Brand: Lelaps navy + bronze. */
+:root {
+  --bg: #fbfaf8;
+  --surface: #ffffff;
+  --sunk: #f1eeea;
+  --ink: #15191f;
+  --muted: #5a616b;
+  --line: #e4e1dc;
+  --brand: #0f1b2a;
+  --on-brand: #ffffff;
+  --accent: #8a5a1f;
+  --accent-soft: #f6e6d2;
+  --pass: #1e7d32;
+  --pass-soft: #ddf3e0;
+  --fail: #b3261e;
+  --fail-soft: #fde2e0;
+  --skip: #8a5300;
+  --skip-soft: #ffefcc;
+  --focus: #8a5a1f;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1b2a; --surface: #172a3f; --sunk: #132234; --ink: #e6e9ee; --muted: #b8c2cf; --line: #2a3d52;
+    --brand: #d6a564; --on-brand: #2b1a05; --accent: #d6a564; --accent-soft: #3a2a14;
+    --pass: #7fd68a; --pass-soft: #14421d; --fail: #ffb4ab; --fail-soft: #5c1a14; --skip: #ffc266; --skip-soft: #4a3200;
+    --focus: #d6a564; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1b2a; --surface: #172a3f; --sunk: #132234; --ink: #e6e9ee; --muted: #b8c2cf; --line: #2a3d52;
+  --brand: #d6a564; --on-brand: #2b1a05; --accent: #d6a564; --accent-soft: #3a2a14;
+  --pass: #7fd68a; --pass-soft: #14421d; --fail: #ffb4ab; --fail-soft: #5c1a14; --skip: #ffc266; --skip-soft: #4a3200;
+  --focus: #d6a564; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 48px;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+h1, h2, h3, h4 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+code { font-family: var(--font-mono); font-size: 0.86em; background: var(--sunk); border: 1px solid var(--line); border-radius: 4px; padding: 0.05em 0.35em; overflow-wrap: anywhere; }
+a { color: var(--accent); }
+button, input, textarea, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* Masthead */
+.mast { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; padding-top: 28px; }
+.mast h1 { font-size: clamp(1.7rem, 4vw, 2.3rem); letter-spacing: -0.01em; line-height: 1.1; }
+.mast h1 span { color: var(--accent); }
+.mast p { margin: 6px 0 0; color: var(--muted); max-width: 62ch; }
+.build { font-family: var(--font-mono); font-size: 12px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+
+/* Run bar */
+.runbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 10px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+.runrow { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.runrow label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+select, input[type="text"], input[type="search"], textarea { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; min-width: 0; }
+select { max-width: 100%; }
+.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 7px 12px; cursor: pointer; font-weight: 500; }
+.btn:hover { border-color: var(--muted); }
+.btn.primary { background: var(--brand); color: var(--on-brand); border-color: var(--brand); }
+.meter { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: var(--sunk); border: 1px solid var(--line); }
+.meter i { display: block; height: 100%; }
+.meter .m-pass { background: var(--pass); } .meter .m-fail { background: var(--fail); } .meter .m-skip { background: var(--skip); }
+.counts { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.counts b { color: var(--ink); font-weight: 600; }
+.ready { font-weight: 600; padding: 2px 10px; border-radius: 999px; font-size: 12px; }
+.ready.ok { background: var(--pass-soft); color: var(--pass); }
+.ready.no { background: var(--fail-soft); color: var(--fail); }
+.ready.wait { background: var(--sunk); color: var(--muted); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; background: var(--surface); padding: 5px 10px; cursor: pointer; font-size: 13px; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--brand); color: var(--on-brand); }
+.filters input[type="search"] { flex: 1 1 180px; }
+.banner { border-radius: 8px; padding: 8px 12px; font-size: 13px; background: var(--accent-soft); border: 1px solid var(--line); }
+
+/* Section index */
+.index { display: flex; flex-wrap: wrap; gap: 6px; }
+.index button { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 4px 10px; font-size: 13px; cursor: pointer; font-variant-numeric: tabular-nums; }
+.index button small { color: var(--muted); margin-left: 4px; }
+
+/* Sections */
+section.sec { display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 170px; }
+.sec-head { display: flex; align-items: baseline; gap: 12px; border-bottom: 2px solid var(--ink); padding-bottom: 6px; }
+.sec-key { font-family: var(--font-mono); font-weight: 500; color: var(--accent); font-size: 1.05rem; }
+.sec-head h2 { font-size: 1.35rem; flex: 1; min-width: 0; }
+.sec-prog { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+details.how { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+details.how summary { cursor: pointer; font-weight: 600; font-family: var(--font-display); }
+details.how > div { max-width: 72ch; }
+.prose p, .prose li { max-width: 72ch; }
+.prose h4 { font-size: 1rem; margin-top: 12px; }
+.tablewrap { overflow-x: auto; margin: 8px 0; }
+.tablewrap table { border-collapse: collapse; font-size: 13.5px; min-width: 420px; }
+.tablewrap th, .tablewrap td { text-align: left; vertical-align: top; padding: 6px 10px; border-bottom: 1px solid var(--line); }
+.tablewrap th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 600; }
+.group-title { font-family: var(--font-display); font-size: 1rem; margin: 6px 0 0; color: var(--muted); }
+.group-note { font-size: 13.5px; color: var(--muted); }
+.group-note p { margin: 4px 0; }
+
+/* Test rows */
+.cases { display: flex; flex-direction: column; gap: 8px; }
+.case { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: 10px; padding: 10px 14px; display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 6px 14px; align-items: start; }
+.case[data-s="pass"] { border-left-color: var(--pass); }
+.case[data-s="fail"] { border-left-color: var(--fail); background: linear-gradient(90deg, var(--fail-soft), var(--surface) 40%); }
+.case[data-s="skip"] { border-left-color: var(--skip); }
+.cid { font-family: var(--font-mono); font-weight: 500; font-size: 14px; display: flex; flex-direction: column; gap: 4px; }
+.pri { font-family: var(--font-body); font-size: 11px; font-weight: 600; letter-spacing: 0.04em; border-radius: 4px; padding: 0 5px; width: fit-content; }
+.pri.P1 { background: var(--brand); color: var(--on-brand); }
+.pri.P2 { background: var(--sunk); color: var(--ink); border: 1px solid var(--line); }
+.pri.P3 { color: var(--muted); border: 1px dashed var(--line); }
+.fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 18px; min-width: 0; }
+.field { min-width: 0; }
+.field dt { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.field dd { margin: 0; overflow-wrap: anywhere; }
+.verdict { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; height: fit-content; }
+.verdict button { border: 0; background: var(--surface); padding: 6px 10px; cursor: pointer; font-size: 13px; font-weight: 500; min-width: 44px; min-height: 36px; }
+.verdict button + button { border-left: 1px solid var(--line); }
+.verdict button[data-s="pass"][aria-pressed="true"] { background: var(--pass); color: var(--surface); }
+.verdict button[data-s="fail"][aria-pressed="true"] { background: var(--fail); color: var(--surface); }
+.verdict button[data-s="skip"][aria-pressed="true"] { background: var(--skip); color: var(--surface); }
+.extras { grid-column: 2 / 4; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.link { background: none; border: 0; padding: 2px 0; color: var(--accent); cursor: pointer; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.qrbox { grid-column: 2 / 4; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.qrcard { background: #ffffff; padding: 12px; border-radius: 8px; border: 1px solid var(--line); width: fit-content; }
+.qrcard img { display: block; width: 180px; height: 180px; image-rendering: pixelated; }
+.qrbox p { margin: 0; font-size: 13px; color: var(--muted); max-width: 38ch; }
+.note { grid-column: 2 / 4; display: flex; flex-direction: column; gap: 4px; }
+.note textarea { width: 100%; min-height: 56px; resize: vertical; }
+.note small { color: var(--muted); }
+.who { grid-column: 2 / 4; font-size: 12px; color: var(--muted); }
+.empty { color: var(--muted); padding: 10px 0; }
+.foot { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 12px; }
+
+.wrap > *, section.sec > *, details.how > div, .prose { min-width: 0; max-width: 100%; }
+@media (max-width: 640px) {
+  .runbar { position: static; }
+  section.sec { scroll-margin-top: 8px; }
+  .case { grid-template-columns: minmax(0, 1fr) auto; }
+  .cid { flex-direction: row; align-items: center; gap: 8px; }
+  .fields { grid-column: 1 / 3; grid-template-columns: minmax(0, 1fr); }
+  .extras, .qrbox, .note, .who { grid-column: 1 / 3; }
+}
+@media (prefers-reduced-motion: no-preference) { .meter i { transition: width 0.3s ease; } }
+</style>
+
+<div class="wrap">
+  <header class="mast">
+    <div>
+      <div class="build">Lelaps · Android 10+ · plan from docs/qa/test-plan.md</div>
+      <h1>QA <span>checklist</span></h1>
+      <p>Every feature, with the input to use and the result to expect. Pick or start a test run, then mark each test Pass, Fail or Skip. Results are saved for everyone who opens this page.</p>
+    </div>
+  </header>
+
+  <div class="runbar" id="runbar">
+    <div class="runrow">
+      <label for="run">Test run</label>
+      <select id="run" aria-label="Test run"></select>
+      <input id="newrun" type="text" placeholder="New run, e.g. Fold 3 · v1.3" aria-label="Name of a new test run">
+      <button class="btn" id="startrun" type="button">Start run</button>
+      <button class="btn primary" id="copyreport" type="button">Copy report</button>
+      <span id="readiness" class="ready wait">P1: –</span>
+    </div>
+    <div class="meter" id="meter" aria-hidden="true"><i class="m-pass"></i><i class="m-fail"></i><i class="m-skip"></i></div>
+    <div class="counts" id="counts"></div>
+    <div class="filters">
+      <div class="seg" role="group" aria-label="Priority" id="fpri">
+        <button type="button" data-v="all" aria-pressed="true">All</button><button type="button" data-v="P1" aria-pressed="false">P1</button><button type="button" data-v="P2" aria-pressed="false">P2</button><button type="button" data-v="P3" aria-pressed="false">P3</button>
+      </div>
+      <div class="seg" role="group" aria-label="Result" id="fstat">
+        <button type="button" data-v="all" aria-pressed="true">Any</button><button type="button" data-v="none" aria-pressed="false">Not tested</button><button type="button" data-v="fail" aria-pressed="false">Failed</button><button type="button" data-v="pass" aria-pressed="false">Passed</button>
+      </div>
+      <input id="q" type="search" placeholder="Search ID, input or expected text" aria-label="Search tests">
+    </div>
+    <div id="banner" class="banner" hidden></div>
+  </div>
+
+  <nav class="index" id="index" aria-label="Sections"></nav>
+  <main id="main" class="wrap" style="gap:36px"></main>
+  <p class="foot">Source: <code>docs/qa/test-plan.md</code> in the Lelaps repository. Regenerate this page with <code>python tools/qa-page.py</code> after the plan changes. Results stay attached to this page across updates.</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+const DATA = /*__QA_DATA__*/null;
+const $ = (s, el = document) => el.querySelector(s);
+const state = {
+  db: null, runs: [], runId: null, results: {}, readOnly: false, local: false,
+  filter: { pri: "all", stat: "all", q: "" },
+  unsubResults: null, loadTimer: null,
+};
+const cases = []; // {id, pri, sec, el, text}
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private window */ } },
+};
+
+/* ---------- Build the static plan ---------- */
+function el(tag, attrs = {}, html) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") e.className = v; else if (k.startsWith("data-")) e.setAttribute(k, v); else e[k] = v;
+  }
+  if (html !== undefined) e.innerHTML = html;
+  return e;
+}
+
+function buildPlan() {
+  const main = $("#main");
+  const index = $("#index");
+  for (const sec of DATA.sections) {
+    const node = el("section", { class: "sec", id: "sec-" + sec.key });
+    const head = el("div", { class: "sec-head" });
+    const isTests = sec.groups.length > 0;
+    head.append(el("span", { class: "sec-key" }, /^[A-Z0-9]+$/.test(sec.key) ? sec.key : "·"));
+    head.append(el("h2", {}, escapeHtml(sec.name)));
+    if (isTests) head.append(el("span", { class: "sec-prog", "data-prog": sec.key }));
+    node.append(head);
+    if (sec.introHtml) {
+      if (isTests) {
+        const d = el("details", { class: "how prose" });
+        d.append(el("summary", {}, sec.how ? "How Lelaps decides" : "About this section"));
+        d.append(el("div", {}, sec.introHtml));
+        node.append(d);
+      } else if (sec.key === "0") {
+        const d = el("details", { class: "how prose" });
+        d.append(el("summary", {}, "Devices, setup, how to record results"));
+        d.append(el("div", {}, sec.introHtml));
+        node.append(d);
+      } else {
+        node.append(el("div", { class: "prose" }, sec.introHtml));
+      }
+    }
+    let count = 0;
+    for (const g of sec.groups) {
+      if (g.title && !/^How Lelaps decides$/.test(g.title)) node.append(el("h3", { class: "group-title" }, escapeHtml(g.title)));
+      if (g.note) node.append(el("div", { class: "group-note prose" }, g.note));
+      const list = el("div", { class: "cases" });
+      for (const c of g.cases) { list.append(buildCase(c, sec.key)); count++; }
+      node.append(list);
+    }
+    main.append(node);
+    const b = el("button", { type: "button" }, escapeHtml(isTests ? sec.key : sec.name) + (isTests ? "<small>" + count + "</small>" : ""));
+    b.title = sec.name;
+    b.addEventListener("click", () => node.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+    index.append(b);
+  }
+}
+
+function buildCase(c, secKey) {
+  const a = el("article", { class: "case", "data-id": c.id, "data-s": "none" });
+  const idc = el("div", { class: "cid" });
+  idc.append(el("span", {}, escapeHtml(c.id)), el("span", { class: "pri " + c.pri }, c.pri));
+  const dl = el("dl", { class: "fields" });
+  for (const [k, v] of c.cols) {
+    const f = el("div", { class: "field" });
+    f.append(el("dt", {}, escapeHtml(k)), el("dd", {}, v));
+    dl.append(f);
+  }
+  const verdict = el("div", { class: "verdict", role: "group" });
+  verdict.setAttribute("aria-label", "Result for " + c.id);
+  for (const [s, label] of [["pass", "Pass"], ["fail", "Fail"], ["skip", "Skip"]]) {
+    const b = el("button", { type: "button", "data-s": s }, label);
+    b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", () => setStatus(c.id, s));
+    verdict.append(b);
+  }
+  a.append(idc, dl, verdict);
+
+  const extras = el("div", { class: "extras" });
+  if (c.qr) {
+    const copy = el("button", { type: "button", class: "link" }, "Copy input");
+    copy.addEventListener("click", () => copyText(c.qr, copy));
+    extras.append(copy);
+    const qrBtn = el("button", { type: "button", class: "link" }, c.qrSection ? "Show QR code" : "Show as QR");
+    const box = el("div", { class: "qrbox" });
+    box.hidden = true;
+    qrBtn.addEventListener("click", () => {
+      box.hidden = !box.hidden;
+      qrBtn.textContent = box.hidden ? (c.qrSection ? "Show QR code" : "Show as QR") : "Hide QR";
+      if (!box.hidden && !box.dataset.done) { drawQr(box, c.qr, c.qrSection); box.dataset.done = "1"; }
+    });
+    extras.append(qrBtn);
+    a.append(extras, box);
+  }
+  const noteBtn = el("button", { type: "button", class: "link" }, "Add note");
+  if (!c.qr) a.append(extras);
+  extras.append(noteBtn);
+  const note = el("label", { class: "note" });
+  note.hidden = true;
+  const ta = el("textarea", { id: "note-" + c.id, placeholder: "What did you see? Device, Android version, screenshot name…" });
+  note.append(ta, el("small", {}, "Saved when you leave the box."));
+  ta.addEventListener("change", () => saveNote(c.id, ta.value));
+  noteBtn.addEventListener("click", () => { note.hidden = false; ta.focus(); });
+  a.append(note);
+  const who = el("div", { class: "who" });
+  who.hidden = true;
+  a.append(who);
+
+  const text = (c.id + " " + c.cols.map(([k, v]) => v).join(" ")).replace(/<[^>]+>/g, " ").toLowerCase();
+  cases.push({ id: c.id, pri: c.pri, sec: secKey, el: a, text, ta, note, noteBtn, who, verdict });
+  return a;
+}
+
+function drawQr(box, text, isQrTest) {
+  const card = el("div", { class: "qrcard" });
+  box.append(card);
+  if (typeof qrcode === "undefined") {
+    card.textContent = "The QR code could not be drawn here. Use Copy input instead.";
+  } else {
+    try {
+      // UTF-8, so look-alike letters (Cyrillic, Greek) reach the phone unchanged.
+      qrcode.stringToBytes = qrcode.stringToBytesFuncs["UTF-8"];
+      const qr = qrcode(0, "M");
+      qr.addData(text, "Byte");
+      qr.make();
+      const img = el("img", { alt: "QR code for " + text });
+      img.src = qr.createDataURL(8, 0);
+      card.append(img);
+    } catch (e) {
+      card.textContent = "The QR code could not be drawn. Use Copy input instead.";
+    }
+  }
+  box.append(el("p", {}, isQrTest
+    ? "Open Lelaps → Check → Scan a QR code, and point the phone at this code."
+    : "Scan with Lelaps → Check → Scan a QR code, or with the phone camera and share the link to Lelaps."));
+}
+
+function escapeHtml(s) { return String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch])); }
+
+function copyText(text, btn) {
+  const done = () => { const t = btn.textContent; btn.textContent = "Copied"; setTimeout(() => (btn.textContent = t), 1400); };
+  try {
+    navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done));
+  } catch (e) { fallbackCopy(text, done); }
+}
+function fallbackCopy(text, done) {
+  const t = el("textarea");
+  t.value = text; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+  document.body.append(t); t.select();
+  try { document.execCommand("copy"); done(); } catch (e) { showBanner("Copy is blocked here. Select the text and copy it by hand."); }
+  t.remove();
+}
+
+/* ---------- Results ---------- */
+function paintCase(c) {
+  const r = state.results[c.id];
+  const s = r && r.s ? r.s : "none";
+  c.el.dataset.s = s;
+  for (const b of c.verdict.querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.s === s));
+  const note = (r && r.note) || "";
+  if (document.activeElement !== c.ta) c.ta.value = note;
+  c.note.hidden = !(note || s === "fail" || document.activeElement === c.ta);
+  c.noteBtn.hidden = !c.note.hidden;
+  if (r && r.at) {
+    c.who.hidden = false;
+    c.who.textContent = "Marked " + new Date(r.at).toLocaleString() + (r.device ? " · " + r.device : "");
+  } else c.who.hidden = true;
+}
+
+function paintAll() {
+  for (const c of cases) paintCase(c);
+  applyFilter();
+  paintSummary();
+}
+
+function paintSummary() {
+  let pass = 0, fail = 0, skip = 0, p1 = 0, p1pass = 0, p1fail = 0;
+  const bySec = {};
+  for (const c of cases) {
+    const s = state.results[c.id] && state.results[c.id].s;
+    if (s === "pass") pass++; else if (s === "fail") fail++; else if (s === "skip") skip++;
+    if (c.pri === "P1") { p1++; if (s === "pass") p1pass++; if (s === "fail") p1fail++; }
+    bySec[c.sec] = bySec[c.sec] || { n: 0, done: 0, fail: 0 };
+    bySec[c.sec].n++; if (s) bySec[c.sec].done++; if (s === "fail") bySec[c.sec].fail++;
+  }
+  const n = cases.length;
+  const m = $("#meter").children;
+  m[0].style.width = (pass / n * 100) + "%";
+  m[1].style.width = (fail / n * 100) + "%";
+  m[2].style.width = (skip / n * 100) + "%";
+  $("#counts").innerHTML = `<span><b>${n}</b> tests</span><span><b>${pass}</b> passed</span><span><b>${fail}</b> failed</span><span><b>${skip}</b> skipped</span><span><b>${n - pass - fail - skip}</b> not tested</span>`;
+  const r = $("#readiness");
+  if (!state.runId) { r.className = "ready wait"; r.textContent = "No run selected"; }
+  else if (p1fail > 0) { r.className = "ready no"; r.textContent = `Not ready: ${p1fail} P1 failed`; }
+  else if (p1pass === p1) { r.className = "ready ok"; r.textContent = `Ready: all ${p1} P1 passed`; }
+  else { r.className = "ready wait"; r.textContent = `P1: ${p1pass} of ${p1} passed`; }
+  for (const [k, v] of Object.entries(bySec)) {
+    const p = document.querySelector(`[data-prog="${k}"]`);
+    if (p) p.textContent = `${v.done}/${v.n}` + (v.fail ? ` · ${v.fail} failed` : "");
+  }
+}
+
+function applyFilter() {
+  const { pri, stat, q } = state.filter;
+  const needle = q.trim().toLowerCase();
+  for (const c of cases) {
+    const s = (state.results[c.id] && state.results[c.id].s) || "none";
+    const show = (pri === "all" || c.pri === pri) && (stat === "all" || s === stat) && (!needle || c.text.includes(needle));
+    c.el.hidden = !show;
+  }
+  for (const sec of document.querySelectorAll("section.sec")) {
+    const list = sec.querySelectorAll(".case");
+    if (!list.length) continue;
+    const any = [...list].some(x => !x.hidden);
+    sec.hidden = !any;
+  }
+}
+
+function device() { return ($("#run").selectedOptions[0] || {}).textContent || ""; }
+
+async function writeResult(id, body) {
+  if (!state.runId) { showBanner("Start or pick a test run first."); return; }
+  const prev = state.results[id];
+  const next = { ...(prev || {}), ...body, at: new Date().toISOString() };
+  state.results[id] = next;
+  paintAll();
+  if (state.local || !state.db) return;
+  const ref = state.db.doc(`runs/${state.runId}/results/${id}`);
+  try {
+    if (!next.s && !next.note) await ref.delete(); else await ref.set(next);
+  } catch (e) {
+    if (e && e.code === "invalid_argument") { setReadOnly(); state.results[id] = prev; paintAll(); }
+    else if (e && e.code === "quota_exceeded") showBanner("The result store is full. Delete old runs before adding new results.");
+    else showBanner("Could not save " + id + ". Check your connection and try again.");
+  }
+}
+
+function setStatus(id, s) {
+  if (state.readOnly) return;
+  const cur = state.results[id] && state.results[id].s;
+  writeResult(id, { s: cur === s ? null : s });
+}
+function saveNote(id, text) {
+  if (state.readOnly) return;
+  const cur = (state.results[id] && state.results[id].note) || "";
+  if (cur === text) return;
+  writeResult(id, { note: text });
+}
+
+function setReadOnly() {
+  state.readOnly = true;
+  document.querySelectorAll(".verdict button, .note textarea, #startrun, #newrun").forEach(x => (x.disabled = true));
+  showBanner("You can look at the results but not change them. Ask the owner of this page for edit access.");
+}
+
+function showBanner(text) { const b = $("#banner"); b.textContent = text; b.hidden = false; }
+
+/* ---------- Runs ---------- */
+function paintRuns() {
+  const sel = $("#run");
+  sel.innerHTML = "";
+  if (!state.runs.length) {
+    sel.append(el("option", { value: "" }, "No runs yet"));
+    sel.disabled = true;
+    return;
+  }
+  sel.disabled = false;
+  for (const r of state.runs) {
+    const o = el("option", { value: r.id }, escapeHtml(r.name || r.id));
+    if (r.id === state.runId) o.selected = true;
+    sel.append(o);
+  }
+}
+
+function selectRun(id) {
+  if (state.runId === id) return;
+  state.runId = id;
+  store.set("lelaps-qa-run", id || "");
+  state.results = {};
+  paintAll();
+  if (state.unsubResults) { state.unsubResults(); state.unsubResults = null; }
+  if (!id || !state.db || state.local) return;
+  state.unsubResults = state.db.collection(`runs/${id}/results`).onSnapshot(snap => {
+    const map = {};
+    for (const d of snap.docs) map[d.id] = d.data();
+    state.results = map;
+    paintAll();
+  }, err => showBanner("Saved results stopped updating (" + err.code + "). Reload the page to see the newest results."));
+}
+
+async function startRun() {
+  const input = $("#newrun");
+  const name = input.value.trim();
+  if (!name) { input.focus(); showBanner("Type a name for the run, for example the phone and the app version."); return; }
+  const id = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) + "-" + Date.now().toString(36);
+  const run = { name, createdAt: new Date().toISOString() };
+  input.value = "";
+  if (state.local || !state.db) {
+    state.runs.unshift({ id, ...run }); paintRuns(); selectRun(id); return;
+  }
+  try {
+    await state.db.doc("runs/" + id).set(run);
+    selectRun(id);
+  } catch (e) {
+    if (e && e.code === "invalid_argument") setReadOnly(); else showBanner("Could not start the run. Check your connection and try again.");
+  }
+}
+
+function report() {
+  const run = state.runs.find(r => r.id === state.runId);
+  const lines = ["Lelaps QA report — " + (run ? run.name : "no run"), ""];
+  const by = { fail: [], skip: [], pass: [] };
+  for (const c of cases) {
+    const r = state.results[c.id];
+    if (r && r.s) by[r.s].push(c.id + (r.note ? " — " + r.note.replace(/\s+/g, " ") : ""));
+  }
+  const untested = cases.filter(c => !(state.results[c.id] && state.results[c.id].s)).map(c => c.id);
+  lines.push(`Passed ${by.pass.length}, failed ${by.fail.length}, skipped ${by.skip.length}, not tested ${untested.length} of ${cases.length}.`, "");
+  if (by.fail.length) lines.push("FAILED:", ...by.fail.map(x => "- " + x), "");
+  if (by.skip.length) lines.push("SKIPPED:", ...by.skip.map(x => "- " + x), "");
+  const p1Open = cases.filter(c => c.pri === "P1" && !(state.results[c.id] && state.results[c.id].s === "pass")).map(c => c.id);
+  lines.push("P1 not passed yet: " + (p1Open.length ? p1Open.join(", ") : "none"));
+  return lines.join("\n");
+}
+
+/* ---------- Wiring ---------- */
+function wire() {
+  for (const [gid, key] of [["#fpri", "pri"], ["#fstat", "stat"]]) {
+    $(gid).addEventListener("click", ev => {
+      const b = ev.target.closest("button"); if (!b) return;
+      for (const x of $(gid).children) x.setAttribute("aria-pressed", String(x === b));
+      state.filter[key] = b.dataset.v; applyFilter();
+    });
+  }
+  $("#q").addEventListener("input", ev => { state.filter.q = ev.target.value; applyFilter(); });
+  $("#run").addEventListener("change", ev => selectRun(ev.target.value));
+  $("#startrun").addEventListener("click", startRun);
+  $("#newrun").addEventListener("keydown", ev => { if (ev.key === "Enter") startRun(); });
+  $("#copyreport").addEventListener("click", ev => copyText(report(), ev.currentTarget));
+}
+
+async function connect() {
+  let db = null;
+  try { db = window.claude && window.claude.use ? await window.claude.use("db") : null; } catch (e) { db = null; }
+  if (!db) {
+    state.local = true;
+    showBanner("Results cannot be saved in this view. You can still mark tests, but the marks are lost when you close the page.");
+    state.runs = [{ id: "local", name: "This visit only", createdAt: new Date().toISOString() }];
+    paintRuns(); selectRun("local");
+    return;
+  }
+  state.db = db;
+  state.loadTimer = setTimeout(() => showBanner("Saved results can't be reached yet. Marks you make now may not be saved."), 10000);
+  db.collection("runs").onSnapshot(snap => {
+    if (!snap.metadata.fromCache) { clearTimeout(state.loadTimer); }
+    state.runs = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+      .sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
+    paintRuns();
+    const wanted = store.get("lelaps-qa-run");
+    const pick = state.runs.find(r => r.id === state.runId) ? state.runId
+      : (state.runs.find(r => r.id === wanted) || state.runs[0] || {}).id;
+    if (pick && pick !== state.runId) selectRun(pick);
+    if (!state.runs.length) showBanner("No test run yet. Type a name above (for example \"Fold 3 · v1.2\") and tap Start run.");
+    else if (!snap.metadata.fromCache && $("#banner").textContent.startsWith("No test run")) $("#banner").hidden = true;
+  }, err => { clearTimeout(state.loadTimer); showBanner("Saved results are not available (" + err.code + ")."); });
+}
+
+buildPlan();
+wire();
+paintRuns();
+paintAll();
+connect();
+</script>
