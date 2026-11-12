@@ -327,6 +327,49 @@ Instead it shows who the tracker company is, what that company says it collects,
 | 18.6 | Privacy report card: companies + counts, "usually collects", "this app can see", one level (CAUTION only for ads/attribution trackers + sensitive access), one action (open app permissions), source link. el/en. | M | Emulator check. |
 | 18.7 | v1.2 check: lint + tests, emulator, Galaxy Z Fold 3. Privacy policy unchanged (no new data collected or sent). | S | All pass. |
 
+### Phase 18b — QA fixes (v1.2.1, QA run 2026-11-12)
+
+From the manual QA run (`docs/qa/test-plan.md`, 168 of 179 tests done). TDD: failing test first, one commit per step.
+No new data leaves the phone; privacy policy unchanged.
+
+**A. Protection must never say "on" when it is off (safety first)**
+
+| ID | Step | Size | Done when |
+|---|---|---|---|
+| 18b.1 | **B21** Another VPN takes over: reproduce with a small test VPN app on the emulator (+ the user's VPN app on the Fold). Home, Quick Settings tile and notice all follow the real protection state (tile reads the status, not only the setting). Home: 🟡 "Another app is using the protection slot" + "Turn on again". | M | Unit tests (status → tile/Home) + emulator with test VPN app. |
+| 18b.2 | **B19** Pause: the ongoing notice changes to "Paused. Back on at 15:42." and back to "protecting you" after. Key icon stays (protection stays connected and only stops blocking; no new consent needed). | S | Test + emulator. |
+| 18b.3 | **B20** Private DNS turned on *while* protection runs: watch the network's private DNS state, switch to the Private DNS warning on Home within seconds; back to normal when turned off. | M | Pure rule test + emulator. |
+| 18b.4 | **G3 gap** An app gets accessibility or device admin *after* install: watch those settings and run the app check at once → 🔴 alert within seconds (today: up to a day later). | S | Emulator with test accessibility app. |
+| 18b.5 | **L2 gap** Alerts turned off (permission or the danger channel): Home shows 🟡 "Alerts are off. Lelaps cannot warn you." + "Turn on". | S | Test + emulator. |
+
+**B. Wrong behaviour**
+
+| ID | Step | Size | Done when |
+|---|---|---|---|
+| 18b.6 | **N1** Tapping a "Scam message" alert opens Suspicious messages: open the main screen with a destination, so it works whether the app is open or closed. | S | Intent test + emulator (app open and closed). |
+| 18b.7 | **F3** Wi-Fi alert once per Wi-Fi per 6 h, remembered by the Wi-Fi's identity (hash of its name, kept on the phone), not by the connection object that changes on every reconnect. | S | Unit test. |
+| 18b.8 | **C5** Report reason "talks to advertising companies" only when an ads/attribution company is among the app's trackers; analytics-only apps get "sends usage data to analytics companies". Reason chosen in `PrivacyReportRules`, not in the screen. | S | Unit tests. |
+| 18b.9 | **B14** Invalid own server address: show "Η διεύθυνση δεν είναι έγκυρη", keep showing the server really in use. | S | Test. |
+| 18b.10 | Short-link check: log failures (no link in the log) instead of dropping them silently (code rule). | S | Test. |
+| 18b.11 | **A39** Email apps: add Samsung Email and other common mail apps (Outlook is there) to the message-app list in the global pack; re-sign. | S | Pack validator + Fold check with Samsung Email. |
+
+**C. Screens and wording**
+
+| ID | Step | Size | Done when |
+|---|---|---|---|
+| 18b.12 | **N4** Home protection tiles wrap their text at the largest font (no "…"). | S | Emulator font 2.0 screenshot. |
+| 18b.13 | **B9 / J6** Whole radio rows tappable (label too); GDPR "Letter in English" on its own row. | S | Screen test. |
+| 18b.14 | **B8** "Blocked today": each address once, with a count. | S | Test. |
+| 18b.15 | **M2 / D7 / B1** Donate button never shows "0 €"; blocked-call alert drops "If you answered, hang up"; protection notice appears when alerts are allowed later (no restart). | S | Tests + emulator. |
+| 18b.16 | Lists date: Advanced website filter shows "Lists updated: <date>". Home warning for old lists waits for the update server (Phase 19 / §0), else every phone would warn after 14 days. | S | Test. |
+
+**D. QA documents and check**
+
+| ID | Step | Size | Done when |
+|---|---|---|---|
+| 18b.17 | Test plan: fix steps/expectations A40 (select text → Share), G3 vs G7, H5, D10, F5, D9 (second phone dials `#31#`), A16 (`bit.ly/github`), B19 (key icon stays), C10, N7 (offline now / update after server). Regenerate the QA page; new runs "v1.2.1". | S | Page published. |
+| 18b.18 | v1.2.1 check: `ktlintCheck lintDebug test`, emulator + Fold 3; re-run B14, B19, B20, B21, C5, F3, N1, N4, G3, L2, B8, B9, J6, M2, D7 + smoke S1–S10. | M | All pass. |
+
 ### Phase 19 — Server features (free, later)
 
 All features stay free. Server cost paid by donations and grants.
@@ -371,7 +414,7 @@ All features are free. No subscription, no Pro tier, nothing locked. Income: vol
 Phase 0 → 1 → 2 ─┬→ 3 (DNS)
                  └→ 4 (link engine) → 5 (calls + messages)
 Phase 1 → 6, 7, 8, 9 (any order, after 1)
-Phases 3–10 → 11 → 12 (v1.0) → 13–17 (v1.1) → 18 (v1.2) → 19 → 20 → 21
+Phases 3–10 → 11 → 12 (v1.0) → 13–17 (v1.1) → 18 (v1.2) → 18b (v1.2.1) → 19 → 20 → 21
 ```
 
 ## 9. Risks
