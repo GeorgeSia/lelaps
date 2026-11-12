@@ -308,7 +308,9 @@ class PhoneMonitor
 
         private companion object {
             const val TAG = "PhoneMonitor"
-            const val POLL_MS = 2_000L
+
+            // Only while a call is on; each read covers about 1 s of the usage log (cheap).
+            const val POLL_MS = 1_000L
             const val LOOK_BACK_MS = 5_000L
             const val SIGNAL_LOSS_MS = 15 * 60 * 1000L
             const val KEY_SIM = "sim_fingerprint"
