@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
@@ -45,6 +46,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLinkStyles
@@ -325,6 +327,19 @@ fun AdvancedDnsScreen(viewModel: AdvancedDnsViewModel = hiltViewModel()) {
             SwitchRow(R.string.adv_web_protection, s.webProtection) { viewModel.setWebProtection(it) }
             SwitchRow(R.string.adv_block_trackers, s.blockTrackers) { viewModel.setBlockTrackers(it) }
             Text(stringResource(R.string.adv_list_info, snap.threatsCount), style = MaterialTheme.typography.bodySmall)
+            // Lists only get new versions once the update server is live; show their age honestly.
+            eu.lelaps.core.lists.ListVersion.date(snap.threatsVersion)?.let { day ->
+                Text(
+                    stringResource(
+                        R.string.adv_lists_date,
+                        day.format(
+                            java.time.format.DateTimeFormatter
+                                .ofLocalizedDate(java.time.format.FormatStyle.MEDIUM),
+                        ),
+                    ),
+                    style = MaterialTheme.typography.bodySmall,
+                )
+            }
         }
         item { HorizontalDivider() }
         item { DnsServerSection(s.dnsServer, test, viewModel::setServer, viewModel::testServer) }
@@ -365,13 +380,9 @@ fun AdvancedDnsScreen(viewModel: AdvancedDnsViewModel = hiltViewModel()) {
             Text(stringResource(R.string.adv_own_title), style = MaterialTheme.typography.titleMedium)
             Text(stringResource(R.string.adv_own_body), style = MaterialTheme.typography.bodySmall)
             var block by remember { mutableStateOf(true) }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                RadioButton(selected = block, onClick = { block = true })
-                Text(stringResource(R.string.adv_own_block))
-                Spacer(Modifier.width(12.dp))
-                RadioButton(selected = !block, onClick = { block = false })
-                Text(stringResource(R.string.adv_own_allow))
-            }
+            // QA B9: the whole row (label too) selects the option.
+            RadioRow(R.string.adv_own_block, block) { block = true }
+            RadioRow(R.string.adv_own_allow, !block) { block = false }
             AddField(R.string.adv_own_hint, R.string.adv_own_bad, KeyboardType.Uri) { viewModel.addOwn(it, block) }
         }
         items(
@@ -391,7 +402,7 @@ fun AdvancedDnsScreen(viewModel: AdvancedDnsViewModel = hiltViewModel()) {
         }
         item { HorizontalDivider() }
         item { Text(stringResource(R.string.adv_recent_title), style = MaterialTheme.typography.titleMedium) }
-        items(recent, key = { it.packageName + it.domain }) { r ->
+        items(recent, key = { it.domain }) { r ->
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("${r.domain} (${r.count})", Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
                 OutlinedButton(onClick = {
@@ -454,12 +465,7 @@ private fun DnsServerSection(
             DnsServer.Kind.DOT to R.string.adv_dns_dot,
             DnsServer.Kind.PLAIN to R.string.adv_dns_plain,
         )
-            .forEach { (k, label) ->
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    RadioButton(selected = kind == k, onClick = { kind = k })
-                    Text(stringResource(label))
-                }
-            }
+            .forEach { (k, label) -> RadioRow(label, kind == k) { kind = k } }
         if (kind != null) {
             OutlinedTextField(
                 value = address,
@@ -536,5 +542,23 @@ private fun AddField(
         Button(onClick = {
             if (onAdd(text)) text = "" else bad = true
         }) { Text(stringResource(R.string.adv_add)) }
+    }
+}
+
+@Composable
+private fun RadioRow(
+    label: Int,
+    selected: Boolean,
+    onClick: () -> Unit,
+) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .selectable(selected = selected, onClick = onClick, role = Role.RadioButton)
+            .padding(vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        RadioButton(selected = selected, onClick = null)
+        Text(stringResource(label), Modifier.padding(start = 8.dp))
     }
 }

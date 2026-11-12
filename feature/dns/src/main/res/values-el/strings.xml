@@ -111,4 +111,5 @@
     <string name="dns_tile_off">Ανενεργό</string>
     <string name="dns_notice_paused_title">Η προστασία ιστοσελίδων είναι σε παύση</string>
     <string name="dns_notice_paused_text">Ενεργοποιείται ξανά στις %1$s.</string>
+    <string name="adv_lists_date">Ενημέρωση λιστών: %1$s</string>
 </resources>

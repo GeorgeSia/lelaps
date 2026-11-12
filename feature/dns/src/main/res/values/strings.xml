@@ -113,4 +113,5 @@
     <string name="dns_tile_off">Off</string>
     <string name="dns_notice_paused_title">Website protection is paused</string>
     <string name="dns_notice_paused_text">It turns on again at %1$s.</string>
+    <string name="adv_lists_date">Lists updated: %1$s</string>
 </resources>
