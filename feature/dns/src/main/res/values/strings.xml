@@ -5,7 +5,7 @@
     <string name="dns_status_running">Dangerous websites and trackers are blocked.</string>
     <string name="dns_status_off">Website protection is off.</string>
     <string name="dns_status_paused">Website protection is paused for a few minutes.</string>
-    <string name="dns_status_other_vpn">Website protection is paused because another VPN is on.</string>
+    <string name="dns_status_other_vpn">Website protection stopped because another app took its place. Turn it on again, or close the other app.</string>
     <string name="dns_status_private_dns">Your phone\'s \"Private DNS\" setting may skip Lelaps. Set it to \"Automatic\".</string>
     <string name="dns_status_needs_permission">Lelaps needs your permission to block dangerous websites.</string>
     <string name="dns_status_stopped">Website protection is not running.</string>
@@ -109,4 +109,8 @@
         <item quantity="other">%1$d dangerous websites blocked</item>
     </plurals>
     <string name="report_entry">Which apps tried to reach tracking companies in the last 7 days, and what those companies collect.</string>
+    <string name="dns_fix_turn_on_again">Turn on again</string>
+    <string name="dns_tile_off">Off</string>
+    <string name="dns_notice_paused_title">Website protection is paused</string>
+    <string name="dns_notice_paused_text">It turns on again at %1$s.</string>
 </resources>

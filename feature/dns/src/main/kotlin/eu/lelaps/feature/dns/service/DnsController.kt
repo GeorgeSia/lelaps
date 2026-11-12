@@ -44,8 +44,7 @@ class DnsController
                     when {
                         !ready -> Unit
                         !on -> LelapsVpnService.stop(app)
-                        !VpnChecks.hasConsent(app) -> status.set(DnsStatus.NEEDS_PERMISSION)
-                        else -> runCatchingStart(app)
+                        else -> apply(app, VpnChecks.autoStart(app, enabled = true))
                     }
                 }
             }
@@ -54,7 +53,20 @@ class DnsController
         fun ensureRunning() {
             scope.launch {
                 val s = settings.current()
-                if (s.webProtection && VpnChecks.hasConsent(context)) runCatchingStart(context)
+                // Also when already running: the service then only re-posts its notice (e.g. alerts were just
+                // allowed). Safe, because autoStart never asks Android while another VPN app is active.
+                apply(context, VpnChecks.autoStart(context, s.webProtection))
+            }
+        }
+
+        private fun apply(
+            context: Context,
+            decision: AutoStart.Decision,
+        ) {
+            when (decision) {
+                AutoStart.Decision.Start -> runCatchingStart(context)
+                is AutoStart.Decision.Show -> status.set(decision.status)
+                AutoStart.Decision.Nothing -> Unit
             }
         }
 
@@ -79,7 +91,9 @@ class VpnSetupStep(
     override val body = R.string.dns_step_body
     override val notice = R.string.dns_step_notice
 
-    override fun isDone(context: Context) = VpnChecks.hasConsent(context)
+    // Another VPN app active: the permission was given before (or will be asked on "Turn on again");
+    // do not check, because checking would take the slot from that app (QA B21).
+    override fun isDone(context: Context) = VpnChecks.otherVpnActive(context) || VpnChecks.hasConsent(context)
 
     override fun start(activity: Activity) {
         val intent = VpnService.prepare(activity)
@@ -111,7 +125,13 @@ class WebProtectionComponent(
                 !on -> ComponentStatus(RiskLevel.CAUTION, R.string.dns_status_off)
                 s == DnsStatus.RUNNING -> ComponentStatus(RiskLevel.SAFE, R.string.dns_status_running)
                 s == DnsStatus.PAUSED -> ComponentStatus(RiskLevel.CAUTION, R.string.dns_status_paused)
-                s == DnsStatus.OTHER_VPN -> ComponentStatus(RiskLevel.CAUTION, R.string.dns_status_other_vpn)
+                s == DnsStatus.OTHER_VPN ->
+                    ComponentStatus(
+                        RiskLevel.CAUTION,
+                        R.string.dns_status_other_vpn,
+                        ::askConsent,
+                        R.string.dns_fix_turn_on_again,
+                    )
                 s == DnsStatus.PRIVATE_DNS ->
                     ComponentStatus(
                         RiskLevel.CAUTION,

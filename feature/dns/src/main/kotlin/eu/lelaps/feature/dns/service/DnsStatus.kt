@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.net.VpnService
+import android.os.Process
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -42,21 +43,42 @@ class DnsStatusHolder
     }
 
 object VpnChecks {
+    /**
+     * Careful: `VpnService.prepare` is not a pure check. If the user allowed Lelaps before, it silently
+     * switches the VPN slot to Lelaps and stops any other VPN app (QA B21). Call it only after [otherVpnActive]
+     * said no, or when the user tapped "Turn on".
+     */
     fun hasConsent(context: Context): Boolean = VpnService.prepare(context) == null
 
-    /** True if a VPN network is active and it is not ours. */
-    fun otherVpnActive(
-        context: Context,
-        ourRunning: Boolean,
-    ): Boolean {
-        if (ourRunning) return false
+    /** True if a VPN network is up that another app owns. Our own network reports our uid as owner. */
+    fun otherVpnActive(context: Context): Boolean {
         val cm = context.getSystemService(ConnectivityManager::class.java) ?: return false
+        val me = Process.myUid()
         @Suppress("DEPRECATION")
-        return cm.allNetworks.any {
-            cm.getNetworkCapabilities(it)?.hasTransport(NetworkCapabilities.TRANSPORT_VPN) ==
-                true
+        return cm.allNetworks.any { n ->
+            val caps = cm.getNetworkCapabilities(n)
+            caps != null && caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN) && caps.ownerUid != me
         }
     }
+
+    /** Automatic-start decision without ever taking the slot from another VPN app. */
+    fun autoStart(
+        context: Context,
+        enabled: Boolean,
+    ): AutoStart.Decision {
+        val revokedAt = prefs(context).getLong(KEY_REVOKED_AT, 0L)
+        val just = AutoStart.justRevoked(revokedAt, System.currentTimeMillis())
+        return AutoStart.decide(enabled, otherVpnActive(context), just) { hasConsent(context) }
+    }
+
+    /** Called from VpnService.onRevoke: another app (or the user in system settings) took the slot. */
+    fun markRevoked(context: Context) {
+        prefs(context).edit().putLong(KEY_REVOKED_AT, System.currentTimeMillis()).apply()
+    }
+
+    private fun prefs(context: Context) = context.getSharedPreferences("vpn_checks", Context.MODE_PRIVATE)
+
+    private const val KEY_REVOKED_AT = "revoked_at"
 
     /** Private DNS set to a fixed host name ("strict" mode). */
     fun privateDnsStrict(context: Context): Boolean {
