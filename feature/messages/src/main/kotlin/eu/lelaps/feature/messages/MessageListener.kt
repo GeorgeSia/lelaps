@@ -2,7 +2,6 @@ package eu.lelaps.feature.messages
 
 import android.app.Notification
 import android.app.PendingIntent
-import android.content.Intent
 import android.os.Bundle
 import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
@@ -128,13 +127,16 @@ class MessageListenerService : NotificationListenerService() {
         }
         val reason = v.reasons.firstOrNull()?.let { getString(it.textRes()) }.orEmpty()
         val action = v.action.textRes()?.let(::getString).orEmpty()
+        // QA N1: open the list inside the main app (a separate screen sometimes only brought Home forward).
         val open =
-            PendingIntent.getActivity(
-                this,
-                0,
-                Intent(this, SuspiciousMessagesActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-                PendingIntent.FLAG_IMMUTABLE,
-            )
+            eu.lelaps.core.ui.DeepLink.intent(this, eu.lelaps.core.ui.DeepLink.SUSPICIOUS_MESSAGES)?.let {
+                PendingIntent.getActivity(
+                    this,
+                    OPEN_LIST_REQUEST,
+                    it,
+                    PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+                )
+            }
         notifier.show(
             Alert(
                 key = "message",
@@ -164,5 +166,6 @@ class MessageListenerService : NotificationListenerService() {
     private companion object {
         const val TAG = "Messages"
         const val MAX_SEEN = 200
+        const val OPEN_LIST_REQUEST = 7301
     }
 }

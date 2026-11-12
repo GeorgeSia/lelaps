@@ -68,7 +68,7 @@ import javax.inject.Inject
 
 object MessageRoutes {
     const val QR = "check/qr"
-    const val SUSPICIOUS = "check/suspicious"
+    const val SUSPICIOUS = eu.lelaps.core.ui.DeepLink.SUSPICIOUS_MESSAGES
 }
 
 sealed interface CheckState {
@@ -292,17 +292,6 @@ fun SuspiciousMessagesScreen(viewModel: SuspiciousViewModel = hiltViewModel()) {
                     }
                 }
             }
-        }
-    }
-}
-
-/** Opened from a message alert. */
-@AndroidEntryPoint
-class SuspiciousMessagesActivity : AppCompatActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setContent {
-            LelapsTheme { Surface(Modifier.fillMaxSize().safeDrawingPadding()) { SuspiciousMessagesScreen() } }
         }
     }
 }
