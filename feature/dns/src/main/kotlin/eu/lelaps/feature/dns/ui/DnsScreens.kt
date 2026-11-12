@@ -56,7 +56,6 @@ import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toBitmap
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import eu.lelaps.core.common.RiskLevel
 import eu.lelaps.core.data.apps.AppAccess
 import eu.lelaps.core.data.settings.DnsServer
 import eu.lelaps.core.rules.CollectedData
@@ -188,7 +187,7 @@ private fun ReportCard(r: AppReport) {
     val context = LocalContext.current
     val reasons =
         buildList {
-            if (r.level == RiskLevel.CAUTION && r.trackerHits > 0 && r.access.any { it.personal }) {
+            if (r.adsWithPersonalData) {
                 add(stringResource(R.string.report_caution_ads))
             }
             if (r.blockedThreats >

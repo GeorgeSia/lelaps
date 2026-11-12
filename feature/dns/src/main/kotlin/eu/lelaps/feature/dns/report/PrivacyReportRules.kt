@@ -31,6 +31,8 @@ data class AppReport(
     val collects: List<CollectedData>,
     val access: List<AppAccess>,
     val level: RiskLevel,
+    /** Show "talks to advertising companies…" (QA C5: not for analytics-only apps). */
+    val adsWithPersonalData: Boolean = false,
 )
 
 /** Pure rules for the report card. */
@@ -71,6 +73,7 @@ object PrivacyReportRules {
             collects = collects,
             access = access.sortedBy { it.ordinal },
             level = level(known, access, threats),
+            adsWithPersonalData = known.any { it.kind in adKinds } && access.any { it.personal },
         )
     }
 
