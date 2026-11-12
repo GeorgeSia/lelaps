@@ -66,4 +66,24 @@ class DashboardRulesTest {
         assertEquals(RiskLevel.CAUTION, ScoreRules.level(60))
         assertEquals(RiskLevel.DANGER, ScoreRules.level(59))
     }
+
+    @Test
+    fun `tile button - fix when something is wrong and there is a fix, else open the screen`() {
+        assertEquals(
+            DashboardRules.TileAction.FIX,
+            DashboardRules.tileAction(RiskLevel.CAUTION, hasFix = true, hasRoute = true),
+        )
+        assertEquals(
+            DashboardRules.TileAction.OPEN,
+            DashboardRules.tileAction(RiskLevel.SAFE, hasFix = true, hasRoute = true),
+        )
+        assertEquals(
+            DashboardRules.TileAction.OPEN,
+            DashboardRules.tileAction(RiskLevel.DANGER, hasFix = false, hasRoute = true),
+        )
+        assertEquals(
+            DashboardRules.TileAction.NONE,
+            DashboardRules.tileAction(RiskLevel.SAFE, hasFix = false, hasRoute = false),
+        )
+    }
 }

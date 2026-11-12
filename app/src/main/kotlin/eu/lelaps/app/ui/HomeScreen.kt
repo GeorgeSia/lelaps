@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Campaign
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
@@ -26,6 +27,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -60,6 +62,7 @@ import eu.lelaps.core.ui.status.Finding
 import eu.lelaps.core.ui.status.FindingAction
 import eu.lelaps.core.ui.status.resolve
 import eu.lelaps.core.ui.theme.LelapsTheme
+import eu.lelaps.feature.help.DashboardRules
 import eu.lelaps.feature.help.HelpRoutes
 import eu.lelaps.feature.help.R as HelpR
 
@@ -124,9 +127,10 @@ fun HomeScreen(
                 ProtectionGrid(state.items, columns) { item ->
                     val route = item.component.route
                     val fix = item.status.fix
-                    when {
-                        route != null -> nav.navigate(route)
-                        fix != null && activity != null -> fix(activity)
+                    when (tileAction(item)) {
+                        DashboardRules.TileAction.FIX -> if (fix != null && activity != null) fix(activity)
+                        DashboardRules.TileAction.OPEN -> route?.let { nav.navigate(it) }
+                        DashboardRules.TileAction.NONE -> Unit
                     }
                 }
             }
@@ -231,7 +235,11 @@ private fun ProtectionTile(
     val risk = LelapsTheme.risk
     val level = item.status.level
     Card(
-        modifier.clickable(role = Role.Button, onClick = onClick),
+        if (tileAction(item) != DashboardRules.TileAction.NONE) {
+            modifier.clickable(role = Role.Button, onClick = onClick)
+        } else {
+            modifier
+        },
         colors =
             CardDefaults.cardColors(
                 containerColor = risk.container(level),
@@ -239,10 +247,45 @@ private fun ProtectionTile(
             ),
     ) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Icon(level.icon(), contentDescription = null, tint = risk.main(level), modifier = Modifier.size(24.dp))
+            val action = tileAction(item)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(level.icon(), contentDescription = null, tint = risk.main(level), modifier = Modifier.size(24.dp))
+                Spacer(Modifier.weight(1f))
+                if (action != DashboardRules.TileAction.NONE) {
+                    Icon(
+                        Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                        contentDescription = null,
+                        modifier = Modifier.size(24.dp),
+                    )
+                }
+            }
             Text(stringResource(item.component.title), style = MaterialTheme.typography.titleSmall)
             // QA N4: never cut the text; at large font sizes the grid uses one column instead.
             Text(stringResource(item.status.text), style = MaterialTheme.typography.bodySmall)
+            // User feedback: tiles looked like labels. A real button shows they can be tapped.
+            if (action != DashboardRules.TileAction.NONE) {
+                Spacer(Modifier.weight(1f))
+                FilledTonalButton(
+                    onClick = onClick,
+                    contentPadding = PaddingValues(horizontal = 14.dp, vertical = 4.dp),
+                    colors =
+                        ButtonDefaults.filledTonalButtonColors(
+                            containerColor = risk.main(level),
+                            contentColor = risk.onMain(level),
+                        ),
+                    modifier = Modifier.padding(top = 4.dp),
+                ) {
+                    Text(
+                        stringResource(
+                            if (action == DashboardRules.TileAction.FIX) {
+                                item.status.fixLabel ?: HelpR.string.dashboard_fix
+                            } else {
+                                R.string.home_tile_open
+                            },
+                        ),
+                    )
+                }
+            }
         }
     }
 }
@@ -287,3 +330,11 @@ private fun NewsCard(
         }
     }
 }
+
+private fun tileAction(item: HomeItem): DashboardRules.TileAction =
+    DashboardRules.tileAction(
+        item.status.level,
+        hasFix = item.status.fix != null,
+        hasRoute =
+            item.component.route != null,
+    )
