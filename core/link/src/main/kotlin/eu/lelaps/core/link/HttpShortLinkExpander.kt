@@ -1,5 +1,6 @@
 package eu.lelaps.core.link
 
+import eu.lelaps.core.common.Log
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
@@ -59,11 +60,17 @@ class HttpShortLinkExpander(
                     null
                 }
             }
-        } catch (_: IOException) {
-            null
-        } catch (_: IllegalArgumentException) {
-            null
+        } catch (e: IOException) {
+            failed(e)
+        } catch (e: IllegalArgumentException) {
+            failed(e)
         }
+
+    /** Logs only the kind of error: the link (host and path) is user data and is never logged. */
+    private fun failed(e: Exception): String? {
+        Log.w(TAG, "short link check failed: ${e.javaClass.simpleName}")
+        return null
+    }
 
     /** https only, no IP addresses, no local names: no requests into the home network. */
     private fun safeToContact(url: String): Boolean {
@@ -81,6 +88,7 @@ class HttpShortLinkExpander(
     }
 
     private companion object {
+        const val TAG = "ShortLink"
         val REDIRECTS = setOf(301, 302, 303, 307, 308)
     }
 }
