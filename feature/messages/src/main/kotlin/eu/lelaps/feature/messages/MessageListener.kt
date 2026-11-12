@@ -81,6 +81,12 @@ class MessageListenerService : NotificationListenerService() {
         val n = sbn.notification ?: return
         if (n.flags and Notification.FLAG_GROUP_SUMMARY != 0) return
         val message = NotificationTextReader.read(n.extras) ?: return
+        val source =
+            Source(
+                category = n.category,
+                chatLayout = n.extras.containsKey(Notification.EXTRA_MESSAGES),
+                ongoing = n.flags and Notification.FLAG_ONGOING_EVENT != 0,
+            )
         val key = (sbn.packageName + message.text).hashCode()
         synchronized(seen) {
             if (seen.containsKey(key)) return
@@ -89,7 +95,7 @@ class MessageListenerService : NotificationListenerService() {
         }
         scope.launch {
             try {
-                check(sbn.packageName, message)
+                check(sbn.packageName, message, source)
             } catch (
                 @Suppress("TooGenericExceptionCaught") e: Throwable,
             ) {
@@ -99,12 +105,19 @@ class MessageListenerService : NotificationListenerService() {
         }
     }
 
+    private class Source(
+        val category: String?,
+        val chatLayout: Boolean,
+        val ongoing: Boolean,
+    )
+
     private suspend fun check(
         pkg: String,
         message: NotificationText,
+        source: Source,
     ) {
         val apps = rules.current().global?.messagingApps.orEmpty()
-        if (pkg !in apps) return
+        if (!MessageSources.accept(pkg, apps, source.category, source.chatLayout, source.ongoing)) return
         val analysis = analyzer.analyze(message.text)
         val v = analysis.verdict
         if (v.level == RiskLevel.SAFE) return
@@ -168,4 +181,21 @@ class MessageListenerService : NotificationListenerService() {
         const val MAX_SEEN = 200
         const val OPEN_LIST_REQUEST = 7301
     }
+}
+
+/**
+ * Which notifications are read as messages. The pack list covers known apps; any other app is read only
+ * when its notification says it is an email or a chat message (Android category or chat layout), so new
+ * mail and chat apps work without a list update. Ongoing notifications (calls, music) are never messages.
+ */
+object MessageSources {
+    private val messageCategories = setOf(Notification.CATEGORY_EMAIL, Notification.CATEGORY_MESSAGE)
+
+    fun accept(
+        pkg: String,
+        listed: Collection<String>,
+        category: String?,
+        chatLayout: Boolean,
+        ongoing: Boolean,
+    ): Boolean = pkg in listed || (!ongoing && (category in messageCategories || chatLayout))
 }
