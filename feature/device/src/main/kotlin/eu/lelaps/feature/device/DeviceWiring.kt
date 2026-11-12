@@ -15,6 +15,7 @@ import androidx.core.content.ContextCompat
 import androidx.hilt.work.HiltWorker
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.ExistingWorkPolicy
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
@@ -142,6 +143,7 @@ class AppScanWorker
         companion object {
             private const val KEY_ALERTED = "alerted"
             private const val NAME = "app-scan"
+            private const val NOW_NAME = "app-scan-now"
 
             fun schedule(context: Context) {
                 WorkManager
@@ -154,7 +156,14 @@ class AppScanWorker
             }
 
             fun runNow(context: Context) {
-                WorkManager.getInstance(context).enqueue(OneTimeWorkRequestBuilder<AppScanWorker>().build())
+                // One pending scan is enough when several changes arrive at once.
+                WorkManager
+                    .getInstance(context)
+                    .enqueueUniqueWork(
+                        NOW_NAME,
+                        ExistingWorkPolicy.REPLACE,
+                        OneTimeWorkRequestBuilder<AppScanWorker>().build(),
+                    )
             }
         }
     }
@@ -181,6 +190,16 @@ class DeviceStartup
                 },
                 filter,
                 ContextCompat.RECEIVER_NOT_EXPORTED,
+            )
+            // QA G3: scam apps get accessibility *after* install. Check again as soon as it is switched on,
+            // instead of waiting for the daily scan.
+            app.contentResolver.registerContentObserver(
+                android.provider.Settings.Secure
+                    .getUriFor(android.provider.Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES),
+                false,
+                object : android.database.ContentObserver(android.os.Handler(android.os.Looper.getMainLooper())) {
+                    override fun onChange(selfChange: Boolean) = AppScanWorker.runNow(app)
+                },
             )
         }
     }
