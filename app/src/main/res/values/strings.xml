@@ -80,4 +80,8 @@
     <string name="home_scammed_body">Lost money or gave your details? We guide you step by step.</string>
     <string name="home_news_title">Latest scam warning</string>
     <string name="home_news_all">All scam warnings</string>
+    <string name="alerts_component_title">Alerts</string>
+    <string name="alerts_status_on">Lelaps can warn you right away.</string>
+    <string name="alerts_status_off">Alerts are off. Lelaps cannot warn you about scam calls, messages or risky apps.</string>
+    <string name="alerts_fix">Turn on</string>
 </resources>

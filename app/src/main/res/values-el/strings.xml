@@ -78,4 +78,8 @@
     <string name="home_scammed_body">Χάσατε χρήματα ή δώσατε τα στοιχεία σας; Σας καθοδηγούμε βήμα βήμα.</string>
     <string name="home_news_title">Τελευταία προειδοποίηση απάτης</string>
     <string name="home_news_all">Όλες οι προειδοποιήσεις</string>
+    <string name="alerts_component_title">Ειδοποιήσεις</string>
+    <string name="alerts_status_on">Το Lelaps μπορεί να σας προειδοποιήσει αμέσως.</string>
+    <string name="alerts_status_off">Οι ειδοποιήσεις είναι κλειστές. Το Lelaps δεν μπορεί να σας προειδοποιήσει για απάτες σε κλήσεις, μηνύματα ή επικίνδυνες εφαρμογές.</string>
+    <string name="alerts_fix">Ενεργοποίηση</string>
 </resources>

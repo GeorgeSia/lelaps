@@ -16,6 +16,12 @@ object DashboardRules {
             .flatMap { (c, s) -> s.findings.ifEmpty { listOf(fromStatus(c, s)) } }
             .sortedByDescending { it.level.ordinal }
 
+    /** Tiles under "Your protection": hidden checks (e.g. alerts) only show up as findings. */
+    fun grid(
+        items: List<Pair<ProtectionComponent, ComponentStatus>>,
+    ): List<Pair<ProtectionComponent, ComponentStatus>> =
+        items.filter { it.first.showInGrid }
+
     private fun fromStatus(
         c: ProtectionComponent,
         s: ComponentStatus,

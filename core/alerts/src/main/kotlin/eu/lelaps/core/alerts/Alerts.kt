@@ -114,6 +114,11 @@ class AndroidAlertNotifier(
             return granted && NotificationManagerCompat.from(context).areNotificationsEnabled()
         }
 
+        /** The user switched off only the "danger" channel: danger alerts would be silent. */
+        fun dangerChannelBlocked(context: Context): Boolean =
+            NotificationManagerCompat.from(context).getNotificationChannel(AlertChannel.DANGER.id)?.importance ==
+                NotificationManagerCompat.IMPORTANCE_NONE
+
         fun createChannels(context: Context) {
             val manager = context.getSystemService(NotificationManager::class.java) ?: return
             val names =
