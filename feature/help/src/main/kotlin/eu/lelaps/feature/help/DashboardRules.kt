@@ -22,6 +22,21 @@ object DashboardRules {
     ): List<Pair<ProtectionComponent, ComponentStatus>> =
         items.filter { it.first.showInGrid }
 
+    /** What the button on a protection tile does (user feedback: tiles looked like labels). */
+    enum class TileAction { FIX, OPEN, NONE }
+
+    fun tileAction(
+        level: RiskLevel,
+        hasFix: Boolean,
+        hasRoute: Boolean,
+    ): TileAction =
+        when {
+            level != RiskLevel.SAFE && hasFix -> TileAction.FIX
+            hasRoute -> TileAction.OPEN
+            hasFix -> TileAction.FIX
+            else -> TileAction.NONE
+        }
+
     private fun fromStatus(
         c: ProtectionComponent,
         s: ComponentStatus,
