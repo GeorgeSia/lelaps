@@ -114,4 +114,6 @@
     <string name="dns_notice_paused_title">Website protection is paused</string>
     <string name="dns_notice_paused_text">It turns on again at %1$s.</string>
     <string name="adv_lists_date">Lists updated: %1$s</string>
+    <string name="dns_stopped_title">Website protection stopped</string>
+    <string name="dns_stopped_text">Another app took its place, for example a work or school connection app. Turn it on again when you are done with that app.</string>
 </resources>

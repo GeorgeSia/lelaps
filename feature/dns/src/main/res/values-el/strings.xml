@@ -112,4 +112,6 @@
     <string name="dns_notice_paused_title">Η προστασία ιστοσελίδων είναι σε παύση</string>
     <string name="dns_notice_paused_text">Ενεργοποιείται ξανά στις %1$s.</string>
     <string name="adv_lists_date">Ενημέρωση λιστών: %1$s</string>
+    <string name="dns_stopped_title">Η προστασία ιστοσελίδων σταμάτησε</string>
+    <string name="dns_stopped_text">Μια άλλη εφαρμογή πήρε τη θέση της, για παράδειγμα μια εφαρμογή σύνδεσης εργασίας ή σχολής. Ενεργοποιήστε την ξανά όταν τελειώσετε με εκείνη την εφαρμογή.</string>
 </resources>
