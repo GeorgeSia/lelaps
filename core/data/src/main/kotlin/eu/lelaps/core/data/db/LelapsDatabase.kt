@@ -1,5 +1,6 @@
 package eu.lelaps.core.data.db
 
+import androidx.room.AutoMigration
 import androidx.room.Dao
 import androidx.room.Database
 import androidx.room.Insert
@@ -40,6 +41,27 @@ interface ReportedNumberDao {
 
     @Query("DELETE FROM reported_numbers WHERE number = :number")
     suspend fun delete(number: String)
+}
+
+@Dao
+interface CommunityReportDao {
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsert(report: CommunityReport)
+
+    @Query("SELECT * FROM community_reports WHERE number = :number")
+    suspend fun find(number: String): CommunityReport?
+
+    @Query("SELECT * FROM community_reports ORDER BY createdAt DESC")
+    fun all(): Flow<List<CommunityReport>>
+
+    @Query("SELECT * FROM community_reports WHERE status = 'PENDING' ORDER BY createdAt")
+    suspend fun pending(): List<CommunityReport>
+
+    @Query("UPDATE community_reports SET status = :status WHERE number = :number")
+    suspend fun setStatus(
+        number: String,
+        status: CommunityStatus,
+    )
 }
 
 @Dao
@@ -98,9 +120,13 @@ class Converters {
 }
 
 @Database(
-    entities = [ProtectionEvent::class, ReportedNumber::class, DomainStat::class, SuspiciousMessage::class],
-    version = 1,
+    entities = [
+        ProtectionEvent::class, ReportedNumber::class, DomainStat::class, SuspiciousMessage::class,
+        CommunityReport::class,
+    ],
+    version = 2,
     exportSchema = true,
+    autoMigrations = [AutoMigration(from = 1, to = 2)],
 )
 @TypeConverters(Converters::class)
 abstract class LelapsDatabase : RoomDatabase() {
@@ -111,6 +137,8 @@ abstract class LelapsDatabase : RoomDatabase() {
     abstract fun domainStats(): DomainStatDao
 
     abstract fun suspiciousMessages(): SuspiciousMessageDao
+
+    abstract fun communityReports(): CommunityReportDao
 
     companion object {
         const val NAME = "lelaps.db"

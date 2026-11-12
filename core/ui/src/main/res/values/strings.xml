@@ -29,6 +29,7 @@
     <string name="reason_call_wangiri">A call from a far country that scammers often use for missed calls.</string>
     <string name="reason_call_reported">You reported this number as a scam.</string>
     <string name="reason_call_shared">Other people reported this number as a scam.</string>
+    <string name="reason_call_shared_unwanted">Other people reported this number for advertising or unwanted calls.</string>
     <string name="reason_call_hidden">The caller hides their number.</string>
     <string name="reason_app_accessibility">This app can read your screen and tap for you.</string>
     <string name="reason_app_overlay">This app can show windows over other apps.</string>

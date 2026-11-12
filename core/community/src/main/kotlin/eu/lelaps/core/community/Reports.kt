@@ -64,6 +64,8 @@ object ReportCheck {
 
     fun isNumber(number: String): Boolean = e164.matches(number)
 
+    fun isName(raw: String): Boolean = name.matches(tidyName(raw))
+
     fun tidyName(raw: String): String = raw.trim().replace(Regex("\\s+"), " ")
 
     /** Returns the report with a tidied company name, or why it is refused (no user data in the message). */

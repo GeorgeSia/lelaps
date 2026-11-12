@@ -14,9 +14,13 @@ import eu.lelaps.core.alerts.AlertAction
 import eu.lelaps.core.alerts.AlertNotifier
 import eu.lelaps.core.common.Clock
 import eu.lelaps.core.common.Log
+import eu.lelaps.core.common.ReasonCode
 import eu.lelaps.core.common.Redact
 import eu.lelaps.core.common.RiskLevel
 import eu.lelaps.core.common.Verdict
+import eu.lelaps.core.community.ListEntry
+import eu.lelaps.core.community.Reason
+import eu.lelaps.core.data.community.SharedNumbers
 import eu.lelaps.core.data.db.EventDao
 import eu.lelaps.core.data.db.EventKind
 import eu.lelaps.core.data.db.ProtectionEvent
@@ -56,6 +60,8 @@ class LelapsCallScreeningService : CallScreeningService() {
 
     @Inject lateinit var clock: Clock
 
+    @Inject lateinit var shared: SharedNumbers
+
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     override fun onScreenCall(details: Call.Details) {
@@ -85,12 +91,15 @@ class LelapsCallScreeningService : CallScreeningService() {
         val number: CallerNumber,
         val verdict: Verdict,
         val response: UserChoice,
+        val shared: ListEntry?,
     )
 
     private suspend fun decide(raw: String?): Decision? {
         val r = rules.current()
         val number = NumberRules.normalize(raw, r.country) ?: return null
-        val verdict = NumberRules.check(number, r.region, r.global, reported.find(number.e164)?.isScam == true)
+        val listed = shared.find(number.e164)
+        val verdict =
+            NumberRules.check(number, r.region, r.global, reported.find(number.e164)?.isScam == true, listed)
         // Remember every screened call (local only) so the user can report it later.
         events.insert(
             ProtectionEvent(
@@ -103,14 +112,55 @@ class LelapsCallScreeningService : CallScreeningService() {
             ),
         )
         if (verdict.level == RiskLevel.SAFE) return null
-        val s = settings.current().responses
-        val response = if (verdict.level == RiskLevel.DANGER) s.knownScamCall else s.suspiciousCall
+        val response = CallChoice.pick(verdict, settings.current().responses)
         Log.i(TAG, "call ${Redact.phone(number.e164)}: ${verdict.level} -> $response")
-        return Decision(number, verdict, response)
+        return Decision(number, verdict, response, listed)
     }
 
     private fun report(d: Decision) {
         val shown = NumberRules.display(d.number.e164)
+        val unwanted = ReasonCode.CALL_SHARED_UNWANTED in d.verdict.reasons
+        val (title, text) = if (unwanted) unwantedTexts(d, shown) else scamTexts(d, shown)
+        notifier.show(
+            Alert(
+                key = "call",
+                level = d.verdict.level,
+                title = title,
+                text = text,
+                action =
+                    AlertAction(
+                        getString(R.string.call_report_action),
+                        ReportNumberReceiver.intent(this, d.number.e164),
+                    ),
+            ),
+        )
+    }
+
+    /** Shared list: advertising, a company or other unwanted calls (Phase 19a). */
+    private fun unwantedTexts(
+        d: Decision,
+        shown: String,
+    ): Pair<String, String> {
+        val blocked = d.response == UserChoice.BLOCK
+        val company = d.shared?.company
+        val title =
+            when {
+                blocked -> getString(R.string.call_alert_unwanted_blocked, shown)
+                d.shared?.reason == Reason.COMPANY && company != null ->
+                    getString(R.string.call_alert_company, shown, company)
+                d.shared?.reason == Reason.COMPANY -> getString(R.string.call_alert_company_unknown, shown)
+                d.shared?.reason == Reason.SALES -> getString(R.string.call_alert_sales, shown)
+                else -> getString(R.string.call_alert_unwanted, shown)
+            }
+        val text =
+            getString(if (blocked) R.string.call_alert_unwanted_blocked_text else R.string.call_alert_unwanted_text)
+        return title to text
+    }
+
+    private fun scamTexts(
+        d: Decision,
+        shown: String,
+    ): Pair<String, String> {
         val title =
             getString(
                 when {
@@ -131,19 +181,7 @@ class LelapsCallScreeningService : CallScreeningService() {
                     else -> R.string.call_alert_wangiri_text
                 },
             )
-        notifier.show(
-            Alert(
-                key = "call",
-                level = d.verdict.level,
-                title = title,
-                text = text,
-                action =
-                    AlertAction(
-                        getString(R.string.call_report_action),
-                        ReportNumberReceiver.intent(this, d.number.e164),
-                    ),
-            ),
-        )
+        return title to text
     }
 
     private companion object {

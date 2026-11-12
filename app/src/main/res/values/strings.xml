@@ -25,6 +25,7 @@
     <!-- Response choices (plan §5) -->
     <string name="resp_known_call">A known scam call</string>
     <string name="resp_suspicious_call">A suspicious call</string>
+    <string name="resp_unwanted_call">An advertising or unwanted call (reported by other people)</string>
     <string name="resp_call_notify">Let it ring and warn me</string>
     <string name="resp_call_silence">Make it silent and warn me</string>
     <string name="resp_call_block">Block it</string>
@@ -54,7 +55,7 @@
     <!-- What leaves my phone -->
     <string name="data_title">What leaves my phone</string>
     <string name="data_entry">Lelaps keeps your data on your phone. See the few exceptions.</string>
-    <string name="data_stays">Your messages, calls, contacts, apps and photos never leave your phone. Lelaps has no account and no server that receives them.</string>
+    <string name="data_stays">Your messages, calls, contacts, apps and photos never leave your phone. Lelaps has no account and no server that receives them. The only exception is a number you choose to send with \"Protect the community\".</string>
     <string name="data_leaves">Only this leaves your phone:</string>
     <string name="data_dns_title">Website names</string>
     <string name="data_dns_text">When an app opens a website, its name goes to Quad9 (or the server you chose) to find it. Dangerous names are blocked on your phone first. If a network blocks encrypted lookups, Lelaps uses an unencrypted one so the internet keeps working.</string>
@@ -64,6 +65,8 @@
     <string name="data_short_text">To see where a short link leads, Lelaps asks the short-link service.</string>
     <string name="data_lists_title">Daily list updates</string>
     <string name="data_lists_text">Lelaps downloads new scam lists once a day. Only your internet address is visible to the download server.</string>
+    <string name="data_community_title">Protect the community (only when you tap it)</string>
+    <string name="data_community_text">When you send a number that called you, Lelaps sends that number, the reason you chose, the company name if you gave one, your country and a random code of this app. Never your name or contacts. Lelaps phones download the shared list and check calls on the phone, so numbers that call you are never sent to be checked.</string>
     <string name="data_none">No analytics, no ads, no crash reports.</string>
     <string name="tab_donate">Donate</string>
     <string name="home_of_100">of 100</string>

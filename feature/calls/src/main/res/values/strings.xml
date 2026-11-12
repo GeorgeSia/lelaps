@@ -21,4 +21,26 @@
     <string name="calls_reported">Numbers you reported</string>
     <string name="calls_unreport">Remove</string>
     <string name="call_alert_blocked_text">Lelaps rejected this call for you. If they call again, do not answer. Never give codes or card details on the phone.</string>
+    <string name="call_alert_sales">Advertising call: %1$s</string>
+    <string name="call_alert_company">Call from %2$s: %1$s</string>
+    <string name="call_alert_company_unknown">Call from a company: %1$s</string>
+    <string name="call_alert_unwanted">Unwanted call: %1$s</string>
+    <string name="call_alert_unwanted_blocked">Lelaps blocked an unwanted call: %1$s</string>
+    <string name="call_alert_unwanted_text">Other Lelaps users reported this number. If you are not interested, do not answer.</string>
+    <string name="call_alert_unwanted_blocked_text">Other Lelaps users reported this number, so Lelaps rejected the call. You can change this in Settings.</string>
+    <string name="share_action">Protect the community</string>
+    <string name="share_title">Protect the community</string>
+    <string name="share_body">Send this number to Lelaps without your name. When enough people report the same number, every Lelaps user is warned about it.</string>
+    <string name="share_question">Why was this call unwanted?</string>
+    <string name="share_reason_scam">Scam</string>
+    <string name="share_reason_sales">Advertising or sales</string>
+    <string name="share_reason_company">A company (for example a phone or power company)</string>
+    <string name="share_reason_other">Other unwanted call</string>
+    <string name="share_company_hint">Company name (optional)</string>
+    <string name="share_company_bad">Use only letters and numbers (up to 40).</string>
+    <string name="share_what">Only these are sent: the number, the reason, the company name if you gave one, your country and a random code of this app. Never your name, your contacts or other numbers.</string>
+    <string name="share_send">Send</string>
+    <string name="share_not_now">Not now</string>
+    <string name="share_sent">Sent to the community. Thank you!</string>
+    <string name="share_pending">Sending…</string>
 </resources>

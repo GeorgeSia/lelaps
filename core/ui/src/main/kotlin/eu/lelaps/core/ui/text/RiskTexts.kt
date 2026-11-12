@@ -33,6 +33,7 @@ fun ReasonCode.textRes(): Int =
         ReasonCode.CALL_WANGIRI_COUNTRY -> R.string.reason_call_wangiri
         ReasonCode.CALL_USER_REPORTED -> R.string.reason_call_reported
         ReasonCode.CALL_SHARED_LIST -> R.string.reason_call_shared
+        ReasonCode.CALL_SHARED_UNWANTED -> R.string.reason_call_shared_unwanted
         ReasonCode.CALL_HIDDEN_NUMBER -> R.string.reason_call_hidden
         ReasonCode.APP_ACCESSIBILITY -> R.string.reason_app_accessibility
         ReasonCode.APP_OVERLAY -> R.string.reason_app_overlay

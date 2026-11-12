@@ -2,8 +2,8 @@
   "schema": 1,
   "type": "region",
   "country": "GR",
-  "version": 2026111003,
-  "issuedAt": "2026-11-10",
+  "version": 2026111204,
+  "issuedAt": "2026-11-12",
   "callingCode": "+30",
   "languages": [
     "el",
@@ -479,5 +479,21 @@
         "en": "Messages ask for a small fee to deliver a parcel. Do not tap the link. Check your delivery only in the company's official app."
       }
     }
+  ],
+  "companies": [
+    "Cosmote",
+    "Vodafone",
+    "Nova",
+    "ΔΕΗ",
+    "Protergia",
+    "Heron",
+    "Elpedison",
+    "NRG",
+    "Zenith",
+    "Volton",
+    "Εθνική Τράπεζα",
+    "Eurobank",
+    "Πειραιώς",
+    "Alpha Bank"
   ]
 }

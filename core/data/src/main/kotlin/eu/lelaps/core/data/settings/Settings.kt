@@ -19,6 +19,8 @@ enum class AppResponse { ALERT, ALERT_AND_UNINSTALL_GUIDE }
 data class ResponseSettings(
     val knownScamCall: CallResponse = CallResponse.SILENCE_AND_NOTIFY,
     val suspiciousCall: CallResponse = CallResponse.NOTIFY,
+    /** Shared list: advertising, a company or other unwanted calls (Phase 19a). */
+    val unwantedCall: CallResponse = CallResponse.NOTIFY,
     val dangerousLink: LinkResponse = LinkResponse.BLOCK,
     val riskyMessage: MessageResponse = MessageResponse.MARK,
     val riskyApp: AppResponse = AppResponse.ALERT_AND_UNINSTALL_GUIDE,

@@ -36,6 +36,7 @@ ktor = "3.6.1"
 sqlite-jdbc = "3.54.1.0"
 logback = "1.6.6"
 google-auth = "1.57.0"
+play-integrity = "1.6.0"
 
 [libraries]
 # AndroidX core
@@ -124,6 +125,7 @@ kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", v
 compose-compiler-gradle-plugin = { module = "org.jetbrains.kotlin:compose-compiler-gradle-plugin", version.ref = "kotlin" }
 ksp-gradle-plugin = { module = "com.google.devtools.ksp:com.google.devtools.ksp.gradle.plugin", version.ref = "ksp" }
 
+play-integrity = { module = "com.google.android.play:integrity", version.ref = "play-integrity" }
 play-billing = { module = "com.android.billingclient:billing", version.ref = "play-billing" }
 
 [plugins]
