@@ -218,3 +218,25 @@ Phase 5 emulator check: call from +216 → 🟡 "Suspicious call"; Greek fake-pa
 | In-app colours | ✓ | Branch `brand-polish`: light = navy primary, bronze accents, warm off-white; dark = navy background, bronze primary. All text pairs ≥ 5.6:1. Risk colours unchanged. Backup: tag `before-brand-polish` + `backups/lelaps-before-brand-polish.apk`. |
 | Status bar icon | ✓ | Protection notification uses the lynx shield (`ic_stat_lelaps`); alerts keep their level icons. |
 | Play screenshots | ⏸ | Retake after the wording patch (texts on screen will change). |
+
+## Phase 18b — QA fixes (v1.2.1, from the QA run 2026-11-12)
+| Step | Status | Note |
+|---|---|---|
+| 18b.1 | ✓ | **B21** Root cause: `VpnService.prepare()` silently took the VPN slot back from other VPN apps (eduVPN) on every app open. Automatic starts now never ask Android while another VPN app is active or within 15 s of losing the slot. Home: "another app took its place" + Turn on again. Tile and notice follow the real state. Emulator with a test VPN app: other VPN stays, button brings Lelaps back. |
+| 18b.2 | ✓ | **B19** Notice during pause: "Website protection is paused · on again at HH:MM". Emulator checked. |
+| 18b.3 | ✓ | **B20** Private DNS watched while running (default-network callback). Emulator: warning + Open settings appear live, go away when turned off. |
+| 18b.4 | ✓ | **G3** App check runs when accessibility settings change. |
+| 18b.5 | ✓ | **L2** Hidden "Alerts" check: Home card when alerts or the danger channel are off. |
+| 18b.6 | ✓ | **N1** Message alert opens the suspicious list through the main app (allow-listed route). |
+| 18b.7 | ✓ | **F3** Open Wi-Fi alert once per 6 h (time + name fingerprint on the phone). |
+| 18b.8 | ✓ | **C5** "Advertising companies" reason only with an ad/attribution company. |
+| 18b.9 | ✓ | **B14** Invalid own server shows the error text. |
+| 18b.10 | ✓ | Short-link failures logged (error type only). |
+| 18b.11 | ✓ | **A39** Samsung Email + 8 other mail apps in the global pack (2026111203). |
+| 18b.12 | ✓ | **N4** Home tiles wrap; one column from font size 1.5. |
+| 18b.13 | ✓ | **B9 / J6** Whole radio rows tappable; GDPR letter languages on own rows. |
+| 18b.14 | ✓ | **B8** "Blocked today": each address once with its total. |
+| 18b.15 | ✓ | **M2** Donate button asks for an amount instead of "0 €". **D7** Blocked-call text. **B1** notice re-posted on app open. |
+| 18b.16 | ✓ | Advanced filter shows "Lists updated: <date>". Home warning for old lists waits for the update server. |
+| 18b.17 | ✓ | Test plan expectations fixed (A16, A39, A40, B19, B21, C10, D9, D10, F5, G3, H5, L2, N7). |
+| 18b.18 | … | Full check + emulator + Fold re-run. |

@@ -98,7 +98,7 @@ Expected title: 🟢 "No danger found" · 🟡 "Be careful" · 🔴 "This looks 
 | A13 | `https://cheap-shoes.top` | 🟡 risky ending |
 | A14 | `http://192.168.4.5/login` | 🔴 no normal name + not secure |
 | A15 | `https://xn--80ak6aa92e.com` | 🔴 |
-| A16 | A real short link to a site you know is safe, with "Also open short links" **on** | 🟢 and the line shows `bit.ly → real-site` |
+| A16 | A real short link to a site you know is safe (e.g. `https://bit.ly/github`), with "Also open short links" **on**, then press Έλεγχος | 🟢 and the line shows `bit.ly → github.com` (the first automatic check uses the saved choice; press Έλεγχος after ticking) |
 | A17 | Short-link box on, phone in airplane mode | 🟡 short link (no crash, no hang > 10 s) |
 | A18 | Empty text → tap Check | nothing happens |
 | A19 | 5 000-character text with one bad link at the end | 🔴 within ~2 s |
@@ -137,8 +137,8 @@ Expected title: 🟢 "No danger found" · 🟡 "Be careful" · 🔴 "This looks 
 | A36 | Send A30 | no Lelaps alert |
 | A37 | Send the same scam SMS twice | one alert only (duplicates are ignored) |
 | A38 | WhatsApp / Viber message with A21 text | 🔴 alert from WhatsApp / Viber |
-| A39 | Email to the phone's Gmail with subject `Your account has been suspended` and body `Verify now: https://paypa1.com/signin` | 🔴 alert from Gmail (preview text) |
-| A40 | Same email opened → Share → Check with Lelaps | Check screen opens filled, 🔴 |
+| A39 | Email to the phone's Gmail **and** to Samsung Email with subject `Your account has been suspended` and body `Verify now: https://paypa1.com/signin` | 🔴 alert from each mail app (preview text) |
+| A40 | Same email opened → long-press to select the text → Share → Check with Lelaps (Gmail has no Share for a whole email) | Check screen opens filled, 🔴 |
 | A41 | Suspicious messages → delete an item | item disappears, stays deleted after restart |
 | A42 | Notification access turned off in Android settings | Home shows the message protection as needing attention; no alerts |
 
@@ -189,9 +189,9 @@ Apps set to "no internet" get no answer at all.
 | B16 | P3 | Add list `http://…` (not https) | "Use an https:// link." |
 | B17 | P2 | Apps and internet → Chrome "Can use the internet" off | Chrome cannot load any page; on again → works |
 | B18 | P2 | Apps and internet → an app "Block trackers" off | its tracker attempts are no longer counted/blocked |
-| B19 | P2 | Quick Settings tile "Lelaps" | tap: "Paused 5 min", Home tile 🟡 paused; after 5 min back on by itself |
+| B19 | P2 | Quick Settings tile "Lelaps" (add it: swipe down twice → ✏️ → drag "Lelaps" up) | tap: tile "Paused 5 min", notice "Website protection is paused · on again at HH:MM", Home 🟡 paused; after 5 min back on by itself. The key icon stays (protection stays connected and only stops blocking). |
 | B20 | P2 | Android Settings → Private DNS → hostname `dns.google` | Home: "Your phone's Private DNS setting may skip Lelaps…" + fix button; set back to Automatic → 🟢 |
-| B21 | P2 | Start another VPN app | Home: "paused because another VPN is on"; stop it → Turn on works again |
+| B21 | P1 | Start another VPN app (e.g. eduVPN), then open Lelaps | the other VPN **stays connected** (Lelaps never takes it back by itself); Lelaps notice gone; tile "Off"; Home 🟡 "another app took its place" + **Turn on again**; that button brings Lelaps back. Closing the other app → Lelaps resumes when opened. |
 | B22 | P1 | Restart the phone | protection starts by itself (notification + key icon) without opening Lelaps |
 | B23 | P2 | Airplane mode on/off, Wi-Fi ↔ mobile data | browsing works after each change |
 | B24 | P3 | Update the app over itself | protection keeps running / restarts |
@@ -211,7 +211,7 @@ Apps set to "no internet" get no answer at all.
 | C7 | P2 | Remove the location permission of a 🟡 app → back to report | "can see" updates; card turns 🟢 if no personal access is left |
 | C8 | P3 | Fresh install, nothing blocked yet | "Nothing blocked yet. Check again in a day." |
 | C9 | P2 | Privacy → Trackers in my apps | progress bar, then per app "N trackers found:" with names (same company names as the report) or "No known trackers." |
-| C10 | P3 | Trackers in my apps with 150+ apps | finishes, no crash, phone stays usable |
+| C10 | P3 | Trackers in my apps with many apps (150+ if possible; note the number) | finishes, no crash, phone stays usable |
 
 ## D. Calls (call guard)
 
@@ -235,8 +235,8 @@ What happens (Settings): known scam call = Make it silent and warn me (default) 
 | D6 | P2 | Calls → type a number → Report as scam | appears under "Reported"; un-report → next call normal |
 | D7 | P2 | Setting known scam call = Block it; repeat D2 | call rejected, notification "Lelaps blocked a scam call: …" |
 | D8 | P2 | A number saved in contacts that is also reported | rings normally (contacts are never screened) |
-| D9 | P2 | Hidden / private number | rings normally, no Lelaps notification (by design today) |
-| D10 | P2 | Settings → Country = automatic with a non-Greek SIM, call `+21612345678` | still 🟡 (global list); a +30901 number is **not** premium for a non-Greek country pack |
+| D9 | P2 | Hidden / private number: the second phone dials `#31#` + your number (emulators cannot fake it) | rings normally, no Lelaps notification (by design today) |
+| D10 | P2 | Settings → Country = automatic with a non-Greek SIM, call `+21612345678` | still 🟡 (global list). While Greece is the only country pack, it is used as the fallback, so +30901 stays 🔴; recheck when more packs exist (Phase 21) |
 | D11 | P3 | Outgoing call to `+309012345678` | Lelaps does nothing |
 | D12 | P1 | **Bank app during a call**: allow phone state + usage access; during a call (emulator: `adb emu gsm call` then `adb emu gsm accept <n>`) open a banking app (name contains bank/τράπεζ/winbank/viva wallet/revolut/paypal…) | within ~2 s: 🔴 "Is someone on the phone telling you to do this?" — once per call |
 | D13 | P2 | Open a non-bank app during a call | nothing |
@@ -261,7 +261,7 @@ Needs phone state permission. Runs while the protection service keeps Lelaps ali
 | F2 | P2 | Disconnect | alert disappears, tile 🟢 |
 | F3 | P2 | Reconnect to the same open Wi-Fi within 6 h | no second alert |
 | F4 | P1 | Home Wi-Fi with WPA2/WPA3 | no alert |
-| F5 | P3 | Android 10 emulator, open Wi-Fi | no alert (Android 10–11 do not tell apps the security type without location access) |
+| F5 | P3 | Android 10 emulator, open Wi-Fi | no alert (Android 10–11 do not tell apps the security type without location access). Known: the tile text still promises Wi-Fi warnings there |
 
 ## G. App check (`feature/device/AppAudit.kt`)
 
@@ -278,7 +278,7 @@ Scan: daily, and within a minute after any app install.
 |---|---|---|---|
 | G1 | P1 | Fold 3: Galaxy Buds, Galaxy Watch plugin, Samsung Email | not listed as risky |
 | G2 | P1 | Install a harmless app from outside Play (e.g. F-Droid from f-droid.org), give it notification access | 🟡 card with app name, reasons "can read all your notifications…" + "did not come from Google Play…", buttons App settings / I trust this app |
-| G3 | P1 | Same app: turn on its accessibility service (if it has one) | 🔴 + notification; button Remove |
+| G3 | P1 | An app **from outside Play** with an accessibility service (e.g. KDE Connect from f-droid.org): turn its accessibility on | within seconds: 🔴 card + "Dangerous app" notification; button Remove. (A Play app such as Bitwarden is G7, not G3.) |
 | G4 | P1 | I trust this app | card disappears; listed under "Apps you trust"; Home score updates |
 | G5 | P2 | Stop trusting | card comes back |
 | G6 | P2 | Uninstall the risky app | card and notification disappear |
@@ -294,7 +294,7 @@ Scan: daily, and within a minute after any app install.
 | H2 | P1 | Remove the screen lock (test phone / emulator) | 🔴 "Your phone has no screen lock…" + Fix opens security settings |
 | H3 | P1 | USB debugging on | 🟡 + Fix opens developer options |
 | H4 | P2 | Allow Chrome or Files to install unknown apps | 🟡 listing those app names; off → 🟢 |
-| H5 | P2 | Emulator | "root" 🔴 (emulators use test keys — expected on emulator only) |
+| H5 | P2 | Emulator | Google emulator images use dev-keys: no root shown (correct). Only a test-keys image shows "root" 🔴 |
 | H6 | P3 | Play Protect item | always 🟢 guide; button opens Play Protect settings (Lelaps cannot read its state) |
 
 ## I. Leaked passwords and emails (`feature/breach`)
@@ -338,7 +338,7 @@ Only the first 5 characters of the password's SHA-1 code are sent to Have I Been
 | ID | Pri | Steps | Expected |
 |---|---|---|---|
 | L1 | P1 | Fresh install | Welcome → language → choices (5 questions with defaults) → setup steps with "Allow" for each → "You are ready" |
-| L2 | P2 | Deny a permission in setup | step stays open; Home shows it under "Needs your attention" |
+| L2 | P2 | Deny a permission in setup (caller ID, or Alerts) | step stays open; Home shows it under "Needs your attention" ("Call guard is off" / "Alerts are off" + Turn on). Note: Android grants alerts by itself to the caller ID app |
 | L3 | P1 | Settings → change each choice | saved after app restart; behaviour follows (D7, B4, A35) |
 | L4 | P2 | Settings → Language: Ελληνικά / English / Phone language | whole app switches |
 | L5 | P2 | Settings → Country: Greece / From my SIM card | Greek rules on/off (D10) |
@@ -364,7 +364,7 @@ Only the first 5 characters of the password's SHA-1 code are sent to Have I Been
 | N4 | P2 | Large font (Settings → Display → font size max) | all text readable, buttons not cut |
 | N5 | P2 | TalkBack on Home and a warning card | level and text read aloud |
 | N6 | P2 | Fold 3 cover screen ↔ main screen while on any screen | no crash, state kept |
-| N7 | P2 | Offline for a day, then online | everything works offline; lists update next day |
+| N7 | P2 | Offline for a day, then online | everything works offline. "Lists update next day" needs the update server (lelaps.eu, Phase 19 / §0): blocked until then |
 | N8 | P3 | Android 10 emulator, release build | onboarding, Home, Check, Donate open; no crash |
 | N9 | P3 | Kill the app from recent apps | protection keeps running |
 
