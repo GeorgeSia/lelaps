@@ -481,7 +481,8 @@ private fun DnsServerSection(
                 onTest(candidate)
             }, enabled = kind == null || address.isNotBlank()) { Text(stringResource(R.string.adv_dns_test)) }
             Button(onClick = {
-                onSave(candidate)
+                // QA B14: show why nothing was saved.
+                invalid = !onSave(candidate)
             }, enabled = kind == null || address.isNotBlank()) { Text(stringResource(R.string.adv_save)) }
             when (test) {
                 TestResult.Running -> CircularProgressIndicator(Modifier.size(20.dp))
