@@ -4,7 +4,7 @@
     <string name="dns_status_running">Οι επικίνδυνες ιστοσελίδες και οι ιχνηλάτες μπλοκάρονται.</string>
     <string name="dns_status_off">Η προστασία ιστοσελίδων είναι κλειστή.</string>
     <string name="dns_status_paused">Η προστασία ιστοσελίδων σταμάτησε για λίγα λεπτά.</string>
-    <string name="dns_status_other_vpn">Η προστασία ιστοσελίδων σταμάτησε επειδή είναι ανοιχτό άλλο VPN.</string>
+    <string name="dns_status_other_vpn">Η προστασία ιστοσελίδων σταμάτησε επειδή μια άλλη εφαρμογή πήρε τη θέση της. Ενεργοποιήστε την ξανά ή κλείστε την άλλη εφαρμογή.</string>
     <string name="dns_status_private_dns">Η ρύθμιση «Ιδιωτικό DNS» του κινητού ίσως παρακάμπτει το Lelaps. Ορίστε την σε «Αυτόματο».</string>
     <string name="dns_status_needs_permission">Το Lelaps χρειάζεται την άδειά σας για να μπλοκάρει επικίνδυνες ιστοσελίδες.</string>
     <string name="dns_status_stopped">Η προστασία ιστοσελίδων δεν λειτουργεί.</string>
@@ -107,4 +107,8 @@
         <item quantity="other">%1$d επικίνδυνες ιστοσελίδες μπλοκαρίστηκαν</item>
     </plurals>
     <string name="report_entry">Ποιες εφαρμογές προσπάθησαν να επικοινωνήσουν με εταιρείες παρακολούθησης τις τελευταίες 7 ημέρες, και τι συλλέγουν αυτές οι εταιρείες.</string>
+    <string name="dns_fix_turn_on_again">Ενεργοποίηση ξανά</string>
+    <string name="dns_tile_off">Ανενεργό</string>
+    <string name="dns_notice_paused_title">Η προστασία ιστοσελίδων είναι σε παύση</string>
+    <string name="dns_notice_paused_text">Ενεργοποιείται ξανά στις %1$s.</string>
 </resources>

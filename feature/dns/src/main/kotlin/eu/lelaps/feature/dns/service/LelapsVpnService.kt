@@ -83,6 +83,7 @@ class LelapsVpnService : VpnService() {
     private var reader: Thread? = null
 
     @Volatile private var current = AppSettings()
+    private var privateDnsCallback: ConnectivityManager.NetworkCallback? = null
 
     @Volatile private var appRules = AppRules()
 
@@ -145,13 +146,20 @@ class LelapsVpnService : VpnService() {
                 null
             }
         if (pfd == null) {
-            stopFilter(if (VpnChecks.hasConsent(this)) DnsStatus.STOPPED else DnsStatus.NEEDS_PERMISSION)
+            stopFilter(
+                when {
+                    VpnChecks.otherVpnActive(this) -> DnsStatus.OTHER_VPN
+                    VpnChecks.hasConsent(this) -> DnsStatus.STOPPED
+                    else -> DnsStatus.NEEDS_PERMISSION
+                },
+            )
             stopSelf()
             return
         }
         tun = pfd
-        status.set(if (VpnChecks.privateDnsStrict(this)) DnsStatus.PRIVATE_DNS else DnsStatus.RUNNING)
+        setStatus(if (VpnChecks.privateDnsStrict(this)) DnsStatus.PRIVATE_DNS else DnsStatus.RUNNING)
         observeSettings()
+        watchPrivateDns()
         reader = Thread({ readLoop(pfd) }, "lelaps-dns").apply { start() }
         scope.launch {
             while (isActive) {
@@ -175,15 +183,39 @@ class LelapsVpnService : VpnService() {
                     )
                 val paused = s.pausedUntil > clock.nowMillis()
                 if (status.status.value == DnsStatus.RUNNING || status.status.value == DnsStatus.PAUSED) {
-                    status.set(if (paused) DnsStatus.PAUSED else DnsStatus.RUNNING)
+                    setStatus(if (paused) DnsStatus.PAUSED else DnsStatus.RUNNING)
                 }
                 if (paused) {
                     scope.launch {
                         delay(s.pausedUntil - clock.nowMillis() + 500)
-                        if (current.pausedUntil <= clock.nowMillis() && tun != null) status.set(DnsStatus.RUNNING)
+                        if (current.pausedUntil <= clock.nowMillis() && tun != null) setStatus(DnsStatus.RUNNING)
                     }
                 }
             }
+        }
+    }
+
+    /**
+     * Our own app is outside our filter, so its default network is the real Wi-Fi / mobile network.
+     * When its Private DNS changes, update the status (Home warning) right away (QA B20).
+     */
+    private fun watchPrivateDns() {
+        val cm = getSystemService(ConnectivityManager::class.java) ?: return
+        val callback =
+            object : ConnectivityManager.NetworkCallback() {
+                override fun onLinkPropertiesChanged(
+                    network: android.net.Network,
+                    linkProperties: android.net.LinkProperties,
+                ) {
+                    val strict = linkProperties.privateDnsServerName != null
+                    PrivateDnsRule.next(status.status.value, strict)?.let(::setStatus)
+                }
+            }
+        try {
+            cm.registerDefaultNetworkCallback(callback)
+            privateDnsCallback = callback
+        } catch (e: RuntimeException) {
+            Log.w(TAG, "cannot watch private DNS", e)
         }
     }
 
@@ -293,6 +325,7 @@ class LelapsVpnService : VpnService() {
     override fun onRevoke() {
         // Another VPN took the slot, or the user turned us off in system settings (plan §6).
         Log.i(TAG, "VPN revoked")
+        VpnChecks.markRevoked(this)
         stopFilter(DnsStatus.OTHER_VPN)
         stopSelf()
     }
@@ -304,6 +337,14 @@ class LelapsVpnService : VpnService() {
     }
 
     private fun stopFilter(newStatus: DnsStatus) {
+        privateDnsCallback?.let {
+            try {
+                getSystemService(ConnectivityManager::class.java)?.unregisterNetworkCallback(it)
+            } catch (e: IllegalArgumentException) {
+                Log.w(TAG, "callback already gone", e)
+            }
+        }
+        privateDnsCallback = null
         reader?.interrupt()
         reader = null
         try {
@@ -314,23 +355,56 @@ class LelapsVpnService : VpnService() {
         tun = null
         runBlocking { recorder.flush() }
         status.set(newStatus)
+        ProtectionTile.refresh(this)
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
+    }
+
+    /** One place for status changes: Home reads the holder, the tile and the notice are redrawn here. */
+    private fun setStatus(newStatus: DnsStatus) {
+        status.set(newStatus)
+        ProtectionTile.refresh(this)
+        if (tun != null) {
+            try {
+                @Suppress("MissingPermission") // notify() is a no-op without the permission
+                androidx.core.app.NotificationManagerCompat.from(this).notify(NOTICE_ID, buildNotice())
+            } catch (e: SecurityException) {
+                Log.w(TAG, "notice update not allowed", e)
+            }
+        }
+    }
+
+    private fun buildNotice(): Notification {
+        val open = packageManager.getLaunchIntentForPackage(packageName)
+        val pending = open?.let { PendingIntent.getActivity(this, 0, it, PendingIntent.FLAG_IMMUTABLE) }
+        val pausedUntil = current.pausedUntil
+        val paused = status.status.value == DnsStatus.PAUSED && pausedUntil > clock.nowMillis()
+        val title = if (paused) R.string.dns_notice_paused_title else R.string.dns_notice_title
+        val text =
+            if (paused) {
+                getString(
+                    R.string.dns_notice_paused_text,
+                    java.text.DateFormat
+                        .getTimeInstance(java.text.DateFormat.SHORT)
+                        .format(java.util.Date(pausedUntil)),
+                )
+            } else {
+                getString(R.string.dns_notice_text)
+            }
+        return NotificationCompat
+            .Builder(this, AlertChannel.SERVICE.id)
+            .setSmallIcon(R.drawable.ic_stat_lelaps)
+            .setContentTitle(getString(title))
+            .setContentText(text)
+            .setOngoing(true)
+            .setOnlyAlertOnce(true)
+            .setShowWhen(false)
+            .setContentIntent(pending)
+            .build()
     }
 
     private fun startForegroundNotice() {
         AndroidAlertNotifier.createChannels(this)
-        val open = packageManager.getLaunchIntentForPackage(packageName)
-        val pending = open?.let { PendingIntent.getActivity(this, 0, it, PendingIntent.FLAG_IMMUTABLE) }
-        val notification: Notification =
-            NotificationCompat
-                .Builder(this, AlertChannel.SERVICE.id)
-                .setSmallIcon(R.drawable.ic_stat_lelaps)
-                .setContentTitle(getString(R.string.dns_notice_title))
-                .setContentText(getString(R.string.dns_notice_text))
-                .setOngoing(true)
-                .setShowWhen(false)
-                .setContentIntent(pending)
-                .build()
+        val notification = buildNotice()
         ServiceCompat.startForeground(
             this,
             NOTICE_ID,
