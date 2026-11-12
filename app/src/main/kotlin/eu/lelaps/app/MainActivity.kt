@@ -11,6 +11,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import dagger.hilt.android.AndroidEntryPoint
 import eu.lelaps.app.ui.LelapsRoot
+import eu.lelaps.core.ui.DeepLink
 import eu.lelaps.core.ui.theme.LelapsTheme
 import eu.lelaps.feature.dns.service.DnsController
 import eu.lelaps.feature.dns.service.VpnSetupStep
@@ -22,6 +23,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) takeRoute(intent)
         enableEdgeToEdge()
         setContent {
             LelapsTheme {
@@ -30,6 +32,17 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        takeRoute(intent)
+    }
+
+    /** A notification asked for a screen (QA N1). Only allowed routes; the extra is used once. */
+    private fun takeRoute(intent: Intent?) {
+        DeepLink.accept(intent?.getStringExtra(DeepLink.EXTRA_ROUTE))?.let { DeepLink.pending.value = it }
+        intent?.removeExtra(DeepLink.EXTRA_ROUTE)
     }
 
     override fun onResume() {

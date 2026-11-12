@@ -16,6 +16,7 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -75,6 +76,14 @@ fun LelapsRoot(
 @Composable
 private fun MainScaffold(featureScreens: ScreenRegistry) {
     val nav = rememberNavController()
+    val pendingRoute by eu.lelaps.core.ui.DeepLink.pending
+        .collectAsStateWithLifecycle()
+    LaunchedEffect(pendingRoute) {
+        pendingRoute?.let {
+            nav.navigate(it) { launchSingleTop = true }
+            eu.lelaps.core.ui.DeepLink.pending.value = null
+        }
+    }
     val backStack by nav.currentBackStackEntryAsState()
     val current = backStack?.destination?.route
     Scaffold(
