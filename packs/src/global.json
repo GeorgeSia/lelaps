@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "type": "global",
-  "version": 2026111202,
+  "version": 2026111203,
   "issuedAt": "2026-11-12",
   "wangiriCallingCodes": [
     "+216",
@@ -50,7 +50,16 @@
     "com.facebook.orca",
     "org.thoughtcrime.securesms",
     "com.google.android.gm",
-    "com.microsoft.office.outlook"
+    "com.microsoft.office.outlook",
+    "com.samsung.android.email.provider",
+    "com.yahoo.mobile.client.android.mail",
+    "ch.protonmail.android",
+    "net.thunderbird.android",
+    "com.fsck.k9",
+    "org.kman.AquaMail",
+    "me.bluemail.mail",
+    "de.gmx.mobile.android.mail",
+    "de.web.mobile.android.mail"
   ],
   "shortenerDomains": [
     "bit.ly",
