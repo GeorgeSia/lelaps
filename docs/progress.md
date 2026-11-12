@@ -240,3 +240,16 @@ Phase 5 emulator check: call from +216 → 🟡 "Suspicious call"; Greek fake-pa
 | 18b.16 | ✓ | Advanced filter shows "Lists updated: <date>". Home warning for old lists waits for the update server. |
 | 18b.17 | ✓ | Test plan expectations fixed (A16, A39, A40, B19, B21, C10, D9, D10, F5, G3, H5, L2, N7). |
 | 18b.18 | … | Full check + emulator + Fold re-run. |
+
+## Phase 19a — Shared number list "Protect the community" (v1.3, user request 2026-11-12)
+| Step | Status | Note |
+|---|---|---|
+| 19a.1 | ✓ | `core/community`: reasons, report checks + request hash, listing rules (3 phones scam / 5 any, 1 year), protected numbers, exact list file (gaps as varints, CRC; 20k numbers < 5 bytes each). 24 tests. |
+| 19a.2 | … | Server skeleton. |
+| 19a.3 | … | Play Integrity check. |
+| 19a.4 | … | Report endpoint. |
+| 19a.5 | … | Daily signed export + operator commands. |
+| 19a.6 | … | App: Protect the community. |
+| 19a.7 | … | App: shared list in call guard. |
+| 19a.8 | … | Privacy texts + legal note. |
+| 19a.9 | … | Full check. |

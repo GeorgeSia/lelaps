@@ -44,7 +44,7 @@ Source: `plan.md` · Date: 2026-11-10 · Status: waiting for approval · Complex
 | Short link URL | Link short service | F8 expand short links. Only after user taps "Check". |
 | IP address | GitHub | Daily list and pack download. |
 | Email address (Phase 19, opt-in) | Lelaps server → HIBP | F19 auto checks. Server does not store it. |
-| Hashed reported number (Phase 19, opt-in) | Lelaps server | F6 shared list. |
+| Reported number + reason (+ company name) + random app ID, only when the user taps "Protect the community" (Phase 19a) | Lelaps server | Shared number list. |
 | Donation payment | Google Play | Donate tab. Google handles payment; Lelaps gets no name or card data. |
 
 Not leaving: messages, call numbers, app list, APK hashes (compared to a downloaded list), photos.
@@ -370,6 +370,48 @@ No new data leaves the phone; privacy policy unchanged.
 | 18b.17 | Test plan: fix steps/expectations A40 (select text → Share), G3 vs G7, H5, D10, F5, D9 (second phone dials `#31#`), A16 (`bit.ly/github`), B19 (key icon stays), C10, N7 (offline now / update after server). Regenerate the QA page; new runs "v1.2.1". | S | Page published. |
 | 18b.18 | v1.2.1 check: `ktlintCheck lintDebug test`, emulator + Fold 3; re-run B14, B19, B20, B21, C5, F3, N1, N4, G3, L2, B8, B9, J6, M2, D7 + smoke S1–S10. | M | All pass. |
 
+### Phase 19a — Shared number list "Protect the community" (v1.3, user request 2026-11-12)
+
+Replaces 19.3 and brings the needed part of 19.1 forward. User decisions (2026-11-12): real numbers (not codes:
+the app is open source, so codes could be reversed); exact list on the phone (offline, instant, no "maybe");
+one list per country code; reasons = fixed list + free text; every entry expires 1 year after its last report;
+build app + server and test locally; Play Integrity now. Plan approved.
+
+**How it works**
+- The user blocks or reports a number → button **"Protect the community"** → picks a reason → Send.
+- Reasons: Scam / Sales or advertising / Company (pick a name from the country list, e.g. Cosmote, ΔΕΗ, or type one) / Other unwanted.
+- Only numbers that really called this phone can be shared (Lelaps already keeps the screened calls on the phone).
+- The phone sends: the reported number (E.164), reason, company name (optional), the phone's country, a random app ID
+  (made on the phone, not linked to the person; the server keeps only a keyed code of it) and a Play Integrity token.
+  No name, no contacts, no other numbers, no IP address stored.
+- Server checks the Play Integrity token (real Lelaps app from Play, real device, token made for this exact report).
+  Limit: 10 reports per app ID per day.
+- A number joins the shared list when ≥ 3 different phones report it as Scam, or ≥ 5 for the other reasons, within
+  1 year. Reason = the most-reported one. A typed company name shows on other phones only after the operator approves it.
+  Entries leave the list 1 year after the last report. The operator can remove a number at once (owner request).
+  Protected numbers (emergency, short numbers, numbers the operator adds) can never be listed.
+- Every day the server makes signed files: one per country code (`+30` list, `+44` list…) and, per country, a small
+  "calls from abroad" list (foreign numbers reported by phones in that country). A phone downloads its own country's
+  two lists with the daily update. Format: sorted numbers stored as gaps (2–4 bytes each), exact.
+- Incoming calls are checked **on the phone** (binary search, microseconds, offline). Incoming numbers are never sent.
+- Incoming call on the list: Scam → "Known scam call" group (existing choices). Sales / Company / Other →
+  new group "Sales call" (ring + warn / silent + notify / block); warning shows the company name when approved.
+
+| ID | Step | Size | Done when |
+|---|---|---|---|
+| 19a.1 | `core/community` (pure Kotlin, used by app and server): reasons, report format, listing rules (thresholds, majority reason, 1-year window, approved names, protected numbers), list file format (write + exact lookup). | M | Unit tests. |
+| 19a.2 | `server/`: Ktor app, config, health check, no logging of request bodies or IP addresses, database, Dockerfile + compose. | M | Tests + `docker compose up` health check. |
+| 19a.3 | Server: Play Integrity check (one-time challenge, Google decode, package/app/device/request-hash checks). Local test mode only in the local config, refused in production config. | M | Tests with fake Google responses. |
+| 19a.4 | Server: `POST /v1/reports` (validation, daily limit, store code + reason + name). | M | Tests. |
+| 19a.5 | Server: daily signed export per country; operator commands: approve/reject company names, remove a number. | M | Tests + signature checked by the app's pack verifier. |
+| 19a.6 | App: "Protect the community" button (Calls screen + after reporting), reason sheet, first-time explanation of what is sent, send with retry (WorkManager), Play Integrity client. el + en. | L | Tests + emulator. |
+| 19a.7 | App: download the shared list with the daily update; call guard uses it; new "Sales call" settings group; company name in the call warning. | M | Tests + emulator call. |
+| 19a.8 | Privacy: §2 row, "What leaves my phone" screen, privacy policy text, `docs/legal/shared-numbers.md` (GDPR note for the user's lawyer). | S | User reviews. |
+| 19a.9 | Check: `ktlintCheck lintDebug test`; emulator end to end against the server on this PC (3 test phones report → list → call warns); Fold 3 smoke. | M | All pass. |
+
+Needs from the user before going live (not for local tests): Google Cloud project linked to the app in Play Console
+(Play Integrity), a service account key for the server, an EU server + domain (§0).
+
 ### Phase 19 — Server features (free, later)
 
 All features stay free. Server cost paid by donations and grants.
@@ -378,7 +420,7 @@ All features stay free. Server cost paid by donations and grants.
 |---|---|---|---|
 | 19.1 | Server: Ktor app, Docker, EU host, TLS, no request logs with user data. | M | Health check live. |
 | 19.2 | F19 auto: phone sends email weekly → server checks HIBP with paid key → result to phone. Server stores nothing. Opt-in. | M | Tests + log check. |
-| 19.3 | F6 shared list: opt-in reports (keyed hash of number), min report count per country, daily export to phone. | L | Tests + legal note (GDPR) checked by user. |
+| 19.3 | F6 shared list: moved to Phase 19a. | — | — |
 | 19.4 | Update privacy policy + Data safety form. | S | Published. |
 
 ### Phase 20 — Family mode (free, later)
@@ -414,7 +456,7 @@ All features are free. No subscription, no Pro tier, nothing locked. Income: vol
 Phase 0 → 1 → 2 ─┬→ 3 (DNS)
                  └→ 4 (link engine) → 5 (calls + messages)
 Phase 1 → 6, 7, 8, 9 (any order, after 1)
-Phases 3–10 → 11 → 12 (v1.0) → 13–17 (v1.1) → 18 (v1.2) → 18b (v1.2.1) → 19 → 20 → 21
+Phases 3–10 → 11 → 12 (v1.0) → 13–17 (v1.1) → 18 (v1.2) → 18b (v1.2.1) → 19a (v1.3) → 19 → 20 → 21
 ```
 
 ## 9. Risks

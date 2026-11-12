@@ -27,6 +27,7 @@ include(
     ":core:link",
     ":core:text",
     ":core:alerts",
+    ":core:community",
 )
 include(
     ":feature:dns",
