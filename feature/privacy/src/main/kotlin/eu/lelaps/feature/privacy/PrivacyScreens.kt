@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -43,6 +44,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.core.os.ConfigurationCompat
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -285,10 +287,9 @@ fun GdprScreen() {
             Choice(R.string.gdpr_eu, law == GdprLetter.Law.EU) { law = GdprLetter.Law.EU }
             Choice(R.string.gdpr_uk, law == GdprLetter.Law.UK) { law = GdprLetter.Law.UK }
         }
-        Row {
-            Choice(R.string.gdpr_lang_el, lang == "el") { lang = "el" }
-            Choice(R.string.gdpr_lang_en, lang == "en") { lang = "en" }
-        }
+        // QA J6: the two letter languages are long labels, one per row.
+        Choice(R.string.gdpr_lang_el, lang == "el") { lang = "el" }
+        Choice(R.string.gdpr_lang_en, lang == "en") { lang = "en" }
         Field(R.string.gdpr_company, company) { company = it }
         Field(R.string.gdpr_company_email, companyEmail) { companyEmail = it }
         Field(R.string.gdpr_name, name) { name = it }
@@ -326,9 +327,13 @@ private fun Choice(
     selected: Boolean,
     onClick: () -> Unit,
 ) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        RadioButton(selected = selected, onClick = onClick)
-        Text(stringResource(label))
+    // QA B9: the whole row (label too) selects the option.
+    Row(
+        Modifier.selectable(selected = selected, onClick = onClick, role = Role.RadioButton).padding(vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        RadioButton(selected = selected, onClick = null)
+        Text(stringResource(label), Modifier.padding(start = 8.dp, end = 12.dp))
     }
 }
 

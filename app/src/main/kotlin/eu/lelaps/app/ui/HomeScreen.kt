@@ -64,6 +64,9 @@ import eu.lelaps.feature.help.HelpRoutes
 import eu.lelaps.feature.help.R as HelpR
 
 private const val FIRST_FINDINGS = 3
+
+/** Font size (Android setting) from which two tiles side by side get too narrow. */
+private const val LARGE_FONT = 1.5f
 private val MAX_CONTENT_WIDTH = 840.dp
 
 /** v1.1 dashboard: score ring, precise things to fix, all protections, help. */
@@ -77,7 +80,13 @@ fun HomeScreen(
     val run: (FindingAction) -> Unit = { a -> activity?.let { viewModel.run(a, it) } }
     var showAll by rememberSaveable { mutableStateOf(false) }
     BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
-        val columns = if (maxWidth > 600.dp) 3 else 2
+        val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
+        val columns =
+            when {
+                maxWidth > 600.dp -> if (fontScale >= LARGE_FONT) 2 else 3
+                fontScale >= LARGE_FONT -> 1
+                else -> 2
+            }
         LazyColumn(
             Modifier.fillMaxSize().widthIn(max = MAX_CONTENT_WIDTH),
             contentPadding = PaddingValues(16.dp),
@@ -232,12 +241,8 @@ private fun ProtectionTile(
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Icon(level.icon(), contentDescription = null, tint = risk.main(level), modifier = Modifier.size(24.dp))
             Text(stringResource(item.component.title), style = MaterialTheme.typography.titleSmall)
-            Text(
-                stringResource(item.status.text),
-                style = MaterialTheme.typography.bodySmall,
-                maxLines = 3,
-                overflow = TextOverflow.Ellipsis,
-            )
+            // QA N4: never cut the text; at large font sizes the grid uses one column instead.
+            Text(stringResource(item.status.text), style = MaterialTheme.typography.bodySmall)
         }
     }
 }
