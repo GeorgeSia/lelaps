@@ -22,6 +22,9 @@ interface ProtectionComponent {
 
     /** App screen with details and settings for this protection (route name), or null. */
     val route: String? get() = null
+
+    /** False for checks that only matter when something is wrong (e.g. alerts off): no tile, only a Home card. */
+    val showInGrid: Boolean get() = true
 }
 
 data class ComponentStatus(

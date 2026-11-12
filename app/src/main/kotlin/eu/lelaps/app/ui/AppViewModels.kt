@@ -76,12 +76,13 @@ class HomeViewModel
             combine(itemsFlow, rules.rules.map { r -> r?.region?.news?.maxByOrNull { it.date } }) { items, news ->
                 val pairs = items.map { it.component to it.status }
                 val score = ScoreRules.compute(pairs).score
+                val gridKeys = DashboardRules.grid(pairs).map { it.first }.toSet()
                 HomeState(
                     loading = false,
                     overall = items.maxOfOrNull { it.status.level } ?: RiskLevel.SAFE,
                     score = score,
                     scoreLevel = ScoreRules.level(score),
-                    items = items,
+                    items = items.filter { it.component in gridKeys },
                     findings = DashboardRules.findings(pairs),
                     news = news,
                 )

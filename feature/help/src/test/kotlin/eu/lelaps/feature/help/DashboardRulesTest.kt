@@ -15,12 +15,22 @@ class DashboardRulesTest {
     private fun item(
         order: Int,
         status: ComponentStatus,
+        inGrid: Boolean = true,
     ): Pair<ProtectionComponent, ComponentStatus> =
         object : ProtectionComponent {
             override val order = order
             override val title = 1000 + order
             override val status: Flow<ComponentStatus> = flowOf(status)
+            override val showInGrid = inGrid
         } to status
+
+    @Test
+    fun `hidden component (alerts off) still gives a home finding but no tile`() {
+        val hidden = item(0, ComponentStatus(RiskLevel.CAUTION, 9), inGrid = false)
+        val web = item(10, ComponentStatus(RiskLevel.SAFE, 3))
+        assertEquals(UiText.Res(1000), DashboardRules.findings(listOf(hidden, web)).single().title)
+        assertEquals(listOf(web), DashboardRules.grid(listOf(hidden, web)))
+    }
 
     @Test
     fun `precise findings of a component are used as they are`() {
