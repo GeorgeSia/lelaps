@@ -250,6 +250,22 @@ class UsageAccessStep : SetupStep {
     }
 }
 
+/** Optional: lets the bank warning appear over the bank app instead of as a notification. */
+class OverlayStep : SetupStep {
+    override val id = "overlay"
+    override val order = 42
+    override val title = R.string.step_overlay_title
+    override val body = R.string.step_overlay_body
+
+    override fun isDone(context: Context) = BankOverlay.allowed(context)
+
+    override fun start(activity: Activity) {
+        activity.startActivity(
+            Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, android.net.Uri.parse("package:${activity.packageName}")),
+        )
+    }
+}
+
 class PhoneHealthComponent(
     private val context: Context,
 ) : ProtectionComponent {
@@ -312,6 +328,10 @@ object DeviceModule {
     @Provides
     @IntoSet
     fun usageStep(): SetupStep = UsageAccessStep()
+
+    @Provides
+    @IntoSet
+    fun overlayStep(): SetupStep = OverlayStep()
 
     @Provides
     @IntoSet

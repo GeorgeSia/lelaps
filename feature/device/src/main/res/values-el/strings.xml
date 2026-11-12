@@ -50,4 +50,14 @@
     <string name="app_trusted_title">Εφαρμογές που εμπιστεύεστε</string>
     <string name="app_trusted_body">Το Lelaps δεν σας προειδοποιεί για αυτές τις εφαρμογές, εκτός αν είναι γνωστό επικίνδυνο λογισμικό.</string>
     <string name="app_untrust">Κατάργηση εμπιστοσύνης</string>
+    <string name="bank_overlay_question">Σας είπε κάποιος στο τηλέφωνο να ανοίξετε την εφαρμογή της τράπεζας;</string>
+    <string name="bank_overlay_question_hint">Το Lelaps είδε ότι ανοίξατε εφαρμογή τράπεζας κατά τη διάρκεια κλήσης.</string>
+    <string name="bank_overlay_yes">Ναι</string>
+    <string name="bank_overlay_no">Όχι</string>
+    <string name="bank_overlay_warning_title">Αυτό είναι πολύ πιθανό απάτη</string>
+    <string name="bank_overlay_warning_text">Οι τράπεζες δεν ζητούν ποτέ να μεταφέρετε χρήματα ή να δώσετε κωδικούς σε κλήση. Κλείστε και καλέστε την τράπεζα μόνοι σας. Αν συνεχίσετε, είναι με δική σας ευθύνη.</string>
+    <string name="bank_overlay_close_bank">Κλείσιμο εφαρμογής τράπεζας</string>
+    <string name="bank_overlay_continue">Συνέχεια</string>
+    <string name="step_overlay_title">Προειδοποίηση τράπεζας πάνω από την εφαρμογή</string>
+    <string name="step_overlay_body">Το Lelaps μπορεί να σας ρωτήσει πάνω από την εφαρμογή της τράπεζας αν σας είπε κάποιος στο τηλέφωνο να την ανοίξετε. Επιτρέψτε το «Εμφάνιση πάνω από άλλες εφαρμογές» για το Lelaps.</string>
 </resources>
