@@ -99,8 +99,10 @@ fun DonateScreen(viewModel: DonateViewModel = hiltViewModel()) {
             if (s.busy) {
                 CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
             } else {
+                // QA M2: never "0 €"; without a valid amount the button asks for one.
                 Text(
-                    stringResource(R.string.donate_button, s.amount ?: 0),
+                    s.amount?.let { stringResource(R.string.donate_button, it) }
+                        ?: stringResource(R.string.donate_choose),
                     style = MaterialTheme.typography.titleMedium,
                 )
             }

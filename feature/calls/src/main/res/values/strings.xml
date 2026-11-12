@@ -20,4 +20,5 @@
     <string name="calls_recent_empty">No unknown callers yet.</string>
     <string name="calls_reported">Numbers you reported</string>
     <string name="calls_unreport">Remove</string>
+    <string name="call_alert_blocked_text">Lelaps rejected this call for you. If they call again, do not answer. Never give codes or card details on the phone.</string>
 </resources>

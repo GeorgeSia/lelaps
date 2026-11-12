@@ -123,12 +123,12 @@ class LelapsCallScreeningService : CallScreeningService() {
             )
         val text =
             getString(
-                if (d.verdict.level ==
-                    RiskLevel.DANGER
-                ) {
-                    R.string.call_alert_scam_text
-                } else {
-                    R.string.call_alert_wangiri_text
+                when {
+                    // QA D7: the call was already rejected; "if you answered, hang up" makes no sense here.
+                    d.verdict.level == RiskLevel.DANGER && d.response == UserChoice.BLOCK ->
+                        R.string.call_alert_blocked_text
+                    d.verdict.level == RiskLevel.DANGER -> R.string.call_alert_scam_text
+                    else -> R.string.call_alert_wangiri_text
                 },
             )
         notifier.show(

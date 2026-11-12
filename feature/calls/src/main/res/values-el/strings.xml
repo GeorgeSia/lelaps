@@ -20,4 +20,5 @@
     <string name="calls_recent_empty">Δεν υπάρχουν άγνωστες κλήσεις ακόμη.</string>
     <string name="calls_reported">Αριθμοί που αναφέρατε</string>
     <string name="calls_unreport">Αφαίρεση</string>
+    <string name="call_alert_blocked_text">Το Lelaps απέρριψε την κλήση για εσάς. Αν ξανακαλέσουν, μην απαντήσετε. Μη δίνετε ποτέ κωδικούς ή στοιχεία κάρτας στο τηλέφωνο.</string>
 </resources>
