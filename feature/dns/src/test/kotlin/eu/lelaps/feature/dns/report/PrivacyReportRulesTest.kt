@@ -119,4 +119,24 @@ class PrivacyReportRulesTest {
     fun `other trackers have no company`() {
         assertNull(build(listOf(row("a.b.c", 1))).companies.single().company)
     }
+
+    @Test
+    fun `ads reason only when an ad company is there and the app can see personal data`() {
+        assertEquals(
+            true,
+            build(listOf(row("graph.facebook.net", 3)), setOf(AppAccess.PRECISE_LOCATION)).adsWithPersonalData,
+        )
+        assertEquals(false, build(listOf(row("graph.facebook.net", 3))).adsWithPersonalData)
+    }
+
+    @Test
+    fun `crash or analytics trackers with blocked dangerous sites - caution, but no ads reason`() {
+        val r =
+            build(
+                listOf(row("o1.sentry.io", 4), row("bad.example", 1, category = DomainCategory.SCAM)),
+                setOf(AppAccess.PRECISE_LOCATION),
+            )
+        assertEquals(RiskLevel.CAUTION, r.level)
+        assertEquals(false, r.adsWithPersonalData)
+    }
 }
