@@ -70,6 +70,8 @@ class LelapsVpnService : VpnService() {
 
     @Inject lateinit var clock: Clock
 
+    @Inject lateinit var notifier: eu.lelaps.core.alerts.AlertNotifier
+
     @OptIn(ExperimentalCoroutinesApi::class)
     private val scope =
         CoroutineScope(
@@ -115,6 +117,13 @@ class LelapsVpnService : VpnService() {
             return START_NOT_STICKY
         }
         startForegroundNotice()
+        // "Turn on again" in the stopped alert: the user's own tap, so taking the slot back is wanted.
+        // prepare() switches the slot silently when the user allowed Lelaps before; else Home asks.
+        if (intent?.action == ACTION_TURN_ON_AGAIN && !VpnChecks.hasConsent(this)) {
+            stopFilter(DnsStatus.NEEDS_PERMISSION)
+            stopSelf()
+            return START_NOT_STICKY
+        }
         if (tun == null) start()
         return START_STICKY
     }
@@ -158,6 +167,7 @@ class LelapsVpnService : VpnService() {
         }
         tun = pfd
         running = true
+        notifier.cancel(STOPPED_ALERT)
         setStatus(if (VpnChecks.privateDnsStrict(this)) DnsStatus.PRIVATE_DNS else DnsStatus.RUNNING)
         observeSettings()
         watchPrivateDns()
@@ -328,6 +338,7 @@ class LelapsVpnService : VpnService() {
         Log.i(TAG, "VPN revoked")
         VpnChecks.markRevoked(this)
         stopFilter(DnsStatus.OTHER_VPN)
+        if (current.webProtection) showStoppedAlert()
         stopSelf()
     }
 
@@ -373,6 +384,31 @@ class LelapsVpnService : VpnService() {
                 Log.w(TAG, "notice update not allowed", e)
             }
         }
+    }
+
+    /** One alert when another app takes our place (user idea after QA B21). Gone when protection runs again. */
+    private fun showStoppedAlert() {
+        val open =
+            packageManager.getLaunchIntentForPackage(packageName)?.let {
+                PendingIntent.getActivity(this, 0, it, PendingIntent.FLAG_IMMUTABLE)
+            }
+        val turnOn =
+            PendingIntent.getForegroundService(
+                this,
+                TURN_ON_REQUEST,
+                Intent(this, LelapsVpnService::class.java).setAction(ACTION_TURN_ON_AGAIN),
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+            )
+        notifier.show(
+            eu.lelaps.core.alerts.Alert(
+                key = STOPPED_ALERT,
+                level = eu.lelaps.core.common.RiskLevel.CAUTION,
+                title = getString(R.string.dns_stopped_title),
+                text = getString(R.string.dns_stopped_text),
+                contentIntent = open,
+                action = eu.lelaps.core.alerts.AlertAction(getString(R.string.dns_fix_turn_on_again), turnOn),
+            ),
+        )
     }
 
     private fun buildNotice(): Notification {
@@ -428,6 +464,9 @@ class LelapsVpnService : VpnService() {
         private const val TAG = "Vpn"
         const val ACTION_START = "eu.lelaps.dns.START"
         const val ACTION_STOP = "eu.lelaps.dns.STOP"
+        private const val ACTION_TURN_ON_AGAIN = "eu.lelaps.dns.TURN_ON_AGAIN"
+        private const val STOPPED_ALERT = "protection-stopped"
+        private const val TURN_ON_REQUEST = 4202
         private const val TUN_V4 = "10.111.222.1"
         private const val DNS_V4 = "10.111.222.2"
         private const val TUN_V6 = "fd66:6c70:7300::1"
