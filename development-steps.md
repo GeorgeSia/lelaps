@@ -401,7 +401,7 @@ build app + server and test locally; Play Integrity now. Plan approved.
 |---|---|---|---|
 | 19a.1 | `core/community` (pure Kotlin, used by app and server): reasons, report format, listing rules (thresholds, majority reason, 1-year window, approved names, protected numbers), list file format (write + exact lookup). | M | Unit tests. |
 | 19a.2 | `server/`: Ktor app, config, health check, no logging of request bodies or IP addresses, database, Dockerfile + compose. | M | Tests + `docker compose up` health check. |
-| 19a.3 | Server: Play Integrity check (one-time challenge, Google decode, package/app/device/request-hash checks). Local test mode only in the local config, refused in production config. | M | Tests with fake Google responses. |
+| 19a.3 | Server: Play Integrity check (standard request: token bound to the report by its request hash; Google decode; package/app/device/age checks). Local test mode only in the local config, refused in production config. | M | Tests with fake Google responses. |
 | 19a.4 | Server: `POST /v1/reports` (validation, daily limit, store code + reason + name). | M | Tests. |
 | 19a.5 | Server: daily signed export per country; operator commands: approve/reject company names, remove a number. | M | Tests + signature checked by the app's pack verifier. |
 | 19a.6 | App: "Protect the community" button (Calls screen + after reporting), reason sheet, first-time explanation of what is sent, send with retry (WorkManager), Play Integrity client. el + en. | L | Tests + emulator. |

@@ -25,3 +25,4 @@ tools/list-builder/keys/
 
 # Logs
 *.log
+server/secrets/

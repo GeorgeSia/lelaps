@@ -41,3 +41,4 @@ include(
     ":feature:donate",
 )
 include(":tools:list-builder")
+include(":server")

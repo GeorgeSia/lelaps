@@ -245,10 +245,10 @@ Phase 5 emulator check: call from +216 → 🟡 "Suspicious call"; Greek fake-pa
 | Step | Status | Note |
 |---|---|---|
 | 19a.1 | ✓ | `core/community`: reasons, report checks + request hash, listing rules (3 phones scam / 5 any, 1 year), protected numbers, exact list file (gaps as varints, CRC; 20k numbers < 5 bytes each). 24 tests. |
-| 19a.2 | … | Server skeleton. |
-| 19a.3 | … | Play Integrity check. |
-| 19a.4 | … | Report endpoint. |
-| 19a.5 | … | Daily signed export + operator commands. |
+| 19a.2 | ✓ | `server/`: Ktor + SQLite, health, no request logs, Dockerfile + compose + Caddy (HTTPS, /admin blocked from outside). Ran locally with Java (health, 3 reports → export → signed `numbers-30.bin` download). Docker image not built yet: Docker Desktop was not running. |
+| 19a.3 | ✓ | Token bound to the report (request hash), Play-recognized app, device integrity, 10-min age, optional certificate check. Google decode via service account. `local-test:` tokens refused in production config. |
+| 19a.4 | ✓ | `POST /v1/reports`: 202/400/401/429; 10 per phone per day; protected numbers silently ignored. |
+| 19a.5 | ✓ | Export every 6 h + on demand: per country code and per-region "abroad" lists, old files rewritten so expired numbers vanish. `admin.sh`: names / approve / reject / remove / export. 23 server tests. |
 | 19a.6 | … | App: Protect the community. |
 | 19a.7 | … | App: shared list in call guard. |
 | 19a.8 | … | Privacy texts + legal note. |

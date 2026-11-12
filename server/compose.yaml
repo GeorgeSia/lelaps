@@ -1,0 +1,27 @@
+# Local:      docker compose up -d --build              (server on 127.0.0.1:8080)
+# Production: docker compose --profile production up -d --build   (Caddy adds HTTPS on 443)
+services:
+  lelaps:
+    build: .
+    env_file: .env
+    volumes:
+      - lelaps-data:/data
+      - ./secrets:/secrets:ro
+    ports:
+      - "127.0.0.1:8080:8080"
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2
+    profiles: ["production"]
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    restart: unless-stopped
+
+volumes:
+  lelaps-data: {}
+  caddy-data: {}
