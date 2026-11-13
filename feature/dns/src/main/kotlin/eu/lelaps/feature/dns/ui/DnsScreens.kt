@@ -366,7 +366,7 @@ fun AdvancedDnsScreen(viewModel: AdvancedDnsViewModel = hiltViewModel()) {
             if (updating) CircularProgressIndicator(Modifier.size(24.dp))
             Text(stringResource(R.string.adv_lists_count, snap.customCount), style = MaterialTheme.typography.bodySmall)
         }
-        items(s.customLists, key = { it.url }) { list ->
+        items(s.customLists, key = { "list:" + it.url }) { list ->
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(list.url, Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
                 Switch(checked = list.enabled, onCheckedChange = { viewModel.toggleList(list.url, it) })
@@ -391,7 +391,8 @@ fun AdvancedDnsScreen(viewModel: AdvancedDnsViewModel = hiltViewModel()) {
                     it to true
                 } + s.ownAllowedDomains.map { it to false }
             ).sortedBy { it.first },
-            key = { it.first },
+            // Keys carry their section: the same address can be in "My domains" and in "Blocked today".
+            key = { (d, blocked) -> (if (blocked) "own-block:" else "own-allow:") + d },
         ) { (d, blocked) ->
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text((if (blocked) "⛔ " else "✓ ") + d, Modifier.weight(1f))
@@ -402,7 +403,7 @@ fun AdvancedDnsScreen(viewModel: AdvancedDnsViewModel = hiltViewModel()) {
         }
         item { HorizontalDivider() }
         item { Text(stringResource(R.string.adv_recent_title), style = MaterialTheme.typography.titleMedium) }
-        items(recent, key = { it.domain }) { r ->
+        items(recent, key = { "recent:" + it.domain }) { r ->
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("${r.domain} (${r.count})", Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
                 OutlinedButton(onClick = {
