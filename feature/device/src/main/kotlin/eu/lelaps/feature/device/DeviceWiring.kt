@@ -335,6 +335,10 @@ object DeviceModule {
 
     @Provides
     @IntoSet
+    fun batteryStep(): SetupStep = BatteryStep()
+
+    @Provides
+    @IntoSet
     fun health(
         @ApplicationContext context: Context,
     ): ProtectionComponent = PhoneHealthComponent(context)

@@ -60,4 +60,13 @@
     <string name="bank_overlay_continue">Continue anyway</string>
     <string name="step_overlay_title">Show the bank warning on top</string>
     <string name="step_overlay_body">Lets Lelaps ask you right over the bank app if someone on the phone told you to open it. Allow \"Display over other apps\" for Lelaps.</string>
+    <string name="health_battery_title">Battery saving</string>
+    <string name="health_battery_ok">Your phone lets Lelaps keep running in the background.</string>
+    <string name="step_battery_title">Keep Lelaps running</string>
+    <string name="battery_steps_samsung">Samsung phones put apps to sleep to save battery. Then Lelaps cannot warn you. On the app page, choose Battery → Unrestricted. Also check Settings → Battery → Background usage limits: Lelaps must not be in \"Sleeping apps\" or \"Deep sleeping apps\".</string>
+    <string name="battery_steps_xiaomi">Xiaomi, Redmi and POCO phones stop apps to save battery. Then Lelaps cannot warn you. On the app page, choose Battery saver → No restrictions, and turn on Autostart.</string>
+    <string name="battery_steps_huawei">Huawei and Honor phones stop apps to save battery. Then Lelaps cannot warn you. On the app page, choose Battery → App launch: turn off \"Manage automatically\" and keep all three switches on.</string>
+    <string name="battery_steps_oppo">OPPO, realme and OnePlus phones stop apps to save battery. Then Lelaps cannot warn you. On the app page, choose Battery usage → Allow background activity, and allow auto launch.</string>
+    <string name="battery_steps_vivo">vivo phones stop apps to save battery. Then Lelaps cannot warn you. On the app page, choose Battery → Allow high background power use, and allow autostart.</string>
+    <string name="battery_steps_other">Some phones stop apps to save battery. On the app page, choose Battery → Unrestricted.</string>
 </resources>

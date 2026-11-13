@@ -123,6 +123,7 @@ class HealthChecker(
                 Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES),
                 textArg = installers.joinToString(", "),
             )
+        items += BatteryGuide.healthItem(context)
         items +=
             HealthItem(
                 "play_protect",
