@@ -196,7 +196,7 @@ Phase 5 emulator check: call from +216 → 🟡 "Suspicious call"; Greek fake-pa
 | ID | Status | Note |
 |---|---|---|
 | 17.1 | ✓ | `ktlintCheck lintDebug test` pass (only older warnings). Debug on API 36: Home, Donate, website filter. Release (R8) on API 29: onboarding, Home dashboard, Donate ("not available" until Play products exist), ad ID guide; no crashes. |
-| 17.2 | ⏸ | User: install on Galaxy Z Fold 3 and check Galaxy Buds Live / Galaxy Watch apps are no longer red (emulators have test-keys, so the phone-maker rule cannot be shown there). |
+| 17.2 | ✓ | 2026-11-13 Galaxy Z Fold 3: App check "No risky apps found"; Galaxy Buds / Watch apps are no longer red. |
 
 ## Phase 18 — Tracker details in the privacy report (v1.2)
 | ID | Status | Note |
@@ -239,7 +239,7 @@ Phase 5 emulator check: call from +216 → 🟡 "Suspicious call"; Greek fake-pa
 | 18b.15 | ✓ | **M2** Donate button asks for an amount instead of "0 €". **D7** Blocked-call text. **B1** notice re-posted on app open. |
 | 18b.16 | ✓ | Advanced filter shows "Lists updated: <date>". Home warning for old lists waits for the update server. |
 | 18b.17 | ✓ | Test plan expectations fixed (A16, A39, A40, B19, B21, C10, D9, D10, F5, G3, H5, L2, N7). |
-| 18b.18 | ~ | 2026-11-13. `ktlintCheck lintDebug test` pass. Release build on emulator API 36: S1–S5, S7–S10, B8, B9, B14, B19, B20, B21, C5, D7, F3, J6, L2 (+ B1), M2, N1, N4 pass. **Found and fixed 2 bugs:** (1) Advanced filter crashed after "Allow" in "Blocked today" (same key twice in the list); (2) Donate turned "2.5" into "Donate €25". Not done: G3 (no app from outside Play with an accessibility service on the emulator) and the Fold 3 re-run (phone was locked). Emulator lost its internet after 4 h (also with Lelaps stopped); a restart fixed it. |
+| 18b.18 | ~ | 2026-11-13. `ktlintCheck lintDebug test` pass. Release build on emulator API 36: S1–S5, S7–S10, B8, B9, B14, B19, B20, B21, C5, D7, F3, J6, L2 (+ B1), M2, N1, N4 pass. **Found and fixed 2 bugs:** (1) Advanced filter crashed after "Allow" in "Blocked today" (same key twice in the list); (2) Donate turned "2.5" into "Donate €25". Fold 3 (Greek, dark, cover screen, release over the old one, data kept): S1–S7, S10 pass; S8/S9 seen in daily use (system theme and language not changed by the test). Not done: G3 (no app from outside Play with an accessibility service). Emulator lost its internet after 4 h (also with Lelaps stopped); a restart fixed it. |
 
 ## Phase 19a — Shared number list "Protect the community" (v1.3, user request 2026-11-12)
 | Step | Status | Note |
@@ -257,7 +257,7 @@ Phase 5 emulator check: call from +216 → 🟡 "Suspicious call"; Greek fake-pa
 ## Phase 18c — Battery guide, fake sender names, UI tests (v1.3.1, user request 2026-11-13)
 | Step | Status | Note |
 |---|---|---|
-| 18c.1 | ✓ | `SenderCheck` in `core/text` (uses the pack brands and the link engine's look-alike skeleton). 12 tests: E1TA, Eur0bank, PayPa1, ΕLΤA (mixed), Cosmоte (Cyrillic о), Eurobamk, Cosrnote; 30 common Greek names and 22 real SMS senders give no alarm. Emulator: chat notification from "E1TA" → 🟡 with the new reason, same text from "Maria" → nothing; SMS from 6955512345 naming Eurobank with a fake link → 🔴 incl. "comes from a personal phone number". Emulator SMS keeps only the digits of a letter sender, so letter senders are tested with `cmd notification post -S messaging`. |
-| 18c.2 | ~ | `BatteryGuide` + `BatteryStep` in `feature/device`; 3 tests. Emulator (Google): row 🟢, step done. Samsung/Xiaomi wording waits for the Fold 3 check and the Greek review (`docs/gr-content-review.md`). |
+| 18c.1 | ✓ | `SenderCheck` in `core/text` (uses the pack brands and the link engine's look-alike skeleton). 12 tests: E1TA, Eur0bank, PayPa1, ΕLΤA (mixed), Cosmоte (Cyrillic о), Eurobamk, Cosrnote; 30 common Greek names and 22 real SMS senders give no alarm. Emulator: chat notification from "E1TA" → 🟡 with the new reason, same text from "Maria" → nothing; Fold 3: "Ύποπτο μήνυμα από E1TA" with the Greek reason; SMS from 6955512345 naming Eurobank with a fake link → 🔴 incl. "comes from a personal phone number". Emulator SMS keeps only the digits of a letter sender, so letter senders are tested with `cmd notification post -S messaging`. |
+| 18c.2 | ✓ | `BatteryGuide` + `BatteryStep` in `feature/device`; 3 tests. Emulator (Google): row 🟢, step done. Fold 3: 🟡 "Εξοικονόμηση μπαταρίας" on Home and Phone check; Fix opens Lelaps app info. Greek Samsung menu names checked on the Fold and corrected ("Χωρίς περιορισμό", "Όριο χρήσης στο παρασκήνιο", "Εφαρμογές σε αδράνεια" / "σε πλήρη αδράνεια"); Lelaps is in neither sleeping list. Xiaomi / Huawei / OPPO / vivo wording still unchecked. |
 | 18c.3 | ✓ | 10 emulator UI tests (`MainFlowsTest`, `SettingsFlowsTest`, base `LelapsUiTest`), all pass on API 36 incl. onboarding on a fresh install. CI job `ui-tests` (reactivecircus/android-emulator-runner, API 34) runs after the first push. Test names are camelCase (Android 10 does not allow spaces in method names). The website-filter test checks block → allow → remove; the crash itself needs a blocked hit from the running protection, which CI cannot start. |
 | 18c.4 | ✓ | `ktlintCheck lintDebug test` + UI tests pass. |
