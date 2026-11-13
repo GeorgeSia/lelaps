@@ -125,6 +125,7 @@ Expected title: 🟢 "No danger found" · 🟡 "Be careful" · 🔴 "This looks 
 | A32 | Greeklish `To dema sas kratithike, plirwste 1,99` | 🟢 today (known gap — note result) |
 | A32b | `Your Netflix payment failed, update your card` | 🟢 today (known gap: "payment failed" is not an English bank phrase yet) |
 | A32c | `Congratulations, you won a gift card` | 🟢 (prize alone is a weak sign by design) |
+| A32e | `Αυτό το μήνυμα εστάλη από την εταιρεία Public Retail A.E. (Αρ. Γ.Ε.ΜΗ. 006419801000).` (Greek company footer) | 🟢 no link found ("Γ.Ε.ΜΗ." is not a website) |
 | A32d | `Συγχαρητήρια! Κερδίσατε δώρο 500€ από την κλήρωση` | 🔴 prize |
 
 **Real messages (notification check).** Set up: Lelaps notification access on; send SMS from a second phone (or emulator: `adb emu sms send 6912345678 "<text>"`).
