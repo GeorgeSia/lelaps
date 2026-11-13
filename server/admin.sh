@@ -9,7 +9,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 TOKEN="$(grep '^LELAPS_ADMIN_TOKEN=' .env | cut -d= -f2-)"
 URL="${LELAPS_URL:-http://127.0.0.1:8080}"
-json() { python3 -c 'import json,sys; print(json.dumps({sys.argv[1]: sys.argv[2]}))' "$1" "$2"; }
+json() { local v=${2//\\/\\\\}; v=${v//\"/\\\"}; printf '{"%s":"%s"}' "$1" "$v"; }
 call() { curl -fsS -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' "$@"; echo; }
 case "${1:-}" in
   names) call "$URL/admin/names" ;;
