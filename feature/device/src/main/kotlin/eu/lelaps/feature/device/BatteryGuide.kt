@@ -21,6 +21,7 @@ object BatteryRules {
         brand: String?,
     ): PhoneMaker {
         val names = listOfNotNull(manufacturer, brand).map { it.lowercase() }
+
         fun any(vararg keys: String) = names.any { n -> keys.any { n.contains(it) } }
         return when {
             any("samsung") -> PhoneMaker.SAMSUNG
