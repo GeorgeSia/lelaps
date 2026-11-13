@@ -100,6 +100,13 @@ object UrlExtractor {
             "vip",
         )
 
+    /**
+     * Real non-Latin endings a bare address may have: Greece (.ελ), EU (.ευ, .ею), Bulgaria, Russia, Serbia.
+     * Any other "xn--" ending without http is text, e.g. the Greek abbreviation "Γ.Ε.ΜΗ." (business register).
+     */
+    private val idnTlds: Set<String> =
+        listOf("ελ", "ευ", "ею", "бг", "рф", "срб").map { IDN.toASCII(it) }.toSet()
+
     fun extract(text: String): List<FoundUrl> =
         candidate
             .findAll(text)
@@ -148,7 +155,7 @@ object UrlExtractor {
             val tld = labels.last()
             // Bare "word.word" (no scheme, no www, no path) must use a common TLD, to skip things like "file.txt".
             val bare = scheme == null && !host.startsWith("www.") && path.length <= 1
-            if (bare && tld !in commonTlds && !tld.startsWith("xn--")) return null
+            if (bare && tld !in commonTlds && tld !in idnTlds) return null
             if (scheme == null && labels.size == 2 && labels[0].length < 2) return null
         }
         val port = hostPort.substringAfter(':', "").toIntOrNull()?.takeIf { it in 1..65535 }

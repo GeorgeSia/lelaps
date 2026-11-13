@@ -155,6 +155,38 @@ class LinkCheckerTest {
     }
 
     @Test
+    fun `Greek abbreviations are not links`() {
+        listOf(
+            "Αρ. Γ.Ε.ΜΗ. 006419801000",
+            "Public Retail A.E. και Ο.Τ.Ε.Π.Α.",
+            "π.χ. αύριο, κ.λπ.",
+            "Ν.Π.Δ.Δ. και Α.Φ.Μ. 123456789",
+            "Ε.Λ.Τ.Α. Courier",
+        ).forEach { assertTrue(it, UrlExtractor.extract(it).isEmpty()) }
+    }
+
+    @Test
+    fun `marketing email footer of a Greek shop has no link`() {
+        // Real Public newsletter preview (2026-11-13) that gave a false "do not tap the link".
+        val email =
+            "👀 Ψψιτ, εσύ! Οι Black Friday προσφορές σε φωνάζουν!\n📢 Μόνο 279€ Dyson " +
+                "V8 Cyclone σκούπα! Εδώ οι προσφορές τα λένε όλα! \nΑν βλέπεις περίεργα " +
+                "το email, πάτησε εδώ.\nΑυτό το μήνυμα εστάλη από την εταιρεία Public " +
+                "Retail A.E. (Αρ. Γ.Ε.ΜΗ. 006419801000). Eάν επιθυμείτε να μην " +
+                "λαμβάνετε ενημερώσεις προωθητικού περιεχομένου από την Public Retail " +
+                "A.E. μπορείτε να διαγραφείτε εδώ."
+        assertTrue(UrlExtractor.extract(email).isEmpty())
+    }
+
+    @Test
+    fun `addresses with real Greek and EU endings are still found`() {
+        val hosts = UrlExtractor.extract("Δείτε το δοκιμή.ελ ή το παράδειγμα.ευ σήμερα").map { it.displayHost }
+        assertEquals(listOf("δοκιμή.ελ", "παράδειγμα.ευ"), hosts)
+        // With http it is always a link, whatever the ending.
+        assertEquals(1, UrlExtractor.extract("https://γ.ε.μη/login").size)
+    }
+
+    @Test
     fun `finds www and http links and unicode hosts`() {
         val hosts =
             UrlExtractor.extract("Δες www.example.com και http://test.gr/a, επίσης https://ελληνικά.gr").map {
