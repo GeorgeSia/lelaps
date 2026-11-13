@@ -42,3 +42,4 @@ Brand domains (lookalike check): see `brands` in the pack.
 ## 10.4 Greek UI text
 - [ ] A native speaker reads all `values-el/strings.xml` files (one per module) for clear, simple Greek.
 - [ ] Words like "ιχνηλάτες" (trackers), "πρόσβαση χρήσης" (usage access) match what Greek Android phones show.
+- [ ] Battery guide (`feature/device/.../values-el/strings.xml`, `battery_steps_*`): menu names must match the Greek phone menus, e.g. Samsung "Μπαταρία → Χωρίς περιορισμούς", "Όρια χρήσης στο παρασκήνιο", "Εφαρμογές σε αναστολή λειτουργίας"; Xiaomi "Εξοικονόμηση μπαταρίας → Χωρίς περιορισμούς", "Αυτόματη εκκίνηση". Check on a Greek Samsung (Fold 3) and, if possible, a Xiaomi.

@@ -138,6 +138,10 @@ Expected title: 🟢 "No danger found" · 🟡 "Be careful" · 🔴 "This looks 
 | A37 | Send the same scam SMS twice | one alert only (duplicates are ignored) |
 | A38 | WhatsApp / Viber message with A21 text | 🔴 alert from WhatsApp / Viber |
 | A39 | Email to the phone's Gmail **and** to Samsung Email with subject `Your account has been suspended` and body `Verify now: https://paypa1.com/signin` | 🔴 alert from each mail app (preview text) |
+| A60 | Sender name copies a company: emulator `adb shell "cmd notification post -S messaging --conversation 'E1TA' --message 'E1TA:Hello, your order is ready for pickup.' t1 Hi"` (emulator SMS keeps only digits of a sender name) | 🟡 "Suspicious message from E1TA", reason "The sender's name copies a known company…" |
+| A61 | Same as A60 with conversation and sender `Maria` | no Lelaps alert |
+| A62 | SMS from a mobile number naming a company + another sign: `adb emu sms send 6955512345 "Eurobank: Η κάρτα σας μπλοκαρίστηκε. Επαληθεύστε τα στοιχεία σας εδώ: http://eurobank-verify.top/login"` | 🔴; in Suspicious messages the reasons include "It names a company, but it comes from a personal phone number…" |
+| A63 | SMS from a mobile number that only names a company: `Πέρασα από τα ΕΛΤΑ, έρχομαι σε λίγο` | no Lelaps alert (a personal number alone is a weak sign) |
 | A40 | Same email opened → long-press to select the text → Share → Check with Lelaps (Gmail has no Share for a whole email) | Check screen opens filled, 🔴 |
 | A41 | Suspicious messages → delete an item | item disappears, stays deleted after restart |
 | A42 | Notification access turned off in Android settings | Home shows the message protection as needing attention; no alerts |
@@ -300,6 +304,8 @@ Scan: daily, and within a minute after any app install.
 | H3 | P1 | USB debugging on | 🟡 + Fix opens developer options |
 | H4 | P2 | Allow Chrome or Files to install unknown apps | 🟡 listing those app names; off → 🟢 |
 | H5 | P2 | Emulator | Google emulator images use dev-keys: no root shown (correct). Only a test-keys image shows "root" 🔴 |
+| H7 | P1 | Samsung / Xiaomi / Huawei / OPPO / vivo phone, Lelaps battery = Optimized | Phone check 🟡 "Battery saving" with the steps for that phone maker; Fix opens Lelaps app info; set Battery → Unrestricted → 🟢 within 30 s |
+| H8 | P2 | Pixel or emulator | "Battery saving" 🟢 "Your phone lets Lelaps keep running…"; onboarding step "Keep Lelaps running" already ✓ Done |
 | H6 | P3 | Play Protect item | always 🟢 guide; button opens Play Protect settings (Lelaps cannot read its state) |
 
 ## I. Leaked passwords and emails (`feature/breach`)
@@ -354,7 +360,7 @@ Only the first 5 characters of the password's SHA-1 code are sent to Have I Been
 | ID | Pri | Steps | Expected |
 |---|---|---|---|
 | M1 | P1 | Before the Play products exist | "Donations are not available right now…" |
-| M2 | P2 | Type 0, 101, 2.5, letters | "Enter a whole amount from 1 to 100 euros." |
+| M2 | P2 | Type 0, 101, 2.5, 2,5, letters | "Enter a whole amount from 1 to 100 euros."; 2.5 must never become "Donate €25" |
 | M3 | P2 | Chip €5 | button "Donate €5", price line "You pay €5.00 with Google Play." |
 | M4 | P1 | (after Play setup, license tester) donate €1 | Play sheet → "Thank you!…"; buy €1 again works (consumed) |
 | M5 | P2 | Cancel the Play sheet | "The payment was cancelled." |
@@ -395,11 +401,11 @@ Only the first 5 characters of the password's SHA-1 code are sent to Have I Been
 | Area | Test files |
 |---|---|
 | Links | `core/link/LinkCheckerTest.kt` (50 safe links, 27 bad links, extraction, short links) |
-| Messages | `core/text/TextRulesTest.kt` (Greek + English scam texts, normal texts, link + pattern, AI step) |
+| Messages | `core/text/TextRulesTest.kt` (Greek + English scam texts, normal texts, link + pattern, AI step), `SenderCheckTest.kt` (fake sender names, personal numbers) |
 | Lists | `core/lists/ListsTest.kt` |
 | Rule packs | `core/rules/PackRepositoryTest.kt`, `TrackerCatalogTest.kt`, `tools/list-builder/*` |
 | Calls | `feature/calls/NumberRulesTest.kt` |
-| Apps / phone | `feature/device/AppTrustTest.kt`, `DeviceRulesTest.kt`, `FindingsTest.kt` |
+| Apps / phone | `feature/device/AppTrustTest.kt`, `DeviceRulesTest.kt`, `FindingsTest.kt`, `BatteryRulesTest.kt` |
 | Website filter | `feature/dns/engine/DnsFilterTest.kt`, `CircuitResolverTest.kt`, `DnsCodecTest.kt`, `DnsPresetsTest.kt` |
 | Privacy report | `feature/dns/report/PrivacyReportRulesTest.kt`, `core/data/apps/AppAccessTest.kt` |
 | Wi-Fi | `feature/wifi/WifiRulesTest.kt` |
@@ -408,4 +414,6 @@ Only the first 5 characters of the password's SHA-1 code are sent to Have I Been
 | Home / score | `feature/help/DashboardRulesTest.kt`, `ScoreRulesTest.kt` |
 | Donate | `feature/donate/DonateViewModelTest.kt`, `DonationAmountsTest.kt` |
 
-Not automated yet: screens and Android services (call screening, notification listener, VPN). Those are covered by the manual tests above.
+**Emulator UI tests** (`app/src/androidTest`, run `ANDROID_SERIAL=emulator-5554 ./gradlew :app:connectedDebugAndroidTest`; CI runs them on API 34): onboarding on a fresh install, Home (S2), Check tab scam/safe link (S3, S4), Donate amounts (M2), phone check battery row (H8), setup steps, language switch (S9), own block/allow domains (B8/B9 rules), notification link to Suspicious messages (N1).
+
+Not automated yet: Android services (call screening, notification listener, VPN blocking). Those are covered by the manual tests above.

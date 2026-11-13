@@ -370,6 +370,17 @@ No new data leaves the phone; privacy policy unchanged.
 | 18b.17 | Test plan: fix steps/expectations A40 (select text → Share), G3 vs G7, H5, D10, F5, D9 (second phone dials `#31#`), A16 (`bit.ly/github`), B19 (key icon stays), C10, N7 (offline now / update after server). Regenerate the QA page; new runs "v1.2.1". | S | Page published. |
 | 18b.18 | v1.2.1 check: `ktlintCheck lintDebug test`, emulator + Fold 3; re-run B14, B19, B20, B21, C5, F3, N1, N4, G3, L2, B8, B9, J6, M2, D7 + smoke S1–S10. | M | All pass. |
 
+### Phase 18c — Battery guide, fake sender names, emulator UI tests (v1.3.1, user request 2026-11-13)
+
+No new data leaves the phone; privacy policy unchanged.
+
+| ID | Step | Size | Done when |
+|---|---|---|---|
+| 18c.1 | Fake sender names (pure Kotlin, `core/text/SenderCheck`): sender copies a pack brand with look-alike characters, mixed scripts or one typo → strong sign (🟡 alone, 🔴 with any other sign); message names a brand but comes from a personal number (8+ digits) → weak sign. Reasons el/en. | M | Unit tests incl. common Greek names and real SMS senders without false alarms; emulator check. |
+| 18c.2 | Battery guide (plan §9 risk): phone check item "Battery saving" (🟡 on Samsung, Xiaomi, Huawei/Honor, OPPO/realme/OnePlus, vivo until Lelaps may run), steps per phone maker, Fix opens Lelaps app info; onboarding step "Keep Lelaps running". No `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` (Play-restricted). | M | Unit tests + emulator; Fold 3 check. |
+| 18c.3 | Emulator UI tests (`app/src/androidTest`, Compose test rule on the real app) for the main flows + CI job with an emulator (API 34). | M | Tests pass on the API 36 emulator; CI job written (runs after first push). |
+| 18c.4 | Check: `ktlintCheck lintDebug test`, UI tests, emulator. | S | All pass. |
+
 ### Phase 19a — Shared number list "Protect the community" (v1.3, user request 2026-11-12)
 
 Replaces 19.3 and brings the needed part of 19.1 forward. User decisions (2026-11-12): real numbers (not codes:
@@ -456,7 +467,7 @@ All features are free. No subscription, no Pro tier, nothing locked. Income: vol
 Phase 0 → 1 → 2 ─┬→ 3 (DNS)
                  └→ 4 (link engine) → 5 (calls + messages)
 Phase 1 → 6, 7, 8, 9 (any order, after 1)
-Phases 3–10 → 11 → 12 (v1.0) → 13–17 (v1.1) → 18 (v1.2) → 18b (v1.2.1) → 19a (v1.3) → 19 → 20 → 21
+Phases 3–10 → 11 → 12 (v1.0) → 13–17 (v1.1) → 18 (v1.2) → 18b (v1.2.1) → 19a (v1.3) → 18c (v1.3.1) → 19 → 20 → 21
 ```
 
 ## 9. Risks
