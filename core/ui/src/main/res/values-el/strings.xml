@@ -25,6 +25,8 @@
     <string name="reason_text_investment">Υπόσχεται εύκολα χρήματα ή κέρδη από επενδύσεις.</string>
     <string name="reason_text_urgency">Σας πιέζει να κάνετε κάτι γρήγορα.</string>
     <string name="reason_text_ai">Το κείμενο μοιάζει με συνηθισμένο μήνυμα απάτης.</string>
+    <string name="reason_sender_lookalike">Το όνομα του αποστολέα αντιγράφει γνωστή εταιρεία, με μια μικρή αλλαγή. Οι πραγματικές εταιρείες γράφουν ακριβώς το όνομά τους.</string>
+    <string name="reason_sender_personal_number">Αναφέρει εταιρεία, αλλά έρχεται από προσωπικό αριθμό κινητού. Οι εταιρείες δεν στέλνουν τέτοια μηνύματα από κινητά.</string>
     <string name="reason_call_premium">Αν καλέσετε πίσω αυτόν τον αριθμό, θα χρεωθείτε πολλά χρήματα.</string>
     <string name="reason_call_wangiri">Κλήση από μακρινή χώρα που χρησιμοποιούν οι απατεώνες για αναπάντητες.</string>
     <string name="reason_call_reported">Δηλώσατε αυτόν τον αριθμό ως απάτη.</string>

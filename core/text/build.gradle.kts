@@ -5,4 +5,5 @@ plugins {
 dependencies {
     implementation(project(":core:common"))
     api(project(":core:rules"))
+    implementation(project(":core:link"))
 }

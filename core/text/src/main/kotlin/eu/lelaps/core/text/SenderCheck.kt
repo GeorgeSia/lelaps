@@ -1,0 +1,119 @@
+package eu.lelaps.core.text
+
+import eu.lelaps.core.link.Lookalike
+import eu.lelaps.core.link.RegistrableDomain
+import eu.lelaps.core.rules.Brand
+
+/** What the sender name of a message tells (plan F7, v1.3.1). */
+enum class SenderSign {
+    /** Name copies a known company with a small change: "E1TA", "Eur0bank", Greek and Latin letters mixed. */
+    LOOKALIKE,
+
+    /** The text names a known company, but the sender is a personal phone number. */
+    PERSONAL_NUMBER,
+}
+
+data class SenderMatch(
+    val sign: SenderSign?,
+    val brand: Brand? = null,
+) {
+    companion object {
+        val NONE = SenderMatch(null)
+    }
+}
+
+/**
+ * Checks the sender name shown in a message notification (SMS sender name, number or contact name).
+ * Pure Kotlin, runs on the phone. A spoofed sender with the exact company name cannot be told apart
+ * from the real one; this catches the near copies and company messages from personal numbers.
+ */
+class SenderCheck(
+    brands: List<Brand>,
+) {
+    private class Name(
+        val plain: String,
+        val skeleton: String,
+        val brand: Brand,
+    )
+
+    private class Keyword(
+        val words: String,
+        val brand: Brand,
+    )
+
+    private val names: List<Name> =
+        brands.flatMap { b ->
+            (listOf(b.name) + b.keywords + b.domains.map { RegistrableDomain.mainLabel(it) })
+                .map(::compact)
+                .filter { it.length >= MIN_NAME }
+                .distinct()
+                .map { Name(it, Lookalike.skeleton(it), b) }
+        }
+
+    private val exact: Set<String> = names.map { it.plain }.toSet()
+
+    private val keywords: List<Keyword> =
+        brands.flatMap { b ->
+            (b.keywords + b.name)
+                .map(::words)
+                .filter { it.length >= MIN_NAME }
+                .distinct()
+                .map { Keyword(it, b) }
+        }
+
+    fun check(
+        sender: String,
+        text: String,
+    ): SenderMatch {
+        val s = sender.take(MAX_SENDER).trim()
+        if (s.isEmpty()) return SenderMatch.NONE
+        if (isPhoneNumber(s)) {
+            if (s.count { it.isDigit() } < PERSONAL_MIN_DIGITS) return SenderMatch.NONE
+            val brand = brandIn(text) ?: return SenderMatch.NONE
+            return SenderMatch(SenderSign.PERSONAL_NUMBER, brand)
+        }
+        val n = compact(s)
+        if (n.length < MIN_NAME || n in exact) return SenderMatch.NONE
+        val skeleton = Lookalike.skeleton(n)
+        // Same letters after mapping look-alike characters (digits, Greek, Cyrillic), but not the exact name.
+        names.firstOrNull { it.skeleton == skeleton }?.let { return SenderMatch(SenderSign.LOOKALIKE, it.brand) }
+        for (name in names) {
+            val maxEdits =
+                when {
+                    name.plain.length >= LONG_NAME -> 2
+                    name.plain.length >= TYPO_MIN -> 1
+                    else -> 0
+                }
+            if (maxEdits == 0) continue
+            val d = minOf(Lookalike.distance(n, name.plain), Lookalike.distance(skeleton, name.skeleton))
+            if (d in 1..maxEdits) return SenderMatch(SenderSign.LOOKALIKE, name.brand)
+        }
+        return SenderMatch.NONE
+    }
+
+    /** First brand whose keyword stands as whole words in the text. */
+    private fun brandIn(text: String): Brand? {
+        val t = " " + words(text.take(MAX_TEXT)) + " "
+        return keywords.firstOrNull { t.contains(" ${it.words} ") }?.brand
+    }
+
+    private companion object {
+        const val MIN_NAME = 3
+        const val TYPO_MIN = 6
+        const val LONG_NAME = 9
+        const val PERSONAL_MIN_DIGITS = 8
+        const val MAX_SENDER = 100
+        const val MAX_TEXT = 10_000
+        private val numberChars = Regex("[+0-9 ()./-]+")
+        private val separators = Regex("[\\s._-]+")
+        private val nonWord = Regex("[^\\p{L}\\p{N}]+")
+
+        fun isPhoneNumber(s: String): Boolean = numberChars.matches(s) && s.any { it.isDigit() }
+
+        /** Lower case, no accents, no spaces or separators: "Alpha Bank" → "alphabank". */
+        fun compact(s: String): String = TextNormalizer.normalize(s).replace(separators, "")
+
+        /** Lower case, no accents, words split by single spaces: "gov.gr" → "gov gr". */
+        fun words(s: String): String = TextNormalizer.normalize(s).replace(nonWord, " ").trim()
+    }
+}

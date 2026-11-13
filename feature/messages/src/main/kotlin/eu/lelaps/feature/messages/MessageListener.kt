@@ -118,7 +118,7 @@ class MessageListenerService : NotificationListenerService() {
     ) {
         val apps = rules.current().global?.messagingApps.orEmpty()
         if (!MessageSources.accept(pkg, apps, source.category, source.chatLayout, source.ongoing)) return
-        val analysis = analyzer.analyze(message.text)
+        val analysis = analyzer.analyze(message.text, sender = message.sender)
         val v = analysis.verdict
         if (v.level == RiskLevel.SAFE) return
         Log.i(TAG, "message from $pkg: ${v.level}")

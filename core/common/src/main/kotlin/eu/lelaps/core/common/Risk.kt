@@ -52,6 +52,12 @@ enum class ReasonCode {
     TEXT_URGENCY,
     TEXT_AI_SCAM,
 
+    /** Sender name copies a known company with a small change ("E1TA", "Eur0bank"). */
+    SENDER_LOOKALIKE,
+
+    /** A company is named, but the message comes from a personal phone number. */
+    SENDER_PERSONAL_NUMBER,
+
     // Calls
     CALL_PREMIUM_RATE,
     CALL_WANGIRI_COUNTRY,

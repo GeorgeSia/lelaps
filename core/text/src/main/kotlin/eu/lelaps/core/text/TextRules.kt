@@ -117,24 +117,36 @@ data class AiResult(
  * - Pattern score ≥ 3 → DANGER; ≥ 2 → CAUTION. Urgency alone (1) is not enough.
  * - A risky link (CAUTION) + any scam pattern → DANGER.
  * - AI "scam" with confidence ≥ 0.8 raises one level (SAFE → CAUTION, CAUTION → DANGER); never alone above CAUTION.
+ * - Sender copies a company ("E1TA"): strong sign (2) → CAUTION alone, DANGER with any other sign.
+ * - Company named but sent from a personal number: weak sign (1) → needs another sign.
  */
 object MessageVerdict {
     fun combine(
         text: TextMatch,
         links: List<Verdict>,
         ai: AiResult?,
+        sender: SenderMatch = SenderMatch.NONE,
     ): Verdict {
         val reasons = mutableListOf<ReasonCode>()
+        if (sender.sign == SenderSign.LOOKALIKE) reasons += ReasonCode.SENDER_LOOKALIKE
         links.forEach { reasons += it.reasons }
         text.categories.forEach { reasons += TextRules.reasonOf(it) }
+        if (sender.sign == SenderSign.PERSONAL_NUMBER) reasons += ReasonCode.SENDER_PERSONAL_NUMBER
         val linkLevel = links.maxOfOrNull { it.level.ordinal }?.let { RiskLevel.entries[it] } ?: RiskLevel.SAFE
-        val nonUrgency = text.categories.any { it != PatternCategory.URGENCY }
+        val nonUrgency = text.categories.any { it != PatternCategory.URGENCY } || sender.sign != null
+        val score =
+            text.score +
+                when (sender.sign) {
+                    SenderSign.LOOKALIKE -> LOOKALIKE_WEIGHT
+                    SenderSign.PERSONAL_NUMBER -> PERSONAL_NUMBER_WEIGHT
+                    null -> 0
+                }
         var level =
             when {
                 linkLevel == RiskLevel.DANGER -> RiskLevel.DANGER
-                text.score >= DANGER_SCORE -> RiskLevel.DANGER
+                score >= DANGER_SCORE -> RiskLevel.DANGER
                 linkLevel == RiskLevel.CAUTION && nonUrgency -> RiskLevel.DANGER
-                text.score >= CAUTION_SCORE && nonUrgency -> RiskLevel.CAUTION
+                score >= CAUTION_SCORE && nonUrgency -> RiskLevel.CAUTION
                 linkLevel == RiskLevel.CAUTION -> RiskLevel.CAUTION
                 else -> RiskLevel.SAFE
             }
@@ -158,5 +170,7 @@ object MessageVerdict {
 
     private const val DANGER_SCORE = 3
     private const val CAUTION_SCORE = 2
+    private const val LOOKALIKE_WEIGHT = 2
+    private const val PERSONAL_NUMBER_WEIGHT = 1
     private const val AI_MIN_CONFIDENCE = 0.8f
 }
