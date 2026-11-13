@@ -26,3 +26,6 @@ tools/list-builder/keys/
 # Logs
 *.log
 server/secrets/
+
+# Local backups (old APKs, original icon package)
+backups/
