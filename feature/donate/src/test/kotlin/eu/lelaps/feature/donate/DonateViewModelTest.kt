@@ -77,6 +77,18 @@ class DonateViewModelTest {
         }
 
     @Test
+    fun `a decimal amount is refused, never turned into a bigger whole amount`() =
+        runTest(dispatcher) {
+            val vm = DonateViewModel(FakeBilling(), FakeThanks())
+            listOf("2.5", "2,5", "1.00").forEach { typed ->
+                vm.setInput(typed)
+                advanceUntilIdle()
+                assertEquals(typed, vm.state.value.input)
+                assertNull(typed, vm.state.value.amount)
+            }
+        }
+
+    @Test
     fun `successful donation says thank you and is remembered on the phone`() =
         runTest(dispatcher) {
             val billing = FakeBilling()
