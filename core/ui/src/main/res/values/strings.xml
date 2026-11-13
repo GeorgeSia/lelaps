@@ -25,6 +25,8 @@
     <string name="reason_text_investment">Promises easy money or investment profits.</string>
     <string name="reason_text_urgency">Pushes you to act fast.</string>
     <string name="reason_text_ai">The text looks like a typical scam message.</string>
+    <string name="reason_sender_lookalike">The sender\'s name copies a known company, with a small change. Real companies use their exact name.</string>
+    <string name="reason_sender_personal_number">It names a company, but it comes from a personal phone number. Companies do not send such messages from mobile numbers.</string>
     <string name="reason_call_premium">Calling this number back costs a lot of money.</string>
     <string name="reason_call_wangiri">A call from a far country that scammers often use for missed calls.</string>
     <string name="reason_call_reported">You reported this number as a scam.</string>

@@ -17,6 +17,8 @@ import eu.lelaps.core.link.LinkResult
 import eu.lelaps.core.text.AiResult
 import eu.lelaps.core.text.AiTextClassifier
 import eu.lelaps.core.text.MessageVerdict
+import eu.lelaps.core.text.SenderCheck
+import eu.lelaps.core.text.SenderMatch
 import eu.lelaps.core.text.TextRules
 import kotlinx.coroutines.withTimeoutOrNull
 import okhttp3.OkHttpClient
@@ -49,15 +51,26 @@ class MessageAnalyzer
                     snap.shorteners.match(host) != null
             })
 
-        @Volatile private var cached: Pair<Long, TextRules>? = null
+        private class PackRules(
+            val key: Long,
+            val text: TextRules,
+            val sender: SenderCheck,
+        )
 
-        private suspend fun textRules(): TextRules {
+        @Volatile private var cached: PackRules? = null
+
+        private suspend fun packRules(): PackRules {
             val r = rules.current()
             val key = (r.region?.version ?: 0) * 31 + (r.global?.version ?: 0)
-            cached?.let { (k, t) -> if (k == key) return t }
-            val t = TextRules(r.region?.scamPatterns.orEmpty() + r.global?.scamPatterns.orEmpty())
-            cached = key to t
-            return t
+            cached?.let { if (it.key == key) return it }
+            val p =
+                PackRules(
+                    key,
+                    TextRules(r.region?.scamPatterns.orEmpty() + r.global?.scamPatterns.orEmpty()),
+                    SenderCheck(r.region?.brands.orEmpty() + r.global?.brands.orEmpty()),
+                )
+            cached = p
+            return p
         }
 
         private suspend fun linkContext(): LinkContext {
@@ -73,22 +86,26 @@ class MessageAnalyzer
             )
         }
 
+        /** [sender] is the name or number shown in the message notification; null when the user pasted text. */
         suspend fun analyze(
             text: String,
             allowExpand: Boolean? = null,
+            sender: String? = null,
         ): Analysis {
             val s = settings.current()
             val ctx = linkContext()
             val checker = LinkChecker({ ctx }, if (allowExpand ?: s.expandShortLinks) expander else null)
             val links = checker.checkText(text)
-            val textMatch = textRules().match(text)
-            val base = MessageVerdict.combine(textMatch, links.map { it.verdict }, null)
+            val pack = packRules()
+            val textMatch = pack.text.match(text)
+            val senderMatch = sender?.let { pack.sender.check(it, text) } ?: SenderMatch.NONE
+            val base = MessageVerdict.combine(textMatch, links.map { it.verdict }, null, senderMatch)
             // The AI step can only raise the level; skip it when the rules already found danger.
             if (base.level == eu.lelaps.core.common.RiskLevel.DANGER || !s.aiTextCheck || text.length < MIN_AI_LENGTH) {
                 return Analysis(base, links)
             }
             val aiResult = withTimeoutOrNull(AI_TOTAL_MS) { ai.classify(text) }
-            return Analysis(MessageVerdict.combine(textMatch, links.map { it.verdict }, aiResult), links)
+            return Analysis(MessageVerdict.combine(textMatch, links.map { it.verdict }, aiResult, senderMatch), links)
         }
 
         private companion object {
