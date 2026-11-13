@@ -74,7 +74,8 @@ class DonateViewModel
         }
 
         fun setInput(text: String) {
-            val clean = text.filter { it.isDigit() }.take(MAX_INPUT)
+            // QA M2: keep what was typed. Dropping "." would turn 2.5 into 25 €.
+            val clean = text.trim().take(MAX_INPUT)
             ui.update { it.copy(input = clean, amount = DonationAmounts.parse(clean), price = null, message = null) }
             loadPrice()
         }
@@ -115,6 +116,6 @@ class DonateViewModel
 
         private companion object {
             const val PRICE_DELAY_MS = 300L
-            const val MAX_INPUT = 3
+            const val MAX_INPUT = 6
         }
     }
