@@ -125,6 +125,12 @@ class TextModel(
         private const val HEADER = 4 + 2 + 8 + 4 + 4 + 4 + 4 + 4
         private const val MAX_BITS = 20
 
+        /**
+         * The model to use: the newest of the downloaded and the built-in one. A downloaded file older than the
+         * built-in copy (e.g. left from before an app update) never replaces it.
+         */
+        fun newest(vararg candidates: TextModel?): TextModel? = candidates.filterNotNull().maxByOrNull { it.version }
+
         fun decode(bytes: ByteArray): Outcome<TextModel> {
             if (bytes.size < HEADER) return Outcome.Failure(AppError.Parse("text model too short"))
             val buf = ByteBuffer.wrap(bytes).order(ByteOrder.BIG_ENDIAN)

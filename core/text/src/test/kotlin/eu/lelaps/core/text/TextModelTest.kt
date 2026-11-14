@@ -63,9 +63,29 @@ class TextModelTest {
     }
 
     @Test
+    fun `the newest model wins, missing ones are skipped`() {
+        val old = TextModel(2026111400, spec, 0f, 0.5f, FloatArray(1 shl spec.bits))
+        val new = TextModel(2026120100, spec, 0f, 0.5f, FloatArray(1 shl spec.bits))
+        assertEquals(new, TextModel.newest(old, new))
+        assertEquals(new, TextModel.newest(null, new))
+        assertEquals(null, TextModel.newest(null, null))
+    }
+
+    @Test
     fun `broken files are refused`() {
         assertTrue(TextModel.decode(ByteArray(10)) is Outcome.Failure)
         val good = TextModel(1, spec, 0f, 0.5f, FloatArray(1 shl spec.bits)).encode()
         assertTrue(TextModel.decode(good.copyOf(good.size - 4)) is Outcome.Failure)
+    }
+
+    @Test
+    fun `scoring a long message is fast`() {
+        val m = TextModel(1, FeatureSpec(18, 3, 5), 0f, 0.5f, FloatArray(1 shl 18))
+        val text = "ΕΛΤΑ: Το δέμα σας δεν παραδόθηκε. Πληρώστε 1,99€ εδώ: https://elta-paradosi.top/gr ".repeat(6)
+        repeat(200) { m.score(text) } // warm up
+        val start = System.nanoTime()
+        repeat(1000) { m.score(text) }
+        val perMessageMs = (System.nanoTime() - start) / 1e6 / 1000
+        assertTrue("$perMessageMs ms", perMessageMs < 1.0)
     }
 }
