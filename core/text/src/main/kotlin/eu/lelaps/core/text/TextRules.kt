@@ -47,6 +47,8 @@ data class TextMatch(
     val asksAction: Boolean = false,
     /** "Never share this code" warning (real one-time codes and bank notices). */
     val saysNeverShare: Boolean = false,
+    /** The request is sensitive: pay, tap / log in / verify, code, card, IBAN, install, transfer ([Requests]). */
+    val asksSensitive: Boolean = false,
 )
 
 /** Matches messages against country + global scam patterns. Pure Kotlin, fast, works on every phone. */
@@ -92,6 +94,7 @@ class TextRules(
             weak = weakHits.size,
             asksAction = Requests.asksAction(norm),
             saysNeverShare = Requests.saysNeverShare(norm),
+            asksSensitive = Requests.asksSensitive(norm),
         )
     }
 
@@ -176,7 +179,16 @@ object MessageVerdict {
             text.strong + strongLinks + (if (aiScam) 1 else 0) + (if (sender.sign == SenderSign.LOOKALIKE) 2 else 0)
         val weak =
             text.weak + (riskyLinks.size - strongLinks) + (if (sender.sign == SenderSign.PERSONAL_NUMBER) 1 else 0)
-        val modelCounts = model == ModelSign.SURE || (model == ModelSign.LIKELY && strongOther + weak > 0)
+        // "Act fast" words are too common to back up the model (QA A29 "Urgent! Call me back").
+        val weakBesidesUrgency = weak - if (PatternCategory.URGENCY in text.categories) 1 else 0
+        val otherSigns = strongOther + weakBesidesUrgency > 0
+        // Alone, even a sure model needs a sensitive request or a link: "call me" / "reply" are everyday words.
+        val modelCounts =
+            when (model) {
+                ModelSign.SURE -> otherSigns || text.asksSensitive || facts.any
+                ModelSign.LIKELY -> otherSigns
+                ModelSign.NONE -> false
+            }
         if (modelCounts) reasons += ReasonCode.TEXT_MODEL
         val strong = strongOther + if (modelCounts) 1 else 0
         val points = 2 * strong + weak

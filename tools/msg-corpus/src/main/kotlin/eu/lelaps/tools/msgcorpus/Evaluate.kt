@@ -22,10 +22,14 @@ import java.util.Locale
 object Engine {
     const val BUILT_IN_MODEL = "app/src/main/assets/lists/text-model.bin"
 
-    fun load(model: TextModel? = null): MessageCheck {
-        val region = PackCodec.decodeRegion(File("packs/src/region-gr.json").readBytes())
-        val global = PackCodec.decodeGlobal(File("packs/src/global.json").readBytes())
-        val lists = File("app/src/main/assets/lists")
+    /** [root] = repo root (the commands run there; tests pass it). */
+    fun load(
+        model: TextModel? = null,
+        root: File = File("."),
+    ): MessageCheck {
+        val region = PackCodec.decodeRegion(File(root, "packs/src/region-gr.json").readBytes())
+        val global = PackCodec.decodeGlobal(File(root, "packs/src/global.json").readBytes())
+        val lists = File(root, "app/src/main/assets/lists")
         val brands = region.brands + global.brands
         val ctx =
             LinkContext(
