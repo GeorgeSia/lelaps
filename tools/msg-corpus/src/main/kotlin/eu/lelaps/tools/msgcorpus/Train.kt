@@ -6,7 +6,7 @@ import eu.lelaps.core.text.TextFeatures
 import eu.lelaps.core.text.TextModel
 import kotlinx.coroutines.runBlocking
 import java.io.File
-import java.time.LocalDate
+import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import kotlin.math.exp
 import kotlin.math.sqrt
@@ -91,11 +91,18 @@ object Trainer {
 object TrainCommand {
     private const val MAX_FALSE_ALARMS_PER_1000 = 1.0
     private val limits = (50..95 step 5).map { it / 100f }
-    private val sures = listOf(0.8f, 0.85f, 0.9f, 0.95f, 0.99f, 1.01f) // 1.01 = never alone
+
+    /**
+     * The model never counts alone (decision 2026-11-14): every false alarm found on real and QA messages came from
+     * the model as the only sign, and e-mails are outside its training data. "1.01" = never sure. A lower value can
+     * be tried again once real e-mails are in the training data.
+     */
+    private val sures = listOf(1.01f)
 
     fun run(): Int {
         val corpus = Corpus.read(Paths.corpus)
-        val version = LocalDate.now().format(DateTimeFormatter.BASIC_ISO_DATE).toLong() * 100
+        // yyyyMMddHHmm: two models made on the same day must still differ (the phone keeps the newest).
+        val version = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMddHHmm")).toLong()
         val train = corpus.filter { it.split == Split.TRAIN }
         val validation = corpus.filter { it.split == Split.VALIDATION }
         val final = shipped(Trainer.train(train, version))
