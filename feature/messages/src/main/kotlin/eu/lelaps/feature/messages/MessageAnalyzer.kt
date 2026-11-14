@@ -16,9 +16,8 @@ import eu.lelaps.core.link.LinkContext
 import eu.lelaps.core.link.LinkResult
 import eu.lelaps.core.text.AiResult
 import eu.lelaps.core.text.AiTextClassifier
-import eu.lelaps.core.text.MessageVerdict
+import eu.lelaps.core.text.MessageCheck
 import eu.lelaps.core.text.SenderCheck
-import eu.lelaps.core.text.SenderMatch
 import eu.lelaps.core.text.TextRules
 import kotlinx.coroutines.withTimeoutOrNull
 import okhttp3.OkHttpClient
@@ -94,23 +93,19 @@ class MessageAnalyzer
         ): Analysis {
             val s = settings.current()
             val ctx = linkContext()
-            val checker = LinkChecker({ ctx }, if (allowExpand ?: s.expandShortLinks) expander else null)
-            val links = checker.checkText(text)
             val pack = packRules()
-            val textMatch = pack.text.match(text)
-            val senderMatch = sender?.let { pack.sender.check(it, text) } ?: SenderMatch.NONE
-            val base = MessageVerdict.combine(textMatch, links.map { it.verdict }, null, senderMatch)
-            // The AI step can only raise the level; skip it when the rules already found danger.
-            if (base.level == eu.lelaps.core.common.RiskLevel.DANGER || !s.aiTextCheck || text.length < MIN_AI_LENGTH) {
-                return Analysis(base, links)
-            }
-            val aiResult = withTimeoutOrNull(AI_TOTAL_MS) { ai.classify(text) }
-            return Analysis(MessageVerdict.combine(textMatch, links.map { it.verdict }, aiResult, senderMatch), links)
+            val check =
+                MessageCheck(
+                    links = LinkChecker({ ctx }, if (allowExpand ?: s.expandShortLinks) expander else null),
+                    text = pack.text,
+                    sender = pack.sender,
+                )
+            val timedAi = AiTextClassifier { withTimeoutOrNull(AI_TOTAL_MS) { ai.classify(it) } }
+            val result = check.check(text, sender, if (s.aiTextCheck) timedAi else null)
+            return Analysis(result.verdict, result.links)
         }
 
         private companion object {
-            const val MIN_AI_LENGTH = 20
-
             /** Whole AI step, including the model status check (AICore can hang on some phones). */
             const val AI_TOTAL_MS = 5_000L
         }

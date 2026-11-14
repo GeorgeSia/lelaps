@@ -19,8 +19,9 @@ fun main(args: Array<String>) {
 fun run(args: List<String>): Int =
     when (args.firstOrNull()) {
         "build" -> BuildCommand.run()
+        "evaluate" -> EvaluateCommand.run(args.drop(1))
         else -> {
-            System.err.println("usage: build")
+            System.err.println("usage: build | evaluate [--check] [--write-baseline]")
             2
         }
     }

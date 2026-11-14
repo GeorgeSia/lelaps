@@ -43,4 +43,21 @@ security alerts), `reports.jsonl` (2 user reports).
 
 ## 3. Baseline and results
 
-Filled by steps 22.3, 22.6, 22.9, 22.11.
+Run: `./gradlew :tools:msg-corpus:buildCorpus :tools:msg-corpus:evaluateMessages` → `build/msg-corpus/report.md`.
+`-PmsgArgs=--check` fails when false alarms rise or caught scams fall against `tools/msg-corpus/baseline.json`
+(CI does this); `-PmsgArgs=--write-baseline` records a new baseline after an accepted change.
+"Alert" = any level above 🟢. Built-in packs and lists only (the downloaded lists catch more on phones).
+
+### Baseline: engine v1.3.2 (2026-11-14, 22.3)
+
+| group | normal | false alarms | per 1,000 | scams | caught | catch rate | caught 🔴 |
+|---|---|---|---|---|---|---|---|
+| all | 775 | 4 | 5.2 | 99 | 27 | 27.3 % | 9 |
+| Greek (el + Greeklish) | 33 | 2 | 60.6 | 22 | 13 | 59.1 % | 8 |
+| English | 742 | 2 | 2.7 | 77 | 14 | 18.2 % | 1 |
+| e-mail | 12 | 1 | 83.3 | 6 | 0 | 0.0 % | 0 |
+
+False alarms: a bank one-time code that says "we never ask for this code" (bank pattern), a planned ΕΥΔΑΠ water
+cut (utility pattern), the Wordfence alert (plain IP address), one English SMS (tax pattern).
+Missed: most English misses are old prize / premium-rate texts ("call 09061…", "you have won"); no link, no Greek
+pattern applies. Far from the goal (≤ 1 false alarm per 1,000).
