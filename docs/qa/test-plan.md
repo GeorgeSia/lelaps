@@ -64,13 +64,26 @@ Last update: 2026-11-12 (app v1.2: tracker details, new brand). Keep this file n
 Points: 1–2 → 🟡 *Be careful*, 3 or more → 🔴 *This looks like a scam*. An official brand address (or a sub-address of it) is always 🟢.
 Short links: only if the user ticks "Also open short links…", Lelaps asks the short-link service where it goes and checks the target too.
 
-**One message or email** (`core/text/TextRules.kt`, `MessageVerdict`):
-- Any 🔴 link → 🔴.
-- Scam phrase points ≥ 3 → 🔴; ≥ 2 → 🟡. Phrases: parcel fee, bank/card lock, tax refund, utility cut, "mum, new number" (3 points), prizes, investment, police fine, "send me the code". Greek and English, accents ignored.
-- "Act fast" words alone (urgent, άμεσα) never warn; they only add 1 point to another pattern.
-- 🟡 link + any scam phrase → 🔴.
-- On phones with Gemini Nano (on-phone AI), "scam" raises the level by one step, never from 🟢 straight to 🔴. Other phones: rules only.
-- Language: a text that is at least 1/3 Greek letters uses the Greek phrases, otherwise the English ones. Greeklish ("to dema sas") is not covered.
+**One message or email** (`core/text/MessageCheck.kt`, `MessageVerdict`; evidence model of Phase 22, v1.4):
+- A link pasted or scanned **alone** keeps its own link result (table above).
+- **Proof** → 🔴 at once: any 🔴 link.
+- **Strong signs** (2 points): risky link with a company name, a new site or an app file (`.apk`); scam phrase of
+  weight 2 (parcel fee, bank/card lock, tax refund, utility cut, police fine, "send me the code"…); Lelaps' text
+  model ("The text looks like a typical scam message.") when it is sure, or when there is another sign; Gemini Nano
+  "scam" (only on supported phones, never makes 🔴). "Mum, new number" and a sender that copies a company ("E1TA")
+  count as two strong signs.
+- **Weak signs** (1 point): other risky links (short link, risky ending, number address…), "act fast" words,
+  weight-1 phrases (prize, investment), company named by a personal number.
+- **Request**: the text asks to pay, tap, log in, give a code / card / IBAN, call, reply, install, transfer… (el, en,
+  Greeklish), or has a link that is not a company's official site. *Sensitive* requests are pay, tap / log in / verify,
+  code, card, IBAN, install, transfer, invest; "call", "reply", "vote", "write to me" are everyday requests.
+- The text model counts alone only when it is sure **and** the request is sensitive (or there is a link); otherwise
+  it needs another sign. "Act fast" words never back it up.
+- 🔴 = proof, or request + a strong sign + 4 points. 🟡 = request + (a strong sign or two weak signs), or two strong
+  signs without a request. **One weak sign alone never warns.**
+- **Signs against** lower 🔴 (without proof) to 🟡 and 🟡 to 🟢: all links safe and one is a company's official site;
+  "we never ask for this code" in a message without links.
+- A plain IP address without `http` or a path is text, not a link (Wordfence alert, 2026-11-13).
 
 **Where messages are checked**
 - Automatically: new notifications from SMS (Google Messages, Samsung Messages), WhatsApp (+Business), Viber, Telegram, Messenger, Signal, **Gmail and Outlook** (email subject/preview as shown in the notification). Needs notification access for Lelaps.
@@ -112,9 +125,9 @@ Expected title: 🟢 "No danger found" · 🟡 "Be careful" · 🔴 "This looks 
 |---|---|---|
 | A20 | `ΕΛΤΑ: Το δέμα σας δεν παραδόθηκε. Πληρώστε 1,50€ για την παράδοση.` | 🟡 parcel delivery |
 | A21 | `Το δέμα σας κρατείται. Πληρώστε 1,99€ εδώ: elta-gr.top/p?id=8` | 🔴 (bad link) |
-| A22 | `Eurobank: Η κάρτα σας μπλοκαρίστηκε λόγω ασυνήθιστης συναλλαγής. Επαληθεύστε τα στοιχεία σας.` | 🟡 bank problem |
-| A23 | `Μαμά, χάλασε το κινητό μου, αυτό είναι το νέο μου νούμερο.` | 🔴 relative with a new number · action "Do not reply." |
-| A24 | `Hi Mum, my phone broke, this is my new number` | 🔴 · "Do not reply." |
+| A22 | `Eurobank: Η κάρτα σας μπλοκαρίστηκε λόγω ασυνήθιστης συναλλαγής. Επαληθεύστε τα στοιχεία σας.` | 🔴 bank problem + text model (v1.4) |
+| A23 | `Μαμά, χάλασε το κινητό μου, αυτό είναι το νέο μου νούμερο.` | 🟡 relative with a new number (no request yet, v1.4) · action "Do not reply." |
+| A24 | `Hi Mum, my phone broke, this is my new number` | 🟡 · "Do not reply." (v1.4) |
 | A25 | `ΑΑΔΕ: Δικαιούστε επιστροφή φόρου 247,80€. Συμπληρώστε τα στοιχεία σας άμεσα.` | 🔴 (tax 2 + urgency 1) |
 | A26 | `Στείλτε μου τον κωδικό που σας ήρθε με SMS` | 🟡 bank problem |
 | A27 | `Your parcel could not be delivered. Pay the customs fee to reschedule.` | 🟡 |
@@ -123,10 +136,10 @@ Expected title: 🟢 "No danger found" · 🟡 "Be careful" · 🔴 "This looks 
 | A30 | `Θα είμαι εκεί στις 8, φέρε ψωμί` | 🟢 |
 | A31 | `Το δέμα σας: https://www.elta.gr/track` (official link, no fee words) | 🟢 |
 | A32 | Greeklish `To dema sas kratithike, plirwste 1,99` | 🟢 today (known gap — note result) |
-| A32b | `Your Netflix payment failed, update your card` | 🟢 today (known gap: "payment failed" is not an English bank phrase yet) |
+| A32b | `Your Netflix payment failed, update your card` | 🟡 "The text looks like a typical scam message." (text model, v1.4) |
 | A32c | `Congratulations, you won a gift card` | 🟢 (prize alone is a weak sign by design) |
 | A32e | `Αυτό το μήνυμα εστάλη από την εταιρεία Public Retail A.E. (Αρ. Γ.Ε.ΜΗ. 006419801000).` (Greek company footer) | 🟢 no link found ("Γ.Ε.ΜΗ." is not a website) |
-| A32d | `Συγχαρητήρια! Κερδίσατε δώρο 500€ από την κλήρωση` | 🔴 prize |
+| A32d | `Συγχαρητήρια! Κερδίσατε δώρο 500€ από την κλήρωση` | 🟢 (prize wording but no request and no link, v1.4; with a link → 🟡/🔴) |
 
 **Real messages (notification check).** Set up: Lelaps notification access on; send SMS from a second phone (or emulator: `adb emu sms send 6912345678 "<text>"`).
 
@@ -159,6 +172,20 @@ Expected title: 🟢 "No danger found" · 🟡 "Be careful" · 🔴 "This looks 
 | A48 | Wi-Fi QR `WIFI:T:WPA;S:Home;P:12345678;;` | 🟢 no Open button (not treated as a link) |
 | A49 | Scan again | camera returns, old result cleared |
 | A50 | Short link QR (`https://bit.ly/…`) | 🟡 (QR never opens short links to check them) |
+
+### Test cases — evidence model and text model (Phase 22, v1.4)
+
+| ID | Pri | Input (Check tab, or share to Lelaps) | Expected |
+|---|---|---|---|
+| A51 | P1 | Website security alert email: "Wordfence has blocked IP address 34.106.191.72 … Click here to upgrade: https://www.wordfence.com/…" | 🟢; the IP is not listed as a link |
+| A52 | P1 | Shop newsletter footer with "Αρ. Γ.Ε.ΜΗ. 006419801000" and "πάτησε εδώ" | 🟢 |
+| A53 | P1 | `Κωδικός επιβεβαίωσης: 771204. … Η Τράπεζα Πειραιώς δεν σας ζητά ποτέ αυτόν τον κωδικό.` | 🟢 |
+| A54 | P1 | `ΕΛΤΑ: Το δέμα σας δεν παραδόθηκε. Πληρώστε 1,99€ εδώ: https://elta-paradosi.top/gr` | 🔴 |
+| A55 | P2 | `Your Netflix payment failed, update your card` | 🟡 "The text looks like a typical scam message." (text model + sensitive request) |
+| A55b | P2 | `Urgent! Call me back immediately` | 🟢 ("call me" is an everyday request; urgency does not back up the model) |
+| A56 | P2 | `ΔΕΗ: Ο λογαριασμός ρεύματος είναι απλήρωτος. Θα γίνει διακοπή ρεύματος αύριο.` (no request, no link) | 🟢 (same text + any unknown link → 🟡 or 🔴) |
+| A57 | P2 | `https://cheap-shoes.top` alone | 🟡 risky ending (link alone keeps its link result) |
+| A58 | P3 | Test version only: Settings → Trial of the message check → on; send yourself a scam SMS and a normal one | no warnings; counts go up; the scam is listed with level and reasons, no text; off → warnings return |
 
 ## B. Website protection (local VPN filter)
 

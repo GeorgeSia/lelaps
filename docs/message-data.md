@@ -117,3 +117,32 @@ Test split (never used for training or limits):
 Before the model (22.4): 0 false alarms, 24.2 % caught. The one false alarm: a Speedex SMS "the courier visits
 today; to change the day call 210…" (model sure + "call"). Small test numbers: 1 false alarm in 792 is not yet
 proof of ≤ 1 per 1,000; the trial on a real phone (22.9) measures more normal messages.
+
+### Final rule (22.10), shipped
+
+QA rows showed one more false alarm: "Urgent! Call me back immediately" (a normal message) → 🟡 (model sure +
+"call"). Two refinements, then the limits were chosen again (same values, 0.55 / 0.80; same model file):
+- Requests are *sensitive* (pay, tap / log in / verify, code, card, IBAN, install, transfer, invest) or *everyday*
+  (call, reply, vote, write to me). The model alone needs a sensitive request or a link.
+- "Act fast" words never back up the model.
+- A link pasted or scanned alone keeps its own link result (QA A12/A13/A45/A50 unchanged).
+
+| group | normal | false alarms | per 1,000 | scams | caught | catch rate | caught 🔴 |
+|---|---|---|---|---|---|---|---|
+| all | 792 | 0 | 0.0 | 99 | 54 | 54.5 % | 20 |
+| Greek (el + Greeklish) | 49 | 0 | 0.0 | 22 | 14 | 63.6 % | 10 |
+| English | 743 | 0 | 0.0 | 77 | 40 | 51.9 % | 10 |
+
+Trade-off (precision first, the user's main complaint): English catch 75 % → 52 %. The lost English scams are old
+UK premium-rate texts that only say "call 0906…" / "text WIN to 8xxxx" — not how scams in Greece work today. Greek catch
+is unchanged; no false alarm left on the test split (0 of 792, both user reports included).
+
+| Step | false alarms / 1,000 | caught | Greek caught |
+|---|---|---|---|
+| v1.3.2 rules (baseline) | 5.2 | 27.3 % | 59.1 % |
+| 22.4 evidence model | 0.0 | 24.2 % | 59.1 % |
+| 22.6 + text model | 1.3 | 72.7 % | 63.6 % |
+| 22.10 final rule | 0.0 | 54.5 % | 63.6 % |
+
+Limits of these numbers: 99 test scams and 49 Greek normal messages are few; Greek items are written by us from
+public reports (not real messages). The real-phone trial (22.9) is the next measurement.

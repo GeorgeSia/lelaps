@@ -14,6 +14,9 @@ Lelaps protects you from scams. It does all checks on your phone. You do not nee
 - Statistics about blocked websites and trackers (per app, per day; kept 30 days).
 - Your settings.
 - Photos you clean with "Remove location" (a temporary copy in the app cache).
+- The message check model (a list of letter-group weights, updated with the website lists). It holds no messages.
+- Test versions only: "Trial of the message check" results (day, time, kind of app, level, reason; no text, no
+  sender, no app name), if you turn the trial on.
 
 This data is not included in cloud backups.
 
@@ -50,6 +53,14 @@ Lelaps does not hold your personal data on any server, so there is nothing for u
 ## Donations
 
 Lelaps is free. Every feature is free. You can donate in the Donate tab. Google Play handles the payment: Lelaps does not get your name, card or account details. Google Play's privacy policy applies to the payment. Lelaps keeps only a "thank you" note on your phone.
+
+## Data sources
+
+The website lists come from the Hagezi DNS Blocklists (GPL-3.0). The message check model was trained on our own
+computer with two public research sets, the SMS Phishing Dataset (S. Mishra and D. Soni, Mendeley Data, CC BY 4.0)
+and the SMS Spam Collection (T. A. Almeida and J. M. Gómez Hidalgo, UCI Machine Learning Repository, CC BY 4.0), and
+with Greek example messages we wrote ourselves from public warnings. Your messages are never used for training and
+never leave your phone.
 
 ## Shared number list ("Protect the community")
 
