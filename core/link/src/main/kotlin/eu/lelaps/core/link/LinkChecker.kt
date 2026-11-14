@@ -136,8 +136,13 @@ class LinkChecker(
         if (url.scheme == "http" && LOGIN_WORDS.any { url.path.contains(it, ignoreCase = true) }) {
             s.weak(ReasonCode.LINK_HTTP_LOGIN, 1)
         }
+        if (isAppFile(url.path)) s.weak(ReasonCode.LINK_APP_FILE, 2)
         return s
     }
+
+    /** "/update.apk", "/app.xapk?x=1": an Android app file. */
+    private fun isAppFile(path: String): Boolean =
+        path.substringBefore('?').substringBefore('#').lowercase().let { p -> APP_FILES.any { p.endsWith(it) } }
 
     private fun isShortener(
         host: String,
@@ -147,6 +152,7 @@ class LinkChecker(
     private companion object {
         const val DANGER_SCORE = 3
         const val MAX_LINKS = 10
+        val APP_FILES = listOf(".apk", ".xapk", ".apks")
         val LOGIN_WORDS =
             listOf(
                 "login",

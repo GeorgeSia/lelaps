@@ -30,7 +30,6 @@ class TextRulesTest {
             "Eurobank: Η κάρτα σας μπλοκαρίστηκε λόγω ασυνήθιστης συναλλαγής. Επαληθεύστε τα στοιχεία σας.",
             "Ο λογαριασμός σας έχει ανασταλεί. Επιβεβαιώστε τον κωδικό σας άμεσα.",
             "ΑΑΔΕ: Δικαιούστε επιστροφή φόρου 247,80€. Συμπληρώστε τα στοιχεία σας.",
-            "ΔΕΗ: Ο λογαριασμός ρεύματος είναι απλήρωτος. Θα γίνει διακοπή ρεύματος αύριο.",
             "Μαμά, χάλασε το κινητό μου, αυτό είναι το νέο μου νούμερο. Στείλε μου μήνυμα στο WhatsApp.",
             "Γεια σου μανούλα, άλλαξα νούμερο, σώσε αυτό",
             "Speedex: Το δέμα σας είναι σε αναμονή. Ενημερώστε τη διεύθυνση παράδοσης εδώ.",
@@ -43,10 +42,8 @@ class TextRulesTest {
             "gov.gr: Έχετε εκκρεμή επιστροφή φόρου. Συμπληρώστε τα στοιχεία της κάρτας σας.",
             "e-ΕΦΚΑ: Δικαιούστε επίδομα 400€. Επιβεβαιώστε τα στοιχεία σας.",
             "ΕΛ.ΑΣ.: Έχετε απλήρωτο πρόστιμο τροχαίας. Πληρώστε σήμερα για να μην αυξηθεί.",
-            "ΕΥΔΑΠ: Ο λογαριασμός νερού είναι ληξιπρόθεσμος. Θα γίνει διακοπή υδροδότησης.",
             "Μπαμπά, άλλαξα κινητό, αυτό είναι το νέο μου νούμερο. Μου στέλνεις κάτι επειγόντως;",
             "Γιαγιά, χάλασε το κινητό μου, γράψε μου σε αυτό το νέο νούμερο",
-            "Συγχαρητήρια! Κερδίσατε δώρο 500€ από την κλήρωση του σούπερ μάρκετ.",
             "Επενδύστε σε κρυπτονομίσματα με εγγυημένη απόδοση 30% τον μήνα.",
             "Your parcel could not be delivered. Pay the customs fee to reschedule.",
             "Your bank account has been suspended due to unusual activity. Verify now.",
@@ -75,6 +72,24 @@ class TextRulesTest {
             "Θα σε πάρω τηλέφωνο αργότερα, είμαι σε σύσκεψη.",
             "Η συνάντηση μεταφέρθηκε για την Πέμπτη στις 18:00.",
         )
+
+    /** Scam-like wording that asks for nothing and has no link: real notices look the same (Phase 22). */
+    private val noRequest =
+        listOf(
+            "ΔΕΗ: Ο λογαριασμός ρεύματος είναι απλήρωτος. Θα γίνει διακοπή ρεύματος αύριο.",
+            "ΕΥΔΑΠ: Ο λογαριασμός νερού είναι ληξιπρόθεσμος. Θα γίνει διακοπή υδροδότησης.",
+            "Συγχαρητήρια! Κερδίσατε δώρο 500€ από την κλήρωση του σούπερ μάρκετ.",
+        )
+
+    @Test
+    fun `scam wording without a request is not enough, with a link it is`() {
+        val safeAlone = noRequest.filter { level(it) == RiskLevel.SAFE }
+        assertEquals(noRequest, safeAlone)
+        val risky = Verdict(RiskLevel.CAUTION, listOf(ReasonCode.LINK_RISKY_TLD), UserAction.DO_NOT_TAP_LINK)
+        noRequest.forEach {
+            assertTrue(it, MessageVerdict.combine(rules.match(it), listOf(risky), null).level != RiskLevel.SAFE)
+        }
+    }
 
     @Test
     fun `scam texts are flagged`() {
@@ -108,18 +123,30 @@ class TextRulesTest {
     }
 
     @Test
-    fun `family scam asks not to reply`() {
+    fun `family scam asks not to reply - caution alone, danger when it asks for something`() {
         val v = MessageVerdict.combine(rules.match("Μαμά χάλασε το κινητό μου, νέο νούμερο"), emptyList(), null)
-        assertEquals(RiskLevel.DANGER, v.level)
+        assertEquals(RiskLevel.CAUTION, v.level)
         assertEquals(UserAction.DO_NOT_REPLY, v.action)
+        val asks =
+            MessageVerdict.combine(
+                rules.match("Μαμά χάλασε το κινητό μου, νέο νούμερο. Στείλε μου 300€"),
+                emptyList(),
+                null,
+            )
+        assertEquals(RiskLevel.DANGER, asks.level)
     }
 
     @Test
-    fun `ai raises one level but not alone to danger`() {
+    fun `ai is one strong sign - it needs a request`() {
         val ai = AiResult(isScam = true, confidence = 0.9f)
-        assertEquals(RiskLevel.CAUTION, MessageVerdict.combine(rules.match("hello"), emptyList(), ai).level)
-        assertTrue(ReasonCode.TEXT_AI_SCAM in MessageVerdict.combine(rules.match("hello"), emptyList(), ai).reasons)
+        assertEquals(RiskLevel.SAFE, MessageVerdict.combine(rules.match("hello there"), emptyList(), ai).level)
+        val asks = MessageVerdict.combine(rules.match("hello, please reply to me"), emptyList(), ai)
+        assertEquals(RiskLevel.CAUTION, asks.level)
+        assertTrue(ReasonCode.TEXT_AI_SCAM in asks.reasons)
         val lowConfidence = AiResult(isScam = true, confidence = 0.5f)
-        assertEquals(RiskLevel.SAFE, MessageVerdict.combine(rules.match("hello"), emptyList(), lowConfidence).level)
+        assertEquals(
+            RiskLevel.SAFE,
+            MessageVerdict.combine(rules.match("hello, please reply to me"), emptyList(), lowConfidence).level,
+        )
     }
 }

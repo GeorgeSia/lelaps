@@ -41,6 +41,9 @@ enum class ReasonCode {
     LINK_HTTP_LOGIN,
     LINK_HIDDEN_ADDRESS,
 
+    /** The link downloads an Android app file (.apk): a strong sign in a message (Phase 22). */
+    LINK_APP_FILE,
+
     // Messages
     TEXT_PATTERN_COURIER,
     TEXT_PATTERN_BANK,

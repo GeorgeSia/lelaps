@@ -61,3 +61,17 @@ False alarms: a bank one-time code that says "we never ask for this code" (bank 
 cut (utility pattern), the Wordfence alert (plain IP address), one English SMS (tax pattern).
 Missed: most English misses are old prize / premium-rate texts ("call 09061…", "you have won"); no link, no Greek
 pattern applies. Far from the goal (≤ 1 false alarm per 1,000).
+
+### Evidence model (22.4)
+
+| group | normal | false alarms | per 1,000 | scams | caught | catch rate | caught 🔴 |
+|---|---|---|---|---|---|---|---|
+| all | 775 | 0 | 0.0 | 99 | 24 | 24.2 % | 8 |
+| Greek (el + Greeklish) | 33 | 0 | 0.0 | 22 | 13 | 59.1 % | 7 |
+| English | 742 | 0 | 0.0 | 77 | 11 | 14.3 % | 1 |
+
+All 4 false alarms are gone (both user reports, the one-time code, the planned water cut). Greek catch unchanged.
+New sign "link downloads an app (.apk)" won back one English scam. 3 English scams are lost on purpose: each had
+exactly one weak link sign (a short link or a risky ending) and nothing else, which the old rule alerted on and which
+many normal shop SMS also have. The text model (22.6–22.8) is the planned way to catch such texts. Accepted as the
+new baseline (user decision recorded in the Phase 22 plan: one weak sign alone never alerts).

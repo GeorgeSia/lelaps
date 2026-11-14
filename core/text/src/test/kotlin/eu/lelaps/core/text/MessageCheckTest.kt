@@ -51,9 +51,9 @@ class MessageCheckTest {
         }
 
     @Test
-    fun `AI can raise a safe message`() =
+    fun `AI can raise a message that asks for something`() =
         runBlocking {
-            val r = check.check("Hello, please answer me as soon as you can today", ai = ai)
+            val r = check.check("Hello, please reply to me as soon as you can today", ai = ai)
             assertEquals(1, aiCalls)
             assertEquals(RiskLevel.CAUTION, r.verdict.level)
         }

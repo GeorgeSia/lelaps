@@ -103,6 +103,14 @@ object EvaluateCommand {
         val now = Baseline(Metrics.of(results), Metrics.of(results.filter { it.first.lang != "en" }))
         val report = Report.markdown(results)
         File(Paths.out, "report.md").apply { parentFile.mkdirs() }.writeText(report)
+        // Every alert, one per line, sorted: diff two runs to see exactly what a change gained or lost.
+        File(Paths.out, "alerts.tsv").writeText(
+            results
+                .filter { it.second.level != RiskLevel.SAFE }
+                .map { "${it.first.label}\t${it.second.level}\t${it.first.text.replace(Regex("\\s+"), " ")}" }
+                .sorted()
+                .joinToString("\n", postfix = "\n"),
+        )
         println(report.substringBefore("## False alarms"))
         if ("--write-baseline" in args) Paths.baseline.writeText(json.encodeToString(Baseline.serializer(), now) + "\n")
         if ("--check" in args) return check(now)
