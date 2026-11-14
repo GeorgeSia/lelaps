@@ -217,6 +217,7 @@ Apps set to "no internet" get no answer at all.
 | C8 | P3 | Fresh install, nothing blocked yet | "Nothing blocked yet. Check again in a day." |
 | C9 | P2 | Privacy → Trackers in my apps | progress bar, then per app "N trackers found:" with names (same company names as the report) or "No known trackers." |
 | C10 | P3 | Trackers in my apps with many apps (150+ if possible; note the number) | finishes, no crash, phone stays usable |
+| C11 | P2 | USB debugging on, from the PC: `adb shell ping -c1 secure.eicar.org` → Privacy report | 🟡 card "Shell · Part of Android", "1 dangerous website blocked", "Blocked: secure.eicar.org", note "Built into every Android phone…"; **no** "This app can see" list, no "Open app permissions" (bug 18d.1) |
 
 ## D. Calls (call guard)
 
@@ -308,6 +309,7 @@ Scan: daily, and within a minute after any app install.
 | H7 | P1 | Samsung / Xiaomi / Huawei / OPPO / vivo phone, Lelaps battery = Optimized | Phone check 🟡 "Battery saving" with the steps for that phone maker; Fix opens Lelaps app info; set Battery → Unrestricted → 🟢 within 30 s |
 | H8 | P2 | Pixel or emulator | "Battery saving" 🟢 "Your phone lets Lelaps keep running…"; onboarding step "Keep Lelaps running" already ✓ Done |
 | H6 | P3 | Play Protect item | always 🟢 guide; button opens Play Protect settings (Lelaps cannot read its state) |
+| H9 | P1 | USB debugging on (Home 🟡) → turn it off in Developer options → back to Lelaps (no restart) | Home and Phone check 🟢 within 2 s (bug 18d.2) |
 
 ## I. Leaked passwords and emails (`feature/breach`)
 Only the first 5 characters of the password's SHA-1 code are sent to Have I Been Pwned; the check happens on the phone.

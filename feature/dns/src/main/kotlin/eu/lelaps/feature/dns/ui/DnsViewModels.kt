@@ -160,7 +160,14 @@ class PrivacyReportViewModel
             rows
                 .groupBy { it.packageName }
                 .map { (pkg, list) ->
-                    PrivacyReportRules.build(pkg, appLabel(context, pkg), list, catalog, access.accessOf(pkg))
+                    PrivacyReportRules.build(
+                        packageName = pkg,
+                        label = appLabel(context, pkg),
+                        rows = list,
+                        catalog = catalog,
+                        access = access.accessOf(pkg),
+                        androidPart = access.isAndroidPart(pkg),
+                    )
                 }.filter { it.trackerHits + it.blockedThreats > 0 }
                 .sortedWith(
                     compareByDescending<AppReport> { it.level.ordinal }

@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import dagger.hilt.android.AndroidEntryPoint
 import eu.lelaps.app.ui.LelapsRoot
 import eu.lelaps.core.ui.DeepLink
+import eu.lelaps.core.ui.status.StatusRefresh
 import eu.lelaps.core.ui.theme.LelapsTheme
 import eu.lelaps.feature.dns.service.DnsController
 import eu.lelaps.feature.dns.service.VpnSetupStep
@@ -49,6 +50,8 @@ class MainActivity : AppCompatActivity() {
         super.onResume()
         // Foreground start is always allowed: restart protection if it stopped.
         dnsController.ensureRunning()
+        // The user may have fixed something in Android settings: show it now, not at the next poll (QA H9).
+        StatusRefresh.request()
     }
 
     @Deprecated("Needed for VpnService.prepare(), which has no Activity Result API.")

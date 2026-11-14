@@ -7,6 +7,16 @@ import org.junit.Test
 
 class AppAccessTest {
     @Test
+    fun `Android's own parts are the system user ids, in every phone user`() {
+        assertTrue(AppAccessRules.isAndroidPart(1000)) // system
+        assertTrue(AppAccessRules.isAndroidPart(2000)) // Shell (USB debugging)
+        assertTrue(AppAccessRules.isAndroidPart(1_002_000)) // Shell in a second phone user
+        assertFalse(AppAccessRules.isAndroidPart(10_123)) // normal app
+        assertFalse(AppAccessRules.isAndroidPart(1_010_123)) // normal app in a second phone user
+        assertFalse(AppAccessRules.isAndroidPart(-1))
+    }
+
+    @Test
     fun `maps granted permissions to plain access kinds`() {
         val access =
             AppAccessRules.from(

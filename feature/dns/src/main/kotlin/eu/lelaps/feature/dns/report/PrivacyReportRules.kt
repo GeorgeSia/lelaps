@@ -33,6 +33,10 @@ data class AppReport(
     val level: RiskLevel,
     /** Show "talks to advertising companies…" (QA C5: not for analytics-only apps). */
     val adsWithPersonalData: Boolean = false,
+    /** Blocked dangerous addresses, most attempts first (at most [PrivacyReportRules.TOP_DOMAINS]). */
+    val threatDomains: List<String> = emptyList(),
+    /** Android's own part (e.g. Shell): labelled as such, no access list, no permission button (QA C11). */
+    val androidPart: Boolean = false,
 )
 
 /** Pure rules for the report card. */
@@ -46,24 +50,19 @@ object PrivacyReportRules {
         rows: List<DomainStat>,
         catalog: TrackerCatalog,
         access: Set<AppAccess>,
+        androidPart: Boolean = false,
     ): AppReport {
         val trackers = rows.filter { it.category == DomainCategory.TRACKER }
         val companies =
             trackers
                 .groupBy { catalog.companyFor(it.domain) }
-                .map { (c, list) ->
-                    val byDomain =
-                        list
-                            .groupBy { it.domain }
-                            .mapValues { (_, l) -> l.sumOf { it.count } }
-                            .entries
-                            .sortedByDescending { it.value }
-                    CompanyHits(c, list.sumOf { it.count }, byDomain.take(TOP_DOMAINS).map { it.key })
-                }
+                .map { (c, list) -> CompanyHits(c, list.sumOf { it.count }, topDomains(list)) }
                 .sortedWith(compareBy<CompanyHits> { it.company == null }.thenByDescending { it.count })
         val known = companies.mapNotNull { it.company }
         val collects = known.flatMap { it.collects }.toSet().sortedBy { it.ordinal }
-        val threats = rows.filter { it.category == DomainCategory.SCAM }.sumOf { it.count }
+        val threatRows = rows.filter { it.category == DomainCategory.SCAM }
+        val threats = threatRows.sumOf { it.count }
+        val shownAccess = if (androidPart) emptySet() else access
         return AppReport(
             packageName = packageName,
             label = label,
@@ -71,11 +70,23 @@ object PrivacyReportRules {
             blockedThreats = threats,
             companies = companies,
             collects = collects,
-            access = access.sortedBy { it.ordinal },
-            level = level(known, access, threats),
-            adsWithPersonalData = known.any { it.kind in adKinds } && access.any { it.personal },
+            access = shownAccess.sortedBy { it.ordinal },
+            level = level(known, shownAccess, threats),
+            adsWithPersonalData = known.any { it.kind in adKinds } && shownAccess.any { it.personal },
+            threatDomains = topDomains(threatRows),
+            androidPart = androidPart,
         )
     }
+
+    /** Addresses with the most attempts first (all days together), at most [TOP_DOMAINS]. */
+    private fun topDomains(rows: List<DomainStat>): List<String> =
+        rows
+            .groupBy { it.domain }
+            .mapValues { (_, l) -> l.sumOf { it.count } }
+            .entries
+            .sortedByDescending { it.value }
+            .take(TOP_DOMAINS)
+            .map { it.key }
 
     /** CAUTION only for ad trackers in an app that can reach personal data, or for blocked dangerous sites. */
     fun level(

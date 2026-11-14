@@ -72,6 +72,12 @@
     <string name="report_collects_title">These companies usually collect:</string>
     <string name="report_access_title">This app can see:</string>
     <string name="report_action_permissions">Open app permissions</string>
+    <string name="report_android_part">Part of Android</string>
+    <string name="report_android_part_note">Built into every Android phone. Its access is for the phone itself, not for an app you installed.</string>
+    <plurals name="report_threat_domains">
+        <item quantity="one">Blocked: %1$s</item>
+        <item quantity="other">Blocked: %1$s</item>
+    </plurals>
     <string name="report_source_hint">Tap a company name to read what the company itself says it collects.</string>
     <string name="report_kind_analytics">measures app use</string>
     <string name="report_kind_ads">advertising</string>
