@@ -54,6 +54,18 @@ class MessageVerdictTest {
     }
 
     @Test
+    fun `text model - likely needs another sign, sure counts alone, both need a request`() {
+        fun lvl(
+            text: TextMatch,
+            model: ModelSign,
+        ) = MessageVerdict.combine(text, emptyList(), null, model = model).level
+        assertEquals(RiskLevel.SAFE, lvl(match(asks = true), ModelSign.LIKELY))
+        assertEquals(RiskLevel.CAUTION, lvl(match(weak = 1, asks = true), ModelSign.LIKELY))
+        assertEquals(RiskLevel.CAUTION, lvl(match(asks = true), ModelSign.SURE))
+        assertEquals(RiskLevel.SAFE, lvl(match(), ModelSign.SURE))
+    }
+
+    @Test
     fun `a dangerous link is proof`() {
         assertEquals(RiskLevel.DANGER, level(match(), listOf(danger)))
         assertEquals(RiskLevel.DANGER, level(match(), listOf(danger), LinkFacts(any = true, official = true)))

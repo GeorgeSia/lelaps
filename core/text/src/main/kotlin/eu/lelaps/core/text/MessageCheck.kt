@@ -19,6 +19,7 @@ class MessageCheck(
     private val links: LinkChecker,
     private val text: TextRules,
     private val sender: SenderCheck,
+    private val model: TextModel? = null,
 ) {
     /** [senderName] is the name or number shown in the notification; null when the user pasted the text. */
     suspend fun check(
@@ -31,13 +32,17 @@ class MessageCheck(
         val textMatch = text.match(message)
         val senderMatch = senderName?.let { sender.check(it, message) } ?: SenderMatch.NONE
         val facts = factsOf(linkResults)
-        val base = MessageVerdict.combine(textMatch, verdicts, null, senderMatch, facts)
+        val modelSays = model?.signOf(message) ?: ModelSign.NONE
+        val base = MessageVerdict.combine(textMatch, verdicts, null, senderMatch, facts, modelSays)
         // The AI step can only raise the level; skip it when the rules already found danger.
         if (ai == null || base.level == RiskLevel.DANGER || message.length < MIN_AI_LENGTH) {
             return MessageResult(base, linkResults)
         }
         val aiResult = ai.classify(message)
-        return MessageResult(MessageVerdict.combine(textMatch, verdicts, aiResult, senderMatch, facts), linkResults)
+        return MessageResult(
+            MessageVerdict.combine(textMatch, verdicts, aiResult, senderMatch, facts, modelSays),
+            linkResults,
+        )
     }
 
     private fun factsOf(links: List<LinkResult>): LinkFacts {

@@ -30,6 +30,7 @@ fun ReasonCode.textRes(): Int =
         ReasonCode.TEXT_PATTERN_INVESTMENT -> R.string.reason_text_investment
         ReasonCode.TEXT_URGENCY -> R.string.reason_text_urgency
         ReasonCode.TEXT_AI_SCAM -> R.string.reason_text_ai
+        ReasonCode.TEXT_MODEL -> R.string.reason_text_ai
         ReasonCode.SENDER_LOOKALIKE -> R.string.reason_sender_lookalike
         ReasonCode.SENDER_PERSONAL_NUMBER -> R.string.reason_sender_personal_number
         ReasonCode.CALL_PREMIUM_RATE -> R.string.reason_call_premium

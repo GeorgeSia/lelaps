@@ -89,3 +89,31 @@ New sign "link downloads an app (.apk)" won back one English scam. 3 English sca
 exactly one weak link sign (a short link or a risky ending) and nothing else, which the old rule alerted on and which
 many normal shop SMS also have. The text model (22.6–22.8) is the planned way to catch such texts. Accepted as the
 new baseline (user decision recorded in the Phase 22 plan: one weak sign alone never alerts).
+
+### Text model (22.6), version 2026111400
+
+`./gradlew :tools:msg-corpus:trainTextModel` → `build/msg-corpus/text-model.bin` (512 KB: 2^18 weights as 16-bit
+integers). Letter groups of 3–5 characters, logistic regression (AdaGrad, 12 passes), scam/normal balanced inside
+each language, Greek weighs half of English in total.
+
+Two limits, chosen without the test split (validation split + train split scored out-of-fold in two halves):
+from **0.55** the model is a strong sign next to any other sign; from **0.80** it also counts alone. Either way an
+alert still needs a request. Chosen = the pair that catches most while staying ≤ 1 false alarm per 1,000 and 0 on
+Greek normal messages (out-of-fold: 315 of 398 caught).
+
+First try (one limit, chosen on the English-only validation split) gave 8 false alarms on 33 Greek normal test
+messages: Greek training had more scams than normal messages, so the model learned "Greek = scam". Fixed with the
+per-language balance, 40 more Greek normal messages with scam-like words (`gr-normal-hard.jsonl`: codes, IBAN,
+payments, accounts, couriers) and the out-of-fold limits.
+
+Test split (never used for training or limits):
+
+| group | normal | false alarms | per 1,000 | scams | caught | catch rate | caught 🔴 |
+|---|---|---|---|---|---|---|---|
+| all | 792 | 1 | 1.3 | 99 | 72 | 72.7 % | 20 |
+| Greek (el + Greeklish) | 49 | 1 | 20.4 | 22 | 14 | 63.6 % | 10 |
+| English | 743 | 0 | 0.0 | 77 | 58 | 75.3 % | 10 |
+
+Before the model (22.4): 0 false alarms, 24.2 % caught. The one false alarm: a Speedex SMS "the courier visits
+today; to change the day call 210…" (model sure + "call"). Small test numbers: 1 false alarm in 792 is not yet
+proof of ≤ 1 per 1,000; the trial on a real phone (22.9) measures more normal messages.

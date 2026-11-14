@@ -43,3 +43,4 @@ registerCommand(
     "evaluate",
     "Runs the message check on the test split; -PmsgArgs=--check compares with tools/msg-corpus/baseline.json",
 )
+registerCommand("trainTextModel", "train", "Trains the text model and writes build/msg-corpus/text-model.bin")
