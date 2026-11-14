@@ -15,6 +15,7 @@ dependencies {
     implementation(project(":core:link"))
     implementation(project(":core:text"))
     implementation(libs.kotlinx.serialization.json)
+    implementation(libs.kotlinx.coroutines.core)
     implementation(libs.okhttp)
 }
 
@@ -37,3 +38,8 @@ fun registerCommand(
 }
 
 registerCommand("buildCorpus", "build", "Downloads the public sets and writes build/msg-corpus/corpus.jsonl")
+registerCommand(
+    "evaluateMessages",
+    "evaluate",
+    "Runs the message check on the test split; -PmsgArgs=--check compares with tools/msg-corpus/baseline.json",
+)
