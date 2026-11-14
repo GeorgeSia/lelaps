@@ -43,6 +43,23 @@ class MessageCheckTest {
         }
 
     @Test
+    fun `a link checked on its own keeps the link's own verdict`() =
+        runBlocking {
+            val alone =
+                MessageCheck(
+                    LinkChecker({
+                        LinkContext(riskyTlds = setOf("top"))
+                    }),
+                    TextRules(emptyList()),
+                    SenderCheck(emptyList()),
+                )
+            assertEquals(RiskLevel.CAUTION, alone.check("https://cheap-shoes.top").verdict.level)
+            assertEquals(RiskLevel.CAUTION, alone.check("  cheap-shoes.top/x ").verdict.level)
+            // Inside a message the same single weak sign is not enough.
+            assertEquals(RiskLevel.SAFE, alone.check("New shoes at https://cheap-shoes.top see you").verdict.level)
+        }
+
+    @Test
     fun `AI is skipped when the rules already found danger, and for very short texts`() =
         runBlocking {
             check.check("Your parcel is waiting, pay at https://evil.example/x", ai = ai)

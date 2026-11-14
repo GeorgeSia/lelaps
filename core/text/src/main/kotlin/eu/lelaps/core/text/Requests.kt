@@ -1,13 +1,15 @@
 package eu.lelaps.core.text
 
 /**
- * Does the message ask the reader to do something a scam needs: pay, tap or log in, give a code or card,
- * call, reply, install, transfer (Phase 22)? Scams always ask; many normal messages do not.
+ * Does the message ask the reader to do something (Phase 22)? Scams always ask; many normal messages do not.
+ * Two kinds:
+ * - sensitive: pay, tap / log in / verify, give a code, card or IBAN, install, transfer, invest;
+ * - everyday: call, reply, vote, write back, get in touch (friends ask this all the time).
  * Works on [TextNormalizer.normalize]d text (lower case, no accents, σ for ς).
  */
 object Requests {
-    /** Greek requests. Verb stems + "(τε|ε)" match the polite and the familiar form ("πληρώστε", "πλήρωσε"). */
-    private val greek =
+    /** Greek verb stems; "(τε|ε)" matches the polite and the familiar form ("πληρώστε", "πλήρωσε"). */
+    private val greekSensitive =
         anyOf(
             listOf(
                 "πληρωσ",
@@ -18,19 +20,13 @@ object Requests {
                 "ενημερωσ",
                 "συμπληρωσ",
                 "καταχωρ[ιη]σ",
-                "στειλ",
-                "καλεσ",
-                "τηλεφωνησ",
                 "κατεβασ",
                 "εγκαταστησ",
-                "ψηφισ",
                 "καταθεσ",
-                "απαντησ",
                 "ακυρωσ",
                 "ξεκλειδωσ",
                 "διεκδικησ",
                 "επενδυσ",
-                "επικοινωνησ",
             ).map { "$it(τε|ε)" } +
                 listOf(
                     "πληρωμη (εδω|τωρα|μεσω)",
@@ -39,8 +35,8 @@ object Requests {
                     "συνδεθ(ειτε|εισ)",
                     "πειτε",
                     "δωσ(τε|ε) (μου|μασ)",
+                    "στειλ(τε|ε)[^.]{0,30}(κωδικ|iban|στοιχει|χρηματ|λεφτα|€)",
                     "κανετε αιτηση",
-                    "γραψ(τε|ε) μου",
                     "ανοιξ(τε|ε) το συνημμενο",
                     "μεταφορα",
                     "iban",
@@ -48,14 +44,17 @@ object Requests {
                     "αριθμο (τησ )?καρτασ",
                 ),
         )
-    private val greeklish =
+    private val greekEveryday =
+        anyOf(
+            listOf("στειλ", "καλεσ", "τηλεφωνησ", "ψηφισ", "απαντησ", "επικοινωνησ").map { "$it(τε|ε)" } +
+                listOf("γραψ(τε|ε) μου"),
+        )
+    private val greeklishSensitive =
         anyOf(
             listOf(
                 "pliroste",
                 "plirwste",
                 "patiste",
-                "steile",
-                "steilte",
                 "kante klik",
                 "epivevaiwste",
                 "epibebaiwste",
@@ -64,7 +63,8 @@ object Requests {
             ),
             words = true,
         )
-    private val english =
+    private val greeklishEveryday = anyOf(listOf("steile", "steilte"), words = true)
+    private val englishSensitive =
         anyOf(
             listOf(
                 "pay",
@@ -74,26 +74,23 @@ object Requests {
                 "sign ?in",
                 "verify",
                 "confirm",
-                "call",
-                "ring",
-                "reply",
                 "claim",
                 "download",
                 "install",
-                "vote",
                 "transfer",
                 "deposit",
                 "invest",
                 "iban",
                 "bank details",
                 "update (your |the )?(details|card|payment|info|account)",
-                "send (me|us|your)",
+                "send (me|us) (the |your )?(money|code|details)",
                 "share (the |your )?code",
                 "card (details|number)",
-                "contact (our|us)",
             ),
             words = true,
         )
+    private val englishEveryday =
+        anyOf(listOf("call", "ring", "reply", "vote", "send (me|us|your)", "contact (our|us)"), words = true)
 
     /** Warnings that say "never share this code": typical of real one-time codes and bank notices. */
     private val neverShare =
@@ -109,15 +106,19 @@ object Requests {
             ),
         )
 
+    /** Any request, sensitive or everyday. */
+    fun asksAction(normalized: String): Boolean =
+        asksSensitive(normalized) ||
+            listOf(greekEveryday, greeklishEveryday, englishEveryday).any { it.containsMatchIn(normalized) }
+
+    /** Pay, tap / log in / verify, give a code, card or IBAN, install, transfer, invest. */
+    fun asksSensitive(normalized: String): Boolean =
+        listOf(greekSensitive, greeklishSensitive, englishSensitive).any { it.containsMatchIn(normalized) }
+
+    fun saysNeverShare(normalized: String): Boolean = neverShare.containsMatchIn(normalized)
+
     private fun anyOf(
         parts: List<String>,
         words: Boolean = false,
     ): Regex = Regex(parts.joinToString("|", if (words) "\\b(" else "(", if (words) ")\\b" else ")"))
-
-    fun asksAction(normalized: String): Boolean =
-        greek.containsMatchIn(normalized) ||
-            greeklish.containsMatchIn(normalized) ||
-            english.containsMatchIn(normalized)
-
-    fun saysNeverShare(normalized: String): Boolean = neverShare.containsMatchIn(normalized)
 }

@@ -28,6 +28,10 @@ class MessageCheck(
         ai: AiTextClassifier? = null,
     ): MessageResult {
         val linkResults = links.checkText(message)
+        // Only a link (pasted in Check, or a QR code): the user asks about the link itself, so it keeps its verdict.
+        linkResults.singleOrNull()?.takeIf { message.trim() == it.url.raw.trim() }?.let {
+            return MessageResult(it.verdict, linkResults)
+        }
         val verdicts = linkResults.map { it.verdict }
         val textMatch = text.match(message)
         val senderMatch = senderName?.let { sender.check(it, message) } ?: SenderMatch.NONE

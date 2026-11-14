@@ -6,6 +6,7 @@ import eu.lelaps.core.common.Verdict
 import eu.lelaps.core.link.LinkChecker
 import eu.lelaps.core.link.LinkContext
 import eu.lelaps.core.rules.PackCodec
+import eu.lelaps.core.rules.PatternCategory
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -18,7 +19,8 @@ class MessageVerdictTest {
         weak: Int = 0,
         asks: Boolean = false,
         neverShare: Boolean = false,
-    ) = TextMatch(0, emptySet(), emptyList(), strong, weak, asks, neverShare)
+        sensitive: Boolean = false,
+    ) = TextMatch(0, emptySet(), emptyList(), strong, weak, asks || sensitive, neverShare, sensitive)
 
     private fun link(vararg reasons: ReasonCode) = Verdict(RiskLevel.CAUTION, reasons.toList())
 
@@ -54,15 +56,19 @@ class MessageVerdictTest {
     }
 
     @Test
-    fun `text model - likely needs another sign, sure counts alone, both need a request`() {
+    fun `text model - likely needs another sign, sure alone needs a sensitive request or a link`() {
         fun lvl(
             text: TextMatch,
             model: ModelSign,
         ) = MessageVerdict.combine(text, emptyList(), null, model = model).level
         assertEquals(RiskLevel.SAFE, lvl(match(asks = true), ModelSign.LIKELY))
         assertEquals(RiskLevel.CAUTION, lvl(match(weak = 1, asks = true), ModelSign.LIKELY))
-        assertEquals(RiskLevel.CAUTION, lvl(match(asks = true), ModelSign.SURE))
+        assertEquals(RiskLevel.CAUTION, lvl(match(sensitive = true), ModelSign.SURE))
+        assertEquals(RiskLevel.SAFE, lvl(match(asks = true), ModelSign.SURE)) // "call me back"
         assertEquals(RiskLevel.SAFE, lvl(match(), ModelSign.SURE))
+        // Urgency alone does not back up a likely model score.
+        val urgent = TextMatch(1, setOf(PatternCategory.URGENCY), listOf("u"), weak = 1, asksAction = true)
+        assertEquals(RiskLevel.SAFE, lvl(urgent, ModelSign.LIKELY))
     }
 
     @Test
