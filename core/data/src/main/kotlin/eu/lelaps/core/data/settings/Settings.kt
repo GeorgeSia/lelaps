@@ -77,6 +77,8 @@ data class AppSettings(
     /** Expanding short links sends the link to the short-link service (§2). Off until user agrees. */
     val expandShortLinks: Boolean = false,
     val aiTextCheck: Boolean = true,
+    /** Phase 22.9, debug builds only: check messages without alerts and keep only counts. */
+    val trialMode: Boolean = false,
     val wifiWarning: Boolean = true,
     val simSwapAlert: Boolean = true,
     val bankCallWarning: Boolean = true,

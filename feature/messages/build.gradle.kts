@@ -2,6 +2,7 @@ plugins {
     id("lelaps.android.library")
     id("lelaps.android.compose")
     id("lelaps.hilt")
+    alias(libs.plugins.kotlin.serialization)
 }
 
 dependencies {
@@ -17,6 +18,7 @@ dependencies {
     implementation(libs.androidx.hilt.viewmodel.compose)
     implementation(libs.androidx.compose.material.icons)
     implementation(libs.okhttp)
+    implementation(libs.kotlinx.serialization.json)
     implementation(libs.androidx.camera.camera2)
     implementation(libs.androidx.camera.lifecycle)
     implementation(libs.androidx.camera.view)

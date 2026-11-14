@@ -20,11 +20,15 @@ import eu.lelaps.core.data.rules.RulesProvider
 import eu.lelaps.core.data.settings.MessageResponse
 import eu.lelaps.core.data.settings.SettingsRepository
 import eu.lelaps.core.ui.text.textRes
+import eu.lelaps.feature.messages.trial.TrialLog
+import eu.lelaps.feature.messages.trial.TrialRules
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
 import javax.inject.Inject
 
 /** Text of one message notification. */
@@ -73,6 +77,8 @@ class MessageListenerService : NotificationListenerService() {
 
     @Inject lateinit var clock: Clock
 
+    @Inject lateinit var trial: TrialLog
+
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val seen = LinkedHashMap<Int, Long>()
 
@@ -120,6 +126,18 @@ class MessageListenerService : NotificationListenerService() {
         if (!MessageSources.accept(pkg, apps, source.category, source.chatLayout, source.ongoing)) return
         val analysis = analyzer.analyze(message.text, sender = message.sender)
         val v = analysis.verdict
+        if (settings.current().trialMode && TrialRules.isDebugBuild(this)) {
+            // Trial (22.9): count only, no alert, no text, no sender, no app.
+            val now = LocalDateTime.now()
+            trial.record(
+                day = now.format(DateTimeFormatter.BASIC_ISO_DATE).toInt(),
+                time = now.format(DateTimeFormatter.ofPattern("HH:mm")),
+                channel = TrialRules.channelOf(pkg),
+                level = v.level,
+                reasons = v.reasons,
+            )
+            return
+        }
         if (v.level == RiskLevel.SAFE) return
         Log.i(TAG, "message from $pkg: ${v.level}")
         val now = clock.nowMillis()
