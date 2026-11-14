@@ -274,14 +274,14 @@ Phase 5 emulator check: call from +216 → 🟡 "Suspicious call"; Greek fake-pa
 Trigger: a real Wordfence security alert email → 🟡 only because the plain IP `34.106.191.72` counted as a link (replayed 2026-11-13: 0 text patterns, 0 sender signs, 6 other links 🟢). Plan approved 2026-11-14; no code yet.
 | Step | Status | Note |
 |---|---|---|
-| 22.1 | | Data sources + licences. |
-| 22.2 | | `tools/msg-corpus`. |
-| 22.3 | | Harness + baseline. |
-| 22.4 | | Evidence model + action detector + plain IP not a link. |
-| 22.5 | | Generated / translated training data. |
-| 22.6 | | Train text model. |
-| 22.7 | | Model file in the signed pack. |
-| 22.8 | | Use in app. |
-| 22.9 | | Trial mode (needs user OK per phone). |
-| 22.10 | | Credits, privacy policy, QA rows. |
-| 22.11 | | Check. |
+| 22.1 | ✓ | `docs/message-data.md`: Mishra & Soni (CC BY 4.0) and UCI SMS Spam (CC BY 4.0) at pinned SHA-256; SpamShield not used (gated login, no Greek); Smishtank not used (licence unclear). No public Greek scam dataset exists (searched 2026-11-14). |
+| 22.2 | ✓ | `tools/msg-corpus`: downloads + dedupe + fixed splits; Greek seed set written in our own words: 50 scams from 47 public reports (helper agent collected campaign facts, no copied texts), 72 + 40 normal messages in real formats, 2 user reports (personal data removed). |
+| 22.3 | ✓ | `MessageCheck` (core/text) shared by app and harness; `evaluateMessages` report + `alerts.tsv`; CI step fails when false alarms rise or catches fall. Baseline v1.3.2: 5.2 false alarms / 1,000, 27.3 % caught. |
+| 22.4 | ✓ | Evidence model: proof / strong / weak / against, requests; plain IP without http = text; new sign "link downloads an app (.apk)". False alarms 4 → 0; 3 English scams with one weak link sign lost on purpose. |
+| 22.5 | ✓ | 210 generated Greek / Greeklish training variants (train items only). Hand check of 70 items found and fixed 3 generation bugs. |
+| 22.6 | ✓ | Text model: hashed 3–5 letter groups, logistic regression (pure Kotlin), 512 KB. First try learned "Greek = scam" (8/33 Greek false alarms) → per-language balance, 40 hard Greek normal messages, limits chosen out-of-fold (0.55 / sure 0.80). |
+| 22.7 | ✓ | Model ships as signed list file `text-model.bin` (built-in asset + daily manifest update, "file" format in list builder); ListStore uses the newest valid copy. Scoring < 1 ms per long message (JVM test). |
+| 22.8 | ✓ | App uses the model (notifications, Check tab, share target, QR); Gemini Nano capped at 🟡. Emulator: Wordfence alert, newsletter, bank one-time code 🟢; fake ELTA 🔴; prize SMS 🟡 with the model reason. |
+| 22.9 | ✓ | Trial mode (debug builds only): counts only, no warnings, no text/sender/app. Emulator: 5 chats counted, 1 danger listed, no warning; off → warnings return. **Fold 3 trial not started**: needs a debug build on the Fold, which means uninstalling the release build (different signing keys → Lelaps data on the Fold is lost) — user decision. |
+| 22.10 | ✓ | Sources section on "What leaves my phone" (el/en), privacy policy "Data sources", QA rules + rows A51–A58 and updated old rows. Rule refinement after QA: model alone needs a sensitive request or a link; urgency never backs it up; lone links keep their link result. Test split: 0 false alarms / 792, 54.5 % caught (Greek 63.6 %). |
+| 22.11 | ✓ | 2026-11-14. `ktlintCheck lintDebug test` pass; 10 emulator UI tests pass (API 36); quality gate passes. Fold 3 (release over the old one, data kept, Greek): shortened Wordfence alert at first still 🟡 (model alone + link) → 30 hard normal e-mails added and **the model never counts alone** (it needs another sign); after that: Wordfence (short), newsletter, bank one-time code, "Urgent! Call me back", Cloudflare notice 🟢; fake ELTA and Eurobank lock 🔴; `cheap-shoes.top` alone 🟡; "Πηγές" section shown. Model version 202611140825 (date + time). Test split final: **0 false alarms in 808 normal messages (was 5.2 per 1,000), 44.4 % of scams caught (was 27.3 %), Greek 63.6 % (was 59.1 %)**. Open: Fold trial (needs a debug build → uninstall of the release, user decision); real Greek scam samples would make the Greek numbers solid. |

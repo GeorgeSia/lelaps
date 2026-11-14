@@ -144,5 +144,23 @@ is unchanged; no false alarm left on the test split (0 of 792, both user reports
 | 22.6 + text model | 1.3 | 72.7 % | 63.6 % |
 | 22.10 final rule | 0.0 | 54.5 % | 63.6 % |
 
+### Final rule after the Fold check (22.11)
+
+On the Galaxy Z Fold 3 a shortened Wordfence alert ("…blocked IP… Click here to upgrade… https://www.wordfence.com/…")
+still gave 🟡, only from the model ("sure" + a link). 30 hard normal e-mails / app notices were added
+(`normal-email-hard.jsonl`: security alerts, upgrade offers, newsletters of other products); one of them (a
+Cloudflare certificate notice) was still flagged by the model alone. Decision: **the model never counts alone**
+(it needs another sign); every false alarm found so far came from that path, and e-mails are outside its training
+data. Limit chosen again out-of-fold: 0.50. Out-of-fold cost: catch 48 % → 31 % (almost all English), Greek 80 % → 76 %.
+
+| group | normal | false alarms | per 1,000 | scams | caught | catch rate | caught 🔴 |
+|---|---|---|---|---|---|---|---|
+| all | 808 | 0 | 0.0 | 99 | 44 | 44.4 % | 20 |
+| Greek (el + Greeklish) | 50 | 0 | 0.0 | 22 | 14 | 63.6 % | 10 |
+| English | 758 | 0 | 0.0 | 77 | 30 | 39.0 % | 10 |
+| e-mail | 32 | 0 | 0.0 | 6 | 0 | 0.0 % | 0 |
+
+Summary v1.3.2 → v1.4 on the test split: false alarms 5.2 → 0 per 1,000; caught 27.3 % → 44.4 %; Greek 59.1 % → 63.6 %.
+
 Limits of these numbers: 99 test scams and 49 Greek normal messages are few; Greek items are written by us from
 public reports (not real messages). The real-phone trial (22.9) is the next measurement.

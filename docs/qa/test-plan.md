@@ -69,7 +69,7 @@ Short links: only if the user ticks "Also open short links…", Lelaps asks the 
 - **Proof** → 🔴 at once: any 🔴 link.
 - **Strong signs** (2 points): risky link with a company name, a new site or an app file (`.apk`); scam phrase of
   weight 2 (parcel fee, bank/card lock, tax refund, utility cut, police fine, "send me the code"…); Lelaps' text
-  model ("The text looks like a typical scam message.") when it is sure, or when there is another sign; Gemini Nano
+  model ("The text looks like a typical scam message.") when there is another sign; Gemini Nano
   "scam" (only on supported phones, never makes 🔴). "Mum, new number" and a sender that copies a company ("E1TA")
   count as two strong signs.
 - **Weak signs** (1 point): other risky links (short link, risky ending, number address…), "act fast" words,
@@ -77,8 +77,7 @@ Short links: only if the user ticks "Also open short links…", Lelaps asks the 
 - **Request**: the text asks to pay, tap, log in, give a code / card / IBAN, call, reply, install, transfer… (el, en,
   Greeklish), or has a link that is not a company's official site. *Sensitive* requests are pay, tap / log in / verify,
   code, card, IBAN, install, transfer, invest; "call", "reply", "vote", "write to me" are everyday requests.
-- The text model counts alone only when it is sure **and** the request is sensitive (or there is a link); otherwise
-  it needs another sign. "Act fast" words never back it up.
+- The text model never warns alone: it is one strong sign next to another sign. "Act fast" words never back it up.
 - 🔴 = proof, or request + a strong sign + 4 points. 🟡 = request + (a strong sign or two weak signs), or two strong
   signs without a request. **One weak sign alone never warns.**
 - **Signs against** lower 🔴 (without proof) to 🟡 and 🟡 to 🟢: all links safe and one is a company's official site;
@@ -136,7 +135,7 @@ Expected title: 🟢 "No danger found" · 🟡 "Be careful" · 🔴 "This looks 
 | A30 | `Θα είμαι εκεί στις 8, φέρε ψωμί` | 🟢 |
 | A31 | `Το δέμα σας: https://www.elta.gr/track` (official link, no fee words) | 🟢 |
 | A32 | Greeklish `To dema sas kratithike, plirwste 1,99` | 🟢 today (known gap — note result) |
-| A32b | `Your Netflix payment failed, update your card` | 🟡 "The text looks like a typical scam message." (text model, v1.4) |
+| A32b | `Your Netflix payment failed, update your card` | 🟢 (text model alone never warns, v1.4; with any other sign it adds "The text looks like a typical scam message.") |
 | A32c | `Congratulations, you won a gift card` | 🟢 (prize alone is a weak sign by design) |
 | A32e | `Αυτό το μήνυμα εστάλη από την εταιρεία Public Retail A.E. (Αρ. Γ.Ε.ΜΗ. 006419801000).` (Greek company footer) | 🟢 no link found ("Γ.Ε.ΜΗ." is not a website) |
 | A32d | `Συγχαρητήρια! Κερδίσατε δώρο 500€ από την κλήρωση` | 🟢 (prize wording but no request and no link, v1.4; with a link → 🟡/🔴) |
@@ -181,7 +180,7 @@ Expected title: 🟢 "No danger found" · 🟡 "Be careful" · 🔴 "This looks 
 | A52 | P1 | Shop newsletter footer with "Αρ. Γ.Ε.ΜΗ. 006419801000" and "πάτησε εδώ" | 🟢 |
 | A53 | P1 | `Κωδικός επιβεβαίωσης: 771204. … Η Τράπεζα Πειραιώς δεν σας ζητά ποτέ αυτόν τον κωδικό.` | 🟢 |
 | A54 | P1 | `ΕΛΤΑ: Το δέμα σας δεν παραδόθηκε. Πληρώστε 1,99€ εδώ: https://elta-paradosi.top/gr` | 🔴 |
-| A55 | P2 | `Your Netflix payment failed, update your card` | 🟡 "The text looks like a typical scam message." (text model + sensitive request) |
+| A55 | P2 | `Your Netflix payment failed, update your card: https://netfIix-billing.top` | 🔴 (risky link + text model) — without the link 🟢: the text model never warns alone |
 | A55b | P2 | `Urgent! Call me back immediately` | 🟢 ("call me" is an everyday request; urgency does not back up the model) |
 | A56 | P2 | `ΔΕΗ: Ο λογαριασμός ρεύματος είναι απλήρωτος. Θα γίνει διακοπή ρεύματος αύριο.` (no request, no link) | 🟢 (same text + any unknown link → 🟡 or 🔴) |
 | A57 | P2 | `https://cheap-shoes.top` alone | 🟡 risky ending (link alone keeps its link result) |
