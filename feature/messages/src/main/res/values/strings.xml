@@ -29,5 +29,11 @@
     <string name="susp_title">Suspicious messages</string>
     <string name="susp_body">Messages that Lelaps found risky. They stay only on your phone.</string>
     <string name="susp_empty">No suspicious messages.</string>
+    <string name="trial_title">Trial of the message check</string>
+    <string name="trial_entry">Test version only. Checks messages without warnings and counts the results.</string>
+    <string name="trial_body">While the trial is on, Lelaps checks your messages but shows no warnings. It keeps only the day, time, kind of app and the result. It keeps no message text, no sender and no app name. Nothing leaves your phone.</string>
+    <string name="trial_switch">Trial on (no warnings)</string>
+    <string name="trial_line">%1$s: %2$d checked · %3$d careful · %4$d danger</string>
+    <string name="trial_clear">Clear results</string>
     <string name="susp_delete">Delete</string>
 </resources>

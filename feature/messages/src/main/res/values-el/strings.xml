@@ -29,5 +29,11 @@
     <string name="susp_title">Ύποπτα μηνύματα</string>
     <string name="susp_body">Μηνύματα που το Lelaps βρήκε επικίνδυνα. Μένουν μόνο στο κινητό σας.</string>
     <string name="susp_empty">Δεν υπάρχουν ύποπτα μηνύματα.</string>
+    <string name="trial_title">Δοκιμή του ελέγχου μηνυμάτων</string>
+    <string name="trial_entry">Μόνο στη δοκιμαστική έκδοση. Ελέγχει τα μηνύματα χωρίς προειδοποιήσεις και μετρά τα αποτελέσματα.</string>
+    <string name="trial_body">Όσο η δοκιμή είναι ενεργή, το Lelaps ελέγχει τα μηνύματά σας αλλά δεν δείχνει προειδοποιήσεις. Κρατά μόνο τη μέρα, την ώρα, το είδος της εφαρμογής και το αποτέλεσμα. Δεν κρατά κείμενο, αποστολέα ή όνομα εφαρμογής. Τίποτα δεν φεύγει από το κινητό σας.</string>
+    <string name="trial_switch">Δοκιμή ενεργή (χωρίς προειδοποιήσεις)</string>
+    <string name="trial_line">%1$s: %2$d ελέγχθηκαν · %3$d προσοχή · %4$d κίνδυνος</string>
+    <string name="trial_clear">Διαγραφή αποτελεσμάτων</string>
     <string name="susp_delete">Διαγραφή</string>
 </resources>

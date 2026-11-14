@@ -69,6 +69,7 @@ import javax.inject.Inject
 object MessageRoutes {
     const val QR = "check/qr"
     const val SUSPICIOUS = eu.lelaps.core.ui.DeepLink.SUSPICIOUS_MESSAGES
+    const val TRIAL = "settings/message-trial"
 }
 
 sealed interface CheckState {

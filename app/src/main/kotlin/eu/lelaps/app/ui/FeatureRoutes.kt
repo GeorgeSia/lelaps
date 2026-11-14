@@ -15,6 +15,7 @@ import androidx.compose.material.icons.filled.Key
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.PhoneAndroid
 import androidx.compose.material.icons.filled.PhoneDisabled
+import androidx.compose.material.icons.filled.Science
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.VisibilityOff
@@ -24,6 +25,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
@@ -48,6 +50,8 @@ import eu.lelaps.feature.messages.CheckScreen
 import eu.lelaps.feature.messages.MessageRoutes
 import eu.lelaps.feature.messages.QrScanScreen
 import eu.lelaps.feature.messages.SuspiciousMessagesScreen
+import eu.lelaps.feature.messages.trial.TrialRules
+import eu.lelaps.feature.messages.trial.TrialScreen
 import eu.lelaps.feature.privacy.AdIdGuideScreen
 import eu.lelaps.feature.privacy.GdprScreen
 import eu.lelaps.feature.privacy.NoCallScreen
@@ -58,6 +62,7 @@ import eu.lelaps.feature.breach.R as BreachR
 import eu.lelaps.feature.calls.R as CallsR
 import eu.lelaps.feature.device.R as DeviceR
 import eu.lelaps.feature.dns.R as DnsR
+import eu.lelaps.feature.messages.R as MessagesR
 import eu.lelaps.feature.privacy.R as PrivacyR
 
 /** Wires feature screens into the app. */
@@ -71,6 +76,7 @@ object FeatureRoutes {
             DEVICE_ROUTE to { _ -> DeviceScreen() },
             MessageRoutes.QR to { _ -> QrScanScreen() },
             MessageRoutes.SUSPICIOUS to { _ -> SuspiciousMessagesScreen() },
+            MessageRoutes.TRIAL to { _ -> TrialScreen() },
             BREACH_ROUTE to { _ -> BreachScreen() },
             PrivacyRoutes.TRACKERS to { _ -> TrackerScanScreen() },
             PrivacyRoutes.UNUSED to { _ -> UnusedPermissionsScreen() },
@@ -133,6 +139,12 @@ object FeatureRoutes {
         Entry(CallsR.string.calls_title, CallsR.string.calls_body, Icons.Filled.Call) { nav.navigate(CALLS_ROUTE) }
         Entry(DnsR.string.adv_title, DnsR.string.adv_body, Icons.Filled.Tune) { nav.navigate(DnsRoutes.ADVANCED) }
         Entry(R.string.data_title, R.string.data_entry, Icons.Filled.Lock) { nav.navigate(DATA_ROUTE) }
+        // Phase 22.9: test versions only.
+        if (TrialRules.isDebugBuild(LocalContext.current)) {
+            Entry(MessagesR.string.trial_title, MessagesR.string.trial_entry, Icons.Filled.Science) {
+                nav.navigate(MessageRoutes.TRIAL)
+            }
+        }
     }
 
     @Composable
