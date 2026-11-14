@@ -55,6 +55,9 @@ enum class ReasonCode {
     TEXT_URGENCY,
     TEXT_AI_SCAM,
 
+    /** Lelaps' own text model says the wording looks like scam messages (Phase 22). */
+    TEXT_MODEL,
+
     /** Sender name copies a known company with a small change ("E1TA", "Eur0bank"). */
     SENDER_LOOKALIKE,
 

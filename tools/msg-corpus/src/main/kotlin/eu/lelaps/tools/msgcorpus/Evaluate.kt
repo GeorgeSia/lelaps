@@ -1,5 +1,6 @@
 package eu.lelaps.tools.msgcorpus
 
+import eu.lelaps.core.common.Outcome
 import eu.lelaps.core.common.RiskLevel
 import eu.lelaps.core.common.Verdict
 import eu.lelaps.core.link.LinkChecker
@@ -9,6 +10,7 @@ import eu.lelaps.core.lists.asDomainSet
 import eu.lelaps.core.rules.PackCodec
 import eu.lelaps.core.text.MessageCheck
 import eu.lelaps.core.text.SenderCheck
+import eu.lelaps.core.text.TextModel
 import eu.lelaps.core.text.TextRules
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.Serializable
@@ -18,7 +20,9 @@ import java.util.Locale
 
 /** The app's message check with the built-in packs and lists (no downloaded lists, no AI, no short-link expansion). */
 object Engine {
-    fun load(): MessageCheck {
+    const val BUILT_IN_MODEL = "app/src/main/assets/lists/text-model.bin"
+
+    fun load(model: TextModel? = null): MessageCheck {
         val region = PackCodec.decodeRegion(File("packs/src/region-gr.json").readBytes())
         val global = PackCodec.decodeGlobal(File("packs/src/global.json").readBytes())
         val lists = File("app/src/main/assets/lists")
@@ -32,11 +36,10 @@ object Engine {
                 riskyTlds = global.riskyTlds.toSet(),
             )
         return MessageCheck(
-            LinkChecker({
-                ctx
-            }),
-            TextRules(region.scamPatterns + global.scamPatterns),
-            SenderCheck(brands),
+            links = LinkChecker({ ctx }),
+            text = TextRules(region.scamPatterns + global.scamPatterns),
+            sender = SenderCheck(brands),
+            model = model,
         )
     }
 }
@@ -97,7 +100,7 @@ object EvaluateCommand {
             System.err.println("Run buildCorpus first.")
             return 2
         }
-        val engine = Engine.load()
+        val engine = Engine.load(modelFrom(args))
         val test = Corpus.read(Paths.corpus).filter { it.split == Split.TEST }
         val results = runBlocking { test.map { it to engine.check(it.text, it.sender).verdict } }
         val now = Baseline(Metrics.of(results), Metrics.of(results.filter { it.first.lang != "en" }))
@@ -115,6 +118,20 @@ object EvaluateCommand {
         if ("--write-baseline" in args) Paths.baseline.writeText(json.encodeToString(Baseline.serializer(), now) + "\n")
         if ("--check" in args) return check(now)
         return 0
+    }
+
+    /** `--model <file>`, else the built-in model the app ships (if there is one). */
+    private fun modelFrom(args: List<String>): TextModel? {
+        val path = args.indexOf("--model").takeIf { it >= 0 }?.let { args.getOrNull(it + 1) }
+        val file = File(path ?: Engine.BUILT_IN_MODEL)
+        if (!file.exists()) return null
+        return when (val m = TextModel.decode(file.readBytes())) {
+            is Outcome.Success ->
+                m.value.also {
+                    println("model ${file.path}, version ${it.version}, limit ${it.limit}")
+                }
+            is Outcome.Failure -> error("bad model ${file.path}: ${m.error.message}")
+        }
     }
 
     /** Fails when a change raises false alarms or lowers the catch rate (overall or Greek). */

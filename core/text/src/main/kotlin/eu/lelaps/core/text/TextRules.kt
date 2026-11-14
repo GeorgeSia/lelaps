@@ -138,7 +138,8 @@ data class LinkFacts(
  *
  * Signs:
  * - Proof → 🔴 at once: a dangerous link (scam list, "@" trick, mixed alphabets, look-alike company site).
- * - Strong (2 points): risky link with a company name or a new site; weight-2 pattern; AI "scam" ≥ 0.8.
+ * - Strong (2 points): risky link with a company name, a new site or an app file; weight-2 pattern;
+ *   AI "scam" ≥ 0.8; Lelaps' text model when sure, or above its lower limit next to any other sign.
  *   Weight-3 pattern and a sender that copies a company ("E1TA") count as two strong signs.
  * - Weak (1 point): other risky links (IP, short link, risky ending…); weight-1 and urgency patterns;
  *   a company named by a personal number.
@@ -157,6 +158,8 @@ object MessageVerdict {
         ai: AiResult?,
         sender: SenderMatch = SenderMatch.NONE,
         facts: LinkFacts = LinkFacts(any = links.isNotEmpty()),
+        /** Lelaps' text model: LIKELY counts as a strong sign only next to another sign, SURE also alone. */
+        model: ModelSign = ModelSign.NONE,
     ): Verdict {
         val reasons = mutableListOf<ReasonCode>()
         if (sender.sign == SenderSign.LOOKALIKE) reasons += ReasonCode.SENDER_LOOKALIKE
@@ -169,10 +172,13 @@ object MessageVerdict {
         val strongLinks = riskyLinks.count { v -> v.reasons.any { it in STRONG_LINK_REASONS } }
         val aiScam = ai != null && ai.isScam && ai.confidence >= AI_MIN_CONFIDENCE
         if (aiScam) reasons += ReasonCode.TEXT_AI_SCAM
-        val strong =
+        val strongOther =
             text.strong + strongLinks + (if (aiScam) 1 else 0) + (if (sender.sign == SenderSign.LOOKALIKE) 2 else 0)
         val weak =
             text.weak + (riskyLinks.size - strongLinks) + (if (sender.sign == SenderSign.PERSONAL_NUMBER) 1 else 0)
+        val modelCounts = model == ModelSign.SURE || (model == ModelSign.LIKELY && strongOther + weak > 0)
+        if (modelCounts) reasons += ReasonCode.TEXT_MODEL
+        val strong = strongOther + if (modelCounts) 1 else 0
         val points = 2 * strong + weak
         val asks = text.asksAction || (facts.any && !facts.official)
         val against = facts.official || (text.saysNeverShare && !facts.any)

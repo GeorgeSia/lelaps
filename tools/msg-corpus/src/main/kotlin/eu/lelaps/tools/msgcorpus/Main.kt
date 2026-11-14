@@ -20,8 +20,9 @@ fun run(args: List<String>): Int =
     when (args.firstOrNull()) {
         "build" -> BuildCommand.run()
         "evaluate" -> EvaluateCommand.run(args.drop(1))
+        "train" -> TrainCommand.run()
         else -> {
-            System.err.println("usage: build | evaluate [--check] [--write-baseline]")
+            System.err.println("usage: build | evaluate [--check] [--write-baseline] | train")
             2
         }
     }
