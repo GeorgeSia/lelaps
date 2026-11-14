@@ -262,3 +262,26 @@ Phase 5 emulator check: call from +216 → 🟡 "Suspicious call"; Greek fake-pa
 | 18c.3 | ✓ | 10 emulator UI tests (`MainFlowsTest`, `SettingsFlowsTest`, base `LelapsUiTest`), all pass on API 36 incl. onboarding on a fresh install. CI job `ui-tests` (reactivecircus/android-emulator-runner, API 34) runs after the first push. Test names are camelCase (Android 10 does not allow spaces in method names). The website-filter test checks block → allow → remove; the crash itself needs a blocked hit from the running protection, which CI cannot start. |
 | 18c.4 | ✓ | `ktlintCheck lintDebug test` + UI tests pass. |
 | 18c.5 | ✓ | User report 2026-11-13: Public (shop) newsletter in Gmail got 🟡 "do not tap the link". Cause: the footer abbreviation "Αρ. Γ.Ε.ΜΗ." (business register) was read as the address "γ.ε.μη"; any non-Latin ending was accepted without http. Now a bare address needs a common ending or a real non-Latin one (.ελ, .ευ, .ею, .бг, .рф, .срб); with http any ending still counts. Tests with the real email text and Greek abbreviations (Α.Ε., Ο.Τ.Ε.Π.Α., π.χ., Α.Φ.Μ.). Fold 3: footer → no alert; E1TA control → 🟡. |
+
+## Phase 18d — QA fixes (v1.3.2, user report 2026-11-13, Fold 3)
+| Step | Status | Note |
+|---|---|---|
+| 18d.1 | ✓ | **C11** Android's own parts (user id below 10000 in any phone user: system, Shell…) → `AppAccessRules.isAndroidPart`; report card says "Part of Android", shows no "can see" list, no ads reason, no permission button; trackers alone never make it 🟡, blocked dangerous sites still do. New for every card: "Blocked: <address>" (top 3) under dangerous sites. 9 tests. Emulator API 36: `adb shell ping secure.eicar.org` → card "Shell · Part of Android", "Blocked: secure.eicar.org", note, no list. Fold 3 not checked yet. |
+| 18d.2 | ✓ | **H9** Cause: Home keeps its status flows for 5 s after leaving (`WhileSubscribed(5_000)`); a quick fix in Android settings (< 5 s) waited for the next 30 s phone-health poll. Fix: `StatusRefresh.request()` in `MainActivity.onResume` → every `pollingStatus` checks once at once. Poll rate unchanged (30 s health, 3 s others): no extra battery or CPU while the app is open; one cheap check per return. 2 tests. Emulator: screen lock on/off while away 3 s, 4 returns → Home updated within 2 s each time (USB debugging itself not toggled: it cuts adb on the emulator). Fold 3 USB check not done yet. |
+| 18d.3 | ✓ | `ktlintCheck lintDebug test` pass; emulator C11 + H9 pass. Fold 3 (release over the old one, data kept, 2026-11-14): C11 card "Shell · Μέρος του Android", "Μπλοκαρίστηκε: secure.eicar.org" (= our QA test), note, no list, no button. H9 tested with "Εξοικονόμηση μπαταρίας" (USB debugging cannot be turned off over USB): Lelaps allowed to run in the background while away 1 s → card gone within 2 s of return; undone → card back; 2 rounds; setting restored. |
+
+## Phase 22 — Reliable message check (v1.4, user request 2026-11-14)
+Trigger: a real Wordfence security alert email → 🟡 only because the plain IP `34.106.191.72` counted as a link (replayed 2026-11-13: 0 text patterns, 0 sender signs, 6 other links 🟢). Plan approved 2026-11-14; no code yet.
+| Step | Status | Note |
+|---|---|---|
+| 22.1 | | Data sources + licences. |
+| 22.2 | | `tools/msg-corpus`. |
+| 22.3 | | Harness + baseline. |
+| 22.4 | | Evidence model + action detector + plain IP not a link. |
+| 22.5 | | Generated / translated training data. |
+| 22.6 | | Train text model. |
+| 22.7 | | Model file in the signed pack. |
+| 22.8 | | Use in app. |
+| 22.9 | | Trial mode (needs user OK per phone). |
+| 22.10 | | Credits, privacy policy, QA rows. |
+| 22.11 | | Check. |

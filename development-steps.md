@@ -381,6 +381,74 @@ No new data leaves the phone; privacy policy unchanged.
 | 18c.3 | Emulator UI tests (`app/src/androidTest`, Compose test rule on the real app) for the main flows + CI job with an emulator (API 34). | M | Tests pass on the API 36 emulator; CI job written (runs after first push). |
 | 18c.4 | Check: `ktlintCheck lintDebug test`, UI tests, emulator. | S | All pass. |
 
+### Phase 18d — QA fixes (v1.3.2, user report 2026-11-13, Galaxy Z Fold 3)
+
+No new data leaves the phone; privacy policy unchanged.
+
+| ID | Step | Size | Done when |
+|---|---|---|---|
+| 18d.1 | **C11** Privacy report shows Android's own "Shell" (`com.android.shell`, UID 2000) as a normal app: 🟡 card with "1 dangerous website blocked" and a long "This app can see" list (location, contacts, SMS, call history, camera…). Shell holds those permissions on every phone for USB debugging tools, so the list scares users for nothing. Fix: system UIDs (< 10000) and preinstalled system packages get the label "Part of Android"; no "can see" list and no "Open app permissions"; blocked dangerous sites still shown (with the address). Same rule for any report row whose UID has no app. | S | Unit tests (report rules); emulator with a blocked lookup from `adb shell`; Fold 3 check. |
+| 18d.2 | **H9** Turning off USB debugging (or fixing another phone-check item) in Android settings: Home keeps the old 🟡 until the app is restarted. Likely cause: Home phone-health status polls every 30 s and only re-checks at once after > 5 s in the background (`WhileSubscribed(5_000)`); Phone check screen already refreshes on resume. Fix: re-check all Home statuses at once on resume (no faster polling: battery). A settings observer is not needed: the fix happens in Android settings, so Lelaps always resumes after it. | S | Unit test for the refresh trigger; emulator + Fold 3: Home 🟢 within 2 s of returning, no restart. |
+| 18d.3 | Check: `ktlintCheck lintDebug test`, UI tests, emulator; Fold 3 C11 + H9. | S | All pass. |
+
+### Phase 22 — Reliable message check (v1.4, user request 2026-11-14)
+
+**Why.** Two false alarms in 2 days on real emails: a shop newsletter (Γ.Ε.ΜΗ. read as a link, 18c.5) and a
+Wordfence security alert (plain IP address `34.106.191.72` read as a link → 🟡 alone). Root causes in today's
+engine (`MessageVerdict`, `LinkChecker`, `TextRules`):
+- One weak sign is enough for 🟡 (a 🟡 link alone gives a 🟡 message).
+- Signs only add risk; nothing lowers it (link site = sender site, no clickable link, well-known site).
+- The link finder guesses links in plain text (plain IPs, plain names) that apps do not make clickable.
+- 21 hand-written patterns (13 el, 8 en) with hand-picked weights, never measured; tests are tiny (27 scam + 18 normal texts).
+- Built for SMS; emails are long, with many links, footers and security words ("blocked", "IP", "account").
+
+**Goal.** Very few false alarms with a measured catch rate. Target on the real-message test set:
+≤ 1 false alarm per 1,000 normal messages (≈ 1 per 3 weeks at 50 messages a day), catch rate not lower than today.
+
+**Method.**
+1. Evidence levels. *Proof* (link on a scam list, look-alike of a known company site, "@" trick, sender copies a
+   company name) → 🔴. *Strong signs* (new site + company name; link site ≠ company named in the text).
+   *Text model* (wording). *Signs against* (link site = sender site; no clickable link; well-known site).
+2. Alert rule. 🔴 = proof, or strong sign + text model. 🟡 = text model + the message **asks for an action**
+   (pay, tap a link, give a code or card, call a number, IBAN). One weak sign alone never alerts.
+3. Text model: letter groups (3–5 characters, hashed) + linear weights (logistic regression), trained on the PC,
+   shipped as a signed pack file (≤ 3 MB), runs in Kotlin on the phone (< 1 ms). Works for Greek, Greeklish,
+   English and spelling tricks. Reasons = the letter groups with the most weight → mapped to plain reasons.
+   Gemini Nano stays as an extra on supported phones. A larger AI model only if this one misses the targets.
+4. Data without user scam samples (licences checked in 22.1):
+   - English, scam + normal: Mishra & Soni SMS phishing (Mendeley, CC BY 4.0, 5,971 messages);
+     UCI SMS Spam Collection (CC BY 4.0, 5,574).
+   - Scam only: Smishtank (1,062; licence not stated → test only until confirmed).
+   - Multilingual: SpamShield (Hugging Face, CC BY 4.0, 23 languages, no Greek, ~20 % generated).
+   - Greek scams: no public dataset. Collect the scam texts quoted in official warnings (AADE, e-EFKA, ELTA,
+     gov.gr, banks, Hellenic Police, news reports quoting them), with the source URL per item. Goal ~100.
+   - Greek normal messages: written from public templates (bank one-time codes, courier notices, appointment
+     reminders, newsletters, security alerts) + the user's reported false alarms (personal data removed).
+   - Training only, never testing: generated Greek variants of the collected scams, translated English sets.
+5. Measurement in CI on every rule or model change, per channel (SMS, chat, email) and language.
+6. Trial mode on a real phone: checks without alerts, keeps only counts (no text).
+
+No new data leaves the phone. Training and data download happen on the PC only. Privacy policy: add data credits.
+
+| ID | Step | Size | Done when |
+|---|---|---|---|
+| 22.1 | `docs/message-data.md`: every source with URL, version, licence, credit text, use (train / test), personal-data check. Confirm Smishtank licence (ask the authors if unclear). CC BY sources are fine with GPL-3.0 code; credits go in the app and privacy policy. | S | Doc written; no source with an unclear licence used for training. |
+| 22.2 | `tools/msg-corpus` (JVM, not in the app): download public sets at pinned versions (SHA-256), convert to one JSONL format `{text, label, lang, channel, source, split, synthetic}`, remove duplicates and near-duplicates, fixed train / validation / test split. Greek seed files (scam + normal) kept in `tools/msg-corpus/data/` with source URLs. Test split = real messages only. | M | Unit tests (parsers, dedupe, split is stable); `./gradlew :tools:msg-corpus:build` makes the files. |
+| 22.3 | Evaluation harness: runs the real engine (`MessageVerdict` + `LinkChecker` + `TextRules` + `SenderCheck`, built-in lists) on the test split. Report: false alarms per 1,000 normal, catch rate, per channel and language, plus the worst false alarms. CI job fails if a change makes false alarms or catch rate worse. Record today's baseline. | M | Baseline numbers in `docs/message-data.md`; CI job written. |
+| 22.4 | Evidence model in `core/text` (TDD): signs with a type (proof / strong / model / against); "asks for an action" detector (el + en, pay / tap / code / card / call / IBAN); new alert rule (§ Method 2); link finder: a plain IP without `http(s)://` is text, not a link; a link whose site = the sender's site or the company site in the text counts against. Tests: the Wordfence email and the Γ.Ε.ΜΗ. newsletter give no alert; all current scam tests still alert. | L | Unit tests; harness: false alarms lower, catch rate not lower than 22.3. |
+| 22.5 | Training data: generated Greek variants of the collected scams (different amounts, names, links, Greeklish) and translations of the English sets; marked `synthetic`; 50 random items read by hand. Never in the test split. | M | Files + hand check note in `docs/message-data.md`. |
+| 22.6 | Train the text model in `tools/msg-corpus`: hashed letter groups (3–5), logistic regression, probability calibration, Greek weighted up (less data). Pick the limit on the validation split for ≤ 1 false alarm per 1,000. Export `text-model.bin` (version, hashing settings, weights, limit). | M | Harness on the test split: targets met or numbers recorded with the reason they are not. |
+| 22.7 | Model file in the pack: signed like the lists (`manifest.pack`), built-in copy in assets, daily update, version and size checks. `TextModel` loader + scorer in `core/text` (pure Kotlin); reason = plain category of the top letter groups. | M | Unit tests (load, score = PC score for the same text, bad file refused); ≤ 3 MB; < 1 ms per message on the emulator. |
+| 22.8 | Use the model in `MessageAnalyzer`, the Check tab and the share target; reasons el + en (no technical words); Gemini Nano stays an extra that can only raise to 🟡. | M | Unit + emulator tests: scam SMS 🔴/🟡 as before, the 2 reported emails 🟢. |
+| 22.9 | Trial mode (debug builds only; needs the user's OK per phone): messages are checked but no alert is shown; Lelaps keeps only date, channel, level and reason codes (no text, no sender, no app name); Settings → Trial results shows counts and lets the user open the matching message app to look. 14 days on the Galaxy Z Fold 3. | M | Trial screen works on the emulator; Fold results (counts only) in `docs/message-data.md`; each 🟡/🔴 reviewed by the user. |
+| 22.10 | Credits: licences screen + privacy policy list the CC BY data sources; "What leaves my phone" unchanged. QA rows for the new rule (A section) and the trial mode. | S | Texts el + en; test plan updated. |
+| 22.11 | Check: harness targets, `ktlintCheck lintDebug test`, UI tests, emulator, Fold trial reviewed; tune limits if needed and re-run. | M | Targets met or a written decision by the user. |
+
+Risks: Greek catch rate rests on ~100 public examples (measure it, show it in the doc, grow it with real reports
+later); English data dominates (weight Greek up, report per language); scam wording changes over time (model
+in the daily pack, re-train when the harness shows a drop); generated data can teach the model its own style
+(training only, real test set).
+
 ### Phase 19a — Shared number list "Protect the community" (v1.3, user request 2026-11-12)
 
 Replaces 19.3 and brings the needed part of 19.1 forward. User decisions (2026-11-12): real numbers (not codes:
