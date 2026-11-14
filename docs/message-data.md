@@ -1,0 +1,37 @@
+# Message check data (Phase 22)
+
+Data used to build and measure the message check (F7, F9, F10). Everything here is used **on the PC only**
+(`tools/msg-corpus`). The app ships only the trained model weights in the signed pack; no message text from
+these sources is in the app.
+
+## 1. Sources
+
+| Source | Version / file | Licence | Credit text | Use | Personal data |
+|---|---|---|---|---|---|
+| SMS Phishing Dataset for Machine Learning and Pattern Recognition (Mishra, S., Soni, D.), Mendeley Data | v1, `Dataset_5971.zip`, SHA-256 `9bbf3188fdad81495d8e82825648b9b63b53fc86841a3d26c02629990b233cc3`, 5,971 rows: 4,844 ham, 638 smishing, 489 spam | CC BY 4.0 | "SMS Phishing Dataset, S. Mishra and D. Soni, Mendeley Data, v1, doi:10.17632/f45bkkt8pr.1, CC BY 4.0" | train + test (smishing = scam, ham = normal, spam = dropped: advertising is not a scam) | Public research set; texts already published. We do not add anything. |
+| SMS Spam Collection (Almeida, T., Hidalgo, J.), UCI Machine Learning Repository | `sms+spam+collection.zip`, SHA-256 `1587ea43e58e82b14ff1f5425c88e17f8496bfcdb67a583dbff9eefaf9963ce3`, 5,574 rows: 4,827 ham, 747 spam | CC BY 4.0 | "SMS Spam Collection, T. A. Almeida and J. M. Gómez Hidalgo, UCI Machine Learning Repository, doi:10.24432/C5CC84, CC BY 4.0" | ham only (normal). Its "spam" mixes advertising and scams, so it is dropped. Most of its ham is also in Mishra & Soni: duplicates removed. | Same as above. |
+| Lelaps Greek seed set (`tools/msg-corpus/data/gr-*.jsonl`) | written in this repo | GPL-3.0 (repo) | — | scam + normal, Greek and Greeklish; test split = only the items marked `from_report` (one real campaign each, source URL per item) and the normal templates | Written by us from public reports and common message formats. No real person's data. Message texts are written in our own words, not copied from articles. |
+| User reports (false alarms) | 2 emails, 2026-11-13: shop newsletter (Γ.Ε.ΜΗ. footer), website security alert (plain IP address) | — | — | test only (normal) | Names, addresses, links with personal tokens and the e-mail address removed. |
+
+### Not used (and why)
+
+| Source | Reason |
+|---|---|
+| SpamShield Datasets (Hugging Face, CC BY 4.0, 149k messages, 23 languages) | Gated: needs a Hugging Face login and an access request (user decision). No Greek. ~20 % generated text. |
+| Smishtank dataset (1,062 smishing messages, smishtank.com) | Licence of the data not stated (paper is CC BY-NC-SA). Not used until the authors confirm. |
+| Other Mendeley sets (LLM-generated smishing, Bangla) | Generated or wrong language. |
+| Public phishing e-mail corpora | Licences unclear or mixed; e-mail is measured with the written Greek/English set + user reports for now. |
+
+No public, openly licensed Greek SMS or e-mail scam dataset was found (searched 2026-11-14).
+
+## 2. Labels and splits
+
+- Labels: `scam` (asks the victim to pay, give data or a code, tap a link, call, install) or `normal`.
+  Advertising "spam" is not a scam: dropped, not labelled normal.
+- Split: fixed by a hash of the normalised text (70 % train, 15 % validation, 15 % test), so the same text
+  always lands in the same split and duplicates cannot leak across splits.
+- `synthetic` items (generated variants, translations) are **train only**.
+
+## 3. Baseline and results
+
+Filled by steps 22.3, 22.6, 22.9, 22.11.
