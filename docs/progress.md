@@ -2,6 +2,12 @@
 
 Step IDs from `development-steps.md`. ✓ done · ~ partly · ⏸ waiting for user · – skipped
 
+## ⏰ Reminders
+
+| Date | What | Steps |
+|---|---|---|
+| **2026-11-28** | Read the message-check trial on the Galaxy Z Fold 3 (Phase 22.9, started 2026-11-14) | 1. Fold → Ρυθμίσεις → Δοκιμή του ελέγχου μηνυμάτων → screenshot of the counts and the 🟡/🔴 list (or connect the cable). 2. For each 🟡/🔴: find the message by its time → real scam or false alarm? 3. Write the results in `docs/message-data.md` (§3) and step 22.9 below; tune if needed. 4. Turn the trial off (warnings come back). 5. Before installing a release build again: take the screenshot first (uninstall deletes the results). |
+
 ## Phase 0 — Setup
 | ID | Status | Note |
 |---|---|---|
