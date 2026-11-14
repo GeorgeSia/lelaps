@@ -30,13 +30,19 @@ class MessageCheck(
         val verdicts = linkResults.map { it.verdict }
         val textMatch = text.match(message)
         val senderMatch = senderName?.let { sender.check(it, message) } ?: SenderMatch.NONE
-        val base = MessageVerdict.combine(textMatch, verdicts, null, senderMatch)
+        val facts = factsOf(linkResults)
+        val base = MessageVerdict.combine(textMatch, verdicts, null, senderMatch, facts)
         // The AI step can only raise the level; skip it when the rules already found danger.
         if (ai == null || base.level == RiskLevel.DANGER || message.length < MIN_AI_LENGTH) {
             return MessageResult(base, linkResults)
         }
         val aiResult = ai.classify(message)
-        return MessageResult(MessageVerdict.combine(textMatch, verdicts, aiResult, senderMatch), linkResults)
+        return MessageResult(MessageVerdict.combine(textMatch, verdicts, aiResult, senderMatch, facts), linkResults)
+    }
+
+    private fun factsOf(links: List<LinkResult>): LinkFacts {
+        val allSafe = links.all { it.verdict.level == RiskLevel.SAFE }
+        return LinkFacts(any = links.isNotEmpty(), official = allSafe && links.any { it.brand != null })
     }
 
     private companion object {

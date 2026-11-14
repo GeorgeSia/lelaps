@@ -166,6 +166,27 @@ class LinkCheckerTest {
     }
 
     @Test
+    fun `a link to an app file is a sign`() =
+        runTest {
+            val r =
+                LinkChecker({
+                    LinkContext()
+                }).checkText("klik hier: https://mijn.example-mobiel.com/nieuw.apk").single()
+            assertTrue(ReasonCode.LINK_APP_FILE in r.verdict.reasons)
+            assertEquals(RiskLevel.CAUTION, r.verdict.level)
+        }
+
+    @Test
+    fun `plain IP address in text is not a link, with http or a path it is`() {
+        // Website security alert (2026-11-13): "Wordfence has blocked IP address 34.106.191.72."
+        assertTrue(
+            UrlExtractor.extract("Wordfence has blocked IP address 34.106.191.72. User IP: 34.106.191.72").isEmpty(),
+        )
+        assertEquals(1, UrlExtractor.extract("Pay here: 185.23.4.5/pay").size)
+        assertEquals(1, UrlExtractor.extract("Pay here: http://185.23.4.5").size)
+    }
+
+    @Test
     fun `marketing email footer of a Greek shop has no link`() {
         // Real Public newsletter preview (2026-11-13) that gave a false "do not tap the link".
         val email =

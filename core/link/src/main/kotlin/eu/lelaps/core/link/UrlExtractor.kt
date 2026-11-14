@@ -139,6 +139,8 @@ object UrlExtractor {
         if (displayHost.isEmpty()) return null
         val isIp = displayHost.matches(Regex("(\\d{1,3}\\.){3}\\d{1,3}"))
         if (isIp && displayHost.split('.').any { it.toInt() > 255 }) return null
+        // A plain IP address without http(s) or a path is text ("blocked IP 34.106.191.72"), not a link (Phase 22).
+        if (isIp && scheme == null && path.length <= 1) return null
         val host =
             if (isIp) {
                 displayHost

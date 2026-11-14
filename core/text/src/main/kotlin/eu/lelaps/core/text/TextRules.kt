@@ -34,11 +34,19 @@ object TextNormalizer {
     }
 }
 
-/** Result of the pattern check (plan F10). */
+/** Result of the pattern check (plan F10) plus the request signs of Phase 22. */
 data class TextMatch(
     val score: Int,
     val categories: Set<PatternCategory>,
     val patternIds: List<String>,
+    /** Strong signs: weight-2 patterns count 1, weight-3 ("almost sure") patterns count 2. Urgency is never strong. */
+    val strong: Int = 0,
+    /** Weak signs: weight-1 patterns and urgency. */
+    val weak: Int = 0,
+    /** The text asks the reader to pay, tap, log in, give a code or card, call, reply… ([Requests]). */
+    val asksAction: Boolean = false,
+    /** "Never share this code" warning (real one-time codes and bank notices). */
+    val saysNeverShare: Boolean = false,
 )
 
 /** Matches messages against country + global scam patterns. Pure Kotlin, fast, works on every phone. */
@@ -74,15 +82,23 @@ class TextRules(
                     c.all.all { it.containsMatchIn(norm) } &&
                     (c.any.isEmpty() || c.any.any { it.containsMatchIn(norm) })
             }
+        val (weakHits, strongHits) =
+            hits.partition { it.pattern.weight < STRONG_WEIGHT || it.pattern.category == PatternCategory.URGENCY }
         return TextMatch(
             score = hits.sumOf { it.pattern.weight },
             categories = hits.map { it.pattern.category }.toSet(),
             patternIds = hits.map { it.pattern.id },
+            strong = strongHits.sumOf { if (it.pattern.weight >= SURE_WEIGHT) 2 else 1 },
+            weak = weakHits.size,
+            asksAction = Requests.asksAction(norm),
+            saysNeverShare = Requests.saysNeverShare(norm),
         )
     }
 
     companion object {
         private const val MAX_TEXT = 10_000
+        private const val STRONG_WEIGHT = 2
+        private const val SURE_WEIGHT = 3
 
         fun reasonOf(category: PatternCategory): ReasonCode =
             when (category) {
@@ -109,16 +125,30 @@ data class AiResult(
     val confidence: Float,
 )
 
+/** What the message's links say beyond their own verdicts. */
+data class LinkFacts(
+    /** The message has at least one link. */
+    val any: Boolean,
+    /** Every link is safe and at least one is the official site of a known company: a sign against a scam. */
+    val official: Boolean = false,
+)
+
 /**
- * Joins pattern score, link verdicts and AI result into one message verdict (plan F7 + F9 + F10).
+ * Joins all signs into one message verdict (plan F7 + F9 + F10; evidence model of Phase 22).
  *
- * Rules:
- * - Any dangerous link → DANGER.
- * - Pattern score ≥ 3 → DANGER; ≥ 2 → CAUTION. Urgency alone (1) is not enough.
- * - A risky link (CAUTION) + any scam pattern → DANGER.
- * - AI "scam" with confidence ≥ 0.8 raises one level (SAFE → CAUTION, CAUTION → DANGER); never alone above CAUTION.
- * - Sender copies a company ("E1TA"): strong sign (2) → CAUTION alone, DANGER with any other sign.
- * - Company named but sent from a personal number: weak sign (1) → needs another sign.
+ * Signs:
+ * - Proof → 🔴 at once: a dangerous link (scam list, "@" trick, mixed alphabets, look-alike company site).
+ * - Strong (2 points): risky link with a company name or a new site; weight-2 pattern; AI "scam" ≥ 0.8.
+ *   Weight-3 pattern and a sender that copies a company ("E1TA") count as two strong signs.
+ * - Weak (1 point): other risky links (IP, short link, risky ending…); weight-1 and urgency patterns;
+ *   a company named by a personal number.
+ * - Against: all links safe and one is a company's official site; "never share this code" without any link.
+ * - Request: the text asks to pay, tap, log in, give a code or card, call, reply…, or has a link that is not official.
+ *
+ * Levels:
+ * - 🔴 proof, or a request + at least one strong sign + 4 points.
+ * - 🟡 a request + (a strong sign or two weak signs); or no request but two strong signs.
+ * - One weak sign alone never alerts. A sign against lowers 🔴 (without proof) to 🟡 and 🟡 to 🟢.
  */
 object MessageVerdict {
     fun combine(
@@ -126,38 +156,37 @@ object MessageVerdict {
         links: List<Verdict>,
         ai: AiResult?,
         sender: SenderMatch = SenderMatch.NONE,
+        facts: LinkFacts = LinkFacts(any = links.isNotEmpty()),
     ): Verdict {
         val reasons = mutableListOf<ReasonCode>()
         if (sender.sign == SenderSign.LOOKALIKE) reasons += ReasonCode.SENDER_LOOKALIKE
         links.forEach { reasons += it.reasons }
         text.categories.forEach { reasons += TextRules.reasonOf(it) }
         if (sender.sign == SenderSign.PERSONAL_NUMBER) reasons += ReasonCode.SENDER_PERSONAL_NUMBER
-        val linkLevel = links.maxOfOrNull { it.level.ordinal }?.let { RiskLevel.entries[it] } ?: RiskLevel.SAFE
-        val nonUrgency = text.categories.any { it != PatternCategory.URGENCY } || sender.sign != null
-        val score =
-            text.score +
-                when (sender.sign) {
-                    SenderSign.LOOKALIKE -> LOOKALIKE_WEIGHT
-                    SenderSign.PERSONAL_NUMBER -> PERSONAL_NUMBER_WEIGHT
-                    null -> 0
-                }
+
+        val proof = links.any { it.level == RiskLevel.DANGER }
+        val riskyLinks = links.filter { it.level == RiskLevel.CAUTION }
+        val strongLinks = riskyLinks.count { v -> v.reasons.any { it in STRONG_LINK_REASONS } }
+        val aiScam = ai != null && ai.isScam && ai.confidence >= AI_MIN_CONFIDENCE
+        if (aiScam) reasons += ReasonCode.TEXT_AI_SCAM
+        val strong =
+            text.strong + strongLinks + (if (aiScam) 1 else 0) + (if (sender.sign == SenderSign.LOOKALIKE) 2 else 0)
+        val weak =
+            text.weak + (riskyLinks.size - strongLinks) + (if (sender.sign == SenderSign.PERSONAL_NUMBER) 1 else 0)
+        val points = 2 * strong + weak
+        val asks = text.asksAction || (facts.any && !facts.official)
+        val against = facts.official || (text.saysNeverShare && !facts.any)
+
         var level =
             when {
-                linkLevel == RiskLevel.DANGER -> RiskLevel.DANGER
-                score >= DANGER_SCORE -> RiskLevel.DANGER
-                linkLevel == RiskLevel.CAUTION && nonUrgency -> RiskLevel.DANGER
-                score >= CAUTION_SCORE && nonUrgency -> RiskLevel.CAUTION
-                linkLevel == RiskLevel.CAUTION -> RiskLevel.CAUTION
+                proof -> RiskLevel.DANGER
+                asks && strong >= 1 && points >= DANGER_POINTS -> RiskLevel.DANGER
+                asks && (strong >= 1 || weak >= 2) -> RiskLevel.CAUTION
+                !asks && strong >= 2 -> RiskLevel.CAUTION
                 else -> RiskLevel.SAFE
             }
-        if (ai != null && ai.isScam && ai.confidence >= AI_MIN_CONFIDENCE) {
-            reasons += ReasonCode.TEXT_AI_SCAM
-            level =
-                when (level) {
-                    RiskLevel.SAFE -> RiskLevel.CAUTION
-                    else -> RiskLevel.DANGER
-                }
-        }
+        if (against && !proof) level = RiskLevel.entries[maxOf(0, level.ordinal - 1)]
+
         val action =
             when {
                 level == RiskLevel.SAFE -> UserAction.NONE
@@ -168,9 +197,13 @@ object MessageVerdict {
         return Verdict(level, if (level == RiskLevel.SAFE) emptyList() else reasons.distinct(), action)
     }
 
-    private const val DANGER_SCORE = 3
-    private const val CAUTION_SCORE = 2
-    private const val LOOKALIKE_WEIGHT = 2
-    private const val PERSONAL_NUMBER_WEIGHT = 1
+    private val STRONG_LINK_REASONS =
+        setOf(
+            ReasonCode.LINK_LOOKALIKE_BRAND,
+            ReasonCode.LINK_NEW_DOMAIN,
+            ReasonCode.LINK_SHORTENED_TO_RISKY,
+            ReasonCode.LINK_APP_FILE,
+        )
+    private const val DANGER_POINTS = 4
     private const val AI_MIN_CONFIDENCE = 0.8f
 }

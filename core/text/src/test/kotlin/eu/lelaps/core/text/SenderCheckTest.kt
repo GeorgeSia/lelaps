@@ -189,7 +189,8 @@ class SenderCheckTest {
         assertEquals(RiskLevel.SAFE, alone.level)
         assertTrue(alone.reasons.isEmpty())
 
-        val urgent = "ΕΛΤΑ: τελευταία ειδοποίηση, άμεσα"
+        // Two weak signs (personal number + urgency) and a request.
+        val urgent = "ΕΛΤΑ: τελευταία ειδοποίηση, καλέστε μας άμεσα"
         val withUrgency =
             MessageVerdict.combine(
                 rules.match(urgent),
@@ -208,7 +209,8 @@ class SenderCheckTest {
                 null,
                 check.check("+306941234567", text),
             )
-        assertEquals(RiskLevel.DANGER, withLink.level)
+        // New site (strong) + personal number (weak) = 3 points: caution (danger needs 4).
+        assertEquals(RiskLevel.CAUTION, withLink.level)
     }
 
     @Test
