@@ -192,31 +192,44 @@ private fun ReportCard(r: AppReport) {
             if (r.adsWithPersonalData) {
                 add(stringResource(R.string.report_caution_ads))
             }
-            if (r.blockedThreats >
-                0
-            ) {
+            if (r.blockedThreats > 0) {
                 add(pluralStringResource(R.plurals.report_threats, r.blockedThreats, r.blockedThreats))
             }
         }
+    val subtitle =
+        listOfNotNull(
+            stringResource(R.string.report_android_part).takeIf { r.androidPart },
+            pluralStringResource(R.plurals.report_trackers, r.trackerHits, r.trackerHits).takeIf { r.trackerHits > 0 },
+        ).joinToString(" · ").ifEmpty { null }
     FindingCard(
         level = r.level,
         title = r.label,
-        subtitle =
-            if (r.trackerHits >
-                0
-            ) {
-                pluralStringResource(R.plurals.report_trackers, r.trackerHits, r.trackerHits)
-            } else {
-                null
-            },
+        subtitle = subtitle,
         reasons = reasons,
+        // Android's own parts have no permission screen worth opening (QA C11).
         primary =
-            CardButton(stringResource(R.string.report_action_permissions)) {
-                context.openSafely(
-                    Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", r.packageName, null)),
-                )
+            if (r.androidPart) {
+                null
+            } else {
+                CardButton(stringResource(R.string.report_action_permissions)) {
+                    val app = Uri.fromParts("package", r.packageName, null)
+                    context.openSafely(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, app))
+                }
             },
     ) {
+        if (r.threatDomains.isNotEmpty()) {
+            Text(
+                pluralStringResource(
+                    R.plurals.report_threat_domains,
+                    r.threatDomains.size,
+                    r.threatDomains.joinToString(", "),
+                ),
+                style = MaterialTheme.typography.bodySmall,
+            )
+        }
+        if (r.androidPart) {
+            Text(stringResource(R.string.report_android_part_note), style = MaterialTheme.typography.bodyMedium)
+        }
         r.companies.forEach { CompanyLine(it) }
         if (r.collects.isNotEmpty()) {
             Text(stringResource(R.string.report_collects_title), style = MaterialTheme.typography.labelLarge)

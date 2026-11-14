@@ -36,7 +36,44 @@ class PrivacyReportRulesTest {
     private fun build(
         rows: List<DomainStat>,
         access: Set<AppAccess> = emptySet(),
-    ) = PrivacyReportRules.build("com.weather", "Weather", rows, catalog, access)
+        androidPart: Boolean = false,
+    ) = PrivacyReportRules.build("com.weather", "Weather", rows, catalog, access, androidPart)
+
+    @Test
+    fun `Android part like Shell shows no access, so no ads reason and no caution for trackers`() {
+        val r = build(listOf(row("connect.facebook.net", 5)), setOf(AppAccess.PRECISE_LOCATION), androidPart = true)
+        assertEquals(true, r.androidPart)
+        assertEquals(emptyList<AppAccess>(), r.access)
+        assertEquals(false, r.adsWithPersonalData)
+        assertEquals(RiskLevel.SAFE, r.level)
+    }
+
+    @Test
+    fun `Android part with a blocked dangerous site is still caution`() {
+        val r =
+            build(
+                listOf(row("secure.eicar.org", 1, category = DomainCategory.SCAM)),
+                setOf(AppAccess.SMS),
+                androidPart = true,
+            )
+        assertEquals(RiskLevel.CAUTION, r.level)
+        assertEquals(listOf("secure.eicar.org"), r.threatDomains)
+    }
+
+    @Test
+    fun `blocked dangerous sites list their addresses, most attempts first, at most three`() {
+        val r =
+            build(
+                listOf(
+                    row("a.example", 1, category = DomainCategory.SCAM),
+                    row("b.example", 4, category = DomainCategory.SCAM),
+                    row("c.example", 2, category = DomainCategory.SCAM),
+                    row("d.example", 3, category = DomainCategory.SCAM),
+                    row("o1.sentry.io", 9),
+                ),
+            )
+        assertEquals(listOf("b.example", "d.example", "c.example"), r.threatDomains)
+    }
 
     @Test
     fun `groups blocked addresses by company, most attempts first`() {

@@ -52,6 +52,16 @@ object AppAccessRules {
         if (AppAccess.PRECISE_LOCATION in out) out -= AppAccess.APPROX_LOCATION
         return out
     }
+
+    /**
+     * Android's own parts (system, Shell for USB debugging…) run with user ids below the first app id.
+     * They hold many permissions on every phone, so listing them only scares people (QA C11).
+     */
+    fun isAndroidPart(uid: Int): Boolean = uid >= 0 && uid % PER_USER_RANGE < FIRST_APPLICATION_UID
+
+    // Same values as android.os.UserHandle.PER_USER_RANGE and Process.FIRST_APPLICATION_UID (kept pure for tests).
+    private const val PER_USER_RANGE = 100_000
+    private const val FIRST_APPLICATION_UID = 10_000
 }
 
 /** Reads granted permissions of installed apps. Needs QUERY_ALL_PACKAGES (declared). */
@@ -76,6 +86,14 @@ class AppAccessReader(
             }
         return AppAccessRules.from(granted)
     }
+
+    /** True for Android's own parts such as Shell; false for apps and for names that are not installed. */
+    fun isAndroidPart(packageName: String): Boolean =
+        try {
+            AppAccessRules.isAndroidPart(context.packageManager.getApplicationInfo(packageName, 0).uid)
+        } catch (_: PackageManager.NameNotFoundException) {
+            false
+        }
 
     private fun packageInfo(pkg: String): PackageInfo =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {

@@ -4,9 +4,17 @@ import android.app.Activity
 import android.content.Context
 import androidx.annotation.StringRes
 import eu.lelaps.core.common.RiskLevel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.BufferOverflow
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.distinctUntilChangedBy
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.merge
 
 /**
  * A protection shown on the home screen (e.g. "Website protection", "Call guard").
@@ -92,16 +100,38 @@ interface SetupStep {
     fun start(activity: Activity)
 }
 
-/** Re-checks a cheap status every few seconds (permissions can change in system settings). */
+/**
+ * Asks every [pollingStatus] to check again at once. Lelaps calls it when its screen comes back,
+ * e.g. after the user fixed a setting in Android settings (QA H9). Costs one check, no faster polling.
+ */
+object StatusRefresh {
+    private val requests =
+        MutableSharedFlow<Unit>(
+            extraBufferCapacity = 1,
+            onBufferOverflow = BufferOverflow.DROP_OLDEST,
+        )
+    val requested: Flow<Unit> = requests.asSharedFlow()
+
+    fun request() {
+        requests.tryEmit(Unit)
+    }
+}
+
+/** Re-checks a cheap status every few seconds (permissions can change in system settings), and on [refresh]. */
 fun pollingStatus(
     everyMs: Long = 3_000,
+    refresh: Flow<Unit> = StatusRefresh.requested,
     check: () -> ComponentStatus,
 ): Flow<ComponentStatus> =
-    kotlinx.coroutines.flow
-        .flow {
-            while (true) {
-                emit(check())
-                kotlinx.coroutines.delay(everyMs)
-            }
-        }.distinctUntilChangedBy { it.key }
-        .flowOn(kotlinx.coroutines.Dispatchers.Default)
+    merge(ticks(everyMs), refresh)
+        .map { check() }
+        .distinctUntilChangedBy { it.key }
+        .flowOn(Dispatchers.Default)
+
+private fun ticks(everyMs: Long): Flow<Unit> =
+    flow {
+        while (true) {
+            emit(Unit)
+            delay(everyMs)
+        }
+    }
