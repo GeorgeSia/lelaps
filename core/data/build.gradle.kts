@@ -10,6 +10,7 @@ dependencies {
     api(project(":core:rules"))
     api(project(":core:lists"))
     api(project(":core:community"))
+    api(project(":core:text"))
     implementation(libs.okhttp)
     implementation(libs.androidx.work.runtime.ktx)
     implementation(libs.androidx.hilt.work)

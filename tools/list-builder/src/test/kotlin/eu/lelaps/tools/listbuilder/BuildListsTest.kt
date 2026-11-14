@@ -63,6 +63,28 @@ class BuildListsTest {
         server.close()
     }
 
+    @Test
+    fun `a file output is copied as it is into the signed manifest`() {
+        val root = tmp.newFolder("repo2")
+        File(root, "settings.gradle.kts").writeText("")
+        val model = File(root, "model.bin").apply { writeBytes(ByteArray(300) { it.toByte() }) }
+        val config =
+            File(root, "lists.json").apply {
+                writeText(
+                    """{"outputs":[{"file":"text-model.bin","kind":"TEXT_MODEL","format":"file","sources":["file:model.bin"]}]}""",
+                )
+            }
+        val (priv, pub) = EnvelopeSigner.generateKeyPair()
+        val keyFile = File(root, "k").apply { writeText(Base64.getEncoder().encodeToString(priv)) }
+        val out = File(root, "out")
+        withSigningKey(keyFile) { assertEquals(0, BuildListsCommand.run(listOf(config.path, out.path))) }
+        assertTrue(model.readBytes().contentEquals(File(out, "text-model.bin").readBytes()))
+        val payload = EnvelopeVerifier(mapOf("test" to pub)).verify(File(out, "manifest.pack").readBytes())
+        val entry = Json.decodeFromString(Manifest.serializer(), payload.getOrNull()!!.decodeToString()).files.single()
+        assertEquals("file", entry.format)
+        assertEquals(BuildListsCommand.sha256(model), entry.sha256)
+    }
+
     private fun withSigningKey(
         key: File,
         block: () -> Unit,

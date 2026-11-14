@@ -3,6 +3,7 @@ package eu.lelaps.core.data.lists
 import android.content.Context
 import eu.lelaps.core.common.DispatcherProvider
 import eu.lelaps.core.common.Log
+import eu.lelaps.core.common.Outcome
 import eu.lelaps.core.data.rules.DailyUpdater
 import eu.lelaps.core.data.rules.DataEndpoints
 import eu.lelaps.core.data.settings.AppSettings
@@ -16,6 +17,7 @@ import eu.lelaps.core.lists.ListKind
 import eu.lelaps.core.lists.ListParser
 import eu.lelaps.core.lists.asDomainSet
 import eu.lelaps.core.rules.TrustedKeys
+import eu.lelaps.core.text.TextModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -40,6 +42,8 @@ data class ListSnapshot(
     val threatsVersion: Long = 0,
     val threatsCount: Int = 0,
     val customCount: Int = 0,
+    /** Message text model (Phase 22): newest of downloaded and built-in; null if neither can be read. */
+    val textModel: TextModel? = null,
 )
 
 @Serializable
@@ -99,6 +103,11 @@ class ListStore(
                 dir.mkdirs()
                 val threatsFile = File(dir, THREATS).takeIf { it.isFile } ?: builtIn(THREATS_MEDIUM)
                 val threats = threatsFile?.let(::openSet)
+                val textModel =
+                    TextModel.newest(
+                        File(dir, TEXT_MODEL).takeIf { it.isFile }?.let(::openModel),
+                        builtIn(TEXT_MODEL)?.let(::openModel),
+                    )
                 val snap =
                     ListSnapshot(
                         threats = threats?.asDomainSet() ?: DomainSet.EMPTY,
@@ -120,6 +129,7 @@ class ListStore(
                         threatsVersion = threats?.version ?: 0,
                         threatsCount = threats?.count ?: 0,
                         customCount = File(dir, CUSTOM).takeIf { it.isFile }?.let(::openSet)?.count ?: 0,
+                        textModel = textModel,
                     )
                 state.value = snap
                 snap
@@ -153,6 +163,12 @@ class ListStore(
         } catch (e: IOException) {
             Log.w(TAG, "bad list ${file.name}", e)
             null
+        }
+
+    private fun openModel(file: File): TextModel? =
+        when (val m = TextModel.decode(file.readBytes())) {
+            is Outcome.Success -> m.value
+            is Outcome.Failure -> null.also { Log.w(TAG, "bad text model ${file.name}: ${m.error.message}") }
         }
 
     private fun openBloom(file: File): BloomFile? =
@@ -305,7 +321,8 @@ class ListStore(
         const val SHORTENERS = "shorteners.bin"
         const val NRD = "nrd.bloom"
         const val CUSTOM = "custom.bin"
-        private val WANTED = setOf(THREATS, TRACKERS, SHORTENERS, NRD)
+        const val TEXT_MODEL = "text-model.bin"
+        private val WANTED = setOf(THREATS, TRACKERS, SHORTENERS, NRD, TEXT_MODEL)
         private const val MAX_LIST_BYTES = 64L * 1024 * 1024
         private const val MAX_CUSTOM_BYTES = 32L * 1024 * 1024
         private const val MAX_SMALL_BYTES = 1L * 1024 * 1024

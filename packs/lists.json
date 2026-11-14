@@ -53,6 +53,12 @@
       "sources": [
         "https://cdn.jsdelivr.net/gh/hagezi/nrd@latest/domains/nrd7.txt"
       ]
+    },
+    {
+      "file": "text-model.bin",
+      "kind": "TEXT_MODEL",
+      "format": "file",
+      "sources": ["file:app/src/main/assets/lists/text-model.bin"]
     }
   ],
   "neverBlock": [

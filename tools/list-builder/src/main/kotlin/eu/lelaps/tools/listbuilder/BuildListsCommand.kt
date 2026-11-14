@@ -27,7 +27,7 @@ data class ListsConfig(
 data class OutputConfig(
     val file: String,
     val kind: String = "THREATS",
-    /** "hashset" or "bloom". */
+    /** "hashset", "bloom", or "file" (one "file:" source copied as it is, e.g. the text model). */
     val format: String = "hashset",
     val sources: List<String>,
     val falsePositiveRate: Double = 0.01,
@@ -95,6 +95,10 @@ object BuildListsCommand {
         val neverBlock = config.neverBlock.toSet()
         val files = mutableListOf<ManifestFile>()
         for (output in config.outputs) {
+            if (output.format == "file") {
+                files += copyFile(output, root, out, version)
+                continue
+            }
             val domains = HashSet<String>()
             for (source in output.sources) {
                 val parsed = ListParser.parse(fetch(source, root).lineSequence())
@@ -144,6 +148,21 @@ object BuildListsCommand {
         File(out, "manifest.pack").writeBytes(loadSigner().sign(manifestBytes))
         println("manifest.pack: version $version, ${files.size} files")
         return 0
+    }
+
+    /** Copies one file from the repo (the text model, 22.7) into the signed manifest without changing it. */
+    private fun copyFile(
+        output: OutputConfig,
+        root: File,
+        out: File,
+        version: Long,
+    ): ManifestFile {
+        val source = output.sources.single()
+        require(source.startsWith("file:")) { "${output.file}: format file needs one file: source" }
+        val target = File(out, output.file)
+        File(root, source.removePrefix("file:")).copyTo(target, overwrite = true)
+        println("${output.file}: copied, ${target.length() / 1024} KiB")
+        return ManifestFile(output.file, output.kind, output.format, version, 0, target.length(), sha256(target))
     }
 
     private fun fetch(
