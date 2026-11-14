@@ -41,4 +41,5 @@ include(
     ":feature:donate",
 )
 include(":tools:list-builder")
+include(":tools:msg-corpus")
 include(":server")

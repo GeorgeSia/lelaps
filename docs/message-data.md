@@ -30,7 +30,16 @@ No public, openly licensed Greek SMS or e-mail scam dataset was found (searched 
   Advertising "spam" is not a scam: dropped, not labelled normal.
 - Split: fixed by a hash of the normalised text (70 % train, 15 % validation, 15 % test), so the same text
   always lands in the same split and duplicates cannot leak across splits.
-- `synthetic` items (generated variants, translations) are **train only**.
+- Our written Greek set is small, so it splits 50 % train / 50 % test (no validation), to give the test enough Greek.
+- User reports are always test.
+- `synthetic` items (generated variants, translations) are **train only**, and are made only from train items
+  (a variant of a test item would leak the test into training).
+
+Seed files (`tools/msg-corpus/data/`): `gr-scam.jsonl` (50 scams written from 47 public reports: courier, customs,
+tax, fines, Fuel Pass, e-ΕΦΚΑ, ΕΟΠΥΥ, tolls, banks, Viber/WhatsApp takeover, "new number", jobs, romance, fake police,
+sextortion, Netflix, marketplace, Booking, Power Pass, Wangiri, investment), `gr-normal.jsonl` (72 normal messages in
+real formats: one-time codes, bank notices, couriers with official sites, public services, chats, newsletters,
+security alerts), `reports.jsonl` (2 user reports).
 
 ## 3. Baseline and results
 
