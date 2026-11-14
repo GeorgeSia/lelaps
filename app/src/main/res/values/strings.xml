@@ -68,6 +68,8 @@
     <string name="data_community_title">Protect the community (only when you tap it)</string>
     <string name="data_community_text">When you send a number that called you, Lelaps sends that number, the reason you chose, the company name if you gave one, your country and a random code of this app. Never your name or contacts. Lelaps phones download the shared list and check calls on the phone, so numbers that call you are never sent to be checked.</string>
     <string name="data_none">No analytics, no ads, no crash reports.</string>
+    <string name="data_sources_title">Sources</string>
+    <string name="data_sources_text">Website lists: Hagezi DNS Blocklists (GPL-3.0). The message check was trained on our computer with: SMS Phishing Dataset, S. Mishra and D. Soni, Mendeley Data (CC BY 4.0); SMS Spam Collection, T. A. Almeida and J. M. Gómez Hidalgo, UCI Machine Learning Repository (CC BY 4.0); and Greek examples we wrote from public warnings. No messages from these sources are inside the app.</string>
     <string name="tab_donate">Donate</string>
     <string name="home_of_100">of 100</string>
     <string name="home_score_good">Your phone is well protected.</string>

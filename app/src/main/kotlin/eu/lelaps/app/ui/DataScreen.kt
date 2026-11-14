@@ -45,5 +45,8 @@ fun DataScreen() {
             }
         }
         Text(stringResource(R.string.data_none), style = MaterialTheme.typography.bodyMedium)
+        // Credits for the data Lelaps is built with (CC BY needs them; Phase 22.10).
+        Text(stringResource(R.string.data_sources_title), style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.data_sources_text), style = MaterialTheme.typography.bodySmall)
     }
 }

@@ -66,6 +66,8 @@
     <string name="data_community_title">Προστατέψτε την κοινότητα (μόνο όταν το πατήσετε)</string>
     <string name="data_community_text">Όταν στέλνετε έναν αριθμό που σας κάλεσε, το Lelaps στέλνει αυτόν τον αριθμό, τον λόγο που επιλέξατε, το όνομα της εταιρείας αν το δώσατε, τη χώρα σας και έναν τυχαίο κωδικό της εφαρμογής. Ποτέ το όνομά σας ή τις επαφές σας. Τα κινητά με Lelaps κατεβάζουν την κοινή λίστα και ελέγχουν τις κλήσεις μέσα στο κινητό, οπότε οι αριθμοί που σας καλούν δεν στέλνονται ποτέ για έλεγχο.</string>
     <string name="data_none">Χωρίς στατιστικά χρήσης, χωρίς διαφημίσεις, χωρίς αναφορές σφαλμάτων.</string>
+    <string name="data_sources_title">Πηγές</string>
+    <string name="data_sources_text">Λίστες ιστοσελίδων: Hagezi DNS Blocklists (GPL-3.0). Ο έλεγχος μηνυμάτων εκπαιδεύτηκε στον υπολογιστή μας με: SMS Phishing Dataset, S. Mishra και D. Soni, Mendeley Data (CC BY 4.0)· SMS Spam Collection, T. A. Almeida και J. M. Gómez Hidalgo, UCI Machine Learning Repository (CC BY 4.0)· και ελληνικά παραδείγματα που γράψαμε από δημόσιες προειδοποιήσεις. Κανένα μήνυμα από αυτές τις πηγές δεν υπάρχει μέσα στην εφαρμογή.</string>
     <string name="tab_donate">Δωρεά</string>
     <string name="home_of_100">από 100</string>
     <string name="home_score_good">Το κινητό σας είναι καλά προστατευμένο.</string>
