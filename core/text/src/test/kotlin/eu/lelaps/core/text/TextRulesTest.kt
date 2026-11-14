@@ -143,6 +143,11 @@ class TextRulesTest {
         val asks = MessageVerdict.combine(rules.match("hello, please reply to me"), emptyList(), ai)
         assertEquals(RiskLevel.CAUTION, asks.level)
         assertTrue(ReasonCode.TEXT_AI_SCAM in asks.reasons)
+        // AI never makes 🔴: a strong pattern + AI + request stays 🟡.
+        assertEquals(
+            RiskLevel.CAUTION,
+            MessageVerdict.combine(rules.match("Το δέμα σας: πληρώστε εδώ"), emptyList(), ai).level,
+        )
         val lowConfidence = AiResult(isScam = true, confidence = 0.5f)
         assertEquals(
             RiskLevel.SAFE,

@@ -180,13 +180,15 @@ object MessageVerdict {
         if (modelCounts) reasons += ReasonCode.TEXT_MODEL
         val strong = strongOther + if (modelCounts) 1 else 0
         val points = 2 * strong + weak
+        // Gemini Nano is an extra on some phones: it can help reach 🟡, never 🔴 (plan 22.8).
+        val pointsWithoutAi = points - if (aiScam) 2 else 0
         val asks = text.asksAction || (facts.any && !facts.official)
         val against = facts.official || (text.saysNeverShare && !facts.any)
 
         var level =
             when {
                 proof -> RiskLevel.DANGER
-                asks && strong >= 1 && points >= DANGER_POINTS -> RiskLevel.DANGER
+                asks && strong >= 1 && pointsWithoutAi >= DANGER_POINTS -> RiskLevel.DANGER
                 asks && (strong >= 1 || weak >= 2) -> RiskLevel.CAUTION
                 !asks && strong >= 2 -> RiskLevel.CAUTION
                 else -> RiskLevel.SAFE

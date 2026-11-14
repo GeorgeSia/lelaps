@@ -99,6 +99,7 @@ class MessageAnalyzer
                     links = LinkChecker({ ctx }, if (allowExpand ?: s.expandShortLinks) expander else null),
                     text = pack.text,
                     sender = pack.sender,
+                    model = lists.snapshot.value.textModel,
                 )
             val timedAi = AiTextClassifier { withTimeoutOrNull(AI_TOTAL_MS) { ai.classify(it) } }
             val result = check.check(text, sender, if (s.aiTextCheck) timedAi else null)
