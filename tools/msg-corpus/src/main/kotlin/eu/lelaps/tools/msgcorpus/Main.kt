@@ -34,7 +34,7 @@ object BuildCommand {
             Paths.data.listFiles { f ->
                 f.name.endsWith(".jsonl")
             }.orEmpty().sortedBy { it.name }.flatMap(Corpus::read)
-        val items = Corpus.withSplits(Corpus.distinct(public + seeds))
+        val items = Corpus.withSplits(Corpus.distinct(public + seeds + Augment.of(seeds)))
         Corpus.write(Paths.corpus, items)
         println(Stats.table(items))
         return 0

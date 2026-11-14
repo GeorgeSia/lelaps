@@ -41,6 +41,20 @@ sextortion, Netflix, marketplace, Booking, Power Pass, Wangiri, investment), `gr
 real formats: one-time codes, bank notices, couriers with official sites, public services, chats, newsletters,
 security alerts), `reports.jsonl` (2 user reports).
 
+### Generated training items (22.5)
+
+`Augment` makes variants of our **train-split** Greek items only: 6 random variants each (other amounts; in scams
+also another company of the same kind and another made-up link) plus a Greeklish copy of the item and of each
+variant. 210 items after duplicates are removed (2026-11-14), all `synthetic`, train only. Not used: translations of
+the English sets (no offline translator; sending texts to an online one is not wanted).
+
+Hand check, 2026-11-14 (50 random items, then 20 more after the fixes):
+- Fixed: "Δήμος Θεσσαλονίκης" became "AADE Θεσσαλονίκης" (Δήμος removed from the company list).
+- Fixed: normal bills got another company's name next to the real company's site (e.g. "ΕΥΔΑΠ … mydei.dei.gr"),
+  which teaches the model that a name/site mismatch is normal. Company names and links now change only in scams.
+- Fixed: "10.000€" was split into "10.77,70€" (amount pattern).
+- After the fixes: Greek and Greeklish read naturally; labels unchanged; no item copies a test item.
+
 ## 3. Baseline and results
 
 Run: `./gradlew :tools:msg-corpus:buildCorpus :tools:msg-corpus:evaluateMessages` → `build/msg-corpus/report.md`.
