@@ -14,7 +14,10 @@ class BuiltInPacksTest {
 
     @Test
     fun `built-in region pack verifies and matches source`() {
-        val payload = TrustedKeys.verifier().verify(File(root, "app/src/main/assets/packs/region-gr.pack").readBytes())
+        val payload =
+            TrustedKeys.data(
+                allowDevKey = false,
+            ).verify(File(root, "app/src/main/assets/packs/region-gr.pack").readBytes())
         assertTrue("signature must verify", payload.isSuccess)
         val source = PackCodec.decodeRegion(File(root, "packs/src/region-gr.json").readBytes())
         assertEquals("run tools/sign-packs.sh", source, PackCodec.decodeRegion(payload.getOrNull()!!))
@@ -22,7 +25,10 @@ class BuiltInPacksTest {
 
     @Test
     fun `built-in global pack verifies and matches source`() {
-        val payload = TrustedKeys.verifier().verify(File(root, "app/src/main/assets/packs/global.pack").readBytes())
+        val payload =
+            TrustedKeys.data(
+                allowDevKey = false,
+            ).verify(File(root, "app/src/main/assets/packs/global.pack").readBytes())
         assertTrue(payload.isSuccess)
         val source = PackCodec.decodeGlobal(File(root, "packs/src/global.json").readBytes())
         assertEquals("run tools/sign-packs.sh", source, PackCodec.decodeGlobal(payload.getOrNull()!!))

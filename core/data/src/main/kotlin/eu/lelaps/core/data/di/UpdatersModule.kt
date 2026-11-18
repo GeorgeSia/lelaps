@@ -27,7 +27,9 @@ object ListsModule {
         client: okhttp3.OkHttpClient,
         settings: eu.lelaps.core.data.settings.SettingsRepository,
         dispatchers: eu.lelaps.core.common.DispatcherProvider,
-    ): eu.lelaps.core.data.lists.ListStore = eu.lelaps.core.data.lists.ListStore(context, client, settings, dispatchers)
+        keyTrust: eu.lelaps.core.data.rules.KeyTrust,
+    ): eu.lelaps.core.data.lists.ListStore =
+        eu.lelaps.core.data.lists.ListStore(context, client, settings, dispatchers, keyTrust.data())
 
     @Provides
     @IntoSet
@@ -45,11 +47,12 @@ object CommunityModule {
         @dagger.hilt.android.qualifiers.ApplicationContext context: android.content.Context,
         client: okhttp3.OkHttpClient,
         config: eu.lelaps.core.data.community.CommunityConfig,
+        keyTrust: eu.lelaps.core.data.rules.KeyTrust,
     ): eu.lelaps.core.data.community.SharedNumbers =
         eu.lelaps.core.data.community.SharedNumbers(
             java.io.File(context.filesDir, "community"),
             eu.lelaps.core.data.community.HttpSharedListSource(client, config),
-            eu.lelaps.core.rules.TrustedKeys.verifier(),
+            keyTrust.community(),
         )
 
     @Provides

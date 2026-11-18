@@ -14,7 +14,6 @@ import eu.lelaps.core.rules.PackSource
 import eu.lelaps.core.rules.PackStore
 import eu.lelaps.core.rules.RegionPack
 import eu.lelaps.core.rules.TrackerCatalog
-import eu.lelaps.core.rules.TrustedKeys
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -134,12 +133,13 @@ class RulesProvider(
             countryDetector: CountryDetector,
             settings: SettingsRepository,
             dispatchers: DispatcherProvider,
+            keyTrust: KeyTrust,
         ) = RulesProvider(
             PackRepository(
                 store = FilePackStore(File(context.filesDir, "packs")),
                 source = HttpPackSource(client),
                 builtIn = AssetBuiltInPacks(context),
-                verifier = TrustedKeys.verifier(),
+                verifier = keyTrust.data(),
             ),
             countryDetector,
             settings,

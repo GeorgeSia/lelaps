@@ -2,6 +2,7 @@ package eu.lelaps.server
 
 import eu.lelaps.core.common.AppError
 import eu.lelaps.core.common.Outcome
+import eu.lelaps.core.rules.TrustedKeys
 import java.io.File
 import java.util.Base64
 
@@ -44,6 +45,11 @@ class Config(
                 return fail("LELAPS_SIGNING_KEY or LELAPS_SIGNING_KEY_FILE: base64 Ed25519 private key")
             }
             val keyId = env["LELAPS_SIGNING_KEY_ID"]?.takeIf { it.isNotBlank() } ?: return fail("LELAPS_SIGNING_KEY_ID")
+            // Play builds trust only the server key for number lists; any other key makes every phone refuse them.
+            val releaseKeyIds = TrustedKeys.communityKeys(allowDevKey = false).keys
+            if (production && keyId !in releaseKeyIds) {
+                return fail("LELAPS_SIGNING_KEY_ID: production must use ${releaseKeyIds.joinToString()}")
+            }
             val admin = env["LELAPS_ADMIN_TOKEN"].orEmpty()
             if (admin.length < MIN_ADMIN_TOKEN) return fail("LELAPS_ADMIN_TOKEN: at least 32 characters")
             val integrity =

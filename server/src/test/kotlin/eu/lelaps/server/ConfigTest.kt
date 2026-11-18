@@ -43,4 +43,22 @@ class ConfigTest {
         assertTrue(Config.fromEnv(base + ("LELAPS_REPORTER_SECRET" to "c2hvcnQ=")) is Outcome.Failure)
         assertTrue(Config.fromEnv(base - "LELAPS_SIGNING_KEY") is Outcome.Failure)
     }
+
+    private fun production(keyId: String): Map<String, String> {
+        val credentials = java.io.File.createTempFile("play-integrity", ".json").apply { deleteOnExit() }
+        return base +
+            mapOf(
+                "LELAPS_ENV" to "production",
+                "LELAPS_INTEGRITY" to "google",
+                "LELAPS_GOOGLE_CREDENTIALS" to credentials.path,
+                "LELAPS_SIGNING_KEY_ID" to keyId,
+            )
+    }
+
+    @Test
+    fun `production signs only with the key that Play builds trust`() {
+        assertTrue(Config.fromEnv(production("srv1")) is Outcome.Success)
+        assertTrue(Config.fromEnv(production("dev1")) is Outcome.Failure)
+        assertTrue(Config.fromEnv(production("rel1")) is Outcome.Failure)
+    }
 }
