@@ -18,6 +18,7 @@ Source: `plan.md` · Date: 2026-11-10 · Status: waiting for approval · Complex
 | AI scam text (F9) | Gemini Nano via AICore (ML Kit GenAI Prompt API). Fallback: rule patterns (F10). |
 | License | GPL-3.0. |
 | Static hosting | GitHub Pages + GitHub Releases (lists, region packs). |
+| Source + lists | All public (user decision 2026-11-14): 1 public git repo with app, server, tools and list sources (`packs/src`). Built lists on a public host. Secrets stay out of git. |
 | Server | EU host (Hetzner or OVH). Needed for Phase 19 only. |
 
 ## 1. Plan changes caused by "Google Play only"
