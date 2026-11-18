@@ -80,7 +80,9 @@ Not used: READ_SMS, RECEIVE_SMS, READ_CALL_LOG, ACCESS_FINE_LOCATION, accessibil
 | Phone screenshots (English) | `docs/play/assets/screens-en/01…07*.png` | 1200×2400 |
 | Texts | `listing-el.md`, `listing-en.md` | within limits (checked) |
 
-⚠ The icon is a placeholder (shield + check). A designer-made icon will look better on the store.
+Icon and feature graphics use the Lelaps lynx shield (`docs/brand/`, 2026-11-12).
+
+⚠ The screenshots are from 2026-11-10, before the Home dashboard (Phase 14), the new colours and later wording changes. Retake them before the first upload.
 
 Screenshots come from the emulator (Android 16) with test data. The home screen shows 🔴 because the emulator has no screen lock and an old patch level; this is real app behaviour. Regenerate: `tools/play-assets.py` (icon, feature graphics) and `tools/play-screens.py` (padding of raw screenshots).
 
