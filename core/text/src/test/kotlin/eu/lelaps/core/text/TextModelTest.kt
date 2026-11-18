@@ -83,9 +83,13 @@ class TextModelTest {
         val m = TextModel(1, FeatureSpec(18, 3, 5), 0f, 0.5f, FloatArray(1 shl 18))
         val text = "ΕΛΤΑ: Το δέμα σας δεν παραδόθηκε. Πληρώστε 1,99€ εδώ: https://elta-paradosi.top/gr ".repeat(6)
         repeat(200) { m.score(text) } // warm up
-        val start = System.nanoTime()
-        repeat(1000) { m.score(text) }
-        val perMessageMs = (System.nanoTime() - start) / 1e6 / 1000
+        // Best of 5 rounds: another busy program (emulator, CI neighbour) must not fail the test.
+        val perMessageMs =
+            (1..5).minOf {
+                val start = System.nanoTime()
+                repeat(1000) { m.score(text) }
+                (System.nanoTime() - start) / 1e6 / 1000
+            }
         assertTrue("$perMessageMs ms", perMessageMs < 1.0)
     }
 }
