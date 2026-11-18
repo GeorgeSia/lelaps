@@ -70,8 +70,11 @@ android {
     }
 }
 
-tasks.matching { it.name == "bundleRelease" }.configureEach {
-    doFirst { check(!localServer) { "lelaps.localServer=true builds must never go to Play" } }
+// packageReleaseBundle: stop before any .aab is written, not only at the end of bundleRelease.
+tasks.matching { it.name == "packageReleaseBundle" || it.name == "bundleRelease" }.configureEach {
+    // Local copy: the configuration cache cannot store a reference to the build script itself.
+    val isLocalServerBuild = localServer
+    doFirst { check(!isLocalServerBuild) { "lelaps.localServer=true builds must never go to Play" } }
 }
 
 dependencies {
