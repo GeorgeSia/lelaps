@@ -37,5 +37,6 @@ object NetworkModule {
         countryDetector: CountryDetector,
         settings: SettingsRepository,
         dispatchers: DispatcherProvider,
-    ): RulesProvider = RulesProvider.create(context, client, countryDetector, settings, dispatchers)
+        keyTrust: eu.lelaps.core.data.rules.KeyTrust,
+    ): RulesProvider = RulesProvider.create(context, client, countryDetector, settings, dispatchers, keyTrust)
 }

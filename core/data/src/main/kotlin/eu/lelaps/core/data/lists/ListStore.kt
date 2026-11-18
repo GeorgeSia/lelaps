@@ -16,7 +16,7 @@ import eu.lelaps.core.lists.ListDiff
 import eu.lelaps.core.lists.ListKind
 import eu.lelaps.core.lists.ListParser
 import eu.lelaps.core.lists.asDomainSet
-import eu.lelaps.core.rules.TrustedKeys
+import eu.lelaps.core.rules.EnvelopeVerifier
 import eu.lelaps.core.text.TextModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -78,6 +78,7 @@ class ListStore(
     private val client: OkHttpClient,
     private val settings: SettingsRepository,
     private val dispatchers: DispatcherProvider,
+    private val verifier: EnvelopeVerifier,
 ) {
     private val dir = File(context.filesDir, "lists")
     private val mutex = Mutex()
@@ -184,7 +185,7 @@ class ListStore(
         withContext(dispatchers.io) {
             val manifestBytes = download(baseUrl + "manifest.pack") ?: return@withContext false
             val payload =
-                TrustedKeys.verifier().verify(manifestBytes).getOrNull() ?: return@withContext false.also {
+                verifier.verify(manifestBytes).getOrNull() ?: return@withContext false.also {
                     Log.w(TAG, "manifest signature invalid")
                 }
             val manifest =

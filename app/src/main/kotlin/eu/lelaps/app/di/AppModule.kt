@@ -8,6 +8,7 @@ import dagger.multibindings.Multibinds
 import eu.lelaps.app.AppStartup
 import eu.lelaps.app.BuildConfig
 import eu.lelaps.core.data.community.CommunityConfig
+import eu.lelaps.core.data.rules.KeyTrust
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -24,4 +25,8 @@ object CommunityConfigModule {
     @Provides
     fun communityConfig(): CommunityConfig =
         CommunityConfig(BuildConfig.COMMUNITY_URL, BuildConfig.PLAY_CLOUD_PROJECT, BuildConfig.COMMUNITY_LOCAL_TEST)
+
+    /** The dev signing key is trusted only in debug builds and local-server test builds, never in a Play build. */
+    @Provides
+    fun keyTrust(): KeyTrust = KeyTrust(allowDevKey = BuildConfig.DEBUG || BuildConfig.COMMUNITY_LOCAL_TEST)
 }

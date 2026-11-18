@@ -29,7 +29,7 @@ Step IDs from `development-steps.md`. ✓ done · ~ partly · ⏸ waiting for us
 | 1.5 | ✓ | 4 notification channels, `AlertNotifier`. |
 | 1.6 | ✓ | `CountryDetector` (override → SIM → network → locale; fallback GR). |
 | 1.7 | ✓ | Pack schema (`RegionPack`, `GlobalPack`); `packs/src/region-gr.json`, `global.json`. |
-| 1.8 | ✓ | Ed25519 envelopes (BouncyCastle). Dev key `dev1`; private key in `lelaps-env/keys`. |
+| 1.8 | ✓ | Ed25519 envelopes (BouncyCastle). Dev key `dev1`; private key in `lelaps-env/keys`. Release keys `rel1` / `srv1` added in 12.5. |
 | 1.9 | ✓ | `PackRepository` (cache → built-in, rollback guard), `RulesProvider`, `DailyUpdateWorker`. |
 | 1.10 | ✓ | Greek + English resources, in-app language (AppCompat), locale config. |
 | 1.11 | ✓ | Home (status + feature cards), bottom tabs, settings. |
@@ -158,10 +158,10 @@ Phase 5 emulator check: call from +216 → 🟡 "Suspicious call"; Greek fake-pa
 | ID | Status | Note |
 |---|---|---|
 | 12.1 | ⏸ | User: Google Play developer account (organization recommended). |
-| 12.2 | ✓ | Release APK builds with R8 + resource shrinking. Upload key: `C:/Users/giorg/lelaps-env/keys/upload.jks`, passwords in `keystore.properties` (not in git). **Back them up.** |
+| 12.2 | ✓ | Release APK/AAB builds with R8 + resource shrinking. Upload key: `C:/Users/giorg/lelaps-env/keys/upload.jks`, passwords in `keystore.properties` (not in git). **Back them up.** 2026-11-18: `bundleRelease` fixed (configuration cache; local-server guard now stops before packaging). Version 1.0.0, versionCode = MAJOR·10000 + MINOR·100 + PATCH (only `appVersion` in `app/build.gradle.kts` changes). |
 | 12.3 | ⏸ | Play forms (Data safety, QUERY_ALL_PACKAGES, VPN, call screening, notification access, trader status) — user submits. |
 | 12.4 | ⏸ | Store listing text + screenshots. |
-| 12.5 | ⏸ | Closed test → production. Before: replace dev signing key `dev1` with a release key in `TrustedKeys`, set GitHub secrets, buy `lelaps.eu`. |
+| 12.5 | ⏸ | Closed test → production. 2026-11-18 release signing keys done: `rel1` (packs, lists, text model; built-in packs re-signed) and `srv1` (community number files only, so a broken-into server cannot sign rules). Play builds trust only these; `dev1` only in debug and local-server builds. Server production refuses any key id but `srv1`. Private keys: `C:/Users/giorg/lelaps-env/keys/rel1.key`, `srv1.key` — **back them up** (losing rel1 = no list updates until a new app version). Still open: GitHub secrets (`LELAPS_SIGNING_KEY` = rel1, `LELAPS_SIGNING_KEY_ID` = `rel1`), buy `lelaps.eu`. |
 
 ## v1.1 — user review 2026-11-11
 
