@@ -22,13 +22,25 @@ val keystoreProps =
 val localServer = findProperty("lelaps.localServer") == "true"
 val cloudProject = (findProperty("lelaps.cloudProject") as String?)?.toLongOrNull() ?: 0L
 
+/**
+ * App version. Change only appVersion: MAJOR.MINOR.PATCH, each part 0-99.
+ * versionCode = MAJOR*10000 + MINOR*100 + PATCH (1.0.0 -> 10000, 1.2.3 -> 10203), so it always grows with the name.
+ * Every upload to Play needs a higher versionCode: raise PATCH for a fix, MINOR for new features.
+ */
+val appVersion = "1.0.0"
+val appVersionCode =
+    appVersion.split(".").map(String::toInt).let { parts ->
+        require(parts.size == 3 && parts.all { it in 0..99 }) { "appVersion must be MAJOR.MINOR.PATCH, each 0-99" }
+        parts[0] * 10_000 + parts[1] * 100 + parts[2]
+    }
+
 android {
     namespace = "eu.lelaps.app"
 
     defaultConfig {
         applicationId = "eu.lelaps.app"
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = appVersionCode
+        versionName = appVersion
         buildConfigField(
             "String",
             "COMMUNITY_URL",
