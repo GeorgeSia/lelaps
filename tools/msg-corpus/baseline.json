@@ -1,13 +1,13 @@
 {
     "all": {
-        "normal": 808,
+        "normal": 820,
         "falseAlarms": 0,
         "scams": 99,
         "caught": 44,
         "caughtDanger": 20
     },
     "greek": {
-        "normal": 50,
+        "normal": 59,
         "falseAlarms": 0,
         "scams": 22,
         "caught": 14,

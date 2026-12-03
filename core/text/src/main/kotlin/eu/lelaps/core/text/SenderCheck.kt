@@ -73,7 +73,7 @@ class SenderCheck(
             return SenderMatch(SenderSign.PERSONAL_NUMBER, brand)
         }
         val n = compact(s)
-        if (n.length < MIN_NAME || n in exact) return SenderMatch.NONE
+        if (n.length < MIN_NAME || n in exact || isBilingual(s)) return SenderMatch.NONE
         val skeleton = Lookalike.skeleton(n)
         // Same letters after mapping look-alike characters (digits, Greek, Cyrillic), but not the exact name.
         names.firstOrNull { it.skeleton == skeleton }?.let { return SenderMatch(SenderSign.LOOKALIKE, it.brand) }
@@ -109,6 +109,23 @@ class SenderCheck(
         private val nonWord = Regex("[^\\p{L}\\p{N}]+")
 
         fun isPhoneNumber(s: String): Boolean = numberChars.matches(s) && s.any { it.isDigit() }
+
+        /**
+         * Whole words in different alphabets, each word clean ("ΕΛΤΑ Courier", Fold trial 2026-12): a real company
+         * name. Look-alike tricks mix alphabets or digits inside one word ("EΛTA", "E1TA").
+         */
+        fun isBilingual(s: String): Boolean {
+            val words = TextNormalizer.normalize(s).split(nonWord).filter { it.isNotEmpty() }
+            if (words.size < 2) return false
+            val scripts =
+                words.map { w ->
+                    if (w.any { it.isDigit() } && w.any { it.isLetter() }) return false
+                    val own = w.filter { it.isLetter() }.map { Character.UnicodeScript.of(it.code) }.toSet()
+                    if (own.size > 1) return false
+                    own.firstOrNull()
+                }
+            return scripts.filterNotNull().toSet().size > 1
+        }
 
         /** Lower case, no accents, no spaces or separators: "Alpha Bank" → "alphabank". */
         fun compact(s: String): String = TextNormalizer.normalize(s).replace(separators, "")

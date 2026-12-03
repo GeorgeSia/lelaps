@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "type": "global",
-  "version": 2026111203,
-  "issuedAt": "2026-11-12",
+  "version": 2026120201,
+  "issuedAt": "2026-12-02",
   "wangiriCallingCodes": [
     "+216",
     "+222",
@@ -288,7 +288,7 @@
         "customs"
       ],
       "all": [
-        "(pay|fee|confirm|update|reschedule|address)"
+        "\\b(pay|fee|fees|charge|duty|duties|unpaid|(confirm|update|verify|correct)\\b[^.]{0,25}\\b(address|details|information)|(incomplete|incorrect|invalid|wrong|missing) (delivery |shipping )?address)\\b"
       ],
       "weight": 2
     },
