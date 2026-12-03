@@ -29,3 +29,7 @@ server/secrets/
 
 # Local backups (old APKs, original icon package)
 backups/
+
+# Private signing keys: never commit
+lelaps-keys/
+*.key
