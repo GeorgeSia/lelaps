@@ -42,6 +42,15 @@ class SenderCheckTest {
     }
 
     @Test
+    fun `whole words in two alphabets are a real company name`() {
+        assertEquals(null, sign("ΕΛΤΑ Courier"))
+        assertEquals(null, sign("ΕΛΤΑ-Courier"))
+        // Mixing inside a word is still a trick.
+        assertEquals(SenderSign.LOOKALIKE, sign("ΕLΤA Courier"))
+        assertEquals(SenderSign.LOOKALIKE, sign("Ε1ΤΑ Courier"))
+    }
+
+    @Test
     fun `one letter off a long brand name copies it`() {
         assertEquals(SenderSign.LOOKALIKE, sign("Eurobamk"))
         assertEquals(SenderSign.LOOKALIKE, sign("Vodafonne"))

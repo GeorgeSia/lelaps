@@ -1,0 +1,115 @@
+package eu.lelaps.core.text
+
+import eu.lelaps.core.common.Outcome
+import eu.lelaps.core.common.RiskLevel
+import eu.lelaps.core.link.LinkChecker
+import eu.lelaps.core.link.LinkContext
+import eu.lelaps.core.rules.PackCodec
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Test
+import java.io.File
+
+/**
+ * The 5 false alarms of the Fold 3 trial (2026-11-14 … 12-02, step 22.12): delivery e-mails (courier rule) and a
+ * Nova payment reminder (bank rule + text model → 🔴). The real texts were never stored; these are written by us in
+ * the same formats, with made-up names, numbers and amounts. Full check with the real packs and the shipped model.
+ */
+class FoldTrialTest {
+    private val root =
+        generateSequence(File("").absoluteFile) { it.parentFile }.first { File(it, "settings.gradle.kts").exists() }
+    private val region = PackCodec.decodeRegion(File(root, "packs/src/region-gr.json").readBytes())
+    private val global = PackCodec.decodeGlobal(File(root, "packs/src/global.json").readBytes())
+    private val model =
+        (TextModel.decode(File(root, "app/src/main/assets/lists/text-model.bin").readBytes()) as Outcome.Success).value
+    private val check =
+        MessageCheck(
+            LinkChecker({ LinkContext(brands = region.brands + global.brands, riskyTlds = global.riskyTlds.toSet()) }),
+            TextRules(region.scamPatterns + global.scamPatterns),
+            SenderCheck(region.brands + global.brands),
+            model,
+        )
+
+    /** Every message whose level is not [want], with its reasons, so one run shows all misses. */
+    private fun misses(
+        want: RiskLevel,
+        messages: List<Pair<String, String>>,
+    ): List<String> =
+        messages.mapNotNull { (sender, text) ->
+            val v = runBlocking { check.check(text, sender).verdict }
+            if (v.level == want) null else "${v.level} ${v.reasons} ← $sender: ${text.take(60)}"
+        }
+
+    @Test
+    fun `delivery e-mails are safe`() {
+        val mails =
+            listOf(
+                "Skroutz" to
+                    "Η παραγγελία σου 2511-4471029 στάλθηκε! Η αποστολή σου είναι καθ' οδόν με ACS, αριθμός " +
+                    "αποστολής 7302145566. Θα σε ενημερώσουμε μόλις παραδοθεί στη διεύθυνσή σου.",
+                "ACS Courier" to
+                    "Ενημέρωση αποστολής 7302145566: το δέμα σας θα παραδοθεί σήμερα στη διεύθυνση παράδοσης. " +
+                    "Για οποιαδήποτε αλλαγή επικοινωνήστε μαζί μας στο 2108190000.",
+                "BOX NOW" to
+                    "Το δέμα σου είναι έτοιμο για παραλαβή από το locker στην Εγνατία 112. Ο κωδικός παραλαβής " +
+                    "σου είναι 482913 και ισχύει για 3 ημέρες.",
+                "Plaisio" to
+                    "Επιβεβαίωση παραγγελίας 55102. Η παραγγελία σας αναχωρεί σήμερα με Γενική Ταχυδρομική. " +
+                    "Κόστος αποστολής: 0,00€. Σύνολο: 129,90€. Πληρωμή με κάρτα.",
+                "ΕΛΤΑ Courier" to
+                    "Η αποστολή σας ΕΛ123456789GR παραδόθηκε. Ευχαριστούμε που μας προτιμήσατε. " +
+                    "Πείτε μας τη γνώμη σας για την παράδοση.",
+                "Amazon.de" to
+                    "Your package has shipped! Arriving Thursday. Delivery address: Thessaloniki 54622. " +
+                    "Track your package in the Amazon app. We'll let you know if anything changes.",
+                "DHL" to
+                    "Your DHL shipment 1234567890 is on its way. Estimated delivery: tomorrow 10:00-14:00. " +
+                    "You can reschedule the delivery or change the delivery address in the DHL app.",
+                "Temu" to
+                    "Your order has been delivered. Please confirm you received your package and rate the delivery.",
+            )
+        assertEquals(emptyList<String>(), misses(RiskLevel.SAFE, mails))
+    }
+
+    @Test
+    fun `bill payment reminders are safe`() {
+        val reminders =
+            listOf(
+                "Nova" to
+                    "Υπενθύμιση πληρωμής: ο λογαριασμός σας ύψους 42,90€ έληξε στις 25/11. Πληρώστε τον εύκολα " +
+                    "από την εφαρμογή My Nova ή σε οποιαδήποτε τράπεζα με τον κωδικό πληρωμής RF12345678901. " +
+                    "Αν έχετε ήδη πληρώσει, αγνοήστε αυτό το μήνυμα.",
+                "Nova" to
+                    "Αγαπητέ συνδρομητή, ο λογαριασμός σας Νοεμβρίου δεν έχει εξοφληθεί. Για να αποφύγετε την " +
+                    "αναστολή των υπηρεσιών σας, πληρώστε έως 05/12 μέσω e-banking ή από την εφαρμογή My Nova.",
+                "Cosmote" to
+                    "Ο λογαριασμός σας 38,50€ είναι διαθέσιμος. Επιβεβαίωση πληρωμής θα λάβετε μόλις ολοκληρωθεί " +
+                    "η πάγια εντολή. Δείτε τον στο My COSMOTE App.",
+                "ΔΕΗ" to
+                    "Ο λογαριασμός ρεύματος 87,12€ λήγει στις 10/12. Πληρώστε με τον κωδικό ηλεκτρονικής πληρωμής " +
+                    "στο e-banking της τράπεζάς σας ή στο myDEI.",
+            )
+        assertEquals(emptyList<String>(), misses(RiskLevel.SAFE, reminders))
+    }
+
+    @Test
+    fun `courier and bill scams are still caught`() {
+        val scams =
+            listOf(
+                "ELTA" to
+                    "ΕΛΤΑ: Το δέμα σας είναι σε αναμονή. Πληρώστε 1,99€ τέλη για νέα παράδοση: https://elta-gr.top/p",
+                "+447700900123" to
+                    "Το δέμα σας δεν παραδόθηκε λόγω ελλιπούς διεύθυνσης. Επιβεβαιώστε τη διεύθυνσή σας εδώ: " +
+                    "https://parcel-redelivery.xyz/gr",
+                "+639171234567" to
+                    "Your parcel is on hold. Pay the customs fee of 2.99 EUR to release it: https://dhl-release.top",
+                "ΔΕΗ" to
+                    "ΔΕΗ: Ο λογαριασμός σας παραμένει απλήρωτος. Για να αποφύγετε τη διακοπή ρεύματος πληρώστε " +
+                    "σήμερα: https://dei-pliromi.top",
+                "+306912345678" to
+                    "Eurobank: Ο λογαριασμός σας κλειδώθηκε λόγω ασυνήθιστης δραστηριότητας. Επαληθεύστε τα " +
+                    "στοιχεία σας: https://eurobank-secure.info",
+            )
+        assertEquals(emptyList<String>(), misses(RiskLevel.DANGER, scams))
+    }
+}
