@@ -1,13 +1,17 @@
 package eu.lelaps.core.text
 
 import eu.lelaps.core.common.RiskLevel
+import eu.lelaps.core.common.UserAction
 import eu.lelaps.core.common.Verdict
 import eu.lelaps.core.link.LinkChecker
 import eu.lelaps.core.link.LinkResult
+import eu.lelaps.core.rules.Brand
 
 data class MessageResult(
     val verdict: Verdict,
     val links: List<LinkResult>,
+    /** The company a risky message claims to be from (Phase 23.4); null when safe or none. */
+    val company: Brand? = null,
 )
 
 /**
@@ -42,14 +46,32 @@ class MessageCheck(
         val iban = ibanSign(message, senderName)
         val base = MessageVerdict.combine(textMatch, verdicts, null, senderMatch, facts, modelSays, iban)
         // The AI step can only raise the level; skip it when the rules already found danger.
-        if (ai == null || base.level == RiskLevel.DANGER || message.length < MIN_AI_LENGTH) {
-            return MessageResult(base, linkResults)
-        }
-        val aiResult = ai.classify(message)
-        return MessageResult(
-            MessageVerdict.combine(textMatch, verdicts, aiResult, senderMatch, facts, modelSays, iban),
-            linkResults,
-        )
+        val verdict =
+            if (ai == null || base.level == RiskLevel.DANGER || message.length < MIN_AI_LENGTH) {
+                base
+            } else {
+                MessageVerdict.combine(textMatch, verdicts, ai.classify(message), senderMatch, facts, modelSays, iban)
+            }
+        return withCompany(MessageResult(verdict, linkResults), senderName, message)
+    }
+
+    /**
+     * Phase 23.4: the one action becomes "Call <company> yourself" when a risky message names or copies a company
+     * with an official number. Order: sender name, a copied company site, a company named in the text.
+     */
+    private fun withCompany(
+        result: MessageResult,
+        senderName: String?,
+        message: String,
+    ): MessageResult {
+        if (result.verdict.level == RiskLevel.SAFE) return result
+        val company =
+            sender.claimedBrand(senderName, "")
+                ?: result.links.firstOrNull { it.verdict.level != RiskLevel.SAFE && it.brand != null }?.brand
+                ?: sender.claimedBrand(null, message)
+                ?: return result
+        val action = if (company.phone != null) UserAction.CALL_COMPANY else result.verdict.action
+        return result.copy(verdict = result.verdict.copy(action = action), company = company)
     }
 
     private fun ibanSign(

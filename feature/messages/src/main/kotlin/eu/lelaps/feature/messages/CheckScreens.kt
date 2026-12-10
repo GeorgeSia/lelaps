@@ -18,6 +18,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Mail
 import androidx.compose.material.icons.filled.QrCodeScanner
@@ -39,6 +40,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -48,23 +50,29 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.AndroidEntryPoint
 import dagger.hilt.android.lifecycle.HiltViewModel
 import eu.lelaps.core.common.RiskLevel
+import eu.lelaps.core.common.UserAction
 import eu.lelaps.core.data.db.SuspiciousMessage
 import eu.lelaps.core.data.db.SuspiciousMessageDao
 import eu.lelaps.core.data.settings.SettingsRepository
+import eu.lelaps.core.rules.Brand
 import eu.lelaps.core.ui.components.AlertCard
 import eu.lelaps.core.ui.components.EntryCard
 import eu.lelaps.core.ui.components.icon
+import eu.lelaps.core.ui.text.openDialer
+import eu.lelaps.core.ui.text.text
 import eu.lelaps.core.ui.text.textRes
 import eu.lelaps.core.ui.theme.LelapsTheme
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.text.DateFormat
 import java.util.Date
 import javax.inject.Inject
+import eu.lelaps.core.ui.R as CoreR
 
 object MessageRoutes {
     const val QR = "check/qr"
@@ -193,7 +201,9 @@ fun ResultView(result: CheckState) {
                     },
                 )
             val reasons = v.reasons.map { stringResource(it.textRes()) }
-            val action = v.action.textRes()?.let { stringResource(it) }
+            val context = LocalContext.current
+            val company = result.analysis.company
+            val action = v.action.text(context, company?.name, company?.phone)
             AlertCard(
                 level = v.level,
                 title = title,
@@ -205,6 +215,7 @@ fun ResultView(result: CheckState) {
                             }
                     ).joinToString("\n").ifBlank { stringResource(R.string.check_result_safe_body) },
             )
+            company?.phone?.takeIf { v.action == UserAction.CALL_COMPANY }?.let { CallCompanyButton(company.name, it) }
             result.analysis.links.forEach { l ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
@@ -219,6 +230,19 @@ fun ResultView(result: CheckState) {
                 }
             }
         }
+    }
+}
+
+/** Opens the phone app with the company's official number (Phase 23.4). */
+@Composable
+fun CallCompanyButton(
+    name: String,
+    phone: String,
+) {
+    val context = LocalContext.current
+    Button(onClick = { openDialer(context, phone) }, modifier = Modifier.fillMaxWidth()) {
+        Icon(Icons.Filled.Call, contentDescription = null)
+        Text(" " + stringResource(CoreR.string.call_company_button, name))
     }
 }
 
@@ -248,6 +272,7 @@ class SuspiciousViewModel
     @Inject
     constructor(
         private val dao: SuspiciousMessageDao,
+        private val analyzer: MessageAnalyzer,
     ) : ViewModel() {
         val messages: StateFlow<List<SuspiciousMessage>> =
             dao.all().stateIn(
@@ -256,6 +281,16 @@ class SuspiciousViewModel
                 emptyList(),
             )
 
+        /** Message id → company with an official number (Phase 23.4). */
+        val companies: StateFlow<Map<Long, Brand>> =
+            dao
+                .all()
+                .map { list ->
+                    list
+                        .mapNotNull { m -> analyzer.companyWithPhone(m.sender, m.text)?.let { m.id to it } }
+                        .toMap()
+                }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
+
         fun delete(id: Long) = viewModelScope.launch { dao.delete(id) }
     }
 
@@ -263,6 +298,7 @@ class SuspiciousViewModel
 @Composable
 fun SuspiciousMessagesScreen(viewModel: SuspiciousViewModel = hiltViewModel()) {
     val list by viewModel.messages.collectAsStateWithLifecycle()
+    val companies by viewModel.companies.collectAsStateWithLifecycle()
     LazyColumn(
         Modifier.fillMaxSize(),
         contentPadding = PaddingValues(16.dp),
@@ -291,6 +327,7 @@ fun SuspiciousMessagesScreen(viewModel: SuspiciousViewModel = hiltViewModel()) {
                     m.reasons.forEach {
                         Text("• " + stringResource(it.textRes()), style = MaterialTheme.typography.bodySmall)
                     }
+                    companies[m.id]?.let { c -> c.phone?.let { CallCompanyButton(c.name, it) } }
                 }
             }
         }

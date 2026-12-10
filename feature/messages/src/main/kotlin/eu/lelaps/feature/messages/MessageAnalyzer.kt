@@ -14,6 +14,7 @@ import eu.lelaps.core.link.HttpShortLinkExpander
 import eu.lelaps.core.link.LinkChecker
 import eu.lelaps.core.link.LinkContext
 import eu.lelaps.core.link.LinkResult
+import eu.lelaps.core.rules.Brand
 import eu.lelaps.core.text.AiResult
 import eu.lelaps.core.text.AiTextClassifier
 import eu.lelaps.core.text.MessageCheck
@@ -27,6 +28,8 @@ import javax.inject.Singleton
 data class Analysis(
     val verdict: Verdict,
     val links: List<LinkResult>,
+    /** The company a risky message claims to be from (Phase 23.4). */
+    val company: Brand? = null,
 )
 
 /**
@@ -104,7 +107,17 @@ class MessageAnalyzer
                 )
             val timedAi = AiTextClassifier { withTimeoutOrNull(AI_TOTAL_MS) { ai.classify(it) } }
             val result = check.check(text, sender, if (s.aiTextCheck) timedAi else null)
-            return Analysis(result.verdict, result.links)
+            return Analysis(result.verdict, result.links, result.company)
+        }
+
+        /** Company with an official number for a saved suspicious message (sender name first, then text). */
+        suspend fun companyWithPhone(
+            sender: String,
+            text: String,
+        ): Brand? {
+            val check = packRules().sender
+            val company = check.claimedBrand(sender, "") ?: check.claimedBrand(null, text)
+            return company?.takeIf { it.phone != null }
         }
 
         private companion object {
