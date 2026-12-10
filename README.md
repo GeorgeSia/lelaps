@@ -8,7 +8,6 @@ Status: in development (v1, Greece first).
 
 - Product plan: [plan.md](plan.md)
 - Development steps: [development-steps.md](development-steps.md)
-- Competitors: [competitors.md](competitors.md)
 - Developer setup: [docs/dev-env.md](docs/dev-env.md)
 
 ## Build
