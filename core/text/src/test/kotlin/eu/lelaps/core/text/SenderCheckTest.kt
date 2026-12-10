@@ -5,6 +5,7 @@ import eu.lelaps.core.common.RiskLevel
 import eu.lelaps.core.common.Verdict
 import eu.lelaps.core.rules.PackCodec
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -218,8 +219,8 @@ class SenderCheckTest {
                 null,
                 check.check("+306941234567", text),
             )
-        // New site (strong) + personal number (weak) = 3 points: caution (danger needs 4).
-        assertEquals(RiskLevel.CAUTION, withLink.level)
+        // Phase 26: a site made in the last days, sent by a personal number, is danger by itself.
+        assertEquals(RiskLevel.DANGER, withLink.level)
     }
 
     @Test
@@ -229,5 +230,22 @@ class SenderCheckTest {
             MessageVerdict.combine(rules.match(text), emptyList(), null),
             MessageVerdict.combine(rules.match(text), emptyList(), null, SenderMatch.NONE),
         )
+    }
+
+    @Test
+    fun `a stranger sharing a news article is not a company message`() {
+        val text = "Δες τι γράφει η Καθημερινή σήμερα για το Πρωτο Θέμα https://www.kathimerini.gr/x"
+        assertNull(check.check("+306941234567", text).sign)
+        assertNull(check.claimedBrand(null, text))
+        assertNull(check.check("Kathimerlni", "hello").sign)
+    }
+
+    @Test
+    fun `tells when the sender is a personal number`() {
+        assertTrue(check.check("+30 694 123 4567", "hi").personalNumber)
+        assertTrue(check.check("6941234567", "ΕΛΤΑ: το δέμα σας").personalNumber)
+        assertFalse(check.check("54321", "hi").personalNumber)
+        assertFalse(check.check("Maria", "hi").personalNumber)
+        assertFalse(check.check("ELTA", "hi").personalNumber)
     }
 }

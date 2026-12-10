@@ -2,8 +2,8 @@
   "schema": 1,
   "type": "region",
   "country": "GR",
-  "version": 2026121001,
-  "issuedAt": "2026-12-10",
+  "version": 2026121101,
+  "issuedAt": "2026-12-11",
   "callingCode": "+30",
   "languages": [
     "el",
@@ -479,6 +479,119 @@
       "keywords": [
         "skroutz"
       ]
+    }
+,
+    {
+      "name": "Καθημερινή",
+      "domains": [
+        "kathimerini.gr"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Πρώτο Θέμα",
+      "domains": [
+        "protothema.gr"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "ΣΚΑΪ",
+      "domains": [
+        "skai.gr"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "ΕΡΤ",
+      "domains": [
+        "ert.gr"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "iefimerida",
+      "domains": [
+        "iefimerida.gr"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Εφημερίδα των Συντακτών",
+      "domains": [
+        "efsyn.gr"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Ναυτεμπορική",
+      "domains": [
+        "naftemporiki.gr"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Το Βήμα",
+      "domains": [
+        "tovima.gr"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Τα Νέα",
+      "domains": [
+        "tanea.gr"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Newsbomb",
+      "domains": [
+        "newsbomb.gr"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "LiFO",
+      "domains": [
+        "lifo.gr"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Documento",
+      "domains": [
+        "documentonews.gr"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Zougla",
+      "domains": [
+        "zougla.gr"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "ANT1 News",
+      "domains": [
+        "ant1news.gr"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "MEGA",
+      "domains": [
+        "megatv.com"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "enikos",
+      "domains": [
+        "enikos.gr"
+      ],
+      "linksOnly": true
     }
   ],
   "bankApps": [

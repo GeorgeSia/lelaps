@@ -16,6 +16,8 @@ enum class SenderSign {
 data class SenderMatch(
     val sign: SenderSign?,
     val brand: Brand? = null,
+    /** The sender is a personal phone number (8+ digits), so not a saved contact name or a company short code. */
+    val personalNumber: Boolean = false,
 ) {
     companion object {
         val NONE = SenderMatch(null)
@@ -28,8 +30,10 @@ data class SenderMatch(
  * from the real one; this catches the near copies and company messages from personal numbers.
  */
 class SenderCheck(
-    brands: List<Brand>,
+    allBrands: List<Brand>,
 ) {
+    private val brands = allBrands.filterNot { it.linksOnly }
+
     private class Name(
         val plain: String,
         val skeleton: String,
@@ -69,8 +73,8 @@ class SenderCheck(
         if (s.isEmpty()) return SenderMatch.NONE
         if (isPhoneNumber(s)) {
             if (s.count { it.isDigit() } < PERSONAL_MIN_DIGITS) return SenderMatch.NONE
-            val brand = brandIn(text) ?: return SenderMatch.NONE
-            return SenderMatch(SenderSign.PERSONAL_NUMBER, brand)
+            val brand = brandIn(text) ?: return SenderMatch(null, personalNumber = true)
+            return SenderMatch(SenderSign.PERSONAL_NUMBER, brand, personalNumber = true)
         }
         val n = compact(s)
         if (n.length < MIN_NAME || n in exact || isBilingual(s)) return SenderMatch.NONE

@@ -141,7 +141,8 @@ data class LinkFacts(
  * Joins all signs into one message verdict (plan F7 + F9 + F10; evidence model of Phase 22).
  *
  * Signs:
- * - Proof → 🔴 at once: a dangerous link (scam list, "@" trick, mixed alphabets, look-alike company site).
+ * - Proof → 🔴 at once: a dangerous link (scam list, "@" trick, mixed alphabets, look-alike company site);
+ *   Phase 26: a link to a site made in the last days, sent by a personal number (not a saved contact).
  * - Strong (2 points): risky link with a company name, a new site or an app file; weight-2 pattern;
  *   AI "scam" ≥ 0.8; Lelaps' text model when sure, or above its lower limit next to any other sign.
  *   Weight-3 pattern and a sender that copies a company ("E1TA") count as two strong signs.
@@ -180,7 +181,10 @@ object MessageVerdict {
         }
         if (sender.sign == SenderSign.PERSONAL_NUMBER) reasons += ReasonCode.SENDER_PERSONAL_NUMBER
 
-        val proof = links.any { it.level == RiskLevel.DANGER }
+        val newSiteFromNumber =
+            sender.personalNumber &&
+                links.any { it.level == RiskLevel.CAUTION && ReasonCode.LINK_NEW_DOMAIN in it.reasons }
+        val proof = links.any { it.level == RiskLevel.DANGER } || newSiteFromNumber
         // Friends send Revolut / N26 / Wise accounts all the time: an account abroad counts only with pressure.
         val foreignWithPressure = iban == IbanSign.FOREIGN && PatternCategory.URGENCY in text.categories
         val riskyLinks = links.filter { it.level == RiskLevel.CAUTION }

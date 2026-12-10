@@ -1,6 +1,7 @@
 package eu.lelaps.core.text
 
 import eu.lelaps.core.common.RiskLevel
+import eu.lelaps.core.common.UserAction
 import eu.lelaps.core.link.LinkChecker
 import eu.lelaps.core.link.LinkContext
 import eu.lelaps.core.lists.DomainSet
@@ -73,5 +74,26 @@ class MessageCheckTest {
             val r = check.check("Hello, please reply to me as soon as you can today", ai = ai)
             assertEquals(1, aiCalls)
             assertEquals(RiskLevel.CAUTION, r.verdict.level)
+        }
+
+    @Test
+    fun `a link to a site made this week from an unknown number is danger`() =
+        runBlocking {
+            val fresh =
+                MessageCheck(
+                    LinkChecker({ LinkContext(newDomains = DomainSet.of(setOf("fresh-news.com"))) }),
+                    TextRules(emptyList()),
+                    SenderCheck(emptyList()),
+                )
+            val text = "Look what they wrote about you https://fresh-news.com/a/1"
+            val stranger = fresh.check(text, senderName = "+30 694 123 4567")
+            assertEquals(RiskLevel.DANGER, stranger.verdict.level)
+            assertEquals(UserAction.DO_NOT_TAP_LINK, stranger.verdict.action)
+            // A saved contact, a company short code or a pasted text keep the caution.
+            assertEquals(RiskLevel.CAUTION, fresh.check(text, senderName = "Maria").verdict.level)
+            assertEquals(RiskLevel.CAUTION, fresh.check(text, senderName = "54321").verdict.level)
+            assertEquals(RiskLevel.CAUTION, fresh.check(text).verdict.level)
+            // An older site from the same number is not touched by this rule.
+            assertEquals(RiskLevel.SAFE, fresh.check("Look https://old-news.com/a/1", "+30 694 123 4567").verdict.level)
         }
 }
