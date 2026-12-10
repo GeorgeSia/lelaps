@@ -91,6 +91,7 @@ object FeatureRoutes {
             PrivacyRoutes.ACCESS to { _ -> AccessScreen() },
             HelpRoutes.SCAMMED to { nav -> ScammedScreen(onPasswords = { nav.navigate(BREACH_ROUTE) }) },
             HelpRoutes.NEWS to { _ -> NewsScreen() },
+            HelpRoutes.FEEDBACK to { _ -> eu.lelaps.feature.help.FeedbackScreen() },
             DATA_ROUTE to { _ -> DataScreen() },
         ) + accessScreens()
 
@@ -158,6 +159,9 @@ object FeatureRoutes {
         val context = LocalContext.current
         Entry(HelpR.string.rate_title, HelpR.string.rate_body, Icons.Filled.Star) {
             eu.lelaps.feature.help.openPlayPage(context)
+        }
+        Entry(HelpR.string.feedback_title, HelpR.string.feedback_entry, Icons.Filled.Email) {
+            nav.navigate(HelpRoutes.FEEDBACK)
         }
         // Phase 22.9: test versions only.
         if (TrialRules.isDebugBuild(LocalContext.current)) {

@@ -37,6 +37,7 @@ import javax.inject.Inject
 object HelpRoutes {
     const val SCAMMED = "help/scammed"
     const val NEWS = "help/news"
+    const val FEEDBACK = "help/feedback"
 }
 
 @Composable

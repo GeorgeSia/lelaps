@@ -27,4 +27,19 @@
     <string name="dashboard_fix">Fix</string>
     <string name="rate_title">Rate Lelaps</string>
     <string name="rate_body">Do you like Lelaps? A rating in Google Play helps other people find it.</string>
+    <string name="feedback_title">Send feedback</string>
+    <string name="feedback_entry">Tell us what works, what does not, or what you would like. It goes to info@lelaps.gr.</string>
+    <string name="feedback_body">Write what you think about Lelaps, or a problem you found. Please do not write passwords or card numbers.</string>
+    <string name="feedback_message">Your message</string>
+    <string name="feedback_email">Your email (optional)</string>
+    <string name="feedback_email_hint">Only if you want an answer.</string>
+    <string name="feedback_bad_email">This email address does not look right.</string>
+    <string name="feedback_device">Add the app version, Android version and phone model. It helps us fix problems.</string>
+    <string name="feedback_too_short">Please write a few words first.</string>
+    <string name="feedback_send">Send</string>
+    <string name="feedback_sent">Thank you! Your message was sent. We read every message.</string>
+    <string name="feedback_failed">It could not be sent. Check your internet, or send it with your email app.</string>
+    <string name="feedback_open_email">Open email app</string>
+    <string name="feedback_subject">Lelaps feedback</string>
+    <string name="feedback_privacy">Lelaps sends only what you see here, encrypted, to info@lelaps.gr. It is not kept on our website.</string>
 </resources>
