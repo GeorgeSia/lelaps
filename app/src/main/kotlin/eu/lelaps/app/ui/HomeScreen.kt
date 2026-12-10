@@ -64,7 +64,10 @@ import eu.lelaps.core.ui.status.resolve
 import eu.lelaps.core.ui.theme.LelapsTheme
 import eu.lelaps.feature.help.DashboardRules
 import eu.lelaps.feature.help.HelpRoutes
+import eu.lelaps.feature.privacy.PrivacyRoutes
+import eu.lelaps.feature.privacy.WhoCanSeeCard
 import eu.lelaps.feature.help.R as HelpR
+import eu.lelaps.feature.privacy.R as PrivacyR
 
 private const val FIRST_FINDINGS = 3
 
@@ -134,6 +137,8 @@ fun HomeScreen(
                     }
                 }
             }
+            item { SectionTitle(PrivacyR.string.access_section_title) }
+            item { WhoCanSeeCard(onOpen = { group -> nav.navigate(PrivacyRoutes.access(group)) }) }
             item { SectionTitle(R.string.home_help_title) }
             item { ScammedCard { nav.navigate(HelpRoutes.SCAMMED) } }
             state.news?.let { news -> item { NewsCard(news) { nav.navigate(HelpRoutes.NEWS) } } }

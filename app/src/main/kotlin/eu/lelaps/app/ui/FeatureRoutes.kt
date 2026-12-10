@@ -18,6 +18,7 @@ import androidx.compose.material.icons.filled.PhoneDisabled
 import androidx.compose.material.icons.filled.Science
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.MaterialTheme
@@ -52,6 +53,8 @@ import eu.lelaps.feature.messages.QrScanScreen
 import eu.lelaps.feature.messages.SuspiciousMessagesScreen
 import eu.lelaps.feature.messages.trial.TrialRules
 import eu.lelaps.feature.messages.trial.TrialScreen
+import eu.lelaps.feature.privacy.AccessGroup
+import eu.lelaps.feature.privacy.AccessScreen
 import eu.lelaps.feature.privacy.AdIdGuideScreen
 import eu.lelaps.feature.privacy.GdprScreen
 import eu.lelaps.feature.privacy.NoCallScreen
@@ -68,7 +71,7 @@ import eu.lelaps.feature.privacy.R as PrivacyR
 /** Wires feature screens into the app. */
 object FeatureRoutes {
     val screens: ScreenRegistry =
-        mapOf(
+        mapOf<String, @Composable (NavHostController) -> Unit>(
             DnsRoutes.APPS to { _ -> AppControlScreen() },
             DnsRoutes.REPORT to { _ -> PrivacyReportScreen() },
             DnsRoutes.ADVANCED to { _ -> AdvancedDnsScreen() },
@@ -83,10 +86,18 @@ object FeatureRoutes {
             PrivacyRoutes.AD_ID to { _ -> AdIdGuideScreen() },
             PrivacyRoutes.GDPR to { _ -> GdprScreen() },
             PrivacyRoutes.NO_CALL to { _ -> NoCallScreen() },
+            PrivacyRoutes.ACCESS to { _ -> AccessScreen() },
             HelpRoutes.SCAMMED to { nav -> ScammedScreen(onPasswords = { nav.navigate(BREACH_ROUTE) }) },
             HelpRoutes.NEWS to { _ -> NewsScreen() },
             DATA_ROUTE to { _ -> DataScreen() },
-        )
+        ) + accessScreens()
+
+    /** "Who can see what": one route per group (Home rows open them). */
+    private fun accessScreens(): ScreenRegistry =
+        AccessGroup.entries.associate { group ->
+            val screen: @Composable (NavHostController) -> Unit = { _ -> AccessScreen(group) }
+            PrivacyRoutes.access(group) to screen
+        }
 
     @Composable
     fun CheckTab(nav: NavHostController) {
@@ -104,6 +115,9 @@ object FeatureRoutes {
             }
             Entry(DnsR.string.report_title, DnsR.string.report_entry, Icons.Filled.BarChart) {
                 nav.navigate(DnsRoutes.REPORT)
+            }
+            Entry(PrivacyR.string.access_section_title, PrivacyR.string.access_entry_body, Icons.Filled.Visibility) {
+                nav.navigate(PrivacyRoutes.ACCESS)
             }
             Entry(PrivacyR.string.trackers_title, PrivacyR.string.trackers_body, Icons.Filled.Search) {
                 nav.navigate(PrivacyRoutes.TRACKERS)
