@@ -8,7 +8,7 @@ enum class ProtectionView {
     /** Filter running and blocking. */
     ON,
 
-    /** Filter running but letting everything through for a few minutes. */
+    /** Paused for a few minutes: the VPN is closed, nothing is checked. */
     PAUSED,
 
     /** The user turned website protection off. */
@@ -31,6 +31,31 @@ enum class ProtectionView {
                 status == DnsStatus.RUNNING || status == DnsStatus.PAUSED -> ON
                 else -> NEEDS_ACTION
             }
+    }
+}
+
+/**
+ * "Pause 5 min" really disconnects: the VPN closes during the pause and a new one opens after it.
+ * Keeping the VPN up and only letting queries through was not enough. Android kept the DNS answers
+ * from the pause, so a dangerous site opened then stayed reachable after protection came back.
+ * A new VPN network starts with an empty DNS cache.
+ */
+object PauseRule {
+    enum class Tunnel { OPEN, CLOSE, KEEP }
+
+    fun tunnel(
+        pausedUntil: Long,
+        now: Long,
+        tunnelUp: Boolean,
+        status: DnsStatus,
+    ): Tunnel {
+        val paused = pausedUntil > now
+        return when {
+            paused && tunnelUp -> Tunnel.CLOSE
+            // Only a pause we made ourselves is undone; a filter stopped for other reasons stays stopped.
+            !paused && !tunnelUp && status == DnsStatus.PAUSED -> Tunnel.OPEN
+            else -> Tunnel.KEEP
+        }
     }
 }
 
