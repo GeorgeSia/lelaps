@@ -55,6 +55,9 @@
     <string name="action_do_not_reply">Do not reply.</string>
     <string name="action_delete_message">Delete the message.</string>
     <string name="action_do_not_pay">Do not pay.</string>
+    <string name="action_call_company_generic">Call the company yourself, at the number on its official website.</string>
+    <string name="action_call_company">Call %1$s yourself at %2$s. Do not use numbers or links from the message.</string>
+    <string name="call_company_button">Call %1$s</string>
     <string name="action_uninstall">Remove the app.</string>
     <string name="action_review_app">Check this app.</string>
     <string name="action_change_password">Change your password.</string>

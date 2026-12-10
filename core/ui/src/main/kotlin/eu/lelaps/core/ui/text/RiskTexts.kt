@@ -1,6 +1,11 @@
 package eu.lelaps.core.ui.text
 
+import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import androidx.annotation.StringRes
+import eu.lelaps.core.common.Log
 import eu.lelaps.core.common.ReasonCode
 import eu.lelaps.core.common.UserAction
 import eu.lelaps.core.ui.R
@@ -64,10 +69,43 @@ fun UserAction.textRes(): Int? =
         UserAction.DO_NOT_REPLY -> R.string.action_do_not_reply
         UserAction.DELETE_MESSAGE -> R.string.action_delete_message
         UserAction.DO_NOT_PAY -> R.string.action_do_not_pay
+        UserAction.CALL_COMPANY -> R.string.action_call_company_generic
         UserAction.UNINSTALL_APP -> R.string.action_uninstall
         UserAction.REVIEW_APP -> R.string.action_review_app
         UserAction.CHANGE_PASSWORD -> R.string.action_change_password
         UserAction.CALL_YOUR_BANK -> R.string.action_call_bank
         UserAction.USE_TRUSTED_WIFI -> R.string.action_trusted_wifi
         UserAction.OPEN_SETTINGS -> R.string.action_open_settings
+    }
+
+/**
+ * The action text; for [UserAction.CALL_COMPANY] with the company's name and official number when known
+ * (Phase 23.4). Saved alerts without a company get the general text.
+ */
+fun UserAction.text(
+    context: Context,
+    companyName: String? = null,
+    companyPhone: String? = null,
+): String? =
+    if (this == UserAction.CALL_COMPANY && companyName != null && companyPhone != null) {
+        context.getString(R.string.action_call_company, companyName, companyPhone)
+    } else {
+        textRes()?.let(context::getString)
+    }
+
+/** Opens the phone app with [phone] filled in; the user presses call. Needs no call permission. */
+fun dialIntent(phone: String): Intent =
+    Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + phone.filter { it.isDigit() || it == '+' }))
+
+/** Opens the phone app with [phone] filled in. False on phones without a phone app (some tablets). */
+fun openDialer(
+    context: Context,
+    phone: String,
+): Boolean =
+    try {
+        context.startActivity(dialIntent(phone).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        true
+    } catch (e: ActivityNotFoundException) {
+        Log.w("Dialer", "no phone app", e)
+        false
     }

@@ -21,6 +21,9 @@ enum class UserAction {
 
     /** The message asks for money in a way no real company uses (Phase 23). */
     DO_NOT_PAY,
+
+    /** Call the company the message claims to be from, at its official number (Phase 23). */
+    CALL_COMPANY,
     UNINSTALL_APP,
     REVIEW_APP,
     CHANGE_PASSWORD,

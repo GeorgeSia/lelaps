@@ -7,10 +7,12 @@ import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
 import dagger.hilt.android.AndroidEntryPoint
 import eu.lelaps.core.alerts.Alert
+import eu.lelaps.core.alerts.AlertAction
 import eu.lelaps.core.alerts.AlertNotifier
 import eu.lelaps.core.common.Clock
 import eu.lelaps.core.common.Log
 import eu.lelaps.core.common.RiskLevel
+import eu.lelaps.core.common.UserAction
 import eu.lelaps.core.data.db.EventDao
 import eu.lelaps.core.data.db.EventKind
 import eu.lelaps.core.data.db.ProtectionEvent
@@ -19,6 +21,8 @@ import eu.lelaps.core.data.db.SuspiciousMessageDao
 import eu.lelaps.core.data.rules.RulesProvider
 import eu.lelaps.core.data.settings.MessageResponse
 import eu.lelaps.core.data.settings.SettingsRepository
+import eu.lelaps.core.ui.text.dialIntent
+import eu.lelaps.core.ui.text.text
 import eu.lelaps.core.ui.text.textRes
 import eu.lelaps.feature.messages.trial.TrialLog
 import eu.lelaps.feature.messages.trial.TrialRules
@@ -157,7 +161,20 @@ class MessageListenerService : NotificationListenerService() {
             suspicious.insert(SuspiciousMessage(0, now, pkg, message.sender, message.text, v.level, v.reasons))
         }
         val reason = v.reasons.firstOrNull()?.let { getString(it.textRes()) }.orEmpty()
-        val action = v.action.textRes()?.let(::getString).orEmpty()
+        val company = analysis.company
+        val action = v.action.text(this, company?.name, company?.phone).orEmpty()
+        val call =
+            company?.phone?.takeIf { v.action == UserAction.CALL_COMPANY }?.let { phone ->
+                AlertAction(
+                    getString(eu.lelaps.core.ui.R.string.call_company_button, company.name),
+                    PendingIntent.getActivity(
+                        this,
+                        CALL_REQUEST,
+                        dialIntent(phone),
+                        PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+                    ),
+                )
+            }
         // QA N1: open the list inside the main app (a separate screen sometimes only brought Home forward).
         val open =
             eu.lelaps.core.ui.DeepLink.intent(this, eu.lelaps.core.ui.DeepLink.SUSPICIOUS_MESSAGES)?.let {
@@ -185,6 +202,7 @@ class MessageListenerService : NotificationListenerService() {
                     ),
                 text = listOf(action, reason).filter { it.isNotBlank() }.joinToString(" "),
                 contentIntent = open,
+                action = call,
             ),
         )
     }
@@ -198,6 +216,7 @@ class MessageListenerService : NotificationListenerService() {
         const val TAG = "Messages"
         const val MAX_SEEN = 200
         const val OPEN_LIST_REQUEST = 7301
+        const val CALL_REQUEST = 7302
     }
 }
 

@@ -55,6 +55,9 @@
     <string name="action_do_not_reply">Μην απαντήσετε.</string>
     <string name="action_delete_message">Διαγράψτε το μήνυμα.</string>
     <string name="action_do_not_pay">Μην πληρώσετε.</string>
+    <string name="action_call_company_generic">Καλέστε εσείς την εταιρεία, στο τηλέφωνο της επίσημης ιστοσελίδας της.</string>
+    <string name="action_call_company">Καλέστε εσείς: %1$s, στο %2$s. Μη χρησιμοποιήσετε τηλέφωνα ή συνδέσμους από το μήνυμα.</string>
+    <string name="call_company_button">Κλήση: %1$s</string>
     <string name="action_uninstall">Αφαιρέστε την εφαρμογή.</string>
     <string name="action_review_app">Ελέγξτε αυτή την εφαρμογή.</string>
     <string name="action_change_password">Αλλάξτε τον κωδικό σας.</string>
