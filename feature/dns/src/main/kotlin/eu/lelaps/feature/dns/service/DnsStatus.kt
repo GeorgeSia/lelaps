@@ -28,6 +28,9 @@ enum class DnsStatus {
 
     /** Private DNS "strict" may skip our filter. */
     PRIVATE_DNS,
+
+    /** The network has internet but blocks every encrypted lookup route (Phase 25). */
+    NETWORK_BLOCKS,
     STOPPED,
 }
 

@@ -120,4 +120,10 @@
     <string name="adv_lists_date">Ενημέρωση λιστών: %1$s</string>
     <string name="dns_stopped_title">Η προστασία ιστοσελίδων σταμάτησε</string>
     <string name="dns_stopped_text">Μια άλλη εφαρμογή πήρε τη θέση της, για παράδειγμα μια εφαρμογή σύνδεσης εργασίας ή σχολής. Ενεργοποιήστε την ξανά όταν τελειώσετε με εκείνη την εφαρμογή.</string>
+    <string name="dns_status_network_blocks">Αυτό το δίκτυο εμποδίζει τους ασφαλείς ελέγχους. Οι ιστοσελίδες δεν θα ανοίγουν όσο η προστασία είναι ενεργή εδώ.</string>
+    <string name="dns_status_paused_network">Η προστασία ιστοσελίδων είναι σε παύση σε αυτό το δίκτυο. Ενεργοποιείται ξανά σε άλλο δίκτυο.</string>
+    <string name="dns_fix_pause_network">Παύση σε αυτό το δίκτυο</string>
+    <string name="dns_network_blocks_title">Το δίκτυο εμποδίζει τους ασφαλείς ελέγχους</string>
+    <string name="dns_network_blocks_text">Το Lelaps ελέγχει τις ιστοσελίδες μόνο με ασφαλή τρόπο και αυτό το δίκτυο δεν το επιτρέπει. Οι ιστοσελίδες δεν θα ανοίγουν μέχρι να βάλετε την προστασία σε παύση εδώ.</string>
+    <string name="dns_notice_paused_network_text">Σε παύση σε αυτό το δίκτυο. Ενεργοποιείται ξανά σε άλλο δίκτυο.</string>
 </resources>

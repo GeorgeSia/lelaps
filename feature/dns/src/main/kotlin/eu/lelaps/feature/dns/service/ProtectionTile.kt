@@ -46,7 +46,11 @@ class ProtectionTile : TileService() {
             }
             settings.update { s ->
                 val paused = s.pausedUntil > clock.nowMillis()
-                s.copy(pausedUntil = if (paused) 0 else clock.nowMillis() + PAUSE_MS, webProtection = true)
+                s.copy(
+                    pausedUntil = if (paused) 0 else clock.nowMillis() + PAUSE_MS,
+                    pausedNetwork = null,
+                    webProtection = true,
+                )
             }
             render()
         }

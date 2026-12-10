@@ -122,4 +122,10 @@
     <string name="adv_lists_date">Lists updated: %1$s</string>
     <string name="dns_stopped_title">Website protection stopped</string>
     <string name="dns_stopped_text">Another app took its place, for example a work or school connection app. Turn it on again when you are done with that app.</string>
+    <string name="dns_status_network_blocks">This network blocks safe checks. Websites will not open while protection is on here.</string>
+    <string name="dns_status_paused_network">Website protection is paused on this network. It turns on again on another network.</string>
+    <string name="dns_fix_pause_network">Pause on this network</string>
+    <string name="dns_network_blocks_title">This network blocks safe checks</string>
+    <string name="dns_network_blocks_text">Lelaps checks websites only in a secure way, and this network does not allow it. Websites will not open until you pause protection here.</string>
+    <string name="dns_notice_paused_network_text">Paused on this network. It turns on again on another network.</string>
 </resources>

@@ -2,6 +2,7 @@ package eu.lelaps.feature.dns.engine
 
 import eu.lelaps.core.common.AppError
 import eu.lelaps.core.common.Outcome
+import eu.lelaps.core.data.settings.DnsServer
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
@@ -13,12 +14,11 @@ import okhttp3.RequestBody.Companion.toRequestBody
 import java.io.DataInputStream
 import java.io.DataOutputStream
 import java.io.IOException
-import java.net.DatagramPacket
-import java.net.DatagramSocket
 import java.net.InetAddress
 import java.net.InetSocketAddress
 import java.net.UnknownHostException
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicInteger
 import javax.net.ssl.SSLSocketFactory
 
 /** Sends a DNS query to the real DNS server and returns the answer. */
@@ -137,34 +137,6 @@ class DotResolver(
     }
 }
 
-/** Plain DNS over UDP to an IP address (user choice; not encrypted). */
-class PlainResolver(
-    private val server: InetAddress,
-    private val port: Int = 53,
-) : UpstreamResolver {
-    override suspend fun resolve(query: ByteArray): Outcome<ByteArray> =
-        withContext(Dispatchers.IO) {
-            try {
-                DatagramSocket().use { socket ->
-                    socket.soTimeout = TIMEOUT_MS
-                    socket.connect(server, port)
-                    socket.send(DatagramPacket(query, query.size, server, port))
-                    val buf = ByteArray(MAX_UDP)
-                    val packet = DatagramPacket(buf, buf.size)
-                    socket.receive(packet)
-                    Outcome.Success(buf.copyOf(packet.length))
-                }
-            } catch (e: IOException) {
-                Outcome.Failure(AppError.Network("UDP DNS failed", e))
-            }
-        }
-
-    private companion object {
-        const val TIMEOUT_MS = 4000
-        const val MAX_UDP = 4096
-    }
-}
-
 /**
  * Skips a resolver for [coolDownMs] after [maxFailures] failures in a row, so a blocked DoH server
  * does not slow every lookup. Uses [next] meanwhile.
@@ -195,20 +167,6 @@ class CircuitResolver(
     }
 }
 
-/** Plain DNS to the first server that answers (e.g. the Wi-Fi network's own DNS servers). */
-class MultiPlainResolver(
-    private val servers: () -> List<InetAddress>,
-) : UpstreamResolver {
-    override suspend fun resolve(query: ByteArray): Outcome<ByteArray> {
-        var last: Outcome<ByteArray> = Outcome.Failure(AppError.Unavailable("no network DNS servers"))
-        for (server in servers()) {
-            last = PlainResolver(server).resolve(query)
-            if (last.isSuccess) return last
-        }
-        return last
-    }
-}
-
 /** Tries the main resolver, then the fallback (Quad9) if the user's custom server fails (development-steps 3.13). */
 class FallbackResolver(
     private val primary: UpstreamResolver,
@@ -234,8 +192,54 @@ object DnsAddress {
     }
 
     fun validDot(name: String): Boolean = host.matches(name.trim().lowercase())
+}
 
-    /** Plain DNS needs an IP address: no name lookup (that would need DNS itself). */
-    fun validPlain(ip: String): Boolean =
-        ipv4.matches(ip.trim()) || (ip.contains(':') && ip.trim().all { it.isLetterOrDigit() || it == ':' })
+/**
+ * Phase 25: lookups leave the phone encrypted only (https, or TLS as backup). Never plain: plain lookups can be
+ * read or changed by anyone on the network. If every encrypted route is blocked, the lookup fails.
+ */
+object SecureChain {
+    const val QUAD9_TLS_HOST = "dns.quad9.net"
+
+    fun encrypted(server: DnsServer): Boolean =
+        when (server.kind) {
+            DnsServer.Kind.DOH -> DnsAddress.validDoh(server.address)
+            DnsServer.Kind.DOT -> DnsAddress.validDot(server.address)
+            DnsServer.Kind.PLAIN -> false
+        }
+
+    /** The server really used: a saved plain (old versions) or broken server becomes Quad9. */
+    fun effective(server: DnsServer): DnsServer =
+        if (encrypted(server)) server.copy(address = server.address.trim()) else DnsServer.QUAD9
+
+    /** Own server (if any) -> Quad9 https -> Quad9 TLS. A blocked step is skipped for a minute ([CircuitResolver]). */
+    fun build(
+        custom: UpstreamResolver?,
+        quad9Https: UpstreamResolver,
+        quad9Tls: UpstreamResolver,
+    ): UpstreamResolver {
+        val quad9 = CircuitResolver(quad9Https, quad9Tls)
+        return if (custom == null) quad9 else CircuitResolver(custom, quad9)
+    }
+}
+
+/** Reports how many lookups failed in a row (0 after an answer), for the "network blocks safe checks" notice. */
+class WatchedResolver(
+    private val inner: UpstreamResolver,
+    private val onResult: (failuresInRow: Int) -> Unit,
+) : UpstreamResolver {
+    private val failures = AtomicInteger(0)
+
+    override suspend fun resolve(query: ByteArray): Outcome<ByteArray> {
+        val r = inner.resolve(query)
+        val n =
+            if (r.isSuccess) {
+                failures.set(0)
+                0
+            } else {
+                failures.incrementAndGet()
+            }
+        onResult(n)
+        return r
+    }
 }

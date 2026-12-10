@@ -21,11 +21,10 @@ import eu.lelaps.core.data.settings.DnsServer
 import eu.lelaps.core.data.settings.SettingsRepository
 import eu.lelaps.core.lists.Domains
 import eu.lelaps.core.rules.TrackerCatalog
-import eu.lelaps.feature.dns.engine.DnsAddress
 import eu.lelaps.feature.dns.engine.DnsMessage
 import eu.lelaps.feature.dns.engine.DohResolver
 import eu.lelaps.feature.dns.engine.DotResolver
-import eu.lelaps.feature.dns.engine.PlainResolver
+import eu.lelaps.feature.dns.engine.SecureChain
 import eu.lelaps.feature.dns.report.AppReport
 import eu.lelaps.feature.dns.report.PrivacyReportRules
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -37,7 +36,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
-import java.net.InetAddress
 import java.net.UnknownHostException
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -249,15 +247,9 @@ class AdvancedDnsViewModel
                 .map { rows -> eu.lelaps.feature.dns.report.BlockedToday.merge(rows, RECENT) }
                 .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-        /** Returns false (and saves nothing) if the address is not valid. */
+        /** Returns false (and saves nothing) if the address is not valid. Only encrypted servers (Phase 25). */
         fun setServer(server: DnsServer): Boolean {
-            val ok =
-                server == DnsServer.QUAD9 ||
-                    when (server.kind) {
-                        DnsServer.Kind.DOH -> DnsAddress.validDoh(server.address)
-                        DnsServer.Kind.DOT -> DnsAddress.validDot(server.address)
-                        DnsServer.Kind.PLAIN -> DnsAddress.validPlain(server.address)
-                    }
+            val ok = server == DnsServer.QUAD9 || SecureChain.encrypted(server)
             if (ok) {
                 viewModelScope.launch {
                     settings.update { it.copy(dnsServer = server.copy(address = server.address.trim())) }
@@ -274,15 +266,7 @@ class AdvancedDnsViewModel
                         when (server.kind) {
                             DnsServer.Kind.DOH -> DohResolver(client, server.address)
                             DnsServer.Kind.DOT -> DotResolver(server.address)
-                            DnsServer.Kind.PLAIN ->
-                                if (DnsAddress.validPlain(
-                                        server.address,
-                                    )
-                                ) {
-                                    PlainResolver(InetAddress.getByName(server.address))
-                                } else {
-                                    null
-                                }
+                            DnsServer.Kind.PLAIN -> null
                         }
                     } catch (_: UnknownHostException) {
                         null
