@@ -333,3 +333,13 @@ Trigger: a real Wordfence security alert email → 🟡 only because the plain I
 | 26.2 | ✓ | `SenderMatch.personalNumber`; `MessageVerdict`: new site + personal number = proof (🔴). Tests: number → 🔴 + "Do not tap"; contact name, short code, pasted → 🟡; older site → 🟢. The old test "new site + personal number = 🟡" now expects 🔴. |
 
 | 26.3 | ✓ | 2026-12-11. `ktlintCheck lintDebug test` pass. Emulator SMS from unknown numbers: `kathimerlni.gr/...` → 🔴 "Do not tap the link"; a real `kathimerini.gr` article → no alert. The new-site rule could not run on the emulator (the PC's antivirus blocks list downloads, so no new-sites list there): unit tests only; check on the Fold. |
+
+## Phase 27 — Deeper phone checks: original system, traffic readers, Advanced Protection (v1.7, user request 2026-12-11)
+
+| Step | Status | Note |
+|---|---|---|
+| 27.1 | ✓ | `SystemCheck.kt`: DER parser for the attestation KeyDescription, `SystemRules`, `GoogleRoots` (RSA + EC root key hashes from android.googleapis.com/attestation/root, 2026-12-11), `SystemAttestation` (cached per app run). 9 tests incl. Google's real root certificates. Emulator: the chip cannot get its keys from Google's provisioning server (antivirus on the PC) → `ProviderException` → no row, as planned. ⏳ Fold: real report still to check. |
+| 27.2 | ✓ | `TrafficCheck.kt`: user certificates (`AndroidCAStore` "user:"), wireless debugging (`adb_wifi_enabled`, readable), proxies (every network + global). Emulator: global proxy 10.0.2.2:8888 → 🟡 row with the address; no added certificates → 🟢. Wireless debugging cannot stay on without Wi-Fi on the emulator. |
+| 27.3 | ✓ | `Hardening.kt`: Android 16 `AdvancedProtectionManager` (permission readable, no `SecurityException`); Samsung → Auto Blocker tip. Tips are 🟢 rows with "Open settings", never Home findings. Emulator (API 36): tip shown. |
+| 27.4 | ~ | `ktlintCheck lintDebug test` pass (lint wanted `ACCESS_NETWORK_STATE` in feature/device; the app already had it). Play checklist and privacy policy permission lists updated; nothing new leaves the phone. ⏳ Fold test (attestation, Samsung tip) waits for the owner's OK to install. |
+

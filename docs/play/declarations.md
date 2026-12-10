@@ -89,6 +89,8 @@ Play definition: "collected" = sent off the device. Data that never leaves the p
 | RECEIVE_BOOT_COMPLETED | Restart protection after reboot | — |
 | AICore `BIND_SERVICE` | On-device text check with Gemini Nano (ML Kit GenAI) on supported phones. Used only to classify a message (scam / not scam); no generated text is shown to the user, so the AI-generated content policy does not apply. | No switch: runs automatically on supported phones, nothing leaves the phone |
 | BILLING | Optional donations | Donate tab |
+| QUERY_ADVANCED_PROTECTION_MODE (normal, Phase 27) | Read whether Android's Advanced Protection is on, to suggest it in the phone check | "Extra protection" row |
+| Android Keystore key attestation (no permission, Phase 27) | "Original system" row: a throw-away key; the security chip's signed report is checked on the phone against Google's roots. Nothing is sent. | "Original system" row |
 
 Not used: READ_SMS, RECEIVE_SMS, READ_CALL_LOG, CALL_PHONE, ACCESS_FINE_LOCATION, accessibility service. "Call the real number" (Phase 23) only opens the phone app with the number filled in; the user presses call.
 

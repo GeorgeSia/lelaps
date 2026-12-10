@@ -1,6 +1,6 @@
 # Lelaps — Privacy Policy
 
-Last updated: 10 December 2026 · Published at https://lelaps.gr/lelaps-app/politiki-aporritou/
+Last updated: 11 December 2026 · Published at https://lelaps.gr/lelaps-app/politiki-aporritou/
 
 ## Summary
 
@@ -46,6 +46,7 @@ Lelaps does not use analytics, advertising or crash-reporting services. The Goog
 | See all apps | Find risky apps, trackers and unused permissions. |
 | Camera | Scan QR codes. Images stay on your phone. |
 | Notifications | Warn you. |
+| Advanced Protection status | Suggest Android's strongest protection if it is off. Read only. |
 
 ## Your rights (GDPR)
 
