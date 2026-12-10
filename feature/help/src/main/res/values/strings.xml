@@ -25,4 +25,6 @@
     <string name="score_notice_all_good">Everything is on. Well done.</string>
     <string name="score_notice_fix">To improve it: %1$s.</string>
     <string name="dashboard_fix">Fix</string>
+    <string name="rate_title">Rate Lelaps</string>
+    <string name="rate_body">Do you like Lelaps? A rating in Google Play helps other people find it.</string>
 </resources>

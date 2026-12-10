@@ -87,6 +87,8 @@ data class AppSettings(
     val pausedUntil: Long = 0,
     /** Phase 25: set with "Pause on this network"; the pause ends when the phone uses another network. */
     val pausedNetwork: String? = null,
+    /** Phase 25.3: Google's rating window was asked once; never again. */
+    val reviewAsked: Boolean = false,
     /** Apps the user trusts. Known malware still alerts. */
     val trustedApps: List<TrustedApp> = emptyList(),
 )
