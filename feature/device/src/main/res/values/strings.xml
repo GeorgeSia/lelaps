@@ -85,4 +85,11 @@
     <string name="health_system_other">The phone runs a system that is not from its maker. If you did not install it yourself, take the phone to the maker\'s service.</string>
     <string name="health_system_unsure">Lelaps could not confirm that the phone\'s system is original. If this message stays after a restart, take the phone to the maker\'s service.</string>
     <string name="health_system_patch">The phone shows the security update of %1$s, but its security chip reports an older one. Install updates. If this stays, take the phone to the maker\'s service.</string>
+    <string name="health_certs_title">Added certificates</string>
+    <string name="health_certs_ok">No one has added a certificate that could read your encrypted internet traffic.</string>
+    <string name="health_certs_added">Someone added a certificate that can read your encrypted internet traffic: %1$s. If your work, your school or a security app you trust did not add it, remove it in the security settings (security certificates).</string>
+    <string name="health_wifi_debug_title">Wireless debugging</string>
+    <string name="health_wifi_debug_on">Wireless debugging is on. A computer on the same Wi-Fi that pairs with the phone can control it. Turn it off unless you are a developer.</string>
+    <string name="health_proxy_title">Internet through another computer</string>
+    <string name="health_proxy_on">Your internet is set to pass through another computer first (%1$s). Whoever runs it may see what you do online. If you or your work did not set this, remove it in the Wi-Fi settings.</string>
 </resources>
