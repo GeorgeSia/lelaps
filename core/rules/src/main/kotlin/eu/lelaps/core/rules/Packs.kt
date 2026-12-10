@@ -1,7 +1,15 @@
 package eu.lelaps.core.rules
 
+import eu.lelaps.core.common.Log
+import kotlinx.serialization.KSerializer
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.SerializationException
+import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.encoding.Decoder
+import kotlinx.serialization.encoding.Encoder
+import kotlinx.serialization.json.JsonDecoder
+import kotlinx.serialization.json.jsonArray
 
 /**
  * Country rule pack (plan.md §7). Small, static, signed. No user data.
@@ -21,6 +29,7 @@ data class RegionPack(
     val languages: List<String>,
     /** E.164 prefixes of premium-rate numbers, e.g. "+30901". */
     val premiumPrefixes: List<String> = emptyList(),
+    @Serializable(with = PatternList::class)
     val scamPatterns: List<ScamPattern> = emptyList(),
     /** Local brands often copied by scammers (banks, couriers, tax office). */
     val brands: List<Brand> = emptyList(),
@@ -52,6 +61,7 @@ data class GlobalPack(
     val shortenerDomains: List<String> = emptyList(),
     val riskyTlds: List<String> = emptyList(),
     val brands: List<Brand> = emptyList(),
+    @Serializable(with = PatternList::class)
     val scamPatterns: List<ScamPattern> = emptyList(),
     /** App stores of phone makers (package names). Trusted like Google Play when preinstalled. */
     val makerStores: List<String> = emptyList(),
@@ -102,6 +112,34 @@ enum class PatternCategory {
     URGENCY,
 }
 
+/**
+ * Pattern list that skips a pattern it cannot read (a category added after this app version) instead of
+ * refusing the whole pack (Phase 23.1). Old apps then keep getting list and pack updates.
+ */
+internal object PatternList : KSerializer<List<ScamPattern>> {
+    private val delegate = ListSerializer(ScamPattern.serializer())
+    override val descriptor = delegate.descriptor
+
+    override fun serialize(
+        encoder: Encoder,
+        value: List<ScamPattern>,
+    ) = delegate.serialize(encoder, value)
+
+    override fun deserialize(decoder: Decoder): List<ScamPattern> {
+        val json = decoder as? JsonDecoder ?: return delegate.deserialize(decoder)
+        return json.decodeJsonElement().jsonArray.mapNotNull { element ->
+            try {
+                json.json.decodeFromJsonElement(ScamPattern.serializer(), element)
+            } catch (e: SerializationException) {
+                Log.i("Packs", "pattern skipped: ${e.message?.take(MAX_MESSAGE)}")
+                null
+            }
+        }
+    }
+
+    private const val MAX_MESSAGE = 120
+}
+
 @Serializable
 data class Brand(
     val name: String,
@@ -109,6 +147,10 @@ data class Brand(
     val domains: List<String>,
     /** Words that show the brand in a message, lower case. */
     val keywords: List<String> = emptyList(),
+    /** Official customer phone from the company's own site, as people dial it ("11770", "210 3500000"). Phase 23. */
+    val phone: String? = null,
+    /** Countries of the bank accounts the company is paid into (IBAN prefix, e.g. "GR"). Empty = unknown. */
+    val ibanCountries: List<String> = emptyList(),
 )
 
 @Serializable
