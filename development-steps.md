@@ -532,6 +532,29 @@ no app can see the spyware (it takes over the system), so the link is the one pl
   text keep 🟡.
 - 26.3 Check, emulator test, progress.
 
+### Phase 27 — Deeper phone checks: original system, traffic readers, Advanced Protection (v1.7, user request 2026-12-11)
+
+No app can see spyware that runs inside the system (Pegasus, Predator). These checks use what a Play app may read,
+all on the phone (nothing is sent), to catch lasting changes and side routes, and to push hardening.
+
+- 27.1 **Original system** (phone check): Android key attestation. Lelaps makes a throw-away key with a random
+  challenge; the phone's security chip (TEE / StrongBox) signs a report with the boot state, the bootloader lock and
+  the real security patch. The chain must end at a Google hardware attestation root (2 keys, SHA-256 of the public
+  key, from https://android.googleapis.com/attestation/root, checked 2026-12-11) and carry our challenge.
+  - Verified + locked → 🟢 "confirmed original; a restart clears programs that live only in memory".
+  - Locked but another maker's system (self-signed, e.g. GrapheneOS) → 🟡.
+  - Unlocked, unverified or failed → 🔴.
+  - Report not from Google's root, or wrong challenge → 🟡 "could not confirm".
+  - Real patch older than the patch the phone shows → 🟡.
+  - Software-only report (emulator, no chip) → no row. Result kept in memory until the app restarts (Home polls
+    every 30 s). Not checked: Google's list of revoked keys (would need a request to Google).
+- 27.2 **Traffic readers** (phone check): user-added certificates (`AndroidCAStore` "user:" entries; name shown) → 🟡;
+  wireless debugging on → 🟡; a proxy on any network or a global proxy → 🟡 (host shown). Each with one fix.
+- 27.3 **Advanced Protection** (phone check, tip): Android 16+ `AdvancedProtectionManager` (permission
+  `QUERY_ADVANCED_PROTECTION_MODE`). On → 🟢 "on"; off → 🟢 tip "for people at higher risk" + "Turn on". Samsung
+  without it → tip for Auto Blocker (maximum restrictions). Tips never count as findings on Home.
+- 27.4 Check, emulator + Fold test, progress, Play notes (no new data leaves the phone; no new sensitive permission).
+
 ### Phase 19a — Shared number list "Protect the community" (v1.3, user request 2026-11-12)
 
 Replaces 19.3 and brings the needed part of 19.1 forward. User decisions (2026-11-12): real numbers (not codes:
