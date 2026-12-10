@@ -38,6 +38,7 @@ import eu.lelaps.feature.dns.engine.UpstreamResolver
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
@@ -91,6 +92,15 @@ class LelapsVpnService : VpnService() {
 
     @Volatile private var upstream: UpstreamResolver? = null
 
+    /** start() ran in this service instance (the VPN itself may be closed for a pause). */
+    private var started = false
+
+    /** Our ongoing notice is shown, so status changes redraw it (also while paused, when no VPN is open). */
+    @Volatile private var inForeground = false
+
+    private var resumeJob: Job? = null
+    private val tunnelLock = Any()
+
     private val filter by lazy {
         DnsFilter(
             matcher = { lists.matcher(current) },
@@ -124,14 +134,34 @@ class LelapsVpnService : VpnService() {
             stopSelf()
             return START_NOT_STICKY
         }
-        if (tun == null) start()
+        if (!started) start()
         return START_STICKY
     }
 
     private fun start() {
+        started = true
         recorder.scope = scope
         runBlocking { current = settings.current() }
         if (lists.snapshot.value.threatsCount == 0) runBlocking { lists.load() }
+        if (current.pausedUntil > clock.nowMillis()) {
+            // Started (or restarted by Android) during a pause: stay disconnected until it ends.
+            setStatus(DnsStatus.PAUSED)
+        } else if (!openTunnel()) {
+            return
+        }
+        observeSettings()
+        watchPrivateDns()
+        scope.launch {
+            while (isActive) {
+                delay(FLUSH_MS)
+                recorder.flush()
+            }
+        }
+        Log.i(TAG, "DNS filter started")
+    }
+
+    /** Opens the VPN. False if Android refused; the service is then stopped with the matching status. */
+    private fun openTunnel(): Boolean {
         val pfd =
             try {
                 Builder()
@@ -163,22 +193,51 @@ class LelapsVpnService : VpnService() {
                 },
             )
             stopSelf()
-            return
+            return false
         }
         tun = pfd
         running = true
         notifier.cancel(STOPPED_ALERT)
         setStatus(if (VpnChecks.privateDnsStrict(this)) DnsStatus.PRIVATE_DNS else DnsStatus.RUNNING)
-        observeSettings()
-        watchPrivateDns()
         reader = Thread({ readLoop(pfd) }, "lelaps-dns").apply { start() }
-        scope.launch {
-            while (isActive) {
-                delay(FLUSH_MS)
-                recorder.flush()
+        return true
+    }
+
+    private fun closeTunnel() {
+        reader?.interrupt()
+        reader = null
+        try {
+            tun?.close()
+        } catch (e: IOException) {
+            Log.w(TAG, "close failed", e)
+        }
+        tun = null
+        running = false
+    }
+
+    /** "Pause 5 min" (tile): close the VPN for the pause, open a new one after it ([PauseRule]). */
+    private fun applyPause() {
+        synchronized(tunnelLock) {
+            val until = current.pausedUntil
+            when (PauseRule.tunnel(until, clock.nowMillis(), tun != null, status.status.value)) {
+                PauseRule.Tunnel.CLOSE -> {
+                    closeTunnel()
+                    setStatus(DnsStatus.PAUSED)
+                    Log.i(TAG, "paused: VPN closed")
+                }
+                PauseRule.Tunnel.OPEN -> if (openTunnel()) Log.i(TAG, "pause over: VPN open again")
+                PauseRule.Tunnel.KEEP -> Unit
+            }
+            resumeJob?.cancel()
+            if (status.status.value == DnsStatus.PAUSED && until > clock.nowMillis()) {
+                resumeJob =
+                    scope.launch {
+                        // Short steps on the wall clock: delay() does not count time while the phone sleeps.
+                        while (isActive && current.pausedUntil > clock.nowMillis()) delay(RESUME_CHECK_MS)
+                        applyPause()
+                    }
             }
         }
-        Log.i(TAG, "DNS filter started")
     }
 
     private fun observeSettings() {
@@ -192,16 +251,7 @@ class LelapsVpnService : VpnService() {
                         noInternetUids = uidsOf(s.appsWithoutInternet),
                         trackersAllowedUids = uidsOf(s.appsTrackersAllowed),
                     )
-                val paused = s.pausedUntil > clock.nowMillis()
-                if (status.status.value == DnsStatus.RUNNING || status.status.value == DnsStatus.PAUSED) {
-                    setStatus(if (paused) DnsStatus.PAUSED else DnsStatus.RUNNING)
-                }
-                if (paused) {
-                    scope.launch {
-                        delay(s.pausedUntil - clock.nowMillis() + 500)
-                        if (current.pausedUntil <= clock.nowMillis() && tun != null) setStatus(DnsStatus.RUNNING)
-                    }
-                }
+                applyPause()
             }
         }
     }
@@ -343,7 +393,7 @@ class LelapsVpnService : VpnService() {
     }
 
     override fun onDestroy() {
-        if (tun != null) stopFilter(DnsStatus.STOPPED)
+        if (tun != null || inForeground) stopFilter(DnsStatus.STOPPED)
         scope.cancel()
         super.onDestroy()
     }
@@ -357,15 +407,10 @@ class LelapsVpnService : VpnService() {
             }
         }
         privateDnsCallback = null
-        reader?.interrupt()
-        reader = null
-        try {
-            tun?.close()
-        } catch (e: IOException) {
-            Log.w(TAG, "close failed", e)
-        }
-        tun = null
-        running = false
+        resumeJob?.cancel()
+        resumeJob = null
+        closeTunnel()
+        inForeground = false
         runBlocking { recorder.flush() }
         status.set(newStatus)
         ProtectionTile.refresh(this)
@@ -376,7 +421,7 @@ class LelapsVpnService : VpnService() {
     private fun setStatus(newStatus: DnsStatus) {
         status.set(newStatus)
         ProtectionTile.refresh(this)
-        if (tun != null) {
+        if (inForeground) {
             try {
                 @Suppress("MissingPermission") // notify() is a no-op without the permission
                 androidx.core.app.NotificationManagerCompat.from(this).notify(NOTICE_ID, buildNotice())
@@ -453,6 +498,7 @@ class LelapsVpnService : VpnService() {
                 0
             },
         )
+        inForeground = true
     }
 
     companion object {
@@ -477,6 +523,7 @@ class LelapsVpnService : VpnService() {
         private const val MAX_IN_FLIGHT = 256
         private const val NOTICE_ID = 4201
         private const val FLUSH_MS = 30_000L
+        private const val RESUME_CHECK_MS = 5_000L
         private val QUAD9_PLAIN = listOf("9.9.9.9", "149.112.112.112").map { InetAddress.getByName(it) }
 
         fun start(context: Context) {
