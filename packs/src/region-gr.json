@@ -2,8 +2,8 @@
   "schema": 1,
   "type": "region",
   "country": "GR",
-  "version": 2026120201,
-  "issuedAt": "2026-12-02",
+  "version": 2026121001,
+  "issuedAt": "2026-12-10",
   "callingCode": "+30",
   "languages": [
     "el",
@@ -198,6 +198,16 @@
         "διπλασιασ"
       ],
       "weight": 2
+    },
+    {
+      "id": "gr-pay-untraceable",
+      "category": "payment_method",
+      "language": "el",
+      "all": [
+        "(paysafe|δωροκαρτ|δωροεπιταγ|gift ?card|(καρτ\\p{L}*|κωδικ\\p{L}*|voucher) (\\p{L}+ ){0,2}(google ?play|apple|itunes|steam|amazon|paysafe)|(google ?play|apple|itunes|steam) (\\p{L}+ ){0,2}(καρτ|κωδικ|gift|card|voucher)|bitcoin|\\bbtc\\b|\\busdt\\b|κρυπτονομισμ|crypto|western union|moneygram)",
+        "((πληρωσ|εξοφλ|καταβαλ|πληρωμ)\\p{L}*[^.]{0,40}(paysafe|δωροκαρτ|gift|καρτ|voucher|bitcoin|btc|usdt|κρυπτο|crypto|western|moneygram)|(?<!μην )(?<!μην τον )(?<!μην το )(?<!μην τουσ )(στειλ|δωσ(τε|ε) |πεσ(τε|ε)? |πειτε|γραψ|φωτογραφισ|ξυσ)\\p{L}*[^.]{0,40}(κωδικ|φωτογραφ|πισω|bitcoin|btc|usdt|κρυπτο|crypto|wallet|πορτοφολ)|(καταθεσ|μεταφερ|μετατρεψ|βαλ(τε|ε) )\\p{L}*[^.]{0,40}(bitcoin|btc|usdt|κρυπτο|crypto|wallet|πορτοφολ|atm)|(atm|μηχανημα|ταμειακ)\\p{L}* (\\p{L}+ ){0,2}(bitcoin|κρυπτο|crypto))"
+      ],
+      "weight": 3
     }
   ],
   "brands": [

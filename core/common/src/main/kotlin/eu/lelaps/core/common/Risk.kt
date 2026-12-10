@@ -18,6 +18,9 @@ enum class UserAction {
     DO_NOT_CALL_BACK,
     DO_NOT_REPLY,
     DELETE_MESSAGE,
+
+    /** The message asks for money in a way no real company uses (Phase 23). */
+    DO_NOT_PAY,
     UNINSTALL_APP,
     REVIEW_APP,
     CHANGE_PASSWORD,
@@ -53,6 +56,9 @@ enum class ReasonCode {
     TEXT_PATTERN_PRIZE,
     TEXT_PATTERN_INVESTMENT,
     TEXT_URGENCY,
+
+    /** Asks to pay with gift cards, Paysafecard or crypto (Phase 23). */
+    TEXT_PATTERN_PAYMENT_METHOD,
     TEXT_AI_SCAM,
 
     /** Lelaps' own text model says the wording looks like scam messages (Phase 22). */

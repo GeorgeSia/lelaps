@@ -110,6 +110,10 @@ enum class PatternCategory {
 
     @SerialName("urgency")
     URGENCY,
+
+    /** Asks to pay with gift cards, Paysafecard, crypto or money transfer shops: untraceable (Phase 23). */
+    @SerialName("payment_method")
+    PAYMENT_METHOD,
 }
 
 /**

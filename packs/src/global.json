@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "type": "global",
-  "version": 2026120201,
-  "issuedAt": "2026-12-02",
+  "version": 2026121001,
+  "issuedAt": "2026-12-10",
   "wangiriCallingCodes": [
     "+216",
     "+222",
@@ -392,6 +392,16 @@
         "act now"
       ],
       "weight": 1
+    },
+    {
+      "id": "any-pay-untraceable",
+      "category": "payment_method",
+      "language": "*",
+      "all": [
+        "(paysafe|gift ?cards?|(google ?play|apple|itunes|steam|amazon|razer gold) (\\p{L}+ ){0,2}(cards?|codes?|vouchers?|kart\\p{L}*)|bitcoin|\\bbtc\\b|\\busdt\\b|crypto|western union|moneygram)",
+        "(\\b(pay|settle)\\b[^.]{0,40}\\b(with|by|in|using|via)\\b|(?<!not )(?<!n't )(?<!never )\\b(send|give|tell|text|read)\\b[^.]{0,30}\\b(codes?|pins?|photos?|pictures?|back)\\b|\\b(send|deposit|transfer|convert)\\b (your |the |all |some )?(\\d[\\d.,]* )?(cash|money|savings|funds|bitcoin|btc|usdt|crypto)|(bitcoin|crypto) atm|\\b(plir|steil|stil|dos)\\p{L}*\\b[^.]{0,40}(kwdik|kodik|paysafe|kart|foto|bitcoin))"
+      ],
+      "weight": 3
     }
   ],
   "makerStores": [

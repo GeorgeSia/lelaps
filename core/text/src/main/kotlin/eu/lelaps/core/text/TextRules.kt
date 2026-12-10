@@ -113,6 +113,7 @@ class TextRules(
                 PatternCategory.PRIZE -> ReasonCode.TEXT_PATTERN_PRIZE
                 PatternCategory.INVESTMENT -> ReasonCode.TEXT_PATTERN_INVESTMENT
                 PatternCategory.URGENCY -> ReasonCode.TEXT_URGENCY
+                PatternCategory.PAYMENT_METHOD -> ReasonCode.TEXT_PATTERN_PAYMENT_METHOD
             }
     }
 }
@@ -194,7 +195,9 @@ object MessageVerdict {
         val points = 2 * strong + weak
         // Gemini Nano is an extra on some phones: it can help reach 🟡, never 🔴 (plan 22.8).
         val pointsWithoutAi = points - if (aiScam) 2 else 0
-        val asks = text.asksAction || (facts.any && !facts.official)
+        // The payment-method pattern already holds its request ("pay with…", "send the codes").
+        val asksPayment = PatternCategory.PAYMENT_METHOD in text.categories
+        val asks = text.asksAction || asksPayment || (facts.any && !facts.official)
         val against = facts.official || (text.saysNeverShare && !facts.any)
 
         var level =
@@ -210,6 +213,7 @@ object MessageVerdict {
         val action =
             when {
                 level == RiskLevel.SAFE -> UserAction.NONE
+                asksPayment -> UserAction.DO_NOT_PAY
                 links.isNotEmpty() -> UserAction.DO_NOT_TAP_LINK
                 PatternCategory.FAMILY_NEW_NUMBER in text.categories -> UserAction.DO_NOT_REPLY
                 else -> UserAction.DELETE_MESSAGE
