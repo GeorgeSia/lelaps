@@ -24,7 +24,7 @@ import eu.lelaps.core.rules.TrackerCatalog
 import eu.lelaps.feature.dns.engine.DnsMessage
 import eu.lelaps.feature.dns.engine.DohResolver
 import eu.lelaps.feature.dns.engine.DotResolver
-import eu.lelaps.feature.dns.engine.SecureChain
+import eu.lelaps.feature.dns.engine.ServerCheck
 import eu.lelaps.feature.dns.report.AppReport
 import eu.lelaps.feature.dns.report.PrivacyReportRules
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -36,7 +36,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
-import java.net.UnknownHostException
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import javax.inject.Inject
@@ -212,6 +211,9 @@ class PrivacyReportViewModel
         }
     }
 
+/** Result of "Save" for an own server (Phase 25). */
+enum class ServerSave { CHECKING, SAVED, NOT_ENCRYPTED, INVALID, NO_ANSWER }
+
 sealed interface TestResult {
     data object Running : TestResult
 
@@ -247,38 +249,55 @@ class AdvancedDnsViewModel
                 .map { rows -> eu.lelaps.feature.dns.report.BlockedToday.merge(rows, RECENT) }
                 .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-        /** Returns false (and saves nothing) if the address is not valid. Only encrypted servers (Phase 25). */
-        fun setServer(server: DnsServer): Boolean {
-            val ok = server == DnsServer.QUAD9 || SecureChain.encrypted(server)
-            if (ok) {
-                viewModelScope.launch {
-                    settings.update { it.copy(dnsServer = server.copy(address = server.address.trim())) }
+        private val save = MutableStateFlow<ServerSave?>(null)
+        val serverSave: StateFlow<ServerSave?> = save.asStateFlow()
+
+        /** Phase 25: only encrypted servers that answer a test are saved; otherwise the screen says why. */
+        fun saveServer(server: DnsServer) =
+            viewModelScope.launch {
+                when (ServerCheck.problem(server)) {
+                    ServerCheck.Problem.NOT_ENCRYPTED -> save.value = ServerSave.NOT_ENCRYPTED
+                    ServerCheck.Problem.INVALID -> save.value = ServerSave.INVALID
+                    null -> {
+                        if (server != DnsServer.QUAD9) {
+                            save.value = ServerSave.CHECKING
+                            if (!answers(server)) {
+                                save.value = ServerSave.NO_ANSWER
+                                return@launch
+                            }
+                        }
+                        settings.update { it.copy(dnsServer = server.copy(address = server.address.trim())) }
+                        save.value = ServerSave.SAVED
+                    }
                 }
             }
-            return ok
+
+        fun clearSave() {
+            save.value = null
         }
 
         fun testServer(server: DnsServer) =
             viewModelScope.launch {
                 test.value = TestResult.Running
-                val resolver =
-                    try {
-                        when (server.kind) {
-                            DnsServer.Kind.DOH -> DohResolver(client, server.address)
-                            DnsServer.Kind.DOT -> DotResolver(server.address)
-                            DnsServer.Kind.PLAIN -> null
-                        }
-                    } catch (_: UnknownHostException) {
-                        null
-                    } catch (_: IllegalArgumentException) {
-                        null
-                    }
-                val ok =
-                    resolver?.resolve(DnsMessage.buildQuery(TEST_ID, "example.com", DnsMessage.TYPE_A))?.let {
-                        it is Outcome.Success && DnsMessage.rcode(it.value) == DnsMessage.RCODE_NOERROR
-                    } ?: false
-                test.value = if (ok) TestResult.Ok else TestResult.Failed
+                test.value =
+                    if (ServerCheck.problem(server) == null && answers(server)) TestResult.Ok else TestResult.Failed
             }
+
+        private suspend fun answers(server: DnsServer): Boolean {
+            val resolver =
+                try {
+                    when {
+                        server == DnsServer.QUAD9 -> DohResolver(client, DnsServer.QUAD9_DOH)
+                        server.kind == DnsServer.Kind.DOH -> DohResolver(client, server.address.trim())
+                        server.kind == DnsServer.Kind.DOT -> DotResolver(server.address.trim())
+                        else -> null
+                    }
+                } catch (_: IllegalArgumentException) {
+                    null
+                } ?: return false
+            val r = resolver.resolve(DnsMessage.buildQuery(TEST_ID, "example.com", DnsMessage.TYPE_A))
+            return r is Outcome.Success && DnsMessage.rcode(r.value) == DnsMessage.RCODE_NOERROR
+        }
 
         fun addList(url: String): Boolean {
             val clean = url.trim()

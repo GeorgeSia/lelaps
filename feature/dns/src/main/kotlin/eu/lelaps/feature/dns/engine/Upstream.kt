@@ -243,3 +243,21 @@ class WatchedResolver(
         return r
     }
 }
+
+/** Phase 25: why an own server is refused before saving. */
+object ServerCheck {
+    enum class Problem { NOT_ENCRYPTED, INVALID }
+
+    private val ipLike = Regex("^[0-9.]+$|^[0-9a-f:]*:[0-9a-f:]*$")
+
+    fun problem(server: DnsServer): Problem? {
+        if (server == DnsServer.QUAD9 || SecureChain.encrypted(server)) return null
+        val a = server.address.trim().lowercase()
+        return when {
+            server.kind == DnsServer.Kind.PLAIN -> Problem.NOT_ENCRYPTED
+            a.startsWith("http://") -> Problem.NOT_ENCRYPTED
+            ipLike.matches(a) -> Problem.NOT_ENCRYPTED
+            else -> Problem.INVALID
+        }
+    }
+}

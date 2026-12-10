@@ -36,12 +36,11 @@
     <string name="adv_dns_quad9">Quad9 (προτείνεται, κρυπτογραφημένο, μπλοκάρει απειλές)</string>
     <string name="adv_dns_doh">Δικός μου: DNS over HTTPS (διεύθυνση URL)</string>
     <string name="adv_dns_dot">Δικός μου: DNS over TLS (όνομα διακομιστή)</string>
-    <string name="adv_dns_plain">Δικός μου: απλό DNS (διεύθυνση IP, χωρίς κρυπτογράφηση)</string>
     <string name="adv_dns_address">Διεύθυνση</string>
     <string name="adv_dns_test">Δοκιμή</string>
     <string name="adv_dns_ok">Λειτουργεί</string>
     <string name="adv_dns_fail">Δεν απαντά</string>
-    <string name="adv_dns_fallback">Αν ο διακομιστής σας δεν απαντά, το Lelaps χρησιμοποιεί το Quad9 και μετά τον διακομιστή του δικτύου σας, ώστε να έχετε πάντα ίντερνετ. Το μπλοκάρισμα γίνεται πάντα στο κινητό σας.</string>
+    <string name="adv_dns_fallback">Το Lelaps στέλνει τις αναζητήσεις μόνο κρυπτογραφημένες. Αν ο διακομιστής σας δεν απαντά, χρησιμοποιεί το Quad9. Το μπλοκάρισμα γίνεται πάντα στο κινητό σας.</string>
     <string name="adv_save">Αποθήκευση</string>
     <string name="adv_add">Προσθήκη</string>
     <string name="adv_remove">Αφαίρεση</string>
@@ -57,10 +56,8 @@
     <string name="adv_own_hint">Domain (example.com)</string>
     <string name="adv_own_bad">Μη έγκυρο domain.</string>
     <string name="adv_recent_title">Μπλοκαρίστηκαν σήμερα</string>
-    <string name="adv_dns_invalid">Η διεύθυνση δεν είναι έγκυρη. Το DoH θέλει https://…, το DoT όνομα διακομιστή, το απλό DNS διεύθυνση IP.</string>
+    <string name="adv_dns_invalid">Η διεύθυνση δεν είναι σωστή. Διακομιστής https χρειάζεται https://…, διακομιστής TLS ένα όνομα διακομιστή.</string>
     <string name="adv_dns_quick">Γρήγορες επιλογές</string>
-    <string name="adv_dns_pihole">Το Pi-hole μου</string>
-    <string name="adv_dns_pihole_hint">Pi-hole στο σπίτι: γράψτε τη διεύθυνση IP του (π.χ. 192.168.1.2). Απαντά μόνο στο Wi-Fi του σπιτιού σας. Αλλού το Lelaps χρησιμοποιεί το Quad9, ώστε το ίντερνετ να λειτουργεί.</string>
     <string name="adv_lists_quick">Έτοιμες λίστες</string>
     <string name="adv_list_fake">Ψεύτικα καταστήματα και απάτες</string>
     <string name="adv_list_gambling">Ιστότοποι τυχερών παιχνιδιών</string>
@@ -126,4 +123,7 @@
     <string name="dns_network_blocks_title">Το δίκτυο εμποδίζει τους ασφαλείς ελέγχους</string>
     <string name="dns_network_blocks_text">Το Lelaps ελέγχει τις ιστοσελίδες μόνο με ασφαλή τρόπο και αυτό το δίκτυο δεν το επιτρέπει. Οι ιστοσελίδες δεν θα ανοίγουν μέχρι να βάλετε την προστασία σε παύση εδώ.</string>
     <string name="dns_notice_paused_network_text">Σε παύση σε αυτό το δίκτυο. Ενεργοποιείται ξανά σε άλλο δίκτυο.</string>
+    <string name="adv_dns_not_encrypted">Αυτός ο διακομιστής δεν είναι κρυπτογραφημένος. Το Lelaps δέχεται μόνο διακομιστές με https:// ή TLS, ώστε κανείς στο δίκτυο να μη μπορεί να διαβάσει ή να αλλάξει τις αναζητήσεις σας. Δεν αποθηκεύτηκε τίποτα.</string>
+    <string name="adv_dns_no_answer">Αυτός ο διακομιστής δεν απαντά. Δεν αποθηκεύτηκε τίποτα.</string>
+    <string name="adv_dns_saved">Αποθηκεύτηκε</string>
 </resources>
