@@ -85,6 +85,8 @@ data class AppSettings(
     val weeklyScore: Boolean = true,
     /** Epoch millis until when web protection is paused (Quick Settings "pause 5 min"). */
     val pausedUntil: Long = 0,
+    /** Phase 25: set with "Pause on this network"; the pause ends when the phone uses another network. */
+    val pausedNetwork: String? = null,
     /** Apps the user trusts. Known malware still alerts. */
     val trustedApps: List<TrustedApp> = emptyList(),
 )

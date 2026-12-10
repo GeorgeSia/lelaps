@@ -110,3 +110,28 @@ object AutoStart {
             else -> Decision.Show(DnsStatus.NEEDS_PERMISSION)
         }
 }
+
+/**
+ * Phase 25: Lelaps never falls back to plain lookups. When a network with working internet blocks every encrypted
+ * route, websites stop loading; the user is told once and can pause protection on this network only.
+ */
+object NetworkBlockRule {
+    const val FAILURES_IN_ROW = 5
+
+    fun next(
+        status: DnsStatus,
+        failuresInRow: Int,
+        internetWorks: Boolean,
+    ): DnsStatus? =
+        when {
+            status == DnsStatus.RUNNING && failuresInRow >= FAILURES_IN_ROW && internetWorks -> DnsStatus.NETWORK_BLOCKS
+            status == DnsStatus.NETWORK_BLOCKS && failuresInRow == 0 -> DnsStatus.RUNNING
+            else -> null
+        }
+
+    /** "Pause on this network" ends when the phone uses another network. */
+    fun resume(
+        pausedNetwork: String?,
+        currentNetwork: String?,
+    ): Boolean = pausedNetwork != null && currentNetwork != null && currentNetwork != pausedNetwork
+}

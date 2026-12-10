@@ -24,17 +24,14 @@ import eu.lelaps.core.data.settings.LinkResponse
 import eu.lelaps.core.data.settings.SettingsRepository
 import eu.lelaps.feature.dns.R
 import eu.lelaps.feature.dns.engine.AppRules
-import eu.lelaps.feature.dns.engine.CircuitResolver
-import eu.lelaps.feature.dns.engine.DnsAddress
 import eu.lelaps.feature.dns.engine.DnsFilter
 import eu.lelaps.feature.dns.engine.DohResolver
 import eu.lelaps.feature.dns.engine.DotResolver
-import eu.lelaps.feature.dns.engine.FallbackResolver
 import eu.lelaps.feature.dns.engine.FilterMode
 import eu.lelaps.feature.dns.engine.IpPacket
-import eu.lelaps.feature.dns.engine.MultiPlainResolver
-import eu.lelaps.feature.dns.engine.PlainResolver
+import eu.lelaps.feature.dns.engine.SecureChain
 import eu.lelaps.feature.dns.engine.UpstreamResolver
+import eu.lelaps.feature.dns.engine.WatchedResolver
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -49,7 +46,6 @@ import okhttp3.OkHttpClient
 import java.io.FileInputStream
 import java.io.FileOutputStream
 import java.io.IOException
-import java.net.InetAddress
 import java.net.InetSocketAddress
 import javax.inject.Inject
 
@@ -134,6 +130,7 @@ class LelapsVpnService : VpnService() {
             stopSelf()
             return START_NOT_STICKY
         }
+        if (intent?.action == ACTION_PAUSE_NETWORK) pauseHere()
         if (!started) start()
         return START_STICKY
     }
@@ -229,7 +226,7 @@ class LelapsVpnService : VpnService() {
                 PauseRule.Tunnel.KEEP -> Unit
             }
             resumeJob?.cancel()
-            if (status.status.value == DnsStatus.PAUSED && until > clock.nowMillis()) {
+            if (status.status.value == DnsStatus.PAUSED && until > clock.nowMillis() && current.pausedNetwork == null) {
                 resumeJob =
                     scope.launch {
                         // Short steps on the wall clock: delay() does not count time while the phone sleeps.
@@ -264,6 +261,14 @@ class LelapsVpnService : VpnService() {
         val cm = getSystemService(ConnectivityManager::class.java) ?: return
         val callback =
             object : ConnectivityManager.NetworkCallback() {
+                override fun onAvailable(network: android.net.Network) {
+                    // "Pause on this network" ends on another network (Phase 25).
+                    if (NetworkBlockRule.resume(current.pausedNetwork, network.toString())) {
+                        scope.launch { settings.update { it.copy(pausedUntil = 0, pausedNetwork = null) } }
+                        Log.i(TAG, "network changed: pause over")
+                    }
+                }
+
                 override fun onLinkPropertiesChanged(
                     network: android.net.Network,
                     linkProperties: android.net.LinkProperties,
@@ -347,40 +352,58 @@ class LelapsVpnService : VpnService() {
     }
 
     /**
-     * Chain: chosen server (Quad9 DoH by default) -> plain Quad9 -> the network's own DNS.
-     * Blocking always happens on the phone first, so every step stays filtered.
-     * The last steps keep the internet working on networks that block encrypted DNS.
+     * Phase 25: own server (if encrypted) -> Quad9 https -> Quad9 TLS. Never plain: blocking happens on the phone,
+     * but a plain lookup can be read or changed on the network. If all routes are blocked, the user is told.
      */
     private fun buildUpstream(server: DnsServer): UpstreamResolver {
-        val quad9 = DohResolver(client, DnsServer.QUAD9_DOH)
-        val primary: UpstreamResolver =
+        val own = SecureChain.effective(server)
+        if (own != server.copy(address = server.address.trim())) {
+            Log.w(TAG, "own server not encrypted or not valid; using Quad9")
+        }
+        val custom =
             when {
-                server == DnsServer.QUAD9 -> quad9
-                server.kind == DnsServer.Kind.DOH && DnsAddress.validDoh(server.address) ->
-                    FallbackResolver(DohResolver(client, server.address.trim(), emptyMap()), quad9)
-                server.kind == DnsServer.Kind.DOT && DnsAddress.validDot(server.address) ->
-                    FallbackResolver(DotResolver(server.address.trim()), quad9)
-                server.kind == DnsServer.Kind.PLAIN && DnsAddress.validPlain(server.address) ->
-                    FallbackResolver(PlainResolver(InetAddress.getByName(server.address.trim())), quad9)
-                else -> {
-                    Log.w(TAG, "custom DNS server not valid; using Quad9")
-                    quad9
-                }
+                own == DnsServer.QUAD9 -> null
+                own.kind == DnsServer.Kind.DOH -> DohResolver(client, own.address, emptyMap())
+                else -> DotResolver(own.address)
             }
-        // Keeps the internet working where encrypted DNS is blocked. Blocking still happens on the phone first.
-        val plainQuad9 = MultiPlainResolver { QUAD9_PLAIN }
-        val networkDns = MultiPlainResolver { underlyingDnsServers() }
-        return CircuitResolver(primary, FallbackResolver(plainQuad9, networkDns))
+        val chain =
+            SecureChain.build(
+                custom = custom,
+                quad9Https = DohResolver(client, DnsServer.QUAD9_DOH),
+                quad9Tls = DotResolver(SecureChain.QUAD9_TLS_HOST),
+            )
+        return WatchedResolver(chain, ::onLookupResult)
     }
 
-    private fun underlyingDnsServers(): List<InetAddress> {
-        val cm = getSystemService(ConnectivityManager::class.java) ?: return emptyList()
-        @Suppress("DEPRECATION")
-        return cm.allNetworks
-            .filter { n ->
-                val caps = cm.getNetworkCapabilities(n)
-                caps != null && !caps.hasTransport(android.net.NetworkCapabilities.TRANSPORT_VPN)
-            }.flatMap { cm.getLinkProperties(it)?.dnsServers.orEmpty() }
+    private fun onLookupResult(failuresInRow: Int) {
+        val now = status.status.value
+        val worthChecking =
+            (failuresInRow == 0 && now == DnsStatus.NETWORK_BLOCKS) ||
+                (failuresInRow >= NetworkBlockRule.FAILURES_IN_ROW && now == DnsStatus.RUNNING)
+        if (!worthChecking) return
+        val next = NetworkBlockRule.next(now, failuresInRow, internetWorks()) ?: return
+        setStatus(next)
+        if (next == DnsStatus.NETWORK_BLOCKS) {
+            Log.i(TAG, "network blocks encrypted lookups")
+            showNetworkAlert()
+        } else {
+            notifier.cancel(NETWORK_ALERT)
+        }
+    }
+
+    /** Our app is outside the filter, so this is the real network; Android marks it validated when internet works. */
+    private fun internetWorks(): Boolean {
+        val cm = getSystemService(ConnectivityManager::class.java) ?: return false
+        val caps = cm.activeNetwork?.let(cm::getNetworkCapabilities) ?: return false
+        return caps.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+    }
+
+    private fun pauseHere() {
+        val network = getSystemService(ConnectivityManager::class.java)?.activeNetwork?.toString()
+        notifier.cancel(NETWORK_ALERT)
+        if (network == null) return
+        runBlocking { settings.update { it.copy(pausedUntil = Long.MAX_VALUE, pausedNetwork = network) } }
+        Log.i(TAG, "paused on this network")
     }
 
     override fun onRevoke() {
@@ -409,6 +432,7 @@ class LelapsVpnService : VpnService() {
         privateDnsCallback = null
         resumeJob?.cancel()
         resumeJob = null
+        notifier.cancel(NETWORK_ALERT)
         closeTunnel()
         inForeground = false
         runBlocking { recorder.flush() }
@@ -456,6 +480,28 @@ class LelapsVpnService : VpnService() {
         )
     }
 
+    /** Phase 25: one CAUTION notice with one action when the network blocks every encrypted lookup route. */
+    private fun showNetworkAlert() {
+        val open =
+            packageManager.getLaunchIntentForPackage(packageName)?.let {
+                PendingIntent.getActivity(this, 0, it, PendingIntent.FLAG_IMMUTABLE)
+            }
+        notifier.show(
+            eu.lelaps.core.alerts.Alert(
+                key = NETWORK_ALERT,
+                level = eu.lelaps.core.common.RiskLevel.CAUTION,
+                title = getString(R.string.dns_network_blocks_title),
+                text = getString(R.string.dns_network_blocks_text),
+                contentIntent = open,
+                action =
+                    eu.lelaps.core.alerts.AlertAction(
+                        getString(R.string.dns_fix_pause_network),
+                        pauseIntent(this),
+                    ),
+            ),
+        )
+    }
+
     private fun buildNotice(): Notification {
         val open = packageManager.getLaunchIntentForPackage(packageName)
         val pending = open?.let { PendingIntent.getActivity(this, 0, it, PendingIntent.FLAG_IMMUTABLE) }
@@ -463,7 +509,9 @@ class LelapsVpnService : VpnService() {
         val paused = status.status.value == DnsStatus.PAUSED && pausedUntil > clock.nowMillis()
         val title = if (paused) R.string.dns_notice_paused_title else R.string.dns_notice_title
         val text =
-            if (paused) {
+            if (paused && current.pausedNetwork != null) {
+                getString(R.string.dns_notice_paused_network_text)
+            } else if (paused) {
                 getString(
                     R.string.dns_notice_paused_text,
                     java.text.DateFormat
@@ -512,6 +560,9 @@ class LelapsVpnService : VpnService() {
         const val ACTION_STOP = "eu.lelaps.dns.STOP"
         private const val ACTION_TURN_ON_AGAIN = "eu.lelaps.dns.TURN_ON_AGAIN"
         private const val STOPPED_ALERT = "protection-stopped"
+        private const val NETWORK_ALERT = "network-blocks"
+        private const val ACTION_PAUSE_NETWORK = "eu.lelaps.dns.PAUSE_NETWORK"
+        private const val PAUSE_NETWORK_REQUEST = 4203
         private const val TURN_ON_REQUEST = 4202
         private const val TUN_V4 = "10.111.222.1"
         private const val DNS_V4 = "10.111.222.2"
@@ -524,11 +575,25 @@ class LelapsVpnService : VpnService() {
         private const val NOTICE_ID = 4201
         private const val FLUSH_MS = 30_000L
         private const val RESUME_CHECK_MS = 5_000L
-        private val QUAD9_PLAIN = listOf("9.9.9.9", "149.112.112.112").map { InetAddress.getByName(it) }
 
         fun start(context: Context) {
             if (!VpnChecks.hasConsent(context)) return
             context.startForegroundService(Intent(context, LelapsVpnService::class.java).setAction(ACTION_START))
+        }
+
+        private fun pauseIntent(context: Context): PendingIntent =
+            PendingIntent.getForegroundService(
+                context,
+                PAUSE_NETWORK_REQUEST,
+                Intent(context, LelapsVpnService::class.java).setAction(ACTION_PAUSE_NETWORK),
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+            )
+
+        /** Home action for [DnsStatus.NETWORK_BLOCKS]. */
+        fun pauseOnThisNetwork(context: Context) {
+            context.startForegroundService(
+                Intent(context, LelapsVpnService::class.java).setAction(ACTION_PAUSE_NETWORK),
+            )
         }
 
         fun stop(context: Context) {

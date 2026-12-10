@@ -120,11 +120,21 @@ class WebProtectionComponent(
     override val route = eu.lelaps.feature.dns.ui.DnsRoutes.ADVANCED
 
     override val status: Flow<ComponentStatus> =
-        combine(holder.status, settings.settings.map { it.webProtection }) { s, on ->
+        combine(holder.status, settings.settings) { s, prefs ->
+            val on = prefs.webProtection
             when {
                 !on -> ComponentStatus(RiskLevel.CAUTION, R.string.dns_status_off)
                 s == DnsStatus.RUNNING -> ComponentStatus(RiskLevel.SAFE, R.string.dns_status_running)
+                s == DnsStatus.PAUSED && prefs.pausedNetwork != null ->
+                    ComponentStatus(RiskLevel.CAUTION, R.string.dns_status_paused_network)
                 s == DnsStatus.PAUSED -> ComponentStatus(RiskLevel.CAUTION, R.string.dns_status_paused)
+                s == DnsStatus.NETWORK_BLOCKS ->
+                    ComponentStatus(
+                        RiskLevel.CAUTION,
+                        R.string.dns_status_network_blocks,
+                        { activity -> LelapsVpnService.pauseOnThisNetwork(activity) },
+                        R.string.dns_fix_pause_network,
+                    )
                 s == DnsStatus.OTHER_VPN ->
                     ComponentStatus(
                         RiskLevel.CAUTION,
