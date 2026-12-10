@@ -43,4 +43,35 @@
     <string name="adid_delete_title">Αν βλέπετε «Διαγραφή αναγνωριστικού διαφήμισης»</string>
     <string name="adid_switch_title">Αν βλέπετε μόνο έναν διακόπτη (π.χ. σε κινητά Samsung Galaxy)</string>
     <string name="adid_maker">Κάποιοι κατασκευαστές έχουν και δική τους ρύθμιση διαφημίσεων. Σε Samsung, αναζητήστε στις Ρυθμίσεις «Υπηρεσία προσαρμογής» και απενεργοποιήστε την.</string>
+    <string name="access_section_title">Ποιος βλέπει τι</string>
+    <string name="access_entry_body">Ποιες εφαρμογές βλέπουν την τοποθεσία, την κάμερα, τα μηνύματά σας και άλλα.</string>
+    <string name="access_card_body">Εφαρμογές του κινητού σας που βλέπουν αυτά. Πατήστε μια γραμμή για να δείτε ποιες.</string>
+    <string name="access_none">Καμία εφαρμογή δεν βλέπει αυτά.</string>
+    <string name="access_none_in_group">Καμία εφαρμογή δεν έχει πια αυτή την πρόσβαση.</string>
+    <plurals name="access_apps">
+        <item quantity="one">%d εφαρμογή</item>
+        <item quantity="other">%d εφαρμογές</item>
+    </plurals>
+    <string name="access_location_always">Τοποθεσία, συνέχεια</string>
+    <string name="access_location_in_use">Τοποθεσία, όταν τις χρησιμοποιείτε</string>
+    <string name="access_camera">Κάμερα</string>
+    <string name="access_microphone">Μικρόφωνο</string>
+    <string name="access_contacts">Επαφές</string>
+    <string name="access_sms">Μηνύματα SMS</string>
+    <string name="access_call_log">Ιστορικό κλήσεων</string>
+    <string name="access_photos">Φωτογραφίες και βίντεο</string>
+    <string name="access_notifications">Οι ειδοποιήσεις σας</string>
+    <string name="access_screen">Η οθόνη σας</string>
+    <string name="access_location_always_body">Αυτές οι εφαρμογές μπορούν να ξέρουν πού είστε, ακόμη κι όταν δεν τις χρησιμοποιείτε.</string>
+    <string name="access_location_in_use_body">Αυτές οι εφαρμογές μπορούν να ξέρουν πού είστε όσο τις χρησιμοποιείτε.</string>
+    <string name="access_camera_body">Αυτές οι εφαρμογές μπορούν να τραβούν φωτογραφίες και βίντεο.</string>
+    <string name="access_microphone_body">Αυτές οι εφαρμογές μπορούν να ηχογραφούν.</string>
+    <string name="access_contacts_body">Αυτές οι εφαρμογές μπορούν να διαβάζουν όλες τις επαφές σας.</string>
+    <string name="access_sms_body">Αυτές οι εφαρμογές μπορούν να διαβάζουν τα SMS σας, και τους κωδικούς της τράπεζας.</string>
+    <string name="access_call_log_body">Αυτές οι εφαρμογές βλέπουν ποιους καλέσατε και ποιοι σας κάλεσαν.</string>
+    <string name="access_photos_body">Αυτές οι εφαρμογές βλέπουν όλες τις φωτογραφίες και τα βίντεό σας.</string>
+    <string name="access_notifications_body">Αυτές οι εφαρμογές διαβάζουν κάθε ειδοποίηση, και κείμενα μηνυμάτων και κωδικούς.</string>
+    <string name="access_screen_body">Αυτές οι εφαρμογές βλέπουν ό,τι υπάρχει στην οθόνη σας και μπορούν να πατούν για εσάς.</string>
+    <string name="access_change">Αλλαγή</string>
+    <string name="access_footer">Αφαιρέστε ό,τι δεν χρειάζεται μια εφαρμογή: πατήστε Αλλαγή και μετά Άδειες. Δεν εμφανίζονται εφαρμογές του κινητού που δεν μπορείτε να ανοίξετε.</string>
 </resources>

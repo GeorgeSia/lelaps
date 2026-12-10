@@ -76,6 +76,9 @@ object PrivacyRoutes {
     const val AD_ID = "privacy/adid"
     const val GDPR = "privacy/gdpr"
     const val NO_CALL = "privacy/nocall"
+    const val ACCESS = "privacy/access"
+
+    fun access(group: AccessGroup) = "$ACCESS/${group.name.lowercase()}"
 }
 
 internal fun Context.openSafe(intent: Intent) {

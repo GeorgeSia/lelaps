@@ -43,4 +43,35 @@
     <string name="adid_delete_title">If you see \"Delete advertising ID\"</string>
     <string name="adid_switch_title">If you see only a switch (for example on Samsung Galaxy phones)</string>
     <string name="adid_maker">Some phone makers have their own ad setting too. On Samsung, search Settings for \"Customization Service\" and turn it off.</string>
+    <string name="access_section_title">Who can see what</string>
+    <string name="access_entry_body">Which apps can see your location, camera, messages and more.</string>
+    <string name="access_card_body">Apps on your phone that can see these things. Tap a row to see which apps.</string>
+    <string name="access_none">No app can see these things.</string>
+    <string name="access_none_in_group">No app has this access any more.</string>
+    <plurals name="access_apps">
+        <item quantity="one">%d app</item>
+        <item quantity="other">%d apps</item>
+    </plurals>
+    <string name="access_location_always">Location, all the time</string>
+    <string name="access_location_in_use">Location, while in use</string>
+    <string name="access_camera">Camera</string>
+    <string name="access_microphone">Microphone</string>
+    <string name="access_contacts">Contacts</string>
+    <string name="access_sms">SMS messages</string>
+    <string name="access_call_log">Call history</string>
+    <string name="access_photos">Photos and videos</string>
+    <string name="access_notifications">Your notifications</string>
+    <string name="access_screen">Your screen</string>
+    <string name="access_location_always_body">These apps can know where you are, even when you do not use them.</string>
+    <string name="access_location_in_use_body">These apps can know where you are while you use them.</string>
+    <string name="access_camera_body">These apps can take photos and videos.</string>
+    <string name="access_microphone_body">These apps can record sound.</string>
+    <string name="access_contacts_body">These apps can read all your contacts.</string>
+    <string name="access_sms_body">These apps can read your SMS messages, also codes from your bank.</string>
+    <string name="access_call_log_body">These apps can see whom you called and who called you.</string>
+    <string name="access_photos_body">These apps can see all your photos and videos.</string>
+    <string name="access_notifications_body">These apps can read every notification, also message texts and codes.</string>
+    <string name="access_screen_body">These apps can see everything on your screen and tap for you.</string>
+    <string name="access_change">Change</string>
+    <string name="access_footer">Take away what an app does not need: tap Change, then Permissions. Apps that came with the phone and that you cannot open are not listed.</string>
 </resources>
