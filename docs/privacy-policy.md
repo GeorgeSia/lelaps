@@ -1,6 +1,6 @@
 # Lelaps — Privacy Policy
 
-Last updated: 10 November 2026 · Draft for review before publishing at https://lelaps.eu/privacy
+Last updated: 10 November 2026 · Published at https://lelaps.gr/privacy
 
 ## Summary
 
