@@ -1,6 +1,6 @@
 # Lelaps — Privacy Policy
 
-Last updated: 10 November 2026 · Published at https://lelaps.gr/lelaps-app/politiki-aporritou/
+Last updated: 10 December 2026 · Published at https://lelaps.gr/lelaps-app/politiki-aporritou/
 
 ## Summary
 
@@ -24,11 +24,12 @@ This data is not included in cloud backups.
 
 | Data | Sent to | Why |
 |---|---|---|
-| Website names that apps look up (not blocked ones) | Quad9 (Switzerland), or the DNS server you choose | To open websites. Quad9 does not log IP addresses. Normally encrypted. If a network blocks encrypted DNS, Lelaps uses plain DNS to Quad9 and, as a last step, the network's own DNS server, so your internet keeps working. Blocking still happens on your phone first. |
+| Website names that apps look up (not blocked ones) | Quad9 (Switzerland), or the DNS server you choose | To open websites. Quad9 does not log IP addresses. Always encrypted (https, or TLS as a backup); never sent unencrypted. If a network blocks encrypted lookups, websites do not open and Lelaps tells you, so you can pause protection on that network. Blocking happens on your phone first. |
 | The first 5 characters of a code made from a password you type | Have I Been Pwned (Pwned Passwords) | To check if the password was leaked. The password itself never leaves your phone. |
 | A short link (e.g. bit.ly/…) | The short-link service | Only if you allow "open short links", to see where it leads. |
 | Your IP address | GitHub Pages (lelaps.eu) | When Lelaps downloads updated scam lists and country rules once a day. No other data is sent. |
 | Block list addresses you add yourself | The website of that list | When Lelaps downloads your extra lists. |
+| Your feedback: the text you write, your email if you give it, and (if you leave the box ticked) app version, Android version and phone model | lelaps.gr, which emails it to info@lelaps.gr | Only when you tap "Send" in "Send feedback". Sent encrypted. The website does not keep the message; it keeps only a one-hour counter (under a scrambled form of your internet address) to stop spam. |
 | Text of a message for the AI check | Nowhere | Gemini Nano runs on your phone (only on supported phones). |
 
 Lelaps does not use analytics, advertising or crash-reporting services. The Google ML Kit libraries (QR scanner, on-device AI) can send usage statistics to Google; Lelaps switches this off.

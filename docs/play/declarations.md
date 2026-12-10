@@ -39,7 +39,7 @@ Play definition: "collected" = sent off the device. Data that never leaves the p
 
 | Question | Answer | Why |
 |---|---|---|
-| Does the app collect or share user data? | Yes | Website names go to the DNS server; short links (optional) go to the short-link service. |
+| Does the app collect or share user data? | Yes | Website names go to the DNS server; short links (optional) go to the short-link service; feedback (optional) goes to the developer. |
 | Web browsing → Web browsing history | **Collected**, not shared | Website names that apps look up go to Quad9 (or the user's DNS server) to resolve them. Quad9 acts as a service provider. |
 | Is it processed ephemerally? | Yes | Lelaps does not store it off the device; it is only used to answer the lookup. |
 | Required or optional? | Optional | User can turn website protection off. |
@@ -47,9 +47,10 @@ Play definition: "collected" = sent off the device. Data that never leaves the p
 | ⚠ Short links (Check screen) | **Collected**, optional, ephemeral, not shared. Purpose: fraud prevention / security. | Only when the user ticks "Also open short links to see where they go" on the Check screen (off by default; the choice is remembered) and taps Check: the short link is sent to its own short-link service to see where it leads. Pick the Console data type that fits best (web browsing or other user-generated content) and keep the same wording in the privacy policy. |
 | Messages, contacts, call logs, photos, app list, location, keyboard | Not collected | All processed on the device only. "Who can see what" and the keyboard check read the app list and permissions on the phone only. |
 | Message text and on-device AI | Not collected | The text check (rules and Gemini Nano through Android AICore) runs on the phone. Nothing is sent to Lelaps or Google. |
+| ⚠ Feedback (Phase 25) | **Collected**, optional, not shared, not ephemeral (it arrives as email). Data types: "Other user-generated content" (the text), "Email address" (only if given), "Diagnostics" (app/Android version, phone model, only if ticked). Purpose: Developer communications. | Only when the user taps Send in "Send feedback". Pick the closest Console types; keep the privacy policy in step. |
 | Passwords (breach check) | Not collected | Only 5 characters of a SHA-1 hash leave the phone (k-anonymity). This is not the password and cannot identify it. |
 | Device or other IDs | Not collected | No advertising ID, no analytics. ML Kit's usage logging to Google is switched off: the datatransport upload services are removed in the app manifest (checked: no upload events after the change). |
-| Is all user data encrypted in transit? | **No** (decided 2026-12-10: keep the fallback) | Normally encrypted (DoH). If a network blocks encrypted DNS, Lelaps falls back to plain DNS so the internet keeps working. Answering "No" is the honest answer while the fallback exists. |
+| Is all user data encrypted in transit? | **Yes** (Phase 25, 2026-12-10) | Lookups go only over https or TLS (no plain fallback). Feedback, password check, short links, list downloads: https only. |
 | Can users request data deletion? | Not applicable / No account | Nothing is stored on a server. Users delete local data by clearing app storage or uninstalling. |
 | Independent security review | No (optional MASA review later) | |
 | ⚠ Purchase history (donations) | Check current Console help: payment data handled only by Google Play billing is normally not declared by the app. Lelaps keeps no purchase data except an on-phone "thank you" flag. | |
@@ -64,7 +65,7 @@ Play definition: "collected" = sent off the device. Data that never leaves the p
 ### 3.2 VpnService (VPN declaration)
 - **Core functionality / category:** ⚠ choose **device security** (firewall / anti-malware). Never a category about ads. Lelaps creates a local VPN that routes only DNS traffic to the app. Scam, phishing and malware domains and tracker domains are blocked on the device. Other traffic does not go through the VPN. Users can also block internet for single apps (firewall), e.g. from the keyboard warning.
 - **Data:** no traffic is sent to a Lelaps server. DNS lookups that are not blocked are sent to Quad9 (or the user's chosen server).
-- **Encryption (policy: "encrypt data from the device to the VPN tunnel endpoint"):** the tunnel endpoint is Lelaps itself on the same phone, so tunnel data never leaves the device. Lookups sent on to Quad9 use encrypted DNS (DoH). Only when a network blocks encrypted DNS does Lelaps fall back to plain DNS (Quad9, then the network's own DNS), so the internet keeps working; blocking still happens on the phone first. Decision 2026-12-10: keep the fallback. If a reviewer objects, the change is to remove the plain fallback (some networks then lose internet while protection is on).
+- **Encryption (policy: "encrypt data from the device to the VPN tunnel endpoint"):** the tunnel endpoint is Lelaps itself on the same phone, so tunnel data never leaves the device. Lookups sent on to Quad9 or the user's own server are always encrypted (https, or TLS as a backup). Since Phase 25 (2026-12-10) there is no plain fallback and own servers must be encrypted; a network that blocks all encrypted routes gets a notice with "Pause on this network".
 - **Ads:** the VPN does not block, change or redirect ads of other apps. Built-in lists contain only security domains, app tracker / attribution SDK domains and phone-maker telemetry (Hagezi native.*). No ad-network list is used (StevenBlack rejected for this reason). Fold 3 check 2026-12-10: `doubleclick.net` and `pagead2.googlesyndication.com` resolve normally.
 - ⚠ **Risk — user lists:** users may add their own block lists in Advanced settings, which could be ad lists. If a reviewer treats this as ad blocking, hide "Add list" in the Play build (keep own allow / block domains).
 - **Disclosure:** onboarding screen shows: "Android will ask to allow a VPN. Lelaps uses the phone's VPN slot only for this check. Your traffic does not go to any Lelaps server…" before the system VPN dialog. The listings say the same (not only the privacy policy, as the policy requires).
@@ -129,7 +130,7 @@ Screenshots come from the emulator (Android 16, light mode) with test data: test
 
 | Risk | Plan |
 |---|---|
-| Plain-DNS fallback vs the VPN encryption rule | Kept on purpose (§3.2). Explain in the VPN declaration. If rejected: remove the fallback. |
+| ~~Plain-DNS fallback vs the VPN encryption rule~~ | ✓ Solved in Phase 25: no plain lookups at all. |
 | User-added block lists look like ad blocking | Explain (§3.2). If rejected: hide "Add list" in the Play build. |
 | Wrong VPN category | Choose device security (§3.2). |
 | Brand names in "call the real number" | Only official numbers from each company's own site, shown only when a message names or copies the company; no logos. ⚠ Numbers still need your check (`docs/gr-content-review.md` §23.5). |
