@@ -92,4 +92,9 @@
     <string name="health_wifi_debug_on">Wireless debugging is on. A computer on the same Wi-Fi that pairs with the phone can control it. Turn it off unless you are a developer.</string>
     <string name="health_proxy_title">Internet through another computer</string>
     <string name="health_proxy_on">Your internet is set to pass through another computer first (%1$s). Whoever runs it may see what you do online. If you or your work did not set this, remove it in the Wi-Fi settings.</string>
+    <string name="health_hardening_title">Extra protection</string>
+    <string name="health_ap_on">Advanced Protection is on: Android\'s strongest protection against attacks.</string>
+    <string name="health_ap_off">For people at higher risk (journalists, politicians, lawyers, activists): Android\'s Advanced Protection closes most of the ways spyware gets in. Some features become stricter.</string>
+    <string name="health_auto_blocker">For people at higher risk (journalists, politicians, lawyers, activists): turn on Samsung Auto Blocker with \"Maximum restrictions\" in Settings, Security and privacy. It closes most of the ways spyware gets in. Some features become stricter.</string>
+    <string name="health_tip_open">Open settings</string>
 </resources>

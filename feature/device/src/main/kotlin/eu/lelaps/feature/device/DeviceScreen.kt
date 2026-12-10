@@ -122,7 +122,9 @@ fun DeviceScreen(viewModel: DeviceViewModel = hiltViewModel()) {
                 title = stringResource(h.title),
                 body = if (h.textArg != null) stringResource(h.text, h.textArg) else stringResource(h.text),
                 actionLabel =
-                    if (h.fix != null &&
+                    if (h.tipAction != null) {
+                        stringResource(h.tipAction)
+                    } else if (h.fix != null &&
                         h.level != RiskLevel.SAFE ||
                         h.id == "play_protect"
                     ) {

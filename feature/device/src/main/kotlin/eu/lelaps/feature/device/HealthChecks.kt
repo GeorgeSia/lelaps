@@ -21,6 +21,8 @@ data class HealthItem(
     /** Settings page that fixes it, or null (guide text only). */
     val fix: Intent? = null,
     val textArg: String? = null,
+    /** Phase 27.3: label of the button on a tip (a 🟢 row that still offers a step). Tips are never Home findings. */
+    @param:StringRes val tipAction: Int? = null,
 )
 
 /** Pure rules, testable without Android. */
@@ -115,6 +117,7 @@ class HealthChecker(
             )
         items += systemItem(SystemAttestation.state())
         items += trafficItems(TrafficReader(context))
+        items += hardeningItem(HardeningReader.tip(context))
         val installers = AppAudit(context).appsWithInstallPermission()
         items +=
             HealthItem(
@@ -176,6 +179,28 @@ class HealthChecker(
                 )
         }
         return out
+    }
+
+    /** Phase 27.3: Advanced Protection on, or a tip to turn it (or Samsung Auto Blocker) on. */
+    private fun hardeningItem(tip: HardeningTip): List<HealthItem> {
+        val text =
+            when (tip) {
+                HardeningTip.AP_ON -> R.string.health_ap_on
+                HardeningTip.AP_OFF -> R.string.health_ap_off
+                HardeningTip.AUTO_BLOCKER -> R.string.health_auto_blocker
+                HardeningTip.NONE -> return emptyList()
+            }
+        val action = R.string.health_tip_open.takeIf { tip != HardeningTip.AP_ON }
+        return listOf(
+            HealthItem(
+                "hardening",
+                RiskLevel.SAFE,
+                R.string.health_hardening_title,
+                text,
+                Intent(Settings.ACTION_SECURITY_SETTINGS),
+                tipAction = action,
+            ),
+        )
     }
 
     /** Phase 27.1: the security chip's report; no row when the phone has none (emulator). */
