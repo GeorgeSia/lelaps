@@ -91,6 +91,23 @@ class SenderCheck(
         return SenderMatch.NONE
     }
 
+    /**
+     * The company the message claims to come from (Phase 23): the sender name (exact or copied), else a
+     * company named in the text. Null when none.
+     */
+    fun claimedBrand(
+        sender: String?,
+        text: String,
+    ): Brand? {
+        val s = sender?.take(MAX_SENDER)?.trim().orEmpty()
+        if (s.isNotEmpty() && !isPhoneNumber(s)) {
+            val n = compact(s)
+            names.firstOrNull { it.plain == n }?.let { return it.brand }
+            check(s, text).brand?.let { return it }
+        }
+        return brandIn(text)
+    }
+
     /** First brand whose keyword stands as whole words in the text. */
     private fun brandIn(text: String): Brand? {
         val t = " " + words(text.take(MAX_TEXT)) + " "

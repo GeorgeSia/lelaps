@@ -20,6 +20,8 @@ class MessageCheck(
     private val text: TextRules,
     private val sender: SenderCheck,
     private val model: TextModel? = null,
+    /** The phone's country (region pack, e.g. "GR"): bank accounts elsewhere are a sign (Phase 23.3). */
+    private val homeCountry: String? = null,
 ) {
     /** [senderName] is the name or number shown in the notification; null when the user pasted the text. */
     suspend fun check(
@@ -37,16 +39,33 @@ class MessageCheck(
         val senderMatch = senderName?.let { sender.check(it, message) } ?: SenderMatch.NONE
         val facts = factsOf(linkResults)
         val modelSays = model?.signOf(message) ?: ModelSign.NONE
-        val base = MessageVerdict.combine(textMatch, verdicts, null, senderMatch, facts, modelSays)
+        val iban = ibanSign(message, senderName)
+        val base = MessageVerdict.combine(textMatch, verdicts, null, senderMatch, facts, modelSays, iban)
         // The AI step can only raise the level; skip it when the rules already found danger.
         if (ai == null || base.level == RiskLevel.DANGER || message.length < MIN_AI_LENGTH) {
             return MessageResult(base, linkResults)
         }
         val aiResult = ai.classify(message)
         return MessageResult(
-            MessageVerdict.combine(textMatch, verdicts, aiResult, senderMatch, facts, modelSays),
+            MessageVerdict.combine(textMatch, verdicts, aiResult, senderMatch, facts, modelSays, iban),
             linkResults,
         )
+    }
+
+    private fun ibanSign(
+        message: String,
+        senderName: String?,
+    ): IbanSign {
+        val home = homeCountry ?: return IbanSign.NONE
+        val abroad = Iban.countries(message).filter { it != home }
+        if (abroad.isEmpty()) return IbanSign.NONE
+        val company = sender.claimedBrand(senderName, message)
+        val paidAtHome = company?.ibanCountries.orEmpty()
+        return if (paidAtHome.isNotEmpty() && abroad.any { it !in paidAtHome }) {
+            IbanSign.FOREIGN_FOR_COMPANY
+        } else {
+            IbanSign.FOREIGN
+        }
     }
 
     private fun factsOf(links: List<LinkResult>): LinkFacts {

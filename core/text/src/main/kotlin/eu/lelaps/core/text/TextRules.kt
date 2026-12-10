@@ -146,7 +146,9 @@ data class LinkFacts(
  *   AI "scam" ≥ 0.8; Lelaps' text model when sure, or above its lower limit next to any other sign.
  *   Weight-3 pattern and a sender that copies a company ("E1TA") count as two strong signs.
  * - Weak (1 point): other risky links (IP, short link, risky ending…); weight-1 and urgency patterns;
- *   a company named by a personal number.
+ *   a company named by a personal number; a bank account abroad next to "act fast" words (Phase 23).
+ * - Phase 23: a local company with a bank account abroad counts as two strong signs; a payment-method pattern
+ *   or a bank account number is a request, and the action is "Do not pay".
  * - Against: all links safe and one is a company's official site; "never share this code" without any link.
  * - Request: the text asks to pay, tap, log in, give a code or card, call, reply…, or has a link that is not official.
  *
@@ -164,22 +166,33 @@ object MessageVerdict {
         facts: LinkFacts = LinkFacts(any = links.isNotEmpty()),
         /** Lelaps' text model: LIKELY counts as a strong sign only next to another sign, SURE also alone. */
         model: ModelSign = ModelSign.NONE,
+        /** Bank accounts abroad (Phase 23.3). */
+        iban: IbanSign = IbanSign.NONE,
     ): Verdict {
         val reasons = mutableListOf<ReasonCode>()
         if (sender.sign == SenderSign.LOOKALIKE) reasons += ReasonCode.SENDER_LOOKALIKE
         links.forEach { reasons += it.reasons }
         text.categories.forEach { reasons += TextRules.reasonOf(it) }
+        when (iban) {
+            IbanSign.FOREIGN_FOR_COMPANY -> reasons += ReasonCode.TEXT_IBAN_FOREIGN_FOR_COMPANY
+            IbanSign.FOREIGN -> reasons += ReasonCode.TEXT_IBAN_FOREIGN
+            IbanSign.NONE -> Unit
+        }
         if (sender.sign == SenderSign.PERSONAL_NUMBER) reasons += ReasonCode.SENDER_PERSONAL_NUMBER
 
         val proof = links.any { it.level == RiskLevel.DANGER }
+        // Friends send Revolut / N26 / Wise accounts all the time: an account abroad counts only with pressure.
+        val foreignWithPressure = iban == IbanSign.FOREIGN && PatternCategory.URGENCY in text.categories
         val riskyLinks = links.filter { it.level == RiskLevel.CAUTION }
         val strongLinks = riskyLinks.count { v -> v.reasons.any { it in STRONG_LINK_REASONS } }
         val aiScam = ai != null && ai.isScam && ai.confidence >= AI_MIN_CONFIDENCE
         if (aiScam) reasons += ReasonCode.TEXT_AI_SCAM
         val strongOther =
-            text.strong + strongLinks + (if (aiScam) 1 else 0) + (if (sender.sign == SenderSign.LOOKALIKE) 2 else 0)
+            text.strong + strongLinks + (if (aiScam) 1 else 0) + (if (sender.sign == SenderSign.LOOKALIKE) 2 else 0) +
+                (if (iban == IbanSign.FOREIGN_FOR_COMPANY) 2 else 0)
         val weak =
-            text.weak + (riskyLinks.size - strongLinks) + (if (sender.sign == SenderSign.PERSONAL_NUMBER) 1 else 0)
+            text.weak + (riskyLinks.size - strongLinks) + (if (sender.sign == SenderSign.PERSONAL_NUMBER) 1 else 0) +
+                (if (foreignWithPressure) 1 else 0)
         // "Act fast" words are too common to back up the model (QA A29 "Urgent! Call me back").
         val weakBesidesUrgency = weak - if (PatternCategory.URGENCY in text.categories) 1 else 0
         val otherSigns = strongOther + weakBesidesUrgency > 0
@@ -196,7 +209,8 @@ object MessageVerdict {
         // Gemini Nano is an extra on some phones: it can help reach 🟡, never 🔴 (plan 22.8).
         val pointsWithoutAi = points - if (aiScam) 2 else 0
         // The payment-method pattern already holds its request ("pay with…", "send the codes").
-        val asksPayment = PatternCategory.PAYMENT_METHOD in text.categories
+        // A bank account number in the text is a request to pay.
+        val asksPayment = PatternCategory.PAYMENT_METHOD in text.categories || iban != IbanSign.NONE
         val asks = text.asksAction || asksPayment || (facts.any && !facts.official)
         val against = facts.official || (text.saysNeverShare && !facts.any)
 
