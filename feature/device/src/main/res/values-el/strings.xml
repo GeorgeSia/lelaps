@@ -69,4 +69,14 @@
     <string name="battery_steps_oppo">Τα κινητά OPPO, realme και OnePlus σταματούν εφαρμογές για να κρατήσουν μπαταρία. Τότε το Lelaps δεν μπορεί να σας προειδοποιήσει. Στη σελίδα της εφαρμογής επιλέξτε Χρήση μπαταρίας → Να επιτρέπεται η δραστηριότητα στο παρασκήνιο, και επιτρέψτε την αυτόματη εκκίνηση.</string>
     <string name="battery_steps_vivo">Τα κινητά vivo σταματούν εφαρμογές για να κρατήσουν μπαταρία. Τότε το Lelaps δεν μπορεί να σας προειδοποιήσει. Στη σελίδα της εφαρμογής επιλέξτε Μπαταρία → Να επιτρέπεται υψηλή κατανάλωση στο παρασκήνιο, και επιτρέψτε την αυτόματη εκκίνηση.</string>
     <string name="battery_steps_other">Κάποια κινητά σταματούν εφαρμογές για να κρατήσουν μπαταρία. Στη σελίδα της εφαρμογής επιλέξτε Μπαταρία → Χωρίς περιορισμούς.</string>
+    <string name="keyboard_component_title">Πληκτρολόγιο</string>
+    <string name="keyboard_status_ok">Το πληκτρολόγιό σας είναι εντάξει.</string>
+    <string name="keyboard_status_risk">Το πληκτρολόγιό σας μπορεί να στείλει ό,τι γράφετε.</string>
+    <string name="keyboard_finding_title">Πληκτρολόγιο: %1$s</string>
+    <string name="keyboard_reason_sees">Βλέπει ό,τι γράφετε, και κωδικούς και αριθμούς καρτών, και μπορεί να χρησιμοποιεί το ίντερνετ.</string>
+    <string name="keyboard_reason_not_play">Δεν εγκαταστάθηκε από το Google Play.</string>
+    <string name="keyboard_reason_block_note">Χωρίς ίντερνετ γράφετε κανονικά. Σταματούν μόνο οι online λειτουργίες (αναζήτηση GIF, συγχρονισμός).</string>
+    <string name="keyboard_block_internet">Κόψτε του το ίντερνετ</string>
+    <string name="keyboard_change">Αλλαγή πληκτρολογίου</string>
+    <string name="keyboard_trust">Εμπιστεύομαι αυτό το πληκτρολόγιο</string>
 </resources>
