@@ -28,6 +28,7 @@ fun DataScreen() {
             R.string.data_short_title to R.string.data_short_text,
             R.string.data_lists_title to R.string.data_lists_text,
             R.string.data_community_title to R.string.data_community_text,
+            R.string.data_feedback_title to R.string.data_feedback_text,
         )
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),

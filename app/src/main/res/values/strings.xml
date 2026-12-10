@@ -58,7 +58,7 @@
     <string name="data_stays">Your messages, calls, contacts, apps and photos never leave your phone. Lelaps has no account and no server that receives them. The only exception is a number you choose to send with \"Protect the community\".</string>
     <string name="data_leaves">Only this leaves your phone:</string>
     <string name="data_dns_title">Website names</string>
-    <string name="data_dns_text">When an app opens a website, its name goes to Quad9 (or the server you chose) to find it. Dangerous names are blocked on your phone first. If a network blocks encrypted lookups, Lelaps uses an unencrypted one so the internet keeps working.</string>
+    <string name="data_dns_text">When an app opens a website, its name goes to Quad9 (or the server you chose) to find it, always encrypted. Dangerous names are blocked on your phone first. If a network does not allow encrypted lookups, Lelaps tells you instead of sending them unencrypted.</string>
     <string name="data_pw_title">5 characters for the password check</string>
     <string name="data_pw_text">Only the first 5 characters of a code made from your password go to Have I Been Pwned. Your password stays on your phone.</string>
     <string name="data_short_title">Short links (only if you allow it)</string>
@@ -90,4 +90,6 @@
     <string name="alerts_status_off">Alerts are off. Lelaps cannot warn you about scam calls, messages or risky apps.</string>
     <string name="alerts_fix">Turn on</string>
     <string name="home_tile_open">Open</string>
+    <string name="data_feedback_title">Feedback (only when you send it)</string>
+    <string name="data_feedback_text">When you tap \"Send\" in \"Send feedback\", your text, your email if you give it, and the app and phone model if you leave the box ticked go encrypted to info@lelaps.gr.</string>
 </resources>
