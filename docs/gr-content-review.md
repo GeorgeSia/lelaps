@@ -44,3 +44,40 @@ Brand domains (lookalike check): see `brands` in the pack.
 - [ ] Words like "ιχνηλάτες" (trackers), "πρόσβαση χρήσης" (usage access) match what Greek Android phones show.
 - [x] Battery guide, Samsung: menu names checked on the Greek Fold 3 (One UI) and corrected (2026-11-13).
 - [ ] Battery guide, other makers (`battery_steps_xiaomi`, `_huawei`, `_oppo`, `_vivo`, `_other`): menu names must match the Greek phone menus, e.g. Xiaomi "Εξοικονόμηση μπαταρίας → Χωρίς περιορισμούς", "Αυτόματη εκκίνηση". Check on a Greek Xiaomi or Pixel if one is available.
+
+## 23.5 Official company numbers ("Call the real number", Phase 23)
+A risky message that names or copies one of these companies shows **"Call <company> yourself at <number>"** and a
+Call button. A wrong number here would send a scam victim to the wrong place, so please check each one.
+Collected on 2026-12-10, only from each company's own website.
+
+| Company (pack name) | Number in the pack | What the line is | Source (official site) | Check |
+|---|---|---|---|---|
+| ΕΛΤΑ | 212 0000 800 | ΕΛΤΑ customer service from mobiles (landline: 800 11 82000), Mon–Fri 08–18 | https://e-stamp.elta.gr/ (elta.gr/contact did not load) | [ ] |
+| ACS | 210 8190000 | Customer service | https://www.acscourier.net/el/exypiretisi/kentro-pliroforisis/e-klisi-courier/ | [ ] |
+| Speedex | 210 3407000 | Customer service (also 801 11 000 11) | https://www.speedex.gr/content.asp?id=27 | [ ] |
+| BOX NOW | 211 1005333 | Phone line, Mon–Fri 08–20, Sat 10–18 | https://track.boxnow.gr/consumer-services-map | [ ] |
+| Εθνική Τράπεζα | 210 4848484 | 24/7 line, also fraud ("απάτη") | https://www.nbg.gr/el/footer/ola-osa-xreiazeste-gia-tin-asfaleia-twn-sunallagwn-sas | [ ] |
+| Eurobank | 210 9555000 | EuroPhone Banking, 24/7, also suspected scams | https://www.eurobank.gr/en/contact-phone-numbers | [ ] |
+| Τράπεζα Πειραιώς | 210 3288000 | All services; security issues 24h | https://www.piraeusbank.gr/en/support/contact-us | [ ] |
+| Alpha Bank | 210 3260000 | Individuals, every day 08–23 (no 24h line on the page) | https://www.alpha.gr/en/personal/support-center/communication | [ ] |
+| Attica Bank | 210 3669000 | atticabank.gr is gone; number from **CrediaBank** (the new name) | https://www.crediabank.com/exupiretisi/psifiaki-trapeziki/upostirixi/faqs/ | [ ] Also add CrediaBank as a brand (name, crediabank.com)? |
+| Viva Wallet | 211 7604000 | Greece support | https://www.viva.com/en-gr/resources/contact | [ ] |
+| ΑΑΔΕ | 1521 | my1521, weekdays 07–20 | https://www.aade.gr/en/contact-0 | [ ] |
+| e-ΕΦΚΑ | 1555 | Citizen service, 24/7 | https://www.e-efka.gov.gr/epikoinonia | [ ] |
+| ΔΕΗ | 800 900 1000 | Call centre, free, 24h (**11770 is no longer listed**) | https://www.dei.gr/el/gia-to-spiti/ypostiriksi-epikoinonia/tilefoniko-kentro/ | [ ] Works from mobiles? |
+| ΕΥΔΑΠ | 1022 | Customer centre, 24h (also 210 2144444) | https://www.eydap.gr/CustomerService/CustomerContactOffice/ | [ ] |
+| Cosmote | 13888 | Customer service; **Cosmote is now Telekom** (cosmote.gr → telekom.gr) | https://www.telekom.gr/new-era/index.html | [ ] Add Telekom name / telekom.gr to the brand? |
+| Vodafone | 13830 | Consumer service | https://www.vodafone.gr/en/epikoinonia | [ ] |
+| Nova | 13800 | Customer service (old 13831 only on an outdated page) | https://nova.gr/eksipiretisi-pelatwn/epikoinonia | [ ] |
+
+Not set (no "Call" button; the alert keeps its normal action):
+- [ ] **Γενική Ταχυδρομική**: site shows (+30) 210 4851100 on https://taxydromiki.com/en/our-company/epikoinonia/, but it is not clear if taxydromiki.com or taxydromiki.gr is the main site. Confirm, then add.
+- **gov.gr**: no general phone line (support is the online form at support.gov.gr).
+- **Skroutz**: no phone line (forms and chat only).
+
+### Bank accounts (IBAN) — assumption to confirm
+These companies are marked "paid only into Greek accounts" (`ibanCountries: ["GR"]`). A message that names one of
+them and asks for payment to a foreign account (LT…, IE…) is 🔴. None of the sites says this in so many words; it is
+how Greek banks, couriers, utilities, telecoms and public bodies work today.
+- [ ] ΕΛΤΑ, ACS, Γενική Ταχυδρομική, Speedex, BOX NOW, Εθνική, Eurobank, Πειραιώς, Alpha, Attica, ΑΑΔΕ, gov.gr,
+  e-ΕΦΚΑ, ΔΕΗ, ΕΥΔΑΠ, Cosmote, Vodafone, Nova are paid only into GR accounts. (Not marked: Viva Wallet, Skroutz.)
