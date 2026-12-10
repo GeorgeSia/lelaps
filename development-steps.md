@@ -518,6 +518,20 @@ No server, no cost, no new permission. Everything is read on the phone; nothing 
 | 25.4 | Feedback: screen, `FeedbackRule` (pure: length, email, device info), sender (https POST, no logging of text), email-app fallback; WordPress plugin `server/wordpress/lelaps-feedback` (rate limit, wp_mail, stores nothing); el + en. | M | Unit tests; emulator; plugin installed by the owner and one real email received. |
 | 25.5 | Docs: §2 table, privacy policy, Play data safety (encrypted in transit: yes; feedback). Check: `ktlintCheck lintDebug test`, emulator. | S | All pass. |
 
+### Phase 26 — Spyware links: Greek news look-alikes, new sites from strangers (v1.7, user request 2026-12-11)
+
+Spyware such as Predator reached people in Greece through SMS links that copied news sites. Once such a link opens,
+no app can see the spyware (it takes over the system), so the link is the one place Lelaps can help.
+
+- 26.1 Greek news sites in the region pack, marked `linksOnly`: copies of their sites count like copies of company
+  sites (one letter changed, look-alike letters, the name on another site), but their names in a message or sender
+  are not a sign (people share news all the time). Names that match real foreign sites are left out (cnn, star, in,
+  liberal, news247, newsit, ertnews ~ artnews).
+- 26.2 A link to a site made in the last 7 days (NRD list), sent by a personal number (8+ digits shown, so not a
+  saved contact and not a company short code) → 🔴 "Do not tap the link". A saved contact, a short code or a pasted
+  text keep 🟡.
+- 26.3 Check, emulator test, progress.
+
 ### Phase 19a — Shared number list "Protect the community" (v1.3, user request 2026-11-12)
 
 Replaces 19.3 and brings the needed part of 19.1 forward. User decisions (2026-11-12): real numbers (not codes:

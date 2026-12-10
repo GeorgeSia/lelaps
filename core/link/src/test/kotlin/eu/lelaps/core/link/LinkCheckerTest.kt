@@ -233,4 +233,19 @@ class LinkCheckerTest {
             assertTrue(ReasonCode.LINK_SHORTENED_TO_RISKY in r.verdict.reasons)
             assertEquals("known-scam.example", r.expandedTo?.host)
         }
+
+    @Test
+    fun `copies of Greek news sites are flagged and the real ones are fine`() =
+        runTest {
+            assertEquals(RiskLevel.SAFE, level("https://www.kathimerini.gr/politics/562/article"))
+            assertEquals(RiskLevel.SAFE, level("https://www.protothema.gr/greece/article/1"))
+            assertEquals(RiskLevel.SAFE, level("https://www.ertnews.gr/eidiseis/x"))
+            // One letter changed, a look-alike digit, or the name on another site.
+            assertEquals(RiskLevel.DANGER, level("https://kathimerlni.gr/article/1"))
+            assertEquals(RiskLevel.DANGER, level("https://pr0tothema.gr/a"))
+            assertTrue(level("https://protothema-news.com/a") != RiskLevel.SAFE)
+            // Foreign news sites with similar short names stay safe.
+            assertEquals(RiskLevel.SAFE, level("https://edition.cnn.com/world"))
+            assertEquals(RiskLevel.SAFE, level("https://www.news24.com/news24/x"))
+        }
 }

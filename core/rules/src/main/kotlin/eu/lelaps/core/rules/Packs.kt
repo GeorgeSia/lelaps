@@ -155,6 +155,11 @@ data class Brand(
     val phone: String? = null,
     /** Countries of the bank accounts the company is paid into (IBAN prefix, e.g. "GR"). Empty = unknown. */
     val ibanCountries: List<String> = emptyList(),
+    /**
+     * Phase 26: only copies of its sites count (news sites). People share these links all the time, so the name in a
+     * message or a sender name is not a sign.
+     */
+    val linksOnly: Boolean = false,
 )
 
 @Serializable

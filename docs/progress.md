@@ -324,3 +324,12 @@ Trigger: a real Wordfence security alert email → 🟡 only because the plain I
 | 25.3 | ✓ | `ReviewRule` (14 days, once, not within a day of a 🔴 alert; `AlertHistory` keeps only the time of the last 🔴) + Play in-app review on Home + Settings "Rate Lelaps" → Play page (browser if no Play Store). Emulator: button opened the browser (no Play Store). The in-app window itself can only be seen in a Play-installed build (internal test track). |
 | 25.4 | ~ | Feedback screen (text, optional email, device line shown and optional) → https POST to `lelaps.gr/wp-json/lelaps/v1/feedback`; email-app fallback. WordPress plugin in `server/wordpress/lelaps-feedback` (rate limit 5/hour, `wp_mail` to info@lelaps.gr, no message stored). Emulator: empty → "write a few words"; send → failed (plugin not installed yet + antivirus) → "Open email app" opened Gmail. Open: owner installs the plugin, then one real email must arrive. |
 | 25.5 | ✓ | §2 table, in-app "What leaves my phone" (DNS text + feedback row), privacy policy draft, Play checklist (encrypted in transit: Yes; feedback data types). `ktlintCheck lintDebug test` pass (two old time-limit tests, `TextModelTest` speed and `ServerTest`, failed once under load and passed on rerun). ⚠ The live policy on lelaps.gr must get the same two changes (DNS row, feedback row). |
+
+## Phase 26 — Spyware links: Greek news look-alikes, new sites from strangers (v1.7, user request 2026-12-11)
+
+| Step | Status | Note |
+|---|---|---|
+| 26.1 | ✓ | 16 Greek news sites in `region-gr.json` (version 2026121101, re-signed with rel1) with `Brand.linksOnly`; `SenderCheck` skips them. Tests: real sites safe, `kathimerlni.gr` / `pr0tothema.gr` 🔴, `protothema-news.com` flagged, `edition.cnn.com` / `news24.com` safe, a stranger sharing a Kathimerini article is not "a company from a personal number". |
+| 26.2 | ✓ | `SenderMatch.personalNumber`; `MessageVerdict`: new site + personal number = proof (🔴). Tests: number → 🔴 + "Do not tap"; contact name, short code, pasted → 🟡; older site → 🟢. The old test "new site + personal number = 🟡" now expects 🔴. |
+
+| 26.3 | ✓ | 2026-12-11. `ktlintCheck lintDebug test` pass. Emulator SMS from unknown numbers: `kathimerlni.gr/...` → 🔴 "Do not tap the link"; a real `kathimerini.gr` article → no alert. The new-site rule could not run on the emulator (the PC's antivirus blocks list downloads, so no new-sites list there): unit tests only; check on the Fold. |
