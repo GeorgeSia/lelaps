@@ -25,4 +25,6 @@
     <string name="score_notice_all_good">Όλα είναι ενεργά. Μπράβο.</string>
     <string name="score_notice_fix">Για να ανέβει: %1$s.</string>
     <string name="dashboard_fix">Διόρθωση</string>
+    <string name="rate_title">Βαθμολογήστε το Lelaps</string>
+    <string name="rate_body">Σας αρέσει το Lelaps; Μια βαθμολογία στο Google Play βοηθά κι άλλους να το βρουν.</string>
 </resources>

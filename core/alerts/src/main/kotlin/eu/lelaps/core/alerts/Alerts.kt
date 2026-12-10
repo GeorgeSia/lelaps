@@ -96,6 +96,7 @@ class AndroidAlertNotifier(
                 }.build()
         @Suppress("MissingPermission") // checked in canNotify
         NotificationManagerCompat.from(context).notify(alert.key, alert.key.hashCode(), notification)
+        if (alert.level == RiskLevel.DANGER) AlertHistory.dangerShown(context)
         return true
     }
 
@@ -159,4 +160,23 @@ class AndroidAlertNotifier(
                 RiskLevel.SAFE -> NotificationCompat.PRIORITY_LOW
             }
     }
+}
+
+/** When the last DANGER alert was shown (no content), so the app never asks for a rating right after one. */
+object AlertHistory {
+    private const val PREFS = "lelaps_alert_history"
+    private const val KEY_DANGER = "last_danger_at"
+
+    fun dangerShown(context: Context) {
+        context.getSharedPreferences(
+            PREFS,
+            Context.MODE_PRIVATE,
+        ).edit().putLong(KEY_DANGER, System.currentTimeMillis()).apply()
+    }
+
+    fun lastDangerAt(context: Context): Long =
+        context.getSharedPreferences(
+            PREFS,
+            Context.MODE_PRIVATE,
+        ).getLong(KEY_DANGER, 0L)
 }

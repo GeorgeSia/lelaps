@@ -62,6 +62,7 @@ class HomeViewModel
     constructor(
         components: Set<@JvmSuppressWildcards ProtectionComponent>,
         rules: RulesProvider,
+        private val review: eu.lelaps.feature.help.ReviewPrompt,
     ) : ViewModel() {
         private val sorted = components.sortedBy { it.order }
 
@@ -87,6 +88,11 @@ class HomeViewModel
                     news = news,
                 )
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeState())
+
+        /** Phase 25.3: Google's rating window, at most once (see ReviewRule). */
+        fun maybeAskReview(activity: Activity) {
+            viewModelScope.launch { review.maybeAsk(activity) }
+        }
 
         /** Runs a finding's button (e.g. "Remove app", "I trust this app"). */
         fun run(

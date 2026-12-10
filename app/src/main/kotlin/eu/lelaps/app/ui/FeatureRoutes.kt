@@ -17,6 +17,7 @@ import androidx.compose.material.icons.filled.PhoneAndroid
 import androidx.compose.material.icons.filled.PhoneDisabled
 import androidx.compose.material.icons.filled.Science
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
@@ -65,6 +66,7 @@ import eu.lelaps.feature.breach.R as BreachR
 import eu.lelaps.feature.calls.R as CallsR
 import eu.lelaps.feature.device.R as DeviceR
 import eu.lelaps.feature.dns.R as DnsR
+import eu.lelaps.feature.help.R as HelpR
 import eu.lelaps.feature.messages.R as MessagesR
 import eu.lelaps.feature.privacy.R as PrivacyR
 
@@ -153,6 +155,10 @@ object FeatureRoutes {
         Entry(CallsR.string.calls_title, CallsR.string.calls_body, Icons.Filled.Call) { nav.navigate(CALLS_ROUTE) }
         Entry(DnsR.string.adv_title, DnsR.string.adv_body, Icons.Filled.Tune) { nav.navigate(DnsRoutes.ADVANCED) }
         Entry(R.string.data_title, R.string.data_entry, Icons.Filled.Lock) { nav.navigate(DATA_ROUTE) }
+        val context = LocalContext.current
+        Entry(HelpR.string.rate_title, HelpR.string.rate_body, Icons.Filled.Star) {
+            eu.lelaps.feature.help.openPlayPage(context)
+        }
         // Phase 22.9: test versions only.
         if (TrialRules.isDebugBuild(LocalContext.current)) {
             Entry(MessagesR.string.trial_title, MessagesR.string.trial_entry, Icons.Filled.Science) {

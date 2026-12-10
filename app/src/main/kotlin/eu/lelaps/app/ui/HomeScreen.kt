@@ -84,6 +84,7 @@ fun HomeScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     val activity = LocalActivity.current
     val run: (FindingAction) -> Unit = { a -> activity?.let { viewModel.run(a, it) } }
+    androidx.compose.runtime.LaunchedEffect(Unit) { activity?.let(viewModel::maybeAskReview) }
     var showAll by rememberSaveable { mutableStateOf(false) }
     BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
