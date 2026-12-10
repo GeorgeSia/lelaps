@@ -68,6 +68,29 @@ internal fun launcherApps(context: Context): List<AppInfo> {
         .sortedBy { it.label.lowercase() }
 }
 
+/**
+ * Apps the user changed (no internet, trackers allowed) that have no home-screen icon, e.g. a keyboard blocked
+ * from the Home keyboard warning. They are listed too, so the change can be undone.
+ */
+internal fun extraPackages(
+    launcher: Set<String>,
+    changed: Set<String>,
+): Set<String> = changed - launcher
+
+private fun installedApp(
+    context: Context,
+    pkg: String,
+): AppInfo? =
+    try {
+        val pm = context.packageManager
+
+        @Suppress("DEPRECATION")
+        val info = pm.getApplicationInfo(pkg, 0)
+        AppInfo(pkg, pm.getApplicationLabel(info).toString(), pm.getApplicationIcon(info))
+    } catch (_: PackageManager.NameNotFoundException) {
+        null
+    }
+
 internal fun appLabel(
     context: Context,
     pkg: String,
@@ -96,7 +119,19 @@ class AppControlViewModel
             )
 
         init {
-            viewModelScope.launch { apps.value = withContext(dispatchers.io) { launcherApps(context) } }
+            viewModelScope.launch {
+                val s = settings.current()
+                apps.value =
+                    withContext(dispatchers.io) {
+                        val launcher = launcherApps(context)
+                        val extra =
+                            extraPackages(
+                                launcher.map { it.packageName }.toSet(),
+                                s.appsWithoutInternet + s.appsTrackersAllowed,
+                            ).mapNotNull { installedApp(context, it) }
+                        (launcher + extra).sortedBy { it.label.lowercase() }
+                    }
+            }
         }
 
         fun setInternet(
