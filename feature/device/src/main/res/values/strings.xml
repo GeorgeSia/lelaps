@@ -79,4 +79,10 @@
     <string name="keyboard_block_internet">Block its internet</string>
     <string name="keyboard_change">Change keyboard</string>
     <string name="keyboard_trust">I trust this keyboard</string>
+    <string name="health_system_title">Original system</string>
+    <string name="health_system_ok">The phone\'s security chip confirms that the system is the maker\'s original and was not changed. A restart also clears hidden programs that live only in memory.</string>
+    <string name="health_system_open">The lock that protects the phone\'s system is open, so the system can be changed. If you did not do this yourself, take the phone to the maker\'s service and change your passwords from another device.</string>
+    <string name="health_system_other">The phone runs a system that is not from its maker. If you did not install it yourself, take the phone to the maker\'s service.</string>
+    <string name="health_system_unsure">Lelaps could not confirm that the phone\'s system is original. If this message stays after a restart, take the phone to the maker\'s service.</string>
+    <string name="health_system_patch">The phone shows the security update of %1$s, but its security chip reports an older one. Install updates. If this stays, take the phone to the maker\'s service.</string>
 </resources>

@@ -113,6 +113,7 @@ class HealthChecker(
                 R.string.health_root_title,
                 if (rooted) R.string.health_root_yes else R.string.health_root_ok,
             )
+        items += systemItem(SystemAttestation.state())
         val installers = AppAudit(context).appsWithInstallPermission()
         items +=
             HealthItem(
@@ -136,5 +137,21 @@ class HealthChecker(
                 ),
             )
         return items
+    }
+
+    /** Phase 27.1: the security chip's report; no row when the phone has none (emulator). */
+    private fun systemItem(state: SystemState): List<HealthItem> {
+        val level = SystemRules.level(state) ?: return emptyList()
+        val text =
+            when (state) {
+                SystemState.ORIGINAL -> R.string.health_system_ok
+                SystemState.OPEN -> R.string.health_system_open
+                SystemState.OTHER_SYSTEM -> R.string.health_system_other
+                SystemState.PATCH_BEHIND -> R.string.health_system_patch
+                else -> R.string.health_system_unsure
+            }
+        val fix = Intent(Settings.ACTION_DEVICE_INFO_SETTINGS).takeIf { state == SystemState.PATCH_BEHIND }
+        val arg = Build.VERSION.SECURITY_PATCH.takeIf { state == SystemState.PATCH_BEHIND }
+        return listOf(HealthItem("system", level, R.string.health_system_title, text, fix, textArg = arg))
     }
 }
