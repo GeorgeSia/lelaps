@@ -69,4 +69,14 @@
     <string name="battery_steps_oppo">OPPO, realme and OnePlus phones stop apps to save battery. Then Lelaps cannot warn you. On the app page, choose Battery usage → Allow background activity, and allow auto launch.</string>
     <string name="battery_steps_vivo">vivo phones stop apps to save battery. Then Lelaps cannot warn you. On the app page, choose Battery → Allow high background power use, and allow autostart.</string>
     <string name="battery_steps_other">Some phones stop apps to save battery. On the app page, choose Battery → Unrestricted.</string>
+    <string name="keyboard_component_title">Keyboard</string>
+    <string name="keyboard_status_ok">Your keyboard is fine.</string>
+    <string name="keyboard_status_risk">Your keyboard could send what you type.</string>
+    <string name="keyboard_finding_title">Keyboard: %1$s</string>
+    <string name="keyboard_reason_sees">It sees everything you type, also passwords and card numbers, and it can use the internet.</string>
+    <string name="keyboard_reason_not_play">It did not come from Google Play.</string>
+    <string name="keyboard_reason_block_note">Without internet you can still type. Only online extras stop (GIF search, sync).</string>
+    <string name="keyboard_block_internet">Block its internet</string>
+    <string name="keyboard_change">Change keyboard</string>
+    <string name="keyboard_trust">I trust this keyboard</string>
 </resources>

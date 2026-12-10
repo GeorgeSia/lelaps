@@ -346,4 +346,12 @@ object DeviceModule {
     @Provides
     @IntoSet
     fun apps(checker: AppChecker): ProtectionComponent = AppCheckComponent(checker)
+
+    @Provides
+    @IntoSet
+    fun keyboard(
+        @ApplicationContext context: Context,
+        settings: SettingsRepository,
+        checker: AppChecker,
+    ): ProtectionComponent = KeyboardComponent(context, settings, checker)
 }
