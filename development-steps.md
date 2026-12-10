@@ -450,6 +450,29 @@ later); English data dominates (weight Greek up, report per language); scam word
 in the daily pack, re-train when the harness shows a drop); generated data can teach the model its own style
 (training only, real test set).
 
+### Phase 23 — Payment scams and "call the real number" (v1.5, user request 2026-12-10)
+
+No server, no cost. All checks run on the phone; nothing new leaves the phone.
+
+- **Untraceable payment** (idea 4): the text asks to pay with gift cards, Paysafecard, Google Play / Apple cards,
+  crypto or a Bitcoin ATM, Western Union / MoneyGram → 🔴. Needs the payment method **and** a request
+  (buy / pay / send the code…), so "I bought a Google Play card for my son" stays 🟢.
+- **Foreign bank account** (idea 5): a valid IBAN (check digits) whose country is not the phone's country is a weak
+  sign (Revolut LT, N26 DE, Wise BE are normal for friends). A message that names a local company marked
+  "paid only into GR accounts" plus a foreign IBAN is a strong sign ×2 → 🔴.
+- **Call the real number** (idea 3): local brands get their official phone number in the region pack. When a
+  🟡/🔴 message names or copies such a company, the one action becomes "Call <company> yourself at <number>"
+  (opens the dialer, no call permission). Numbers only from the company's own site; user checks them.
+
+| ID | Step | Size | Done when |
+|---|---|---|---|
+| 23.1 | Packs: a pattern with an unknown category is skipped, not the whole pack (old apps keep working when new categories come). | S | Unit test. |
+| 23.2 | Idea 4: category `payment_method`, patterns el / Greeklish / en (method + request, weight 3), counts as a request; reason text el + en. | S | Rule tests (scams 🔴, everyday 🟢); harness not worse. |
+| 23.3 | Idea 5: `Iban` (find + mod-97, pure Kotlin), `Brand.ibanCountries`, home country from the region pack; reasons el + en. | S | Unit tests; harness not worse. |
+| 23.4 | Idea 3: `Brand.phone`, claimed brand (sender name, look-alike sender, company named in text, look-alike link), `UserAction.CALL_COMPANY`; Check result button, notification action, suspicious list. | M | Unit tests; emulator: fake ΔΕΗ SMS → "Call ΔΕΗ" opens the dialer. |
+| 23.5 | Official numbers for the GR brands from each company's own site; list with sources in `docs/gr-content-review.md`. | S | User checks the list. |
+| 23.6 | Check: `ktlintCheck lintDebug test`, msg-corpus gate, packs re-signed (rel1), emulator. | S | All pass. |
+
 ### Phase 19a — Shared number list "Protect the community" (v1.3, user request 2026-11-12)
 
 Replaces 19.3 and brings the needed part of 19.1 forward. User decisions (2026-11-12): real numbers (not codes:
