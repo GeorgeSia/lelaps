@@ -39,13 +39,14 @@ Source: `plan.md` · Date: 2026-11-10 · Status: waiting for approval · Complex
 
 | Data | Goes to | Why |
 |---|---|---|
-| DNS queries (not blocked) | Quad9 (default) or user's custom DNS server; if encrypted DNS is blocked: plain Quad9, then the network's DNS | Normal web use; keeps internet working on strict networks. |
+| DNS queries (not blocked) | Quad9 (default) or user's own encrypted server; always encrypted (https, or TLS as backup). Never plain (Phase 25). | Normal web use. |
 | IP address | Host of each user-added list | Custom list download. |
 | First 5 characters of password hash | HIBP | F18. Password never leaves phone. |
 | Short link URL | Link short service | F8 expand short links. Only after user taps "Check". |
 | IP address | GitHub | Daily list and pack download. |
 | Email address (Phase 19, opt-in) | Lelaps server → HIBP | F19 auto checks. Server does not store it. |
 | Reported number + reason (+ company name) + random app ID, only when the user taps "Protect the community" (Phase 19a) | Lelaps server | Shared number list. |
+| Feedback text, optional email, optional app/Android version and phone model (Phase 25) | lelaps.gr (WordPress plugin) → email to info@lelaps.gr; not stored on the site | Only when the user taps "Send". |
 | Donation payment | Google Play | Donate tab. Google handles payment; Lelaps gets no name or card data. |
 
 Not leaving: messages, call numbers, app list, APK hashes (compared to a downloaded list), photos.
@@ -492,6 +493,30 @@ No server, no cost, no new permission. Everything is read on the phone; nothing 
 | 24.1 | Keyboard: `KeyboardRule` (pure), reader (default keyboard, installer, internet permission, signer), Home finding with "Block its internet" / "Change keyboard" / "I trust this keyboard"; el + en. | S | Unit tests; emulator with a test keyboard. |
 | 24.2 | Who can see what: `AccessSummary` (pure), reader, Home section, group screen, Privacy tab entry; el + en. | M | Unit tests; emulator + Fold counts look right. |
 | 24.3 | Check: `ktlintCheck lintDebug test`, emulator, Fold. | S | All pass. |
+
+### Phase 25 — Encrypted lookups only, "Rate Lelaps", feedback (v1.7, user request 2026-12-10)
+
+- **Encrypted lookups only** (user decision 2026-12-10): unencrypted DNS can be read or changed by anyone on the
+  network, so Lelaps never sends a lookup unencrypted. The "own server: plain DNS" choice goes away (a saved plain
+  server becomes Quad9). An own server must be encrypted (https or TLS) and must answer a test before it is saved;
+  otherwise the screen says why and does not save. Chain: chosen server → Quad9 (https) → Quad9 (TLS, port 853) → stop.
+  If the network has working internet but blocks all encrypted routes, websites stop loading and Lelaps shows one
+  🟡 notice "This network blocks safe checks" with one action "Pause on this network". The pause ends by itself when
+  the phone moves to another network. Other requests that leave the phone also use https only (own lists, short links).
+- **Rate Lelaps**: Settings button opens the Play Store page. Google's in-app rating window is asked once, after 14 days
+  of use, on Home, never within a day of a 🔴 alert.
+- **Feedback**: Settings → "Send feedback": a text box, an optional email for an answer, and "Send". The app sends it
+  with https to a small WordPress plugin on lelaps.gr, which emails info@lelaps.gr and stores nothing. App version,
+  Android version and phone model are added only if the user leaves that box ticked. If sending fails, the user can
+  open the email app with the same text instead.
+
+| ID | Step | Size | Done when |
+|---|---|---|---|
+| 25.1 | Engine: remove plain resolvers; add Quad9 TLS backup; `NetworkBlockRule` (pure) decides "network blocks safe checks" from failures + validated internet; notice + "Pause on this network" (pause ends on network change); saved plain server → Quad9; el + en. | M | Unit tests; emulator with encrypted routes blocked. |
+| 25.2 | Own server screen: no plain choice; test before save, clear message for unencrypted or failing servers. Own lists and short-link checks use https only. | S | Unit tests; emulator. |
+| 25.3 | Rate Lelaps: `ReviewRule` (pure), Play in-app review on Home, Settings button → Play page; el + en. | S | Unit tests; emulator (button opens Play page). |
+| 25.4 | Feedback: screen, `FeedbackRule` (pure: length, email, device info), sender (https POST, no logging of text), email-app fallback; WordPress plugin `server/wordpress/lelaps-feedback` (rate limit, wp_mail, stores nothing); el + en. | M | Unit tests; emulator; plugin installed by the owner and one real email received. |
+| 25.5 | Docs: §2 table, privacy policy, Play data safety (encrypted in transit: yes; feedback). Check: `ktlintCheck lintDebug test`, emulator. | S | All pass. |
 
 ### Phase 19a — Shared number list "Protect the community" (v1.3, user request 2026-11-12)
 
