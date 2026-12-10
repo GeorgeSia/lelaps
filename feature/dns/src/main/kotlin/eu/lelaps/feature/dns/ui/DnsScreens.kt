@@ -67,6 +67,7 @@ import eu.lelaps.core.ui.components.FindingCard
 import eu.lelaps.core.ui.status.openSafely
 import eu.lelaps.feature.dns.R
 import eu.lelaps.feature.dns.engine.DnsPresets
+import eu.lelaps.feature.dns.engine.ServerCheck
 import eu.lelaps.feature.dns.report.AppReport
 import eu.lelaps.feature.dns.report.CompanyHits
 
@@ -325,6 +326,7 @@ fun AdvancedDnsScreen(viewModel: AdvancedDnsViewModel = hiltViewModel()) {
     val s by viewModel.state.collectAsStateWithLifecycle()
     val snap by viewModel.snapshot.collectAsStateWithLifecycle()
     val test by viewModel.testResult.collectAsStateWithLifecycle()
+    val serverSave by viewModel.serverSave.collectAsStateWithLifecycle()
     val updating by viewModel.isUpdating.collectAsStateWithLifecycle()
     val recent by viewModel.recentBlocked.collectAsStateWithLifecycle()
     LazyColumn(
@@ -355,7 +357,16 @@ fun AdvancedDnsScreen(viewModel: AdvancedDnsViewModel = hiltViewModel()) {
             }
         }
         item { HorizontalDivider() }
-        item { DnsServerSection(s.dnsServer, test, viewModel::setServer, viewModel::testServer) }
+        item {
+            DnsServerSection(
+                current = s.dnsServer,
+                test = test,
+                save = serverSave,
+                onSave = { viewModel.saveServer(it) },
+                onTest = { viewModel.testServer(it) },
+                onEdit = viewModel::clearSave,
+            )
+        }
         item { HorizontalDivider() }
         item {
             Text(stringResource(R.string.adv_lists_title), style = MaterialTheme.typography.titleMedium)
@@ -431,12 +442,15 @@ fun AdvancedDnsScreen(viewModel: AdvancedDnsViewModel = hiltViewModel()) {
 private fun DnsServerSection(
     current: DnsServer,
     test: TestResult?,
-    onSave: (DnsServer) -> Boolean,
+    save: ServerSave?,
+    onSave: (DnsServer) -> Unit,
     onTest: (DnsServer) -> Unit,
+    onEdit: () -> Unit,
 ) {
-    var kind by remember(current) { mutableStateOf(if (current == DnsServer.QUAD9) null else current.kind) }
-    var address by remember(current) { mutableStateOf(if (current == DnsServer.QUAD9) "" else current.address) }
-    var invalid by remember { mutableStateOf(false) }
+    // Phase 25: a plain server saved by an old version is not used; show Quad9 instead.
+    val shown = if (ServerCheck.problem(current) == null) current else DnsServer.QUAD9
+    var kind by remember(shown) { mutableStateOf(if (shown == DnsServer.QUAD9) null else shown.kind) }
+    var address by remember(shown) { mutableStateOf(if (shown == DnsServer.QUAD9) "" else shown.address) }
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(stringResource(R.string.adv_dns_title), style = MaterialTheme.typography.titleMedium)
         Text(stringResource(R.string.adv_dns_quick), style = MaterialTheme.typography.bodySmall)
@@ -455,40 +469,38 @@ private fun DnsServerSection(
                     onClick = {
                         kind = if (p.server == DnsServer.QUAD9) null else p.server.kind
                         address = if (p.server == DnsServer.QUAD9) "" else p.server.address
-                        invalid = false
+                        onEdit()
                     },
                     label = { Text(p.name) },
                 )
             }
-            FilterChip(
-                selected = kind == DnsServer.Kind.PLAIN,
-                onClick = {
-                    if (kind != DnsServer.Kind.PLAIN) address = ""
-                    kind = DnsServer.Kind.PLAIN
-                    invalid = false
-                },
-                label = { Text(stringResource(R.string.adv_dns_pihole)) },
-            )
-        }
-        if (kind == DnsServer.Kind.PLAIN) {
-            Text(stringResource(R.string.adv_dns_pihole_hint), style = MaterialTheme.typography.bodySmall)
         }
         listOf(
             null to R.string.adv_dns_quad9,
             DnsServer.Kind.DOH to R.string.adv_dns_doh,
             DnsServer.Kind.DOT to R.string.adv_dns_dot,
-            DnsServer.Kind.PLAIN to R.string.adv_dns_plain,
-        )
-            .forEach { (k, label) -> RadioRow(label, kind == k) { kind = k } }
+        ).forEach { (k, label) ->
+            RadioRow(label, kind == k) {
+                kind = k
+                onEdit()
+            }
+        }
+        val problem =
+            when (save) {
+                ServerSave.NOT_ENCRYPTED -> R.string.adv_dns_not_encrypted
+                ServerSave.INVALID -> R.string.adv_dns_invalid
+                ServerSave.NO_ANSWER -> R.string.adv_dns_no_answer
+                else -> null
+            }
         if (kind != null) {
             OutlinedTextField(
                 value = address,
                 onValueChange = {
                     address = it.trim()
-                    invalid = false
+                    onEdit()
                 },
-                isError = invalid,
-                supportingText = if (invalid) ({ Text(stringResource(R.string.adv_dns_invalid)) }) else null,
+                isError = problem != null,
+                supportingText = problem?.let { id -> { Text(stringResource(id)) } },
                 label = { Text(stringResource(R.string.adv_dns_address)) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
@@ -496,27 +508,24 @@ private fun DnsServerSection(
             )
         }
         val candidate = kind?.let { DnsServer(it, address) } ?: DnsServer.QUAD9
+        val ready = (kind == null || address.isNotBlank()) && save != ServerSave.CHECKING
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             OutlinedButton(onClick = {
                 onTest(candidate)
-            }, enabled = kind == null || address.isNotBlank()) { Text(stringResource(R.string.adv_dns_test)) }
-            Button(onClick = {
-                // QA B14: show why nothing was saved.
-                invalid = !onSave(candidate)
-            }, enabled = kind == null || address.isNotBlank()) { Text(stringResource(R.string.adv_save)) }
-            when (test) {
-                TestResult.Running -> CircularProgressIndicator(Modifier.size(20.dp))
-                TestResult.Ok ->
-                    Text(
-                        "✓ " + stringResource(R.string.adv_dns_ok),
-                        color = MaterialTheme.colorScheme.primary,
+            }, enabled = ready) { Text(stringResource(R.string.adv_dns_test)) }
+            Button(onClick = { onSave(candidate) }, enabled = ready) { Text(stringResource(R.string.adv_save)) }
+            when {
+                save == ServerSave.CHECKING || test == TestResult.Running ->
+                    CircularProgressIndicator(
+                        Modifier.size(20.dp),
                     )
-                TestResult.Failed ->
-                    Text(
-                        "✗ " + stringResource(R.string.adv_dns_fail),
-                        color = MaterialTheme.colorScheme.error,
-                    )
-                null -> Unit
+                save == ServerSave.SAVED ->
+                    Text("✓ " + stringResource(R.string.adv_dns_saved), color = MaterialTheme.colorScheme.primary)
+                test == TestResult.Ok ->
+                    Text("✓ " + stringResource(R.string.adv_dns_ok), color = MaterialTheme.colorScheme.primary)
+                test == TestResult.Failed ->
+                    Text("✗ " + stringResource(R.string.adv_dns_fail), color = MaterialTheme.colorScheme.error)
+                else -> Unit
             }
         }
         Text(stringResource(R.string.adv_dns_fallback), style = MaterialTheme.typography.bodySmall)

@@ -38,12 +38,11 @@
     <string name="adv_dns_quad9">Quad9 (recommended, encrypted, blocks threats)</string>
     <string name="adv_dns_doh">Own server: DNS over HTTPS (URL)</string>
     <string name="adv_dns_dot">Own server: DNS over TLS (host name)</string>
-    <string name="adv_dns_plain">Own server: plain DNS (IP address, not encrypted)</string>
     <string name="adv_dns_address">Address</string>
     <string name="adv_dns_test">Test</string>
     <string name="adv_dns_ok">Works</string>
     <string name="adv_dns_fail">Does not answer</string>
-    <string name="adv_dns_fallback">If your server does not answer, Lelaps uses Quad9 and then the server of your network, so the internet keeps working. Blocking happens on your phone in every case.</string>
+    <string name="adv_dns_fallback">Lelaps sends lookups only encrypted. If your server does not answer, it uses Quad9. Blocking happens on your phone in every case.</string>
     <string name="adv_save">Save</string>
     <string name="adv_add">Add</string>
     <string name="adv_remove">Remove</string>
@@ -59,10 +58,8 @@
     <string name="adv_own_hint">Domain (example.com)</string>
     <string name="adv_own_bad">Not a valid domain.</string>
     <string name="adv_recent_title">Blocked today</string>
-    <string name="adv_dns_invalid">This address is not valid. DoH needs https://…, DoT a host name, plain DNS an IP address.</string>
+    <string name="adv_dns_invalid">This address is not valid. An https server needs https://…, a TLS server a host name.</string>
     <string name="adv_dns_quick">Quick choices</string>
-    <string name="adv_dns_pihole">My Pi-hole</string>
-    <string name="adv_dns_pihole_hint">Pi-hole at home: type its IP address (for example 192.168.1.2). It answers only on your home Wi-Fi. Elsewhere Lelaps uses Quad9, so the internet keeps working.</string>
     <string name="adv_lists_quick">Ready lists</string>
     <string name="adv_list_fake">Fake shops and scams</string>
     <string name="adv_list_gambling">Gambling sites</string>
@@ -128,4 +125,7 @@
     <string name="dns_network_blocks_title">This network blocks safe checks</string>
     <string name="dns_network_blocks_text">Lelaps checks websites only in a secure way, and this network does not allow it. Websites will not open until you pause protection here.</string>
     <string name="dns_notice_paused_network_text">Paused on this network. It turns on again on another network.</string>
+    <string name="adv_dns_not_encrypted">This server is not encrypted. Lelaps accepts only servers with https:// or TLS, so nobody on the network can read or change your lookups. Nothing was saved.</string>
+    <string name="adv_dns_no_answer">This server does not answer. Nothing was saved.</string>
+    <string name="adv_dns_saved">Saved</string>
 </resources>
