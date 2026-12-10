@@ -114,6 +114,7 @@ class HealthChecker(
                 if (rooted) R.string.health_root_yes else R.string.health_root_ok,
             )
         items += systemItem(SystemAttestation.state())
+        items += trafficItems(TrafficReader(context))
         val installers = AppAudit(context).appsWithInstallPermission()
         items +=
             HealthItem(
@@ -137,6 +138,44 @@ class HealthChecker(
                 ),
             )
         return items
+    }
+
+    /** Phase 27.2: added certificates (always shown), wireless debugging and proxies (only when on). */
+    private fun trafficItems(traffic: TrafficReader): List<HealthItem> {
+        val out = mutableListOf<HealthItem>()
+        val certs = traffic.userCertificates()
+        out +=
+            HealthItem(
+                "certs",
+                if (certs.isEmpty()) RiskLevel.SAFE else RiskLevel.CAUTION,
+                R.string.health_certs_title,
+                if (certs.isEmpty()) R.string.health_certs_ok else R.string.health_certs_added,
+                Intent(Settings.ACTION_SECURITY_SETTINGS),
+                textArg = certs.joinToString(", ").takeIf { certs.isNotEmpty() },
+            )
+        if (traffic.wirelessDebugging()) {
+            out +=
+                HealthItem(
+                    "wifi_debug",
+                    RiskLevel.CAUTION,
+                    R.string.health_wifi_debug_title,
+                    R.string.health_wifi_debug_on,
+                    Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS),
+                )
+        }
+        val proxies = traffic.proxies()
+        if (proxies.isNotEmpty()) {
+            out +=
+                HealthItem(
+                    "proxy",
+                    RiskLevel.CAUTION,
+                    R.string.health_proxy_title,
+                    R.string.health_proxy_on,
+                    Intent(Settings.ACTION_WIFI_SETTINGS),
+                    textArg = proxies.joinToString(", "),
+                )
+        }
+        return out
     }
 
     /** Phase 27.1: the security chip's report; no row when the phone has none (emulator). */
