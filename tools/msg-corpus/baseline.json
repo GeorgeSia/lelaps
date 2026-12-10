@@ -3,14 +3,14 @@
         "normal": 820,
         "falseAlarms": 0,
         "scams": 99,
-        "caught": 44,
-        "caughtDanger": 20
+        "caught": 45,
+        "caughtDanger": 21
     },
     "greek": {
         "normal": 59,
         "falseAlarms": 0,
         "scams": 22,
-        "caught": 14,
-        "caughtDanger": 10
+        "caught": 15,
+        "caughtDanger": 11
     }
 }

@@ -25,6 +25,7 @@
     <string name="reason_text_prize">Λέει ότι κερδίσατε δώρο ή βραβείο.</string>
     <string name="reason_text_investment">Υπόσχεται εύκολα χρήματα ή κέρδη από επενδύσεις.</string>
     <string name="reason_text_urgency">Σας πιέζει να κάνετε κάτι γρήγορα.</string>
+    <string name="reason_text_payment_method">Ζητά πληρωμή με δωροκάρτες, Paysafecard ή κρυπτονομίσματα. Καμία πραγματική εταιρεία ή υπηρεσία δεν πληρώνεται έτσι.</string>
     <string name="reason_text_ai">Το κείμενο μοιάζει με συνηθισμένο μήνυμα απάτης.</string>
     <string name="reason_sender_lookalike">Το όνομα του αποστολέα αντιγράφει γνωστή εταιρεία, με μια μικρή αλλαγή. Οι πραγματικές εταιρείες γράφουν ακριβώς το όνομά τους.</string>
     <string name="reason_sender_personal_number">Αναφέρει εταιρεία, αλλά έρχεται από προσωπικό αριθμό κινητού. Οι εταιρείες δεν στέλνουν τέτοια μηνύματα από κινητά.</string>
@@ -51,6 +52,7 @@
     <string name="action_do_not_call_back">Μην καλέσετε πίσω.</string>
     <string name="action_do_not_reply">Μην απαντήσετε.</string>
     <string name="action_delete_message">Διαγράψτε το μήνυμα.</string>
+    <string name="action_do_not_pay">Μην πληρώσετε.</string>
     <string name="action_uninstall">Αφαιρέστε την εφαρμογή.</string>
     <string name="action_review_app">Ελέγξτε αυτή την εφαρμογή.</string>
     <string name="action_change_password">Αλλάξτε τον κωδικό σας.</string>

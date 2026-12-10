@@ -29,6 +29,7 @@ fun ReasonCode.textRes(): Int =
         ReasonCode.TEXT_PATTERN_PRIZE -> R.string.reason_text_prize
         ReasonCode.TEXT_PATTERN_INVESTMENT -> R.string.reason_text_investment
         ReasonCode.TEXT_URGENCY -> R.string.reason_text_urgency
+        ReasonCode.TEXT_PATTERN_PAYMENT_METHOD -> R.string.reason_text_payment_method
         ReasonCode.TEXT_AI_SCAM -> R.string.reason_text_ai
         ReasonCode.TEXT_MODEL -> R.string.reason_text_ai
         ReasonCode.SENDER_LOOKALIKE -> R.string.reason_sender_lookalike
@@ -60,6 +61,7 @@ fun UserAction.textRes(): Int? =
         UserAction.DO_NOT_CALL_BACK -> R.string.action_do_not_call_back
         UserAction.DO_NOT_REPLY -> R.string.action_do_not_reply
         UserAction.DELETE_MESSAGE -> R.string.action_delete_message
+        UserAction.DO_NOT_PAY -> R.string.action_do_not_pay
         UserAction.UNINSTALL_APP -> R.string.action_uninstall
         UserAction.REVIEW_APP -> R.string.action_review_app
         UserAction.CHANGE_PASSWORD -> R.string.action_change_password
