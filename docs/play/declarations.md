@@ -10,7 +10,7 @@ Prepared 2026-11-10 for the first release (Greece). Updated 2026-12-10 after a p
 | Target SDK | ✓ 36 (Android 16). |
 | 16 KB memory pages | ✓ All native libraries are 16 KB aligned in the release APK (`zipalign -c -P 16`, 2026-12-10). Play's upload check is the final word. |
 | Version | ⚠ The release build still says `versionName 1.0.0` / `versionCode 10000` although it contains phases up to v1.6. Set the real version before the first upload; every later upload needs a higher `versionCode`. |
-| Privacy policy URL | ✓ **https://lelaps.gr/privacy** (decided 2026-12-10; used in both listings). It opens the English page; `lelaps.gr/el/privacy/` also goes to English. ⚠ Add a Greek page for the Greek listing if you can. The page shows a developer contact. List updates stay on `lelaps.eu/data/` (working). |
+| Privacy policy URL | ✓ **https://lelaps.gr/lelaps-app/politiki-aporritou/** (decided 2026-12-10; used in both listings and in the Console). Greek page, live. The page shows a developer contact. List updates stay on `lelaps.eu/data/` (working). |
 | Privacy policy content | ⚠ Make sure the published policy lists every row of development-steps §2 (DNS, password hash prefix, short links, list downloads, donations). |
 | Screenshots | ✓ Retaken 2026-12-10 (8 per language, see §4). |
 
@@ -30,7 +30,7 @@ Prepared 2026-11-10 for the first release (Greece). Updated 2026-12-10 after a p
 | Financial features | None. Lelaps gives scam warnings and official company phone numbers; it moves no money and gives no financial advice. |
 | Health | None |
 | Countries | Greece first. Add EU + UK later (development-steps Phase 21). |
-| Privacy policy URL | https://lelaps.gr/privacy |
+| Privacy policy URL | https://lelaps.gr/lelaps-app/politiki-aporritou/ |
 | ⚠ Trader status (EU DSA) | The app sells in-app products (donations) → declare as **trader**. Your name/company, address, email and phone become public on the listing. |
 
 ## 2. Data safety form

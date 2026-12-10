@@ -73,4 +73,4 @@ Lelaps: Προστασία από απάτες
 ## Επικοινωνία
 Email: [email υποστήριξης]
 Ιστοσελίδα: https://lelaps.gr
-Πολιτική απορρήτου: https://lelaps.gr/privacy
+Πολιτική απορρήτου: https://lelaps.gr/lelaps-app/politiki-aporritou/

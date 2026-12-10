@@ -76,4 +76,4 @@ Security, Privacy
 ## Contact
 Email: [your support email]
 Website: https://lelaps.gr
-Privacy policy: https://lelaps.gr/privacy
+Privacy policy: https://lelaps.gr/lelaps-app/politiki-aporritou/
