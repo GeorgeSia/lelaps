@@ -19,6 +19,19 @@ class PackValidatorTest {
     }
 
     @Test
+    fun `bad company phone and bank account country are reported`() {
+        val json =
+            """
+            {"type":"region","country":"GR","version":1,"issuedAt":"x","callingCode":"+30","languages":["el"],
+             "contacts":{"police":{"name":{"en":"Police"},"phone":"100"}},
+             "brands":[{"name":"A","domains":["a.gr"],"phone":"21O 123","ibanCountries":["Greece"]},
+                       {"name":"B","domains":["b.gr"],"phone":"+30 210 1234567","ibanCountries":["GR"]}]}
+            """.trimIndent()
+        val problems = PackValidator.validate("region", json.encodeToByteArray())
+        assertEquals(listOf("A: bad phone 21O 123", "A: bad bank account country Greece"), problems)
+    }
+
+    @Test
     fun `global pack is valid`() {
         val problems = PackValidator.validate("global", repoFile("packs/src/global.json").readBytes())
         assertEquals(emptyList<String>(), problems)

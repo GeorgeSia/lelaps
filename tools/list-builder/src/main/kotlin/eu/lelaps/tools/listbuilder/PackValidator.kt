@@ -10,6 +10,9 @@ object PackValidator {
     private val e164Prefix = Regex("^\\+[1-9][0-9]{1,14}$")
     private val domain = Regex("^([a-z0-9-]+\\.)+[a-z]{2,}$")
 
+    /** Official company phone as people dial it: digits and single spaces, optional leading "+". */
+    private val phone = Regex("^\\+?[0-9]+( [0-9]+)*$")
+
     fun validate(
         type: String,
         json: ByteArray,
@@ -28,6 +31,14 @@ object PackValidator {
         if (!e164Prefix.matches(pack.callingCode)) problems += "bad callingCode"
         pack.premiumPrefixes.filterNot { e164Prefix.matches(it) }.forEach { problems += "bad premium prefix $it" }
         pack.brands.flatMap { it.domains }.filterNot { domain.matches(it) }.forEach { problems += "bad domain $it" }
+        pack.brands.forEach { b ->
+            b.phone?.takeUnless { phone.matches(it) && it.count(Char::isDigit) >= MIN_PHONE_DIGITS }?.let {
+                problems += "${b.name}: bad phone $it"
+            }
+            b.ibanCountries.filterNot { Regex("^[A-Z]{2}$").matches(it) }.forEach {
+                problems += "${b.name}: bad bank account country $it"
+            }
+        }
         problems += checkPatterns(pack.scamPatterns)
         if (pack.contacts.police.phone
                 .isNullOrBlank()
@@ -47,6 +58,8 @@ object PackValidator {
         problems += checkTrackers(pack.trackerCompanies)
         return problems
     }
+
+    private const val MIN_PHONE_DIGITS = 4
 
     private val sdkPackage = Regex("^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$")
 

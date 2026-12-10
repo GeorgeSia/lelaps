@@ -221,6 +221,7 @@
         "ελτα",
         "elta"
       ],
+      "phone": "212 0000 800",
       "ibanCountries": [
         "GR"
       ]
@@ -233,6 +234,7 @@
       "keywords": [
         "acs"
       ],
+      "phone": "210 8190000",
       "ibanCountries": [
         "GR"
       ]
@@ -258,6 +260,7 @@
       "keywords": [
         "speedex"
       ],
+      "phone": "210 3407000",
       "ibanCountries": [
         "GR"
       ]
@@ -271,6 +274,7 @@
         "box now",
         "boxnow"
       ],
+      "phone": "211 1005333",
       "ibanCountries": [
         "GR"
       ]
@@ -285,6 +289,7 @@
         "εθνικη τραπεζα",
         "nbg"
       ],
+      "phone": "210 4848484",
       "ibanCountries": [
         "GR"
       ]
@@ -297,6 +302,7 @@
       "keywords": [
         "eurobank"
       ],
+      "phone": "210 9555000",
       "ibanCountries": [
         "GR"
       ]
@@ -312,6 +318,7 @@
         "piraeus",
         "winbank"
       ],
+      "phone": "210 3288000",
       "ibanCountries": [
         "GR"
       ]
@@ -325,6 +332,7 @@
         "alpha bank",
         "alphabank"
       ],
+      "phone": "210 3260000",
       "ibanCountries": [
         "GR"
       ]
@@ -337,6 +345,7 @@
       "keywords": [
         "attica bank"
       ],
+      "phone": "210 3669000",
       "ibanCountries": [
         "GR"
       ]
@@ -350,7 +359,8 @@
       "keywords": [
         "viva wallet",
         "viva"
-      ]
+      ],
+      "phone": "211 7604000"
     },
     {
       "name": "ΑΑΔΕ",
@@ -363,6 +373,7 @@
         "aade",
         "taxisnet"
       ],
+      "phone": "1521",
       "ibanCountries": [
         "GR"
       ]
@@ -388,6 +399,7 @@
         "εφκα",
         "efka"
       ],
+      "phone": "1555",
       "ibanCountries": [
         "GR"
       ]
@@ -401,6 +413,7 @@
         "δεη",
         "dei"
       ],
+      "phone": "800 900 1000",
       "ibanCountries": [
         "GR"
       ]
@@ -414,6 +427,7 @@
         "ευδαπ",
         "eydap"
       ],
+      "phone": "1022",
       "ibanCountries": [
         "GR"
       ]
@@ -426,6 +440,7 @@
       "keywords": [
         "cosmote"
       ],
+      "phone": "13888",
       "ibanCountries": [
         "GR"
       ]
@@ -438,6 +453,7 @@
       "keywords": [
         "vodafone"
       ],
+      "phone": "13830",
       "ibanCountries": [
         "GR"
       ]
@@ -450,6 +466,7 @@
       "keywords": [
         "nova"
       ],
+      "phone": "13800",
       "ibanCountries": [
         "GR"
       ]
