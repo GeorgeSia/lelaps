@@ -220,6 +220,9 @@
       "keywords": [
         "ελτα",
         "elta"
+      ],
+      "ibanCountries": [
+        "GR"
       ]
     },
     {
@@ -229,6 +232,9 @@
       ],
       "keywords": [
         "acs"
+      ],
+      "ibanCountries": [
+        "GR"
       ]
     },
     {
@@ -239,6 +245,9 @@
       "keywords": [
         "γενικη ταχυδρομικη",
         "geniki"
+      ],
+      "ibanCountries": [
+        "GR"
       ]
     },
     {
@@ -248,6 +257,9 @@
       ],
       "keywords": [
         "speedex"
+      ],
+      "ibanCountries": [
+        "GR"
       ]
     },
     {
@@ -258,6 +270,9 @@
       "keywords": [
         "box now",
         "boxnow"
+      ],
+      "ibanCountries": [
+        "GR"
       ]
     },
     {
@@ -269,6 +284,9 @@
       "keywords": [
         "εθνικη τραπεζα",
         "nbg"
+      ],
+      "ibanCountries": [
+        "GR"
       ]
     },
     {
@@ -278,6 +296,9 @@
       ],
       "keywords": [
         "eurobank"
+      ],
+      "ibanCountries": [
+        "GR"
       ]
     },
     {
@@ -290,6 +311,9 @@
         "πειραιως",
         "piraeus",
         "winbank"
+      ],
+      "ibanCountries": [
+        "GR"
       ]
     },
     {
@@ -300,6 +324,9 @@
       "keywords": [
         "alpha bank",
         "alphabank"
+      ],
+      "ibanCountries": [
+        "GR"
       ]
     },
     {
@@ -309,6 +336,9 @@
       ],
       "keywords": [
         "attica bank"
+      ],
+      "ibanCountries": [
+        "GR"
       ]
     },
     {
@@ -332,6 +362,9 @@
         "ααδε",
         "aade",
         "taxisnet"
+      ],
+      "ibanCountries": [
+        "GR"
       ]
     },
     {
@@ -341,6 +374,9 @@
       ],
       "keywords": [
         "gov.gr"
+      ],
+      "ibanCountries": [
+        "GR"
       ]
     },
     {
@@ -351,6 +387,9 @@
       "keywords": [
         "εφκα",
         "efka"
+      ],
+      "ibanCountries": [
+        "GR"
       ]
     },
     {
@@ -361,6 +400,9 @@
       "keywords": [
         "δεη",
         "dei"
+      ],
+      "ibanCountries": [
+        "GR"
       ]
     },
     {
@@ -371,6 +413,9 @@
       "keywords": [
         "ευδαπ",
         "eydap"
+      ],
+      "ibanCountries": [
+        "GR"
       ]
     },
     {
@@ -380,6 +425,9 @@
       ],
       "keywords": [
         "cosmote"
+      ],
+      "ibanCountries": [
+        "GR"
       ]
     },
     {
@@ -389,6 +437,9 @@
       ],
       "keywords": [
         "vodafone"
+      ],
+      "ibanCountries": [
+        "GR"
       ]
     },
     {
@@ -398,6 +449,9 @@
       ],
       "keywords": [
         "nova"
+      ],
+      "ibanCountries": [
+        "GR"
       ]
     },
     {

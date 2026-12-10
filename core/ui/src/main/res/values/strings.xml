@@ -26,6 +26,8 @@
     <string name="reason_text_investment">Promises easy money or investment profits.</string>
     <string name="reason_text_urgency">Pushes you to act fast.</string>
     <string name="reason_text_payment_method">Asks you to pay with gift cards, Paysafecard or crypto. No real company or service is paid this way.</string>
+    <string name="reason_text_iban_foreign">Asks for payment to a bank account in another country.</string>
+    <string name="reason_text_iban_foreign_company">Names a company from your country, but the bank account is abroad. These companies are paid into local accounts.</string>
     <string name="reason_text_ai">The text looks like a typical scam message.</string>
     <string name="reason_sender_lookalike">The sender\'s name copies a known company, with a small change. Real companies use their exact name.</string>
     <string name="reason_sender_personal_number">It names a company, but it comes from a personal phone number. Companies do not send such messages from mobile numbers.</string>

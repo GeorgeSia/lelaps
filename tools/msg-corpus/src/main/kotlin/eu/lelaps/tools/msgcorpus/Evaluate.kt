@@ -44,6 +44,7 @@ object Engine {
             text = TextRules(region.scamPatterns + global.scamPatterns),
             sender = SenderCheck(brands),
             model = model,
+            homeCountry = region.country,
         )
     }
 }

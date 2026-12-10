@@ -100,6 +100,7 @@ class MessageAnalyzer
                     text = pack.text,
                     sender = pack.sender,
                     model = lists.snapshot.value.textModel,
+                    homeCountry = rules.current().region?.country,
                 )
             val timedAi = AiTextClassifier { withTimeoutOrNull(AI_TOTAL_MS) { ai.classify(it) } }
             val result = check.check(text, sender, if (s.aiTextCheck) timedAi else null)

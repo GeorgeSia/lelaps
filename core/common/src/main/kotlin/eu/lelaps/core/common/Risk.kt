@@ -59,6 +59,12 @@ enum class ReasonCode {
 
     /** Asks to pay with gift cards, Paysafecard or crypto (Phase 23). */
     TEXT_PATTERN_PAYMENT_METHOD,
+
+    /** Asks for payment to a bank account in another country (Phase 23). */
+    TEXT_IBAN_FOREIGN,
+
+    /** Names a local company but asks for payment to a bank account in another country (Phase 23). */
+    TEXT_IBAN_FOREIGN_FOR_COMPANY,
     TEXT_AI_SCAM,
 
     /** Lelaps' own text model says the wording looks like scam messages (Phase 22). */
