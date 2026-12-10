@@ -473,6 +473,26 @@ No server, no cost. All checks run on the phone; nothing new leaves the phone.
 | 23.5 | Official numbers for the GR brands from each company's own site; list with sources in `docs/gr-content-review.md`. | S | User checks the list. |
 | 23.6 | Check: `ktlintCheck lintDebug test`, msg-corpus gate, packs re-signed (rel1), emulator. | S | All pass. |
 
+### Phase 24 — Keyboard warning and "Who can see what" (v1.6, user request 2026-12-10)
+
+No server, no cost, no new permission. Everything is read on the phone; nothing leaves it.
+
+- **Keyboard warning** (privacy idea 1): the keyboard in use sees everything typed (passwords, card numbers,
+  messages). Preinstalled keyboards, ones the user trusts, ones without internet and well-known keyboards from
+  Google Play (Gboard, SwiftKey) are fine. Another keyboard from Play with internet → 🟡 "Block its internet"
+  (per-app blocking, F2; typing keeps working). From outside Play / a maker store → 🔴 "Change keyboard".
+  Shown on Home only when something is wrong.
+- **Who can see what** (privacy idea 6): Home section with one row per kind of access and how many apps have it:
+  location all the time, location while in use, camera, microphone, contacts, SMS, call log, photos and files,
+  notifications, screen (accessibility). A row opens the apps in that group, each with "Change" (app settings).
+  Apps the user can open plus all installed apps; not Android's own parts and not Lelaps.
+
+| ID | Step | Size | Done when |
+|---|---|---|---|
+| 24.1 | Keyboard: `KeyboardRule` (pure), reader (default keyboard, installer, internet permission, signer), Home finding with "Block its internet" / "Change keyboard" / "I trust this keyboard"; el + en. | S | Unit tests; emulator with a test keyboard. |
+| 24.2 | Who can see what: `AccessSummary` (pure), reader, Home section, group screen, Privacy tab entry; el + en. | M | Unit tests; emulator + Fold counts look right. |
+| 24.3 | Check: `ktlintCheck lintDebug test`, emulator, Fold. | S | All pass. |
+
 ### Phase 19a — Shared number list "Protect the community" (v1.3, user request 2026-11-12)
 
 Replaces 19.3 and brings the needed part of 19.1 forward. User decisions (2026-11-12): real numbers (not codes:
