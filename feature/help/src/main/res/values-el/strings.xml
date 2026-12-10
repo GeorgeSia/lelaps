@@ -27,4 +27,19 @@
     <string name="dashboard_fix">Διόρθωση</string>
     <string name="rate_title">Βαθμολογήστε το Lelaps</string>
     <string name="rate_body">Σας αρέσει το Lelaps; Μια βαθμολογία στο Google Play βοηθά κι άλλους να το βρουν.</string>
+    <string name="feedback_title">Στείλτε σχόλια</string>
+    <string name="feedback_entry">Πείτε μας τι δουλεύει, τι όχι ή τι θα θέλατε. Πηγαίνει στο info@lelaps.gr.</string>
+    <string name="feedback_body">Γράψτε τη γνώμη σας για το Lelaps ή ένα πρόβλημα που βρήκατε. Μη γράφετε κωδικούς ή αριθμούς καρτών.</string>
+    <string name="feedback_message">Το μήνυμά σας</string>
+    <string name="feedback_email">Το email σας (προαιρετικό)</string>
+    <string name="feedback_email_hint">Μόνο αν θέλετε απάντηση.</string>
+    <string name="feedback_bad_email">Αυτό το email δεν φαίνεται σωστό.</string>
+    <string name="feedback_device">Προσθήκη έκδοσης εφαρμογής, έκδοσης Android και μοντέλου κινητού. Μας βοηθά να διορθώνουμε προβλήματα.</string>
+    <string name="feedback_too_short">Γράψτε πρώτα λίγες λέξεις.</string>
+    <string name="feedback_send">Αποστολή</string>
+    <string name="feedback_sent">Ευχαριστούμε! Το μήνυμά σας στάλθηκε. Διαβάζουμε κάθε μήνυμα.</string>
+    <string name="feedback_failed">Δεν στάλθηκε. Ελέγξτε το ίντερνετ ή στείλτε το με την εφαρμογή email.</string>
+    <string name="feedback_open_email">Άνοιγμα εφαρμογής email</string>
+    <string name="feedback_subject">Σχόλια για το Lelaps</string>
+    <string name="feedback_privacy">Το Lelaps στέλνει μόνο ό,τι βλέπετε εδώ, κρυπτογραφημένο, στο info@lelaps.gr. Δεν κρατιέται στην ιστοσελίδα μας.</string>
 </resources>

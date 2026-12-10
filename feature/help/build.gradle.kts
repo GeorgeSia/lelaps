@@ -11,6 +11,7 @@ dependencies {
     implementation(project(":core:alerts"))
     implementation(libs.androidx.core.ktx)
     implementation(libs.play.review)
+    implementation(libs.okhttp)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.hilt.viewmodel.compose)
     implementation(libs.androidx.compose.material.icons)
