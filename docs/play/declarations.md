@@ -6,13 +6,13 @@ Prepared 2026-11-10 for the first release (Greece). Updated 2026-12-10 after a p
 
 | Item | Status |
 |---|---|
-| Developer account | ⚠ **Organization** account. Google lists apps that use the VPN API as organization apps, and that needs a **D-U-N-S** number (free, can take up to ~30 days). Then verify the account; details must match the Dun & Bradstreet record. A personal account would also need a closed test with 12+ testers for 14 days. |
+| Developer account | ⏳ D-U-N-S applied for (2026-12-10). **Organization** account. Google lists apps that use the VPN API as organization apps, and that needs a **D-U-N-S** number (free, can take up to ~30 days). Then verify the account; details must match the Dun & Bradstreet record. A personal account would also need a closed test with 12+ testers for 14 days. |
 | Target SDK | ✓ 36 (Android 16). |
 | 16 KB memory pages | ✓ All native libraries are 16 KB aligned in the release APK (`zipalign -c -P 16`, 2026-12-10). Play's upload check is the final word. |
 | Version | ⚠ The release build still says `versionName 1.0.0` / `versionCode 10000` although it contains phases up to v1.6. Set the real version before the first upload; every later upload needs a higher `versionCode`. |
-| Privacy policy URL | ⚠ Listing texts (`listing-el.md`, `listing-en.md`) and `docs/privacy-policy.md` use `https://lelaps.eu/privacy`; the published policy is on lelaps.gr. Choose one URL and use it in the Console, both listings and the app. The page must be public, not a PDF, and show a developer contact. |
+| Privacy policy URL | ✓ **https://lelaps.gr/privacy** (decided 2026-12-10; used in both listings). It opens the English page; `lelaps.gr/el/privacy/` also goes to English. ⚠ Add a Greek page for the Greek listing if you can. The page shows a developer contact. List updates stay on `lelaps.eu/data/` (working). |
 | Privacy policy content | ⚠ Make sure the published policy lists every row of development-steps §2 (DNS, password hash prefix, short links, list downloads, donations). |
-| Screenshots | ⚠ Retake (see §4). |
+| Screenshots | ✓ Retaken 2026-12-10 (8 per language, see §4). |
 
 ## 1. App setup
 
@@ -30,7 +30,7 @@ Prepared 2026-11-10 for the first release (Greece). Updated 2026-12-10 after a p
 | Financial features | None. Lelaps gives scam warnings and official company phone numbers; it moves no money and gives no financial advice. |
 | Health | None |
 | Countries | Greece first. Add EU + UK later (development-steps Phase 21). |
-| Privacy policy URL | See §0. |
+| Privacy policy URL | https://lelaps.gr/privacy |
 | ⚠ Trader status (EU DSA) | The app sells in-app products (donations) → declare as **trader**. Your name/company, address, email and phone become public on the listing. |
 
 ## 2. Data safety form
@@ -97,17 +97,17 @@ Not used: READ_SMS, RECEIVE_SMS, READ_CALL_LOG, CALL_PHONE, ACCESS_FINE_LOCATION
 |---|---|---|
 | App icon | `docs/play/assets/icon-512.png` | 512×512 PNG |
 | Feature graphic | `docs/play/assets/feature-graphic-el.png`, `feature-graphic-en.png` | 1024×500 PNG, one per language |
-| Phone screenshots (Greek) | `docs/play/assets/screens-el/01…07*.png` | 1200×2400 (2:1, Play limit), upload in file order |
-| Phone screenshots (English) | `docs/play/assets/screens-en/01…07*.png` | 1200×2400 |
+| Phone screenshots (Greek) | `docs/play/assets/screens-el/01…08*.png` | 1200×2400 (2:1, Play limit; 8 is the Play maximum), upload in file order |
+| Phone screenshots (English) | `docs/play/assets/screens-en/01…08*.png` | 1200×2400 |
 | Texts | `listing-el.md`, `listing-en.md` | within limits (checked) |
 
 Icon and feature graphics use the Lelaps lynx shield (`docs/brand/`, 2026-11-12).
 
-⚠ The screenshots are from 2026-11-10, before the Home dashboard (Phase 14), the new colours and later wording changes. Retake them before the first upload. Good new candidates: "Call ΔΕΗ" on a scam message (Phase 23), "Ποιος βλέπει τι" on Home (Phase 24).
+Screenshots retaken 2026-12-10 (build with Phases 23–24), in this order: 1 Check screen with the ΔΕΗ payment scam and "Call ΔΕΗ", 2 suspicious messages with "Call ΕΛΤΑ / Eurobank", 3 calls, 4 Home (score 75), 5 "Who can see what", 6 phone check, 7 Privacy tab, 8 "I got scammed". The English set uses the same test SMS (Greek text, English app), and an English ΔΕΗ message on the Check screen.
 
 ⚠ The listing texts do not yet mention payment-scam warnings, "call the real number", the keyboard warning or "Who can see what". Add them, keeping within the length limits, and never call the app an "ad blocker".
 
-Screenshots come from the emulator (Android 16) with test data. The home screen shows 🔴 because the emulator has no screen lock and an old patch level; this is real app behaviour. Regenerate: `tools/play-assets.py` (icon, feature graphics) and `tools/play-screens.py` (padding of raw screenshots).
+Screenshots come from the emulator (Android 16, light mode) with test data: test SMS, simulated calls, a temporary screen lock and call screening turned on. Home shows "Security updates" 🔴 and "USB debugging" 🟡 because the emulator has an old patch level and adb on; this is real app behaviour. The status bar is painted over by the tool. Regenerate: `tools/play-assets.py` (icon, feature graphics) and `tools/play-screens.py` (padding of raw screenshots).
 
 ## 5. Release notes (first release)
 
