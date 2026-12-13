@@ -1,32 +1,33 @@
 # Lelaps
 
-Lelaps (Λαίλαψ) is the hound from Greek myth that always caught its prey.
+Lelaps is a free Android app that protects you from scams and protects your privacy.
 
-Lelaps is an Android app that protects regular people from scams (calls, messages, links, risky apps) and protects their privacy (trackers, data leaks). All checks run on the phone. No account. Open source (GPL-3.0).
+- **Check anything:** paste or share a message, email or link, and Lelaps tells you if it looks like a scam and what to do.
+- **Messages and calls:** warns you about scam messages and scam calls.
+- **Links and apps:** spots fake websites and risky apps.
+- **Privacy:** warns you about trackers and data leaks.
 
-Status: in development (v1, Greece first).
+All checks run on your phone. No account needed.
 
-- Product plan: [plan.md](plan.md)
-- Development steps: [development-steps.md](development-steps.md)
-- Developer setup: [docs/dev-env.md](docs/dev-env.md)
+<p>
+  <img src="docs/screenshots/check.png" width="260" alt="Checking a fake electricity bill message">
+  &nbsp;
+  <img src="docs/screenshots/messages.png" width="260" alt="Suspicious messages found by Lelaps">
+</p>
+
+## Download
+
+Get the latest APK from [Releases](https://github.com/GeorgeSia/lelaps/releases). Needs Android 10 or newer.
+
+## Support Lelaps
+
+Lelaps is free and every feature stays free. If you like the work, you can support it on [GitHub Sponsors](https://github.com/sponsors/GeorgeSia).
 
 ## Build
 
 ```bash
 ./gradlew assembleDebug
 ```
-
-## Check
-
-```bash
-./gradlew ktlintCheck lintDebug test
-```
-
-## Support Lelaps
-
-Lelaps is free, and every feature stays free. If you like the work, you can support it on [GitHub Sponsors](https://github.com/sponsors/GeorgeSia).
-
-This branch (`github`) is the version shared outside Google Play: its Donate tab links to GitHub Sponsors instead of using Google Play payments.
 
 ## License
 

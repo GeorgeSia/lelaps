@@ -33,3 +33,7 @@ backups/
 # Private signing keys: never commit
 lelaps-keys/
 *.key
+
+# Private notes (plans, progress, store texts): local only, never on GitHub
+*.md
+!/README.md
