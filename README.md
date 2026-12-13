@@ -22,6 +22,12 @@ Status: in development (v1, Greece first).
 ./gradlew ktlintCheck lintDebug test
 ```
 
+## Support Lelaps
+
+Lelaps is free, and every feature stays free. If you like the work, you can support it on [GitHub Sponsors](https://github.com/sponsors/GeorgeSia).
+
+This branch (`github`) is the version shared outside Google Play: its Donate tab links to GitHub Sponsors instead of using Google Play payments.
+
 ## License
 
 GPL-3.0-only. See [LICENSE](LICENSE).

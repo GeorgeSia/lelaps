@@ -4,7 +4,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
@@ -43,29 +42,10 @@ class MainFlowsTest : LelapsUiTest() {
     }
 
     @Test
-    fun donateRefusesADecimalAmountInsteadOfMakingItBigger() {
+    fun donateTabLinksToGitHubSponsors() {
         tab("tab_donate")
-        val field = compose.onNode(hasSetTextAction())
-        field.performTextClearance()
-        field.performTextInput("2.5")
-        waitFor(str("donate_amount_error"))
-        assertTrue(!exists(str("donate_button", 25)))
-
-        field.performTextClearance()
-        field.performTextInput("5")
-        waitFor(str("donate_button", 5))
-    }
-
-    @Test
-    fun donateRefusesZeroAndMoreThan100() {
-        tab("tab_donate")
-        val field = compose.onNode(hasSetTextAction())
-        listOf("0", "101").forEach { amount ->
-            field.performTextClearance()
-            field.performTextInput(amount)
-            waitFor(str("donate_amount_error"))
-        }
-        compose.onNode(hasText(str("donate_choose")) and hasClickAction()).assertIsNotEnabled()
+        waitFor(str("donate_github_button"))
+        compose.onNode(hasText(str("donate_github_button")) and hasClickAction()).assertIsDisplayed()
     }
 
     @Test
