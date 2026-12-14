@@ -15,9 +15,15 @@ import eu.lelaps.core.rules.PackSource
 import eu.lelaps.core.rules.PackStore
 import eu.lelaps.core.rules.RegionPack
 import eu.lelaps.core.rules.TrackerCatalog
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -119,8 +125,27 @@ class RulesProvider(
             changed > 0
         }
 
-    /** Current rules, loading them first if needed. */
-    suspend fun current(): Rules = state.value ?: load()
+    /**
+     * Current rules for the country the phone is in now. Reloads when the user picks another country in Settings
+     * or a new SIM is used, so the change applies without restarting the app.
+     */
+    suspend fun current(): Rules {
+        val country = countryDetector.country(settings.current().countryOverride)
+        return state.value?.takeIf { it.country == country } ?: load()
+    }
+
+    /** When the user picks another country, loads it now and downloads its pack (no wait for the daily update). */
+    fun followCountry(scope: CoroutineScope): Job =
+        scope.launch {
+            settings.settings
+                .map { it.countryOverride }
+                .distinctUntilChanged()
+                .drop(1)
+                .collect {
+                    load()
+                    refresh()
+                }
+        }
 
     /** Tracker companies from the global pack (the built-in pack until an update arrives). */
     suspend fun trackers(): TrackerCatalog = TrackerCatalog(current().global?.trackerCompanies.orEmpty())

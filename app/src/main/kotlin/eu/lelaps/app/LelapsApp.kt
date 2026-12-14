@@ -44,6 +44,7 @@ class LelapsApp :
                 }
         }
         appScope.launch { rules.load() }
+        rules.followCountry(appScope)
         DailyUpdateWorker.schedule(this)
         startup.forEach { it.onStart(this) }
     }
