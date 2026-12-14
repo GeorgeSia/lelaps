@@ -8,6 +8,13 @@ package eu.lelaps.core.text
  * Works on [TextNormalizer.normalize]d text (lower case, no accents, σ for ς).
  */
 object Requests {
+    /**
+     * Not right after an object pronoun: "μας ενημέρωσε" (… informed us) tells what happened, while the same
+     * spelling alone is the command "ενημέρωσε" (update!). "να μας ενημερώσετε" (please let us know) still asks.
+     * Same text as in the Greek pack's courier pattern.
+     */
+    private const val NOT_AFTER_PRONOUN = "(?<!(?:^|[^\\p{L}])(?<!να )(?:μασ|σασ|με|σε|τον|τουσ|τησ|του|μου|σου|τισ) )"
+
     /** Greek verb stems; "(τε|ε)" matches the polite and the familiar form ("πληρώστε", "πλήρωσε"). */
     private val greekSensitive =
         anyOf(
@@ -27,7 +34,7 @@ object Requests {
                 "ξεκλειδωσ",
                 "διεκδικησ",
                 "επενδυσ",
-            ).map { "$it(τε|ε)" } +
+            ).map { "$NOT_AFTER_PRONOUN$it(τε|ε)" } +
                 listOf(
                     "πληρωμη (εδω|τωρα|μεσω)",
                     "καταβαλ(ετε|ε)",
@@ -46,7 +53,9 @@ object Requests {
         )
     private val greekEveryday =
         anyOf(
-            listOf("στειλ", "καλεσ", "τηλεφωνησ", "ψηφισ", "απαντησ", "επικοινωνησ").map { "$it(τε|ε)" } +
+            listOf("στειλ", "καλεσ", "τηλεφωνησ", "ψηφισ", "απαντησ", "επικοινωνησ").map {
+                "$NOT_AFTER_PRONOUN$it(τε|ε)"
+            } +
                 listOf("γραψ(τε|ε) μου"),
         )
     private val greeklishSensitive =

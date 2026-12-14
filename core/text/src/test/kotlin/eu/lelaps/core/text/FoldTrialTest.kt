@@ -146,4 +146,28 @@ class FoldTrialTest {
             )
         assertEquals(emptyList<String>(), misses(RiskLevel.CAUTION, scams).filterNot { it.startsWith("DANGER") })
     }
+
+    // Trial 2026-12-14: an e-mail was 🟡 "parcel": "μας ενημέρωσε" (… informed us) read as "update!", and
+    // "αποστολές" did not mean parcels. Written by us, about something else, with the same two words.
+    @Test
+    fun `e-mail that says μας ενημέρωσε and αποστολές is safe`() {
+        val mail =
+            "Θέμα: Εκδρομή της Γ' τάξης\nΓεια σου Κατερίνα,\nΜας ενημέρωσε ο διευθυντής ότι η εκδρομή μεταφέρεται " +
+                "για την Παρασκευή. Οι αποστολές των φωτογραφιών στους γονείς θα γίνουν μετά την επιστροφή.\n" +
+                "Τα λέμε αύριο!"
+        assertEquals(emptyList<String>(), misses(RiskLevel.SAFE, listOf("Eleni K." to mail)))
+    }
+
+    @Test
+    fun `parcel scams that ask to update details are still caught`() {
+        val scams =
+            listOf(
+                "+306912345678" to
+                    "Η αποστολή σας κρατείται. Ενημέρωσε τη διεύθυνσή σου εδώ: https://elta-gr.top/d",
+                "+447700900123" to
+                    "Το δέμα σας δεν παραδόθηκε. Παρακαλούμε να μας ενημερώσετε τα στοιχεία σας: " +
+                    "https://parcel-gr.top/d",
+            )
+        assertEquals(emptyList<String>(), misses(RiskLevel.DANGER, scams))
+    }
 }

@@ -115,6 +115,20 @@ class MessageVerdictTest {
     }
 
     @Test
+    fun `a verb after μας or σας tells what happened, it is not a request`() {
+        // "Μας ενημέρωσε ο προπονητής" (… informed us) is spelled like the command "ενημέρωσε" (update!).
+        listOf("Μας ενημέρωσε ο προπονητής για την προπόνηση", "Σας επιβεβαίωσε την ώρα", "Τον πλήρωσε χθες").forEach {
+            assertEquals(it, false, Requests.asksSensitive(TextNormalizer.normalize(it)))
+        }
+        listOf(
+            "Ενημερώστε τα στοιχεία σας",
+            "Ενημέρωσε τη διεύθυνσή σου",
+            "Παρακαλούμε να μας ενημερώσετε τα στοιχεία της κάρτας",
+            "Πληρώστε 1,99€",
+        ).forEach { assertEquals(it, true, Requests.asksSensitive(TextNormalizer.normalize(it))) }
+    }
+
+    @Test
     fun `unsubscribe lines are found`() {
         listOf(
             "Για την απεγγραφή: https://bit.ly/x",
