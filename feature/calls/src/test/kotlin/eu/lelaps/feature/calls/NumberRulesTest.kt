@@ -23,7 +23,13 @@ class NumberRulesTest {
             contacts = Contacts(Contact(mapOf("en" to "Police"), "100")),
         )
     private val global =
-        GlobalPack(type = "global", version = 1, issuedAt = "", wangiriCallingCodes = listOf("+216", "+375"))
+        GlobalPack(
+            type = "global",
+            version = 1,
+            issuedAt = "",
+            wangiriCallingCodes = listOf("+216", "+375"),
+            premiumPrefixes = listOf("+39892", "+39899", "+44118", "+353155"),
+        )
 
     private fun check(
         raw: String,
@@ -57,6 +63,33 @@ class NumberRulesTest {
         val v = check("9011234567")
         assertEquals(RiskLevel.DANGER, v.level)
         assertEquals(listOf(ReasonCode.CALL_PREMIUM_RATE), v.reasons)
+    }
+
+    @Test
+    fun `premium rate number of another country is danger`() {
+        // A phone in Greece gets a call from an Italian 892 number: calling back costs a lot.
+        val v = check("+39892123456")
+        assertEquals(RiskLevel.DANGER, v.level)
+        assertEquals(listOf(ReasonCode.CALL_PREMIUM_RATE), v.reasons)
+    }
+
+    @Test
+    fun `ordinary number of another country stays safe`() {
+        assertEquals(RiskLevel.SAFE, check("+393331234567").level)
+    }
+
+    @Test
+    fun `ordinary home number that starts like a premium number stays safe`() {
+        // Reading (0118) and Dublin (01 55…) home numbers share their start with UK 118 and Irish 1550 numbers.
+        assertEquals(RiskLevel.SAFE, check("+441184960000").level)
+        assertEquals(RiskLevel.SAFE, check("+35315512345").level)
+        assertEquals(RiskLevel.DANGER, check("+3531550123456").level)
+    }
+
+    @Test
+    fun `premium rate abroad is found also on a phone without a country pack`() {
+        val n = NumberRules.normalize("+39899123456", "US")!!
+        assertEquals(RiskLevel.DANGER, NumberRules.check(n, null, global, false, ownCallingCode = "+1").level)
     }
 
     @Test

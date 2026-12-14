@@ -18,11 +18,19 @@ data class CallerNumber(
     val callingCode: String,
     /** ISO country of the number, e.g. "TN". */
     val region: String?,
+    /** A valid home or mobile number. Never premium rate, even when it starts like one (Reading 0118 vs UK 118). */
+    val ordinary: Boolean = false,
 )
 
 /** plan F6: built-in number rules per country. Pure logic. */
 object NumberRules {
     private val util: PhoneNumberUtil = PhoneNumberUtil.getInstance()
+    private val ordinaryTypes =
+        setOf(
+            PhoneNumberUtil.PhoneNumberType.FIXED_LINE,
+            PhoneNumberUtil.PhoneNumberType.MOBILE,
+            PhoneNumberUtil.PhoneNumberType.FIXED_LINE_OR_MOBILE,
+        )
 
     /** Parses a raw number as seen on this phone (local numbers use [phoneCountry]). */
     fun normalize(
@@ -37,6 +45,7 @@ object NumberRules {
                 e164 = util.format(n, PhoneNumberUtil.PhoneNumberFormat.E164),
                 callingCode = "+${n.countryCode}",
                 region = util.getRegionCodeForNumber(n),
+                ordinary = util.isValidNumber(n) && util.getNumberType(n) in ordinaryTypes,
             )
         } catch (_: NumberParseException) {
             null
@@ -67,7 +76,9 @@ object NumberRules {
         if (shared?.reason == Reason.SCAM) {
             return Verdict(RiskLevel.DANGER, listOf(ReasonCode.CALL_SHARED_LIST), UserAction.HANG_UP)
         }
-        val premium = region?.premiumPrefixes.orEmpty().any { number.e164.startsWith(it) }
+        // Prefixes of every country (global pack), not only the phone's own: a premium number abroad costs as much.
+        val prefixes = region?.premiumPrefixes.orEmpty() + global?.premiumPrefixes.orEmpty()
+        val premium = !number.ordinary && prefixes.any { number.e164.startsWith(it) }
         if (premium) return Verdict(RiskLevel.DANGER, listOf(ReasonCode.CALL_PREMIUM_RATE), UserAction.DO_NOT_CALL_BACK)
         if (shared != null) {
             return Verdict(RiskLevel.CAUTION, listOf(ReasonCode.CALL_SHARED_UNWANTED), UserAction.DO_NOT_CALL_BACK)

@@ -1,5 +1,6 @@
 package eu.lelaps.tools.listbuilder
 
+import eu.lelaps.core.rules.PackCodec
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -26,6 +27,26 @@ class PackValidatorTest {
         val problems =
             drafts.flatMap { f -> PackValidator.validate("region", f.readBytes()).map { "${f.name}: $it" } }
         assertEquals(emptyList<String>(), problems)
+    }
+
+    @Test
+    fun `global pack holds the premium rate prefixes of every country pack`() {
+        // Calls from premium numbers abroad are found in every country, so the global list must keep up.
+        val name = Regex("region-[a-z]{2}\\.json")
+        val packs =
+            listOf("packs/src", "packs/drafts")
+                .flatMap { repoFile(it).listFiles().orEmpty().toList() }
+                .filter { name.matches(it.name) }
+        val inGlobal = PackCodec.decodeGlobal(repoFile("packs/src/global.json").readBytes()).premiumPrefixes.toSet()
+        val missing =
+            packs.flatMap { f -> PackCodec.decodeRegion(f.readBytes()).premiumPrefixes.filterNot { it in inGlobal } }
+        assertEquals(emptyList<String>(), missing)
+    }
+
+    @Test
+    fun `bad premium prefix in the global pack is reported`() {
+        val json = """{"type":"global","version":1,"issuedAt":"","premiumPrefixes":["+39892","0900"]}"""
+        assertEquals(listOf("bad premium prefix 0900"), PackValidator.validate("global", json.encodeToByteArray()))
     }
 
     @Test

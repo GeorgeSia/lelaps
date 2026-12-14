@@ -52,6 +52,7 @@ object PackValidator {
         val pack = PackCodec.decodeGlobal(json)
         val problems = mutableListOf<String>()
         pack.wangiriCallingCodes.filterNot { e164Prefix.matches(it) }.forEach { problems += "bad calling code $it" }
+        pack.premiumPrefixes.filterNot { e164Prefix.matches(it) }.forEach { problems += "bad premium prefix $it" }
         pack.shortenerDomains.filterNot { domain.matches(it) }.forEach { problems += "bad shortener $it" }
         pack.brands.flatMap { it.domains }.filterNot { domain.matches(it) }.forEach { problems += "bad domain $it" }
         problems += checkPatterns(pack.scamPatterns)

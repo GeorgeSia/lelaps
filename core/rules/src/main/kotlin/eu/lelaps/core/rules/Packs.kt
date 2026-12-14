@@ -56,6 +56,11 @@ data class GlobalPack(
     val issuedAt: String,
     /** Country calling codes often used for Wangiri missed calls, e.g. "+216". */
     val wangiriCallingCodes: List<String> = emptyList(),
+    /**
+     * Premium-rate number starts of every country with a pack, e.g. "+39892". A call from one of them is
+     * dangerous in any country (calling back costs a lot), not only in the country the number belongs to.
+     */
+    val premiumPrefixes: List<String> = emptyList(),
     /** Apps whose notifications we read for message checks (plan F7). */
     val messagingApps: List<String> = emptyList(),
     val shortenerDomains: List<String> = emptyList(),
