@@ -106,6 +106,27 @@ object Requests {
             ),
         )
 
+    /** Unsubscribe lines of marketing messages. Not "η διαγραφή του λογαριασμού σας" (account deletion). */
+    private val optOut =
+        anyOf(
+            listOf(
+                "απεγγραφ",
+                "για (τη |την )?διαγραφη\\s*(:|απο (τη |την )?λιστα|εδω)",
+                "unsubscrib",
+                "opt[ -]?out",
+                "(στειλ\\w*|reply|text|send) stop\\b",
+                "\\bstop (στο|sto|to) \\d{4,5}\\b",
+            ),
+        )
+
+    fun saysOptOut(normalized: String): Boolean = optOut.containsMatchIn(normalized)
+
+    /** Every prize draw's words ("διεκδίκησε", "κάνε κλικ", "claim", "click", "tap"). */
+    private val promoVerbs = Regex("διεκδικησ(τε|ε)|κλικ|kante klik|\\b(claim|click|tap)\\b")
+
+    /** A sensitive request beyond a prize draw's "claim" / "click": pay, log in, code, card, account, install… */
+    fun asksSensitiveBeyondPromo(normalized: String): Boolean = asksSensitive(promoVerbs.replace(normalized, " "))
+
     /** Any request, sensitive or everyday. */
     fun asksAction(normalized: String): Boolean =
         asksSensitive(normalized) ||

@@ -24,7 +24,14 @@ class FoldTrialTest {
         (TextModel.decode(File(root, "app/src/main/assets/lists/text-model.bin").readBytes()) as Outcome.Success).value
     private val check =
         MessageCheck(
-            LinkChecker({ LinkContext(brands = region.brands + global.brands, riskyTlds = global.riskyTlds.toSet()) }),
+            LinkChecker({
+                LinkContext(
+                    brands = region.brands + global.brands,
+                    riskyTlds = global.riskyTlds.toSet(),
+                    // Short links count, as in the app (bit.ly in the 2026-12-11 promo).
+                    shortenerNames = global.shortenerDomains.toSet(),
+                )
+            }),
             TextRules(region.scamPatterns + global.scamPatterns),
             SenderCheck(region.brands + global.brands),
             model,
@@ -111,5 +118,32 @@ class FoldTrialTest {
                     "στοιχεία σας: https://eurobank-secure.info",
             )
         assertEquals(emptyList<String>(), misses(RiskLevel.DANGER, scams))
+    }
+
+    // Trial 2026-12-11: a fuel station's prize-draw promo was 🔴 with "Call Vodafone" (named as a prize).
+    // Written by us in the same format: made-up company, site and short link.
+    private val fuelPromo =
+        "🚙 Θέλεις να κερδίσεις ένα αυτοκίνητο και 20.000 ακόμα δώρα; Παίξε τώρα στον Τυχερό Τροχό και " +
+            "διεκδίκησέ τα! 🎰✨\n\n🎁 Βάλε καύσιμα PRIME άνω των 20 λίτρων, μάζεψε spins και διεκδίκησε δώρα " +
+            "όπως πόντους, δωροεπιταγές καυσίμων, δωρεάν Vodafone TV και άλλα!\n\nΚάθε spin είναι μια συμμετοχή " +
+            "στη μεγάλη κλήρωση. Όροι & προϋποθέσεις στο petrogas.gr.\n\nΓια την απεγγραφή: https://bit.ly/3xQwPk2"
+
+    @Test
+    fun `prize draw promo with an unsubscribe line is safe`() {
+        assertEquals(emptyList<String>(), misses(RiskLevel.SAFE, listOf("PETROGAS" to fuelPromo)))
+    }
+
+    @Test
+    fun `prize scams that copy an unsubscribe line are still caught`() {
+        val scams =
+            listOf(
+                "+639171234567" to
+                    "Συγχαρητήρια! Είστε ο τυχερός νικητής ενός iPhone 17. Πληρώστε 2€ μεταφορικά: " +
+                    "https://gift-gr.top/claim\nΓια απεγγραφή: https://bit.ly/3xQwPk2",
+                "+447700900123" to
+                    "Congratulations, you have won a 500 EUR gift card! Claim it now: https://prize-eu.top/win " +
+                    "Unsubscribe: https://bit.ly/3xQwPk2",
+            )
+        assertEquals(emptyList<String>(), misses(RiskLevel.CAUTION, scams).filterNot { it.startsWith("DANGER") })
     }
 }

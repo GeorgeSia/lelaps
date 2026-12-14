@@ -95,6 +95,12 @@ class SenderCheck(
         return SenderMatch.NONE
     }
 
+    /** The sender is shown as a name, not a phone number: the message speaks for that name. */
+    fun isName(sender: String?): Boolean {
+        val s = sender?.take(MAX_SENDER)?.trim().orEmpty()
+        return s.isNotEmpty() && !isPhoneNumber(s)
+    }
+
     /**
      * The company the message claims to come from (Phase 23): the sender name (exact or copied), else a
      * company named in the text. Null when none.

@@ -44,13 +44,23 @@ class MessageCheck(
         val facts = factsOf(linkResults)
         val modelSays = model?.signOf(message) ?: ModelSign.NONE
         val iban = ibanSign(message, senderName)
-        val base = MessageVerdict.combine(textMatch, verdicts, null, senderMatch, facts, modelSays, iban)
+        val named = sender.isName(senderName)
+        val base = MessageVerdict.combine(textMatch, verdicts, null, senderMatch, facts, modelSays, iban, named)
         // The AI step can only raise the level; skip it when the rules already found danger.
         val verdict =
             if (ai == null || base.level == RiskLevel.DANGER || message.length < MIN_AI_LENGTH) {
                 base
             } else {
-                MessageVerdict.combine(textMatch, verdicts, ai.classify(message), senderMatch, facts, modelSays, iban)
+                MessageVerdict.combine(
+                    textMatch,
+                    verdicts,
+                    ai.classify(message),
+                    senderMatch,
+                    facts,
+                    modelSays,
+                    iban,
+                    named,
+                )
             }
         return withCompany(MessageResult(verdict, linkResults), senderName, message)
     }
@@ -58,6 +68,8 @@ class MessageCheck(
     /**
      * Phase 23.4: the one action becomes "Call <company> yourself" when a risky message names or copies a company
      * with an official number. Order: sender name, a copied company site, a company named in the text.
+     * A company only named in the text counts for a phone number or pasted text, not for another named sender:
+     * a fuel station's prize draw that lists "free Vodafone TV" must not say "Call Vodafone" (trial 2026-12-11).
      */
     private fun withCompany(
         result: MessageResult,
@@ -68,7 +80,7 @@ class MessageCheck(
         val company =
             sender.claimedBrand(senderName, "")
                 ?: result.links.firstOrNull { it.verdict.level != RiskLevel.SAFE && it.brand != null }?.brand
-                ?: sender.claimedBrand(null, message)
+                ?: sender.claimedBrand(null, message).takeUnless { sender.isName(senderName) }
                 ?: return result
         val action = if (company.phone != null) UserAction.CALL_COMPANY else result.verdict.action
         return result.copy(verdict = result.verdict.copy(action = action), company = company)

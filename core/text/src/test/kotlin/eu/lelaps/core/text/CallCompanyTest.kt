@@ -69,4 +69,24 @@ class CallCompanyTest {
         assertNull(family.company)
         assertEquals(RiskLevel.DANGER, family.verdict.level)
     }
+
+    @Test
+    fun `a company named in passing by another named sender is not the one to call`() {
+        // The sender is a shop we do not know; ΔΕΗ is only one of the prizes. Calling ΔΕΗ would be wrong.
+        val r =
+            result(
+                "Συγχαρητήρια! Κερδίσατε δωροεπιταγή ΔΕΗ 100€. Πατήστε https://lucky-gift.top για παραλαβή.",
+                "LuckyShop",
+            )
+        assertEquals(RiskLevel.DANGER, r.verdict.level)
+        assertNull(r.company)
+        assertEquals(UserAction.DO_NOT_TAP_LINK, r.verdict.action)
+    }
+
+    @Test
+    fun `a company named by a phone number or in pasted text is still the one to call`() {
+        val text = "ΔΕΗ: εξοφλήστε 87,40€ στο LT12 1000 0111 0100 1000 σήμερα."
+        assertEquals("ΔΕΗ", result(text, null).company?.name)
+        assertEquals("ΔΕΗ", result(text, "+306912345678").company?.name)
+    }
 }

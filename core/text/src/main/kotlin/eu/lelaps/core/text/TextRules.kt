@@ -49,6 +49,11 @@ data class TextMatch(
     val saysNeverShare: Boolean = false,
     /** The request is sensitive: pay, tap / log in / verify, code, card, IBAN, install, transfer ([Requests]). */
     val asksSensitive: Boolean = false,
+    /**
+     * An unsubscribe line ("Για την απεγγραφή…", "Unsubscribe") in a text that asks nothing sensitive beyond a
+     * prize draw's "claim" / "click": real marketing must offer one by law. Scams that ask to pay do not get it.
+     */
+    val saysOptOut: Boolean = false,
 )
 
 /** Matches messages against country + global scam patterns. Pure Kotlin, fast, works on every phone. */
@@ -95,6 +100,7 @@ class TextRules(
             asksAction = Requests.asksAction(norm),
             saysNeverShare = Requests.saysNeverShare(norm),
             asksSensitive = Requests.asksSensitive(norm),
+            saysOptOut = Requests.saysOptOut(norm) && !Requests.asksSensitiveBeyondPromo(norm),
         )
     }
 
@@ -150,7 +156,9 @@ data class LinkFacts(
  *   a company named by a personal number; a bank account abroad next to "act fast" words (Phase 23).
  * - Phase 23: a local company with a bank account abroad counts as two strong signs; a payment-method pattern
  *   or a bank account number is a request, and the action is "Do not pay".
- * - Against: all links safe and one is a company's official site; "never share this code" without any link.
+ * - Against: all links safe and one is a company's official site; "never share this code" without any link;
+ *   an unsubscribe line from a named sender in a message that asks nothing sensitive (real marketing must
+ *   have one by law and comes from a registered sender name).
  * - Request: the text asks to pay, tap, log in, give a code or card, call, reply…, or has a link that is not official.
  *
  * Levels:
@@ -169,6 +177,8 @@ object MessageVerdict {
         model: ModelSign = ModelSign.NONE,
         /** Bank accounts abroad (Phase 23.3). */
         iban: IbanSign = IbanSign.NONE,
+        /** The sender is shown as a name ("AVIN"), as real bulk marketing is; false for numbers and pasted text. */
+        namedSender: Boolean = false,
     ): Verdict {
         val reasons = mutableListOf<ReasonCode>()
         if (sender.sign == SenderSign.LOOKALIKE) reasons += ReasonCode.SENDER_LOOKALIKE
@@ -216,7 +226,9 @@ object MessageVerdict {
         // A bank account number in the text is a request to pay.
         val asksPayment = PatternCategory.PAYMENT_METHOD in text.categories || iban != IbanSign.NONE
         val asks = text.asksAction || asksPayment || (facts.any && !facts.official)
-        val against = facts.official || (text.saysNeverShare && !facts.any)
+        // Scams copy unsubscribe lines too: one helps only a named sender's message that asks nothing sensitive.
+        val optOutCounts = text.saysOptOut && namedSender && !asksPayment
+        val against = facts.official || (text.saysNeverShare && !facts.any) || optOutCounts
 
         var level =
             when {

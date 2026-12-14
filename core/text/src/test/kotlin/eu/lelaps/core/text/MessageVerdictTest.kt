@@ -20,7 +20,8 @@ class MessageVerdictTest {
         asks: Boolean = false,
         neverShare: Boolean = false,
         sensitive: Boolean = false,
-    ) = TextMatch(0, emptySet(), emptyList(), strong, weak, asks || sensitive, neverShare, sensitive)
+        optOut: Boolean = false,
+    ) = TextMatch(0, emptySet(), emptyList(), strong, weak, asks || sensitive, neverShare, sensitive, optOut)
 
     private fun link(vararg reasons: ReasonCode) = Verdict(RiskLevel.CAUTION, reasons.toList())
 
@@ -30,7 +31,8 @@ class MessageVerdictTest {
         text: TextMatch,
         links: List<Verdict> = emptyList(),
         facts: LinkFacts = LinkFacts(any = links.isNotEmpty()),
-    ) = MessageVerdict.combine(text, links, null, SenderMatch.NONE, facts).level
+        namedSender: Boolean = false,
+    ) = MessageVerdict.combine(text, links, null, SenderMatch.NONE, facts, namedSender = namedSender).level
 
     @Test
     fun `one weak sign never alerts, even with a request`() {
@@ -83,6 +85,47 @@ class MessageVerdictTest {
             RiskLevel.SAFE,
             level(match(strong = 1, asks = true), listOf(Verdict.SAFE), LinkFacts(any = true, official = true)),
         )
+    }
+
+    @Test
+    fun `an unsubscribe line from a named sender lowers the level by one, never below a dangerous link`() {
+        // Real marketing comes from a registered sender name and must offer a way out (law 3471/2006, ePrivacy).
+        assertEquals(
+            RiskLevel.CAUTION,
+            level(match(strong = 1, weak = 2, asks = true, optOut = true), namedSender = true),
+        )
+        assertEquals(RiskLevel.SAFE, level(match(weak = 2, asks = true, optOut = true), namedSender = true))
+        assertEquals(RiskLevel.DANGER, level(match(asks = true, optOut = true), listOf(danger), namedSender = true))
+    }
+
+    @Test
+    fun `scams that copy an unsubscribe line get no help from it`() {
+        // From a phone number or pasted: "Opt out? Stop 80122300p/wk" (UK premium SMS scam in the test set).
+        assertEquals(RiskLevel.CAUTION, level(match(weak = 2, asks = true, optOut = true)))
+        // Asks to pay, log in or give a code or card: the line does not count. "Claim" and "click" are every
+        // prize draw's words, so they alone do not cancel it.
+        val rules = TextRules(emptyList())
+        assertEquals(
+            false,
+            rules.match("Πληρώστε 2€ μεταφορικά: https://x.top Για απεγγραφή: https://bit.ly/x").saysOptOut,
+        )
+        assertEquals(false, rules.match("Verify your card now. Unsubscribe: https://bit.ly/x").saysOptOut)
+        assertEquals(true, rules.match("Διεκδίκησε τα δώρα σου! Για την απεγγραφή: https://bit.ly/x").saysOptOut)
+        assertEquals(true, rules.match("Click to claim your points. Unsubscribe here").saysOptOut)
+    }
+
+    @Test
+    fun `unsubscribe lines are found`() {
+        listOf(
+            "Για την απεγγραφή: https://bit.ly/x",
+            "Για διαγραφή από τη λίστα στείλτε STOP στο 54344",
+            "Unsubscribe here",
+            "To opt out reply STOP",
+            "Απεγγραφή εδώ",
+        ).forEach { assertEquals(it, true, Requests.saysOptOut(TextNormalizer.normalize(it))) }
+        listOf("Σταμάτα να μου γράφεις", "Η διαγραφή του λογαριασμού σας ολοκληρώθηκε", "Stop the car").forEach {
+            assertEquals(it, false, Requests.saysOptOut(TextNormalizer.normalize(it)))
+        }
     }
 
     @Test
