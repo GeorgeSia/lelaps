@@ -7,6 +7,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextClearance
@@ -27,6 +28,19 @@ class MainFlowsTest : LelapsUiTest() {
         listOf("tab_home", "tab_check", "tab_privacy", "tab_donate").forEach { name ->
             assertTrue(name, exists(str(name)))
         }
+    }
+
+    @Test
+    fun feedbackButtonLeftOfSettingsOpensTheFeedbackForm() {
+        // User request 2026-12-14: feedback on Home, next to the gear, so users report wrong country data.
+        val feedback = compose.onNodeWithContentDescription(str("feedback_title"))
+        val settings = compose.onNodeWithContentDescription(str("settings_title"))
+        val f = feedback.fetchSemanticsNode().boundsInRoot
+        val g = settings.fetchSemanticsNode().boundsInRoot
+        assertTrue("feedback left of the gear", f.right <= g.left)
+        assertTrue("same row", kotlin.math.abs(f.center.y - g.center.y) < 1f)
+        feedback.performClick()
+        waitFor(str("feedback_body"))
     }
 
     @Test

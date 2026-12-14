@@ -21,6 +21,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Campaign
+import androidx.compose.material.icons.filled.Feedback
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -99,7 +100,12 @@ fun HomeScreen(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            item { TopRow { nav.navigate(Routes.SETTINGS) } }
+            item {
+                TopRow(
+                    onFeedback = { nav.navigate(HelpRoutes.FEEDBACK) },
+                    onSettings = { nav.navigate(Routes.SETTINGS) },
+                )
+            }
             if (state.loading) {
                 item { CircularProgressIndicator() }
                 return@LazyColumn
@@ -148,13 +154,20 @@ fun HomeScreen(
 }
 
 @Composable
-private fun TopRow(onSettings: () -> Unit) {
+private fun TopRow(
+    onFeedback: () -> Unit,
+    onSettings: () -> Unit,
+) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(
             stringResource(R.string.app_name),
             style = MaterialTheme.typography.headlineMedium,
             modifier = Modifier.weight(1f).semantics { heading() },
         )
+        // User request 2026-12-14: feedback in reach on Home, so users can report a wrong number or warning.
+        IconButton(onClick = onFeedback) {
+            Icon(Icons.Filled.Feedback, contentDescription = stringResource(HelpR.string.feedback_title))
+        }
         IconButton(onClick = onSettings) {
             Icon(Icons.Filled.Settings, contentDescription = stringResource(R.string.settings_title))
         }
