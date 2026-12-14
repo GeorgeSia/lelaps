@@ -33,4 +33,32 @@ class BuiltInPacksTest {
         val source = PackCodec.decodeGlobal(File(root, "packs/src/global.json").readBytes())
         assertEquals("run tools/sign-packs.sh", source, PackCodec.decodeGlobal(payload.getOrNull()!!))
     }
+
+    @Test
+    fun `every published country pack is built in, verifies and matches source`() {
+        // The app works offline from the first start in every country, with the same data the server publishes.
+        val name = Regex("region-([a-z]{2})\\.json")
+        val sources = File(root, "packs/src").listFiles().orEmpty().filter { name.matches(it.name) }
+        assertTrue("country packs", sources.size >= 28)
+        val problems =
+            sources.mapNotNull { src ->
+                val asset = File(root, "app/src/main/assets/packs/${src.name.removeSuffix(".json")}.pack")
+                val payload =
+                    if (asset.exists()) {
+                        TrustedKeys.data(
+                            allowDevKey = false,
+                        ).verify(asset.readBytes())
+                    } else {
+                        null
+                    }
+                when {
+                    payload == null -> "${asset.name} missing"
+                    !payload.isSuccess -> "${asset.name} does not verify"
+                    PackCodec.decodeRegion(src.readBytes()) != PackCodec.decodeRegion(payload.getOrNull()!!) ->
+                        "${asset.name} is old: run tools/sign-packs.sh"
+                    else -> null
+                }
+            }
+        assertEquals(emptyList<String>(), problems)
+    }
 }

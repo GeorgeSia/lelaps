@@ -1,6 +1,6 @@
-"""Writes a checklist per draft country for a human review: docs/review/<cc>.md (local only, not in git).
+"""Writes a checklist per country for a human review: docs/review/<cc>.md (local only, not in git).
 
-Usage: python -I tools/region-drafts/review.py [CC ...]   (no args = every draft)
+Usage: python -I tools/region-drafts/review.py [CC ...]   (no args = every country with a sources file)
 """
 import json
 import os
@@ -8,6 +8,19 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DRAFTS = os.path.join(ROOT, "packs", "drafts")
+PUBLISHED = os.path.join(ROOT, "packs", "src")
+SOURCES = os.path.join(ROOT, "packs", "sources")
+
+
+def pack_path(cc):
+    """A country pack: a draft (packs/drafts) or published (packs/src)."""
+    draft = os.path.join(DRAFTS, f"region-{cc.lower()}.json")
+    return draft if os.path.exists(draft) else os.path.join(PUBLISHED, f"region-{cc.lower()}.json")
+
+
+def countries():
+    """Countries with a sources file (all but Greece, which was checked by hand before this tool)."""
+    return sorted(f[:-len(".json")] for f in os.listdir(SOURCES) if f.endswith(".json"))
 OUT = os.path.join(ROOT, "docs", "review")
 
 
@@ -16,15 +29,16 @@ def link(url):
 
 
 def write(cc):
-    pack = json.load(open(os.path.join(DRAFTS, f"region-{cc}.json"), encoding="utf-8"))
-    src = json.load(open(os.path.join(DRAFTS, "sources", f"{cc}.json"), encoding="utf-8"))
+    pack = json.load(open(pack_path(cc), encoding="utf-8"))
+    src = json.load(open(os.path.join(SOURCES, f"{cc}.json"), encoding="utf-8"))
     c = pack["country"]
     lines = [
-        f"# {c}: items to check before publishing",
+        f"# {c}: items to check",
         "",
         "Tick each item after you open the source and see the same fact on the official page.",
-        f"When everything is ticked: move `packs/drafts/region-{cc}.json` to `packs/src/` (the daily build then",
-        "signs and publishes it). A wrong phone number can send a victim to a scammer, so when in doubt delete it.",
+        "Published 2026-12-14 without this full check: tick items as you confirm them, and fix the pack",
+        f"(`{os.path.relpath(pack_path(cc), ROOT).replace(os.sep, '/')}`) when user feedback shows a wrong fact.",
+        "A wrong phone number can send a victim to a scammer, so when in doubt delete it.",
         "",
         f"Calling code `{pack['callingCode']}` · languages {', '.join(pack.get('languages', []))}",
         "",
@@ -72,9 +86,7 @@ def write(cc):
 
 
 def main():
-    codes = [c.lower() for c in sys.argv[1:]] or sorted(
-        f[len("region-"):-len(".json")] for f in os.listdir(DRAFTS) if f.startswith("region-") and f.endswith(".json")
-    )
+    codes = [c.lower() for c in sys.argv[1:]] or countries()
     for cc in codes:
         n = write(cc)
         print(f"docs/review/{cc}.md ({n} phone numbers to check)")

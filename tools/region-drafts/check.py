@@ -1,9 +1,9 @@
-"""Checks draft region packs before a human review.
+"""Checks country packs against their sources (run after every change to a pack).
 
-Usage: python -I tools/region-drafts/check.py [CC ...]   (no args = every draft)
+Usage: python -I tools/region-drafts/check.py [CC ...]   (no args = every country with a sources file)
 
-A draft is packs/drafts/region-<cc>.json (same format as packs/src/region-gr.json) plus
-packs/drafts/sources/<cc>.json, which gives an official https page for every fact a user may act on:
+A pack is packs/src/region-<cc>.json (published) or packs/drafts/region-<cc>.json (not published) plus
+packs/sources/<cc>.json, which gives an official https page for every fact a user may act on:
   {
     "country": "DE",
     "brands":   {"<brand name>": {"phone": "https://...", "domains": "https://..."}},
@@ -13,7 +13,7 @@ packs/drafts/sources/<cc>.json, which gives an official https page for every fac
     "noCallRegister": "https://...",
     "notes": ["anything the reviewer should know"]
   }
-Drafts are never published: the daily build signs only packs/src/region-*.json.
+Only packs/src/region-*.json is published (the daily build signs it); drafts never are.
 """
 import json
 import os
@@ -22,6 +22,19 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DRAFTS = os.path.join(ROOT, "packs", "drafts")
+PUBLISHED = os.path.join(ROOT, "packs", "src")
+SOURCES = os.path.join(ROOT, "packs", "sources")
+
+
+def pack_path(cc):
+    """A country pack: a draft (packs/drafts) or published (packs/src)."""
+    draft = os.path.join(DRAFTS, f"region-{cc.lower()}.json")
+    return draft if os.path.exists(draft) else os.path.join(PUBLISHED, f"region-{cc.lower()}.json")
+
+
+def countries():
+    """Countries with a sources file (all but Greece, which was checked by hand before this tool)."""
+    return sorted(f[:-len(".json")] for f in os.listdir(SOURCES) if f.endswith(".json"))
 
 E164_PREFIX = re.compile(r"^\+[1-9][0-9]{1,14}$")
 DOMAIN = re.compile(r"^([a-z0-9-]+\.)+[a-z]{2,}$")
@@ -48,8 +61,8 @@ def text_map(m, where, problems):
 
 def check(cc):
     problems = []
-    path = os.path.join(DRAFTS, f"region-{cc.lower()}.json")
-    spath = os.path.join(DRAFTS, "sources", f"{cc.lower()}.json")
+    path = pack_path(cc)
+    spath = os.path.join(SOURCES, f"{cc.lower()}.json")
     try:
         pack = json.load(open(path, encoding="utf-8"))
     except (OSError, ValueError) as e:
@@ -156,9 +169,7 @@ def check(cc):
 
 
 def main():
-    codes = sys.argv[1:] or sorted(
-        f[len("region-"):-len(".json")] for f in os.listdir(DRAFTS) if f.startswith("region-") and f.endswith(".json")
-    )
+    codes = sys.argv[1:] or countries()
     bad = 0
     for cc in codes:
         problems = check(cc)
