@@ -8,6 +8,7 @@ import com.google.mlkit.genai.prompt.generateContentRequest
 import eu.lelaps.core.common.Log
 import eu.lelaps.core.common.Verdict
 import eu.lelaps.core.data.lists.ListStore
+import eu.lelaps.core.data.rules.Rules
 import eu.lelaps.core.data.rules.RulesProvider
 import eu.lelaps.core.data.settings.SettingsRepository
 import eu.lelaps.core.link.HttpShortLinkExpander
@@ -54,7 +55,7 @@ class MessageAnalyzer
             })
 
         private class PackRules(
-            val key: Long,
+            val key: String,
             val text: TextRules,
             val sender: SenderCheck,
         )
@@ -63,7 +64,7 @@ class MessageAnalyzer
 
         private suspend fun packRules(): PackRules {
             val r = rules.current()
-            val key = (r.region?.version ?: 0) * 31 + (r.global?.version ?: 0)
+            val key = packKey(r)
             cached?.let { if (it.key == key) return it }
             val p =
                 PackRules(
@@ -120,9 +121,12 @@ class MessageAnalyzer
             return company?.takeIf { it.phone != null }
         }
 
-        private companion object {
+        companion object {
             /** Whole AI step, including the model status check (AICore can hang on some phones). */
-            const val AI_TOTAL_MS = 5_000L
+            private const val AI_TOTAL_MS = 5_000L
+
+            /** Compiled patterns are reused only for the same country and pack versions (versions alone can match). */
+            internal fun packKey(r: Rules): String = "${r.country}:${r.region?.version}:${r.global?.version}"
         }
     }
 
