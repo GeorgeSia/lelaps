@@ -1,0 +1,133 @@
+{
+  "country": "SK",
+  "brands": {
+    "Slovenská pošta": {
+      "phone": "https://www.posta.sk/",
+      "domains": "https://www.posta.sk/"
+    },
+    "Packeta": {
+      "phone": "https://www.packeta.sk/kontakty",
+      "domains": "https://www.packeta.sk/kontakty"
+    },
+    "DPD": {
+      "domains": "https://www.dpd.com/sk/sk/kontakt/"
+    },
+    "GLS": {
+      "phone": "https://gls-group.com/SK/sk/gls-kontakt",
+      "domains": "https://gls-group.com/SK/sk/gls-kontakt"
+    },
+    "SPS (Slovak Parcel Service)": {
+      "domains": "https://www.sps-sro.sk/kontakt/"
+    },
+    "Slovenská sporiteľňa": {
+      "phone": "https://www.slsp.sk/sk/ludia/kontakty",
+      "domains": "https://www.slsp.sk/sk/ludia/kontakty"
+    },
+    "VÚB banka": {
+      "phone": "https://www.vub.sk/en/ludia/kontakt/sluzba-kontakt.html",
+      "domains": "https://www.vub.sk/en/ludia/kontakt/sluzba-kontakt.html"
+    },
+    "Tatra banka": {
+      "phone": "https://www.tatrabanka.sk/sk/personal/ucet-platby/dialog-live/",
+      "domains": "https://www.tatrabanka.sk/sk/personal/ucet-platby/dialog-live/"
+    },
+    "ČSOB": {
+      "phone": "https://www.csob.sk/kontakty",
+      "domains": "https://www.csob.sk/kontakty"
+    },
+    "365.bank": {
+      "domains": "https://365.bank/"
+    },
+    "Prima banka": {
+      "phone": "https://www.primabanka.sk/kontakt/centrala",
+      "domains": "https://www.primabanka.sk/kontakt/centrala"
+    },
+    "UniCredit Bank": {
+      "phone": "https://www.unicreditbank.sk/en/other/contacts.html",
+      "domains": "https://www.unicreditbank.sk/en/other/contacts.html"
+    },
+    "mBank": {
+      "phone": "https://www.mbank.sk/kontakt/",
+      "domains": "https://www.mbank.sk/kontakt/"
+    },
+    "Finančná správa": {
+      "phone": "https://www.financnasprava.sk/sk/titulna-stranka",
+      "domains": "https://www.financnasprava.sk/sk/titulna-stranka"
+    },
+    "Sociálna poisťovňa": {
+      "domains": "https://www.socpoist.sk/"
+    },
+    "VšZP": {
+      "phone": "https://www.vszp.sk/",
+      "domains": "https://www.vszp.sk/"
+    },
+    "slovensko.sk": {
+      "phone": "https://www.slovensko.sk/sk/titulna-stranka",
+      "domains": "https://www.slovensko.sk/sk/titulna-stranka"
+    },
+    "Slovak Telekom": {
+      "phone": "https://www.telekom.sk/wiki/volania/easy-en",
+      "domains": "https://www.telekom.sk/wiki/volania/easy-en"
+    },
+    "Orange": {
+      "phone": "https://www.orange.sk/orange-slovensko/kontakty",
+      "domains": "https://www.orange.sk/orange-slovensko/kontakty"
+    },
+    "O2": {
+      "domains": "https://www.o2.sk/"
+    },
+    "4ka": {
+      "phone": "https://www.4ka.sk/podpora/kontakty/",
+      "domains": "https://www.4ka.sk/podpora/kontakty/"
+    },
+    "ZSE": {
+      "domains": "https://www.zse.sk/kontakty"
+    },
+    "SPP": {
+      "phone": "https://www.spp.sk/domacnosti/kontakty/",
+      "domains": "https://www.spp.sk/domacnosti/kontakty/"
+    }
+  },
+  "bankApps": {
+    "sk.slsp.georgego": "https://play.google.com/store/apps/details?id=sk.slsp.georgego",
+    "com.slsp.mtoken": "https://play.google.com/store/apps/details?id=com.slsp.mtoken",
+    "sk.vub.mobile": "https://play.google.com/store/apps/details?id=sk.vub.mobile",
+    "sk.vub.banking": "https://play.google.com/store/apps/details?id=sk.vub.banking",
+    "sk.tb.ib.tatraandroid": "https://play.google.com/store/apps/details?id=sk.tb.ib.tatraandroid",
+    "sk.tb.businessbanking": "https://play.google.com/store/apps/details?id=sk.tb.businessbanking",
+    "sk.raiffeisen.ib.androidwrapper": "https://play.google.com/store/apps/details?id=sk.raiffeisen.ib.androidwrapper",
+    "com.zentity.sbank.csobsk": "https://play.google.com/store/apps/details?id=com.zentity.sbank.csobsk",
+    "sk.csob.smarttoken": "https://play.google.com/store/apps/details?id=sk.csob.smarttoken",
+    "bank.sk365.app": "https://play.google.com/store/apps/details?id=bank.sk365.app",
+    "com.zentity.pabk": "https://play.google.com/store/apps/details?id=com.zentity.pabk",
+    "sk.primabanka.penazenka": "https://play.google.com/store/apps/details?id=sk.primabanka.penazenka",
+    "hr.asseco.android.jimba.mUCI.sk": "https://play.google.com/store/apps/details?id=hr.asseco.android.jimba.mUCI.sk",
+    "hr.asseco.android.jimba.mUCI.sme.sk": "https://play.google.com/store/apps/details?id=hr.asseco.android.jimba.mUCI.sme.sk",
+    "sk.mbank": "https://play.google.com/store/apps/details?id=sk.mbank",
+    "sk.fio.sb2": "https://play.google.com/store/apps/details?id=sk.fio.sb2",
+    "com.revolut.revolut": "https://play.google.com/store/apps/details?id=com.revolut.revolut"
+  },
+  "contacts": {
+    "police": "https://www.minv.sk/?policia",
+    "cyberCrime": "https://www.sk-cert.sk/sk/rady-a-navody/nahlasit-incident/index.html",
+    "consumer": "https://www.soi.sk/",
+    "dataProtection": "https://dataprotection.gov.sk/sk/"
+  },
+  "notes": [
+    "POLICE 158: NOT confirmed on an official page. www.policia.sk failed with a certificate error (skipped, not bypassed, per instruction to skip insecure pages); the minv.sk police page fetched did not show 158 in its text. 158 is the well-known Slovak police number (112 general emergency) but the reviewer must confirm it on an official page before release.",
+    "premiumPrefixes left EMPTY. The regulator (teleoff.gov.sk, numbering page /urad/odbory-oddelenia/odbor-regulacie-elektronickych-komunikacii/cislovanie/1.html) points to Decree 286/2022 Z. z. (national numbering plan, amended 98/2023 and 296/2026) on slov-lex.sk, but the decree text could not be read. Likely premium ranges (0900, 0909, 0976, 0980 ...) are unconfirmed. The same regulator page lists (0)888 xxx xxx as the range for direct-marketing calls - worth a separate feature/reviewer look.",
+    "noCallRegister omitted: no national do-not-call register was found for Slovakia (the regulator assigns the 0888 range to marketing calls instead). Web search budget ran out before this could be checked further; reviewer should confirm.",
+    "VÚB (0850 123 000) and Tatra banka (0800 00 1100) pages return HTTP 403 to automated fetches; the numbers were read from search snippets of those exact official pages (VÚB Service Contact page; Tatra banka DIALOG Live page and contacts page). Tatra banka also offers *1100 from mobiles and +421 2 5919 1000 from abroad. Reviewer should open both pages in a browser.",
+    "ČSOB: www.csob.sk/kontakty shows 'ČSOB Infolinka 02 5966 8844' (older material used 0850 111 777). 365.bank apps are now published by 'ČSOB Slovensko' on Google Play (365.bank merging into ČSOB); 365.bank phone left out (only found on a third-party directory).",
+    "UniCredit Bank: the official contacts page shows '+421 2 6920 2090' (and '+421 44 547 6870 from outland'), but the page also showed a 2017 exchange-rate date, so it may be stale; the bank's PDFs also mention 0800 14 00 14. Reviewer: confirm the current infolinka.",
+    "Orange: free short number 905 from the Orange network is too short for the phone field (min 4 digits); used '+421 905 905 905' (from other networks/abroad) as shown on the official page.",
+    "GLS: page also lists short number 18 585 (paid). Packeta number written exactly as on the page ('+421 221 201 135').",
+    "Phones left out (not visible on the official site in fetchable form): DPD (contact page offers only e-mail/form), SPS, 365.bank, Sociálna poisťovňa (only topic-specific lines such as 0800 123 123 for domestic pensions), O2, ZSE.",
+    "Finančná správa phone shown on site as '048 / 43 17 222'; written as '048 4317 222' because the phone field does not allow '/'.",
+    "Bank apps: every package opened on play.google.com (gl=sk) and the developer checked: Slovenská sporiteľňa (George Slovakia, SLSP mToken), VÚB (VÚB Mobile Banking, VÚB Banking), Tatra banka (Tatra banka, Business banking TB, Raiffeisen Bank SK - published by Tatra banka), ČSOB Slovensko (SmartBanking, CSOB SmartToken, 365.bank), 365.bank a.s. (Poštová banka - legacy app), Prima banka (Peňaženka), UniCredit Bank Czech Republic and Slovakia (SmartBanking SK, Business Smart Banking SK), mBank S.A. (mBank SK), Fio banka (Fio Smartbanking SK), Revolut Ltd.",
+    "Scam patterns: the WhatsApp 'vote for my niece in a contest, then send me the SMS code' account-takeover campaign (sk-vote-code) is from an SK-CERT / NCKB warning of 6 Oct 2026 seen on www.sk-cert.sk. The other patterns (parcel 'doplatok'/clo, blocked account, 'bezpečný účet' fake bank employee, Finančná správa refund, ZSE/SPP cut-off, 'Ahoj mami, nové číslo', prize, investment, Bazoš fake buyer, police fine / e-známka, Paysafecard/gift card/bitcoinomat) follow the brief and widely reported Slovak scam types, but the per-pattern Polícia SR / NBS / bank warning pages could NOT be fetched and cited because the web-search budget ran out - reviewer should attach citations.",
+    "Patterns were tested (scratchpad script) on 20 Slovak scam texts (all matched) and 15 everyday messages; weight-1 prize/investment patterns still match harmless texts like 'Vyhrali sme zápas' or 'Investície do dôchodku' by design (weak signs).",
+    "Brand keywords 'orange', 'telekom', 'george', 'o2', 'gls', 'sps', 'dpd' are short/common words; reviewer may want to drop some if they cause noise.",
+    "Not included: news-site linksOnly brands (optional)."
+  ]
+}

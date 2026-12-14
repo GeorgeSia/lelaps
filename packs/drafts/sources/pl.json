@@ -1,0 +1,138 @@
+{
+  "country": "PL",
+  "brands": {
+    "PKO Bank Polski": {
+      "phone": "https://www.pkobp.pl/klient-indywidualny/pomoc-kontakt",
+      "domains": "https://www.pkobp.pl/klient-indywidualny/pomoc-kontakt"
+    },
+    "Bank Pekao": {
+      "phone": "https://www.pekao.com.pl/kontakt.html",
+      "domains": "https://www.pekao.com.pl/kontakt.html"
+    },
+    "mBank": {
+      "phone": "https://www.mbank.pl/kontakt/oferta-indywidualna/",
+      "domains": "https://www.mbank.pl/kontakt/oferta-indywidualna/"
+    },
+    "Erste Bank Polska": {
+      "phone": "https://www.erste.pl/klient-indywidualny/kontakt",
+      "domains": "https://www.erste.pl/klient-indywidualny/kontakt"
+    },
+    "ING Bank Śląski": {
+      "phone": "https://www.ing.pl/pomoc-i-kontakt",
+      "domains": "https://www.ing.pl/pomoc-i-kontakt"
+    },
+    "Bank Millennium": {
+      "phone": "https://www.bankmillennium.pl/",
+      "domains": "https://www.bankmillennium.pl/"
+    },
+    "Alior Bank": {
+      "phone": "https://www.aliorbank.pl/centrum-kontaktu.html",
+      "domains": "https://www.aliorbank.pl/centrum-kontaktu.html"
+    },
+    "Credit Agricole": {
+      "phone": "https://www.credit-agricole.pl/kontakt",
+      "domains": "https://www.credit-agricole.pl/kontakt"
+    },
+    "BLIK": {
+      "domains": "https://www.blik.com/"
+    },
+    "InPost": {
+      "phone": "https://inpost.pl/kontakt",
+      "domains": "https://inpost.pl/kontakt"
+    },
+    "Poczta Polska": {
+      "phone": "https://www.poczta-polska.pl/kontakt/",
+      "domains": "https://www.poczta-polska.pl/kontakt/"
+    },
+    "DPD Polska": {
+      "phone": "https://www.dpd.com/pl/pl/o-dpd/kontakt-2/dzial-obslugi-klienta/",
+      "domains": "https://www.dpd.com/pl/pl/o-dpd/kontakt-2/"
+    },
+    "Krajowa Administracja Skarbowa": {
+      "phone": "https://www.gov.pl/web/kis",
+      "domains": "https://www.podatki.gov.pl/"
+    },
+    "ZUS": {
+      "phone": "https://www.zus.pl/o-zus/kontakt/centrum-kontaktu-klient%C3%B3w-ckk-",
+      "domains": "https://www.zus.pl/"
+    },
+    "NFZ": {
+      "phone": "https://www.nfz.gov.pl/kontakt/centrala-nfz/",
+      "domains": "https://www.nfz.gov.pl/kontakt/centrala-nfz/"
+    },
+    "e-TOLL": {
+      "phone": "https://etoll.gov.pl/panel-uzytkownika/zalatw-sprawe-w-ikk/kontakt/",
+      "domains": "https://etoll.gov.pl/"
+    },
+    "Orange": {
+      "phone": "https://www.orange.pl/zobacz/kontakt/dla-ciebie",
+      "domains": "https://www.orange.pl/zobacz/kontakt/dla-ciebie"
+    },
+    "Play": {
+      "phone": "https://www.play.pl/dokumenty/2026/159737/Cennik_oferty_Play_Internet_bez_limitow_-_oferta_specjalna_2026-04-23.pdf",
+      "domains": "https://www.play.pl/"
+    },
+    "Plus": {
+      "phone": "https://www.plus.pl/kontakt",
+      "domains": "https://www.plus.pl/kontakt"
+    },
+    "T-Mobile": {
+      "phone": "https://t-mobile.pl/for-foreigners",
+      "domains": "https://www.t-mobile.pl/"
+    },
+    "PGE": {
+      "phone": "https://www.gkpge.pl/dla-domu/kontakt",
+      "domains": "https://www.gkpge.pl/dla-domu/kontakt"
+    },
+    "Tauron": {
+      "phone": "https://www.tauron.pl/dla-domu/kontakt",
+      "domains": "https://www.tauron.pl/dla-domu/kontakt"
+    }
+  },
+  "bankApps": {
+    "pl.pkobp.iko": "https://play.google.com/store/apps/details?id=pl.pkobp.iko",
+    "softax.pekao.powerpay": "https://play.google.com/store/apps/details?id=softax.pekao.powerpay",
+    "com.comarch.wrapper.peobiz": "https://play.google.com/store/apps/details?id=com.comarch.wrapper.peobiz",
+    "pl.mbank": "https://play.google.com/store/apps/details?id=pl.mbank",
+    "pl.bzwbk.bzwbk24": "https://play.google.com/store/apps/details?id=pl.bzwbk.bzwbk24",
+    "pl.ing.mojeing": "https://play.google.com/store/apps/details?id=pl.ing.mojeing",
+    "wit.android.bcpBankingApp.millenniumPL": "https://play.google.com/store/apps/details?id=wit.android.bcpBankingApp.millenniumPL",
+    "pl.aliorbank.aib": "https://play.google.com/store/apps/details?id=pl.aliorbank.aib",
+    "pl.creditagricole.nmobi": "https://play.google.com/store/apps/details?id=pl.creditagricole.nmobi",
+    "com.finanteq.finance.bgz": "https://play.google.com/store/apps/details?id=com.finanteq.finance.bgz",
+    "com.getingroup.mobilebanking": "https://play.google.com/store/apps/details?id=com.getingroup.mobilebanking",
+    "com.revolut.revolut": "https://play.google.com/store/apps/details?id=com.revolut.revolut"
+  },
+  "contacts": {
+    "police": "https://www.gov.pl/web/numer-alarmowy-112",
+    "cyberCrime": "https://cert.pl/",
+    "consumer": "https://uokik.gov.pl/",
+    "dataProtection": "https://uodo.gov.pl/pl/p/kontakt"
+  },
+  "premiumPrefixes": "https://bip.uke.gov.pl/numeracja/wykorzystanie-cyfr-ab/",
+  "notes": [
+    "Phones were read from the official pages listed (fetched 2026-12-14). Format follows the page, e.g. Poczta Polska writes (+48) 438 420 600 (= 43 842 06 00); Erste writes 1 9999 (+48 61 81 1 9999 from abroad).",
+    "Santander Bank Polska is now Erste Bank Polska: santander.pl redirects to erste.pl and app pl.bzwbk.bzwbk24 is published by Erste Bank Polska S.A. Keyword 'santander' kept because scammers may still use the old name.",
+    "Poczta Polska: pocztapolska.pl now redirects to poczta-polska.pl; both kept as domains.",
+    "mBank page lists two numbers: +48 42 6 300 800 and 783 300 800. Pack uses the first.",
+    "ING: +48 32 357 00 69 is the 24/7 line on ing.pl/pomoc-i-kontakt (card blocking line is +48 32 357 00 12). The old 801 222 222 was not seen on the page.",
+    "Bank Millennium: 801 331 331 (TeleMillennium) taken from the home page footer text; /kontakt returned 404. Millennium also lists a security line 22 598 44 44.",
+    "Tauron: 32 606 06 06 is a tel: link on tauron.pl/dla-domu/kontakt (number is masked in the visible text until clicked). Reviewer: confirm in a browser.",
+    "DPD: 801 400 373 (also 22 577 55 55) from the DPD customer service page.",
+    "Play: play.pl contact pages are JavaScript-only; 790 500 500 was confirmed in an official 2026 Play price-list PDF on play.pl. Reviewer: confirm on play.pl in a browser.",
+    "T-Mobile: 602 900 000 from t-mobile.pl/for-foreigners (page renders with JavaScript; read through a rendering fetch).",
+    "Krajowa Administracja Skarbowa: phone is the Krajowa Informacja Skarbowa line 22 330 03 30 (mobiles; 801 055 055 from landlines) on gov.pl/web/kis.",
+    "e-TOLL: +48 22 460 59 77 is the e-TOLL helpline on etoll.gov.pl (paid line).",
+    "Not added (no phone or not needed): Enea (+48 611 111 111 on enea.pl/dla-domu/kontakt), Energa (555 555 555 on energa.pl/dom/kontakt), myORLEN ex-PGNiG gas (22 515 15 15 on myorlen.pl/dla-domu/kontakt), BNP Paribas (+48 500 990 500), VeloBank (+48 664 919 797). Kept to 25 brands; reviewer may swap some in.",
+    "Premium prefixes: UKE table 'Wykorzystanie cyfr AB, ABS i ABZ w numeracji krajowej' (2025 PDF linked from the source page) lists AB=70 with 700, 701, 703, 704, 708 as 'usługi z dodatkowym świadczeniem' (premium-rate). Premium SMS short codes (7xxxx, 9xxxx) are not E.164 and are not included.",
+    "No-call register: Poland has no national do-not-call list. Marketing calls need prior consent (Prawo komunikacji elektronicznej). I could not open an official page to cite this in this run (search budget ran out), so noCallRegister is omitted. Related but different: zastrzeżenie PESEL in mObywatel (blocks credit in your name).",
+    "Police: 112 (gov.pl page 'Numer alarmowy 112'); url points to policja.pl. Old 997 not used.",
+    "Cyber crime: CERT Polska incident form incydent.cert.pl (linked as 'Zgłoś incydent' on cert.pl). CERT Polska also takes forwarded scam SMS at 8080 - I could not open an official page confirming this in this run, so it is not in the pack. Alternative: CBZC (cbzc.policja.gov.pl).",
+    "Consumer: Federacja Konsumentów advice line 801 440 220 / 222 66 76 76 as shown on uokik.gov.pl ('Pomoc dla konsumentów - Porady'). URL points to prawakonsumenta.uokik.gov.pl.",
+    "Data protection: UODO helpline 606-950-000 (on the UODO contact page; office 22 531 03 00).",
+    "Scam patterns were written from well-known Polish campaigns: InPost/Poczta Polska/DPD 'dopłata' parcel SMS, fake bank lock and BLIK code requests, e-Urząd Skarbowy tax refund, PGE/Tauron 'odłączenie prądu', 'Mamo, to mój nowy numer', OLX/Vinted fake buyer ('odbierz środki'), e-TOLL/mandat fines, Paysafecard/bitomat payments. These are described in CERT Polska warnings (cert.pl 'Ostrzeżenia') and bank/police security pages, but in this run I did not open and cite specific warning articles (search budget ran out). Reviewer: link 2-3 CERT Polska posts.",
+    "Patterns were tested in Python on 23 scam texts (all matched) and 12 normal messages (none matched). Known weak spot: real cash-on-delivery messages ('za pobraniem, do zapłaty') can match pl-courier-fee; real overdue-bill reminders can match pl-utility-cut (same as the Greek pack).",
+    "Security check (2026-12-14): every URL in this file and in the pack loads over HTTPS with full certificate checks and only HTTPS redirects. No http:// page and no page with a certificate warning was used. No facts had to be dropped for this reason. The UKE premium-rate PDF was also downloaded over https://bip.uke.gov.pl.",
+    "In normalised text ł stays: patterns use [lł] for stems like dopłata, przesyłka, zapłać, zaległość, zepsuł."
+  ]
+}

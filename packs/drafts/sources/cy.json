@@ -1,0 +1,84 @@
+{
+  "country": "CY",
+  "brands": {
+    "Κυπριακά Ταχυδρομεία": {
+      "phone": "https://www.cypruspost.post/en/contact"
+    },
+    "ACS Κύπρου": {
+      "phone": "https://cyp.acscourier.net/en/customer-support/information-desk/contact-us/"
+    },
+    "Akis Express": {
+      "phone": "https://gapakisexpress.com/contact-us/"
+    },
+    "Τράπεζα Κύπρου": {
+      "phone": "https://www.bankofcyprus.com/home-gr/fraudandsecurityhub/"
+    },
+    "Eurobank Κύπρου (πρώην Ελληνική Τράπεζα)": {
+      "phone": "https://www.eurobank.cy/en/personal/contact-us"
+    },
+    "Alpha Bank Κύπρου": {
+      "phone": "https://www.alphabank.com.cy/el/individuals/support-center"
+    },
+    "Ancoria Bank": {
+      "phone": "https://www.ancoriabank.com/"
+    },
+    "Οργανισμός Χρηματοδοτήσεως Στέγης": {
+      "phone": "https://hfc.com.cy/"
+    },
+    "JCC": {
+      "phone": "https://www.jcc.com.cy/contact-us/"
+    },
+    "Τμήμα Φορολογίας": {
+      "phone": "https://www.gov.cy/mof-tax/contact/epikoinonia-kai-ypostirixi-gia-to-tax-for-all-tfa/"
+    },
+    "Υπηρεσίες Κοινωνικών Ασφαλίσεων": {
+      "phone": "https://www.mlsi.gov.cy/mlsi/sid/sidv2.nsf/contact_gr/contact_gr"
+    },
+    "ΑΗΚ": {
+      "phone": "https://www.eac.com.cy/"
+    },
+    "ΕΟΑ Λάρνακας (νερό)": {
+      "phone": "https://eoal.org.cy/"
+    },
+    "Cyta": {
+      "phone": "https://www.cyta.com.cy/cyta-call-centers"
+    },
+    "Cablenet": {
+      "phone": "https://cablenet.com.cy/"
+    },
+    "PrimeTel": {
+      "phone": "https://primetel.com.cy/contact"
+    }
+  },
+  "bankApps": {
+    "cy.com.netinfo.netteller.boc": "https://play.google.com/store/apps/details?id=cy.com.netinfo.netteller.boc",
+    "com.bankofcyprus.junior.prod": "https://play.google.com/store/apps/details?id=com.bankofcyprus.junior.prod",
+    "com.HellenicMobileBank": "https://play.google.com/store/apps/details?id=com.HellenicMobileBank",
+    "com.hellenicbankmobile.business": "https://play.google.com/store/apps/details?id=com.hellenicbankmobile.business",
+    "com.eurobank.android": "https://play.google.com/store/apps/details?id=com.eurobank.android",
+    "eu.netinfo.alphabank": "https://play.google.com/store/apps/details?id=eu.netinfo.alphabank",
+    "com.ancoriabank.pfm.prod": "https://play.google.com/store/apps/details?id=com.ancoriabank.pfm.prod"
+  },
+  "contacts": {
+    "police": "https://www.gov.cy/police/contact/",
+    "cyberCrime": "https://publications.gov.cy/assets/user/publications/2024/2024_058/HTML/",
+    "consumer": "https://www.gov.cy/service/katangelies-gia-themata-katanaloton/",
+    "dataProtection": "https://www.gov.cy/dataprotection/contact/"
+  },
+  "premiumPrefixes": "https://ocecpr.ee.cy/agora/schedio-arithmodoteses-kypriakes-demokratias",
+  "notes": [
+    "Facts checked 2026-12-14 on https pages of each organisation's own site (or gov.cy); every bank app Play page opened. No certificate bypass.",
+    "Mergers: Hellenic Bank and Eurobank Cyprus are now Eurobank Ltd (hellenicbank.com redirects to eurobank.cy); AstroBank was absorbed into Alpha Bank Cyprus; the Water Boards were replaced by District Local Government Organisations (EOA); the tax portal is now 'Tax For All' (taxforall.mof.gov.cy; real tax emails come from @tax.mof.gov.cy); police pages are under gov.cy/police.",
+    "Do NOT copy the Greek bank apps (gr.alpha.mbanking, com.EurobankEFG) to CY. com.eurobank.android is the legacy Eurobank Cyprus app (still on Play); com.HellenicMobileBank is now titled 'Eurobank Cyprus'.",
+    "Telecom numbers: the pages show short codes (Cyta 132, Cablenet 130, PrimeTel 133, Epic 136) and full numbers for calls from abroad; the full numbers are used in the pack because the phone field needs 4+ digits. Epic shows only 136, so Epic has no phone.",
+    "Water: only Larnaca (EOA Larnakas, 2450 1000) is listed. Nicosia has no site we could find; Limassol's 25271000 is the EOA general line, left out.",
+    "ΓεΣΥ (GESY) brand: domain gesy.org.cy is from general knowledge and was not opened: reviewer please confirm. Bank of Cyprus warns about 'update your details in GESY' scam texts.",
+    "cyberCrime contact (2280 8200, cybercrime@police.gov.cy, cyberalert.cy) comes from a 2024 government publication, not from a police page (police scam-warning pages returned 504): reviewer please confirm. Police non-emergency line is 1460; 199 also works for emergencies (https://www.gov.cy/police/contact/).",
+    "Premium rate: OCECPR numbering plan lists 900XXXXX and 909XXXXX (8 digits) as premium rate.",
+    "No national do-not-call register found: marketing calls need consent and complaints go to the Data Protection Commissioner (forms B/C, https://www.gov.cy/dataprotection/plirofories-gia-polites/apeytheias-emporiki-proothisi/). noCallRegister left out.",
+    "Scam patterns: Greek patterns from region-gr.json adapted to Cypriot brands, all with language '*'. \\p{L} replaced by [α-ω] because the checker compiles with Python re. Sources: Bank of Cyprus latest scams (tax / social insurance / subsidy refunds, 'update your details in GESY', 'late police out-of-court fine' (εξώδικο), spoofed bank calls, expiring Antamivi points, parcel SMS, deepfake investments) https://www.bankofcyprus.com/home-gr/fraudandsecurityhub/latest-fraud-scams/ ; Cyprus Post https://www.cypruspost.post/en/news/spam-alert and https://www.gov.cy/en/transport-communications-and-works/announcement-by-the-cyprus-post-regarding-fraud-through-phishing-phone-messages/ (wrong address / postal code) ; Tax Department refund phishing https://www.gov.cy/oikonomia/anakoinosi-tou-tmimatos-forologias-gia-apati-meso-paraplanitikon-minymaton/ ; ACS https://cyp.acscourier.net/en/useful-info/useful-information/acs-news/frauds-using-the-acs-brand/ ; Eurobank https://www.eurobank.cy/en/group/security-centre/types-of-scams .",
+    "cy-points-expire is weight 1 because Bank of Cyprus runs a real Antamivi points scheme. cy-utility-cut also catches EAC 'refund for double payment' texts (from general knowledge; no EAC warning page was found).",
+    "cy-code-request has extra guards (μην / μη / ποτέ before the verb) so 'never send your codes' warnings do not match; region-gr.json has the same false positive and may want the same fix.",
+    "Turkish ('tr') is listed in languages because it is an official language of Cyprus; no Turkish patterns are included."
+  ]
+}

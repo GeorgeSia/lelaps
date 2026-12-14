@@ -1,0 +1,702 @@
+{
+  "schema": 1,
+  "type": "region",
+  "country": "GB",
+  "version": 2026121401,
+  "issuedAt": "2026-12-14",
+  "callingCode": "+44",
+  "languages": [
+    "en"
+  ],
+  "premiumPrefixes": [
+    "+449",
+    "+44118"
+  ],
+  "scamPatterns": [
+    {
+      "id": "gb-courier-redelivery",
+      "category": "courier",
+      "language": "*",
+      "any": [
+        "royal ?mail",
+        "\\bevri\\b",
+        "\\bhermes\\b",
+        "parcelforce",
+        "\\bdpd\\b",
+        "\\byodel\\b",
+        "\\binpost\\b"
+      ],
+      "all": [
+        "(re-?deliver|reschedul|missed (your )?delivery|(failed|attempted|unsuccessful) delivery|(could|can) ?not (be )?deliver|unable to deliver|on hold|held at|(delivery|shipping|postage|handling|customs) (fee|charge|cost)|unpaid (postage|fee)|underpaid|insufficient postage|\\bpay\\b|(confirm|update|verify|correct)\\b[^.]{0,25}\\b(address|details))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "gb-hmrc",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "\\bhmrc\\b",
+        "hm revenue",
+        "tax (rebate|refund)"
+      ],
+      "all": [
+        "(refund|rebate|overpa|underpa|\\bowe\\b|owed|penalt|\\bfine\\b|eligible|\\bclaim|outstanding|unclaimed|pending|unpaid|arrest|investigation)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "gb-dvla",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "\\bdvla\\b",
+        "vehicle tax",
+        "car tax",
+        "road tax",
+        "driving licen[cs]e"
+      ],
+      "all": [
+        "(refund|overpa|unpaid|failed|outstanding|suspend|expire|invalid|penalt|\\bfine\\b|tax (is )?due|(update|confirm|verify) (your )?(payment|details|bank|card))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "gb-pcn-toll",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "penalty charge",
+        "\\bpcn\\b",
+        "parking (fine|charge|penalty|ticket)",
+        "congestion charge",
+        "\\bulez\\b",
+        "dart ?charge",
+        "\\btolls?\\b",
+        "\\bcaz\\b|clean air zone",
+        "speeding (fine|ticket)"
+      ],
+      "all": [
+        "(unpaid|outstanding|overdue|final (notice|reminder|warning)|\\bfine\\b|penalt|enforcement|court|bailiff|increase|failure to pay|settle)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "gb-tv-licence",
+      "category": "utility",
+      "language": "*",
+      "any": [
+        "tv ?licen[cs]",
+        "tvlicen",
+        "television licen[cs]"
+      ],
+      "all": [
+        "(expir|cancel|suspend|unable to (process|take|collect)|(payment|direct debit) (has )?(failed|declined|unsuccessful|was not)|refund|overpa|(update|confirm|verify) (your )?(payment|bank|card|details))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "gb-rebate",
+      "category": "utility",
+      "language": "*",
+      "any": [
+        "energy (rebate|bill support|grant|refund|discount)",
+        "council tax (rebate|refund|reduction)",
+        "\\bofgem\\b",
+        "cost of living (payment|support)",
+        "winter fuel"
+      ],
+      "all": [
+        "(claim|apply|eligible|entitled|refund|rebate|receive|unclaimed|pending|verify|confirm)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "gb-nhs",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "\\bnhs\\b"
+      ],
+      "all": [
+        "(\\bfine\\b|penalt|unpaid|outstanding|refund|overpa|(pay|purchase|order|buy)\\b[^.]{0,30}(test|kit|pass|vaccin))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "gb-bank-brand",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "barclays",
+        "\\bhsbc\\b",
+        "lloyds",
+        "natwest",
+        "santander",
+        "halifax",
+        "nationwide",
+        "\\bmonzo\\b",
+        "starling",
+        "\\btsb\\b",
+        "first direct",
+        "metro ?bank",
+        "\\brbs\\b|royal bank of scotland"
+      ],
+      "all": [
+        "(suspend|locked|blocked|frozen|restricted|deactivat|unusual|suspicious|new (payee|device)|(verify|update|confirm|validate|reactivate) (your )?(account|details|identity|information|security|card))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "gb-safe-account",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(?<!never ask you to )(?<!not ask you to )\\b(move|transfer)\\b (all |of )?(your |the )?(money|funds|savings|balance)[^.]{0,20} (in)?to (a |an )?(new |secure |safe |holding |protected )+account"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "gb-code-request",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(?<!never )(?<!not )(?<!n't )\\b(send|give|tell|share|read|forward|text)\\b (it |me |us |back |over )*(the |your |that |this )?(verification code|security code|one.time (pass)?code|(6|six).digit code|\\botp\\b|passcode|\\bpin\\b)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "gb-courier-fraud",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "\\bpolice\\b",
+        "officer",
+        "detective",
+        "scotland yard",
+        "fraud (squad|team|department)"
+      ],
+      "all": [
+        "(your (bank|account|card) (is|has been) (compromised|involved|cloned)|(withdraw|collect|hand over)[^.]{0,30}(cash|money|card)|undercover|courier will (collect|come)|keep (this|it) (secret|confidential)|do not tell (your|the) bank)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "gb-family-new-number",
+      "category": "family_new_number",
+      "language": "*",
+      "any": [
+        "\\b(mum|mam|mom|mummy|mumma|dad|daddy|nan|nanna|grandma|grandad)\\b"
+      ],
+      "all": [
+        "(new (number|phone|mobile)|(phone|mobile) ?(is |was |has )?(broke|broken|smashed|died|dead|stolen)|(lost|dropped|broke|smashed) my (phone|mobile)|save (this|my new) number|temporary number|old (number|phone) (doesn.?t|does not|isn.?t|is not|no longer)|text me (on|here)|this is my number now)"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "gb-investment-celebrity",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "martin lewis",
+        "dragons.? den",
+        "elon musk",
+        "money saving expert"
+      ],
+      "all": [
+        "(invest|crypto|bitcoin|trading|platform|profit|returns|earn)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "gb-prize",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "premium bonds?",
+        "national lottery",
+        "postcode lottery",
+        "euromillions"
+      ],
+      "all": [
+        "(you (have |'ve )?won|winner|prize|claim|unclaimed|jackpot)"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "gb-urgency",
+      "category": "urgency",
+      "language": "*",
+      "any": [
+        "by midnight",
+        "within (24|48|72) ?(h|hours)",
+        "final (reminder|warning)",
+        "last chance",
+        "(will be|is being) (closed|suspended|cancelled) today",
+        "avoid (further )?(charges|penalt|late fees)"
+      ],
+      "weight": 1
+    }
+  ],
+  "brands": [
+    {
+      "name": "Royal Mail",
+      "domains": [
+        "royalmail.com"
+      ],
+      "keywords": [
+        "royal mail",
+        "royalmail"
+      ],
+      "phone": "03457 740 740",
+      "ibanCountries": [
+        "GB"
+      ]
+    },
+    {
+      "name": "Parcelforce",
+      "domains": [
+        "parcelforce.com"
+      ],
+      "keywords": [
+        "parcelforce"
+      ],
+      "ibanCountries": [
+        "GB"
+      ]
+    },
+    {
+      "name": "Evri",
+      "domains": [
+        "evri.com"
+      ],
+      "keywords": [
+        "evri",
+        "hermes"
+      ],
+      "phone": "0330 808 5456",
+      "ibanCountries": [
+        "GB"
+      ]
+    },
+    {
+      "name": "DPD UK",
+      "domains": [
+        "dpd.co.uk",
+        "dpdlocal.co.uk",
+        "dpdgroup.co.uk",
+        "dpd.uk"
+      ],
+      "keywords": [
+        "dpd"
+      ],
+      "ibanCountries": [
+        "GB"
+      ]
+    },
+    {
+      "name": "HMRC",
+      "domains": [
+        "gov.uk"
+      ],
+      "keywords": [
+        "hmrc",
+        "hm revenue"
+      ],
+      "phone": "0300 200 3300",
+      "ibanCountries": [
+        "GB"
+      ]
+    },
+    {
+      "name": "DVLA",
+      "domains": [
+        "gov.uk"
+      ],
+      "keywords": [
+        "dvla"
+      ],
+      "phone": "0300 790 6802",
+      "ibanCountries": [
+        "GB"
+      ]
+    },
+    {
+      "name": "TV Licensing",
+      "domains": [
+        "tvlicensing.co.uk"
+      ],
+      "keywords": [
+        "tv licensing",
+        "tv licence",
+        "tvlicensing"
+      ],
+      "ibanCountries": [
+        "GB"
+      ]
+    },
+    {
+      "name": "Barclays",
+      "domains": [
+        "barclays.co.uk"
+      ],
+      "keywords": [
+        "barclays"
+      ],
+      "phone": "0345 734 5345",
+      "ibanCountries": [
+        "GB"
+      ]
+    },
+    {
+      "name": "HSBC UK",
+      "domains": [
+        "hsbc.co.uk"
+      ],
+      "keywords": [
+        "hsbc"
+      ],
+      "phone": "03457 404 404",
+      "ibanCountries": [
+        "GB"
+      ]
+    },
+    {
+      "name": "Lloyds Bank",
+      "domains": [
+        "lloydsbank.com"
+      ],
+      "keywords": [
+        "lloyds"
+      ],
+      "phone": "0345 300 0000",
+      "ibanCountries": [
+        "GB"
+      ]
+    },
+    {
+      "name": "Halifax",
+      "domains": [
+        "halifax.co.uk"
+      ],
+      "keywords": [
+        "halifax"
+      ],
+      "phone": "0345 720 3040",
+      "ibanCountries": [
+        "GB"
+      ]
+    },
+    {
+      "name": "NatWest",
+      "domains": [
+        "natwest.com"
+      ],
+      "keywords": [
+        "natwest"
+      ],
+      "phone": "03457 888 444",
+      "ibanCountries": [
+        "GB"
+      ]
+    },
+    {
+      "name": "Santander UK",
+      "domains": [
+        "santander.co.uk"
+      ],
+      "keywords": [
+        "santander"
+      ],
+      "phone": "0330 9 123 123",
+      "ibanCountries": [
+        "GB"
+      ]
+    },
+    {
+      "name": "Nationwide",
+      "domains": [
+        "nationwide.co.uk"
+      ],
+      "keywords": [
+        "nationwide"
+      ],
+      "phone": "03457 30 20 11",
+      "ibanCountries": [
+        "GB"
+      ]
+    },
+    {
+      "name": "TSB",
+      "domains": [
+        "tsb.co.uk"
+      ],
+      "keywords": [
+        "tsb"
+      ],
+      "phone": "03459 758 758",
+      "ibanCountries": [
+        "GB"
+      ]
+    },
+    {
+      "name": "Monzo",
+      "domains": [
+        "monzo.com"
+      ],
+      "keywords": [
+        "monzo"
+      ],
+      "phone": "0800 802 1281",
+      "ibanCountries": [
+        "GB"
+      ]
+    },
+    {
+      "name": "Starling Bank",
+      "domains": [
+        "starlingbank.com"
+      ],
+      "keywords": [
+        "starling"
+      ],
+      "phone": "020 7930 4450",
+      "ibanCountries": [
+        "GB"
+      ]
+    },
+    {
+      "name": "British Gas",
+      "domains": [
+        "britishgas.co.uk"
+      ],
+      "keywords": [
+        "british gas"
+      ],
+      "ibanCountries": [
+        "GB"
+      ]
+    },
+    {
+      "name": "EDF",
+      "domains": [
+        "edfenergy.com"
+      ],
+      "keywords": [
+        "edf"
+      ],
+      "ibanCountries": [
+        "GB"
+      ]
+    },
+    {
+      "name": "Octopus Energy",
+      "domains": [
+        "octopus.energy"
+      ],
+      "keywords": [
+        "octopus energy"
+      ],
+      "phone": "0808 164 1088",
+      "ibanCountries": [
+        "GB"
+      ]
+    },
+    {
+      "name": "OVO",
+      "domains": [
+        "ovoenergy.com"
+      ],
+      "keywords": [
+        "ovo energy",
+        "ovo"
+      ],
+      "phone": "0330 303 5063",
+      "ibanCountries": [
+        "GB"
+      ]
+    },
+    {
+      "name": "E.ON Next",
+      "domains": [
+        "eonnext.com"
+      ],
+      "keywords": [
+        "eon next",
+        "e.on"
+      ],
+      "phone": "0808 501 5200",
+      "ibanCountries": [
+        "GB"
+      ]
+    },
+    {
+      "name": "BT",
+      "domains": [
+        "bt.com"
+      ],
+      "keywords": [
+        "bt"
+      ],
+      "phone": "0800 800 150",
+      "ibanCountries": [
+        "GB"
+      ]
+    },
+    {
+      "name": "EE",
+      "domains": [
+        "ee.co.uk"
+      ],
+      "keywords": [
+        "ee"
+      ],
+      "phone": "07953 966 250",
+      "ibanCountries": [
+        "GB"
+      ]
+    },
+    {
+      "name": "Vodafone UK",
+      "domains": [
+        "vodafone.co.uk"
+      ],
+      "keywords": [
+        "vodafone"
+      ],
+      "phone": "0333 304 0191",
+      "ibanCountries": [
+        "GB"
+      ]
+    },
+    {
+      "name": "O2",
+      "domains": [
+        "o2.co.uk"
+      ],
+      "keywords": [
+        "o2"
+      ],
+      "phone": "0344 809 0202",
+      "ibanCountries": [
+        "GB"
+      ]
+    },
+    {
+      "name": "Virgin Media",
+      "domains": [
+        "virginmedia.com"
+      ],
+      "keywords": [
+        "virgin media"
+      ],
+      "phone": "0345 454 1111",
+      "ibanCountries": [
+        "GB"
+      ]
+    },
+    {
+      "name": "Three UK",
+      "domains": [
+        "three.co.uk"
+      ],
+      "keywords": [
+        "three.co.uk",
+        "three uk"
+      ],
+      "phone": "0333 338 1001",
+      "ibanCountries": [
+        "GB"
+      ]
+    }
+  ],
+  "bankApps": [
+    "com.barclays.android.barclaysmobilebanking",
+    "com.grppl.android.shell.CMBlloydsTSB73",
+    "com.grppl.android.shell.halifax",
+    "com.rbs.mobile.android.natwest",
+    "uk.co.hsbc.hsbcukmobilebanking",
+    "uk.co.santander.santanderUK",
+    "co.uk.Nationwide.Mobile",
+    "uk.co.tsb.newmobilebank",
+    "co.uk.getmondo",
+    "com.starlingbank.android",
+    "com.rbs.mobile.android.rbs",
+    "com.firstdirect.bankingonthego",
+    "uk.co.metrobankonline.mobile.android.production"
+  ],
+  "contacts": {
+    "police": {
+      "name": {
+        "en": "Police (emergency)",
+        "el": "Αστυνομία (έκτακτη ανάγκη)"
+      },
+      "phone": "999"
+    },
+    "cyberCrime": {
+      "name": {
+        "en": "Report Fraud (formerly Action Fraud)",
+        "el": "Report Fraud: καταγγελία απάτης και ηλεκτρονικού εγκλήματος"
+      },
+      "phone": "0300 123 2040",
+      "url": "https://www.reportfraud.police.uk"
+    },
+    "consumer": {
+      "name": {
+        "en": "Citizens Advice consumer helpline",
+        "el": "Γραμμή καταναλωτή Citizens Advice"
+      },
+      "phone": "0808 223 1133",
+      "url": "https://www.citizensadvice.org.uk/consumer/get-more-help/if-you-need-more-help-about-a-consumer-issue/"
+    },
+    "dataProtection": {
+      "name": {
+        "en": "Information Commissioner's Office (ICO)",
+        "el": "Γραφείο Επιτρόπου Πληροφοριών (ICO)"
+      },
+      "phone": "0303 123 1113",
+      "url": "https://ico.org.uk"
+    }
+  },
+  "noCallRegister": {
+    "name": {
+      "en": "Telephone Preference Service (TPS)",
+      "el": "Telephone Preference Service (TPS)"
+    },
+    "steps": {
+      "en": [
+        "Go to tpsonline.org.uk and register your number.",
+        "Or text TPS and your email address to 85095.",
+        "It works for mobiles and landlines, and it is free.",
+        "After 28 days, companies may not call you for marketing.",
+        "You only need to register once."
+      ],
+      "el": [
+        "Μπείτε στο tpsonline.org.uk και καταχωρίστε τον αριθμό σας.",
+        "Ή στείλτε SMS με τη λέξη TPS και το email σας στο 85095.",
+        "Ισχύει για κινητά και σταθερά και είναι δωρεάν.",
+        "Μετά από 28 ημέρες, οι εταιρείες δεν επιτρέπεται να σας καλούν για διαφήμιση.",
+        "Η εγγραφή γίνεται μία φορά."
+      ]
+    },
+    "url": "https://www.tpsonline.org.uk/register"
+  },
+  "news": [],
+  "companies": [
+    "BT",
+    "EE",
+    "Vodafone",
+    "O2",
+    "Three",
+    "Virgin Media",
+    "Sky",
+    "British Gas",
+    "EDF",
+    "Octopus Energy",
+    "OVO",
+    "E.ON Next",
+    "Barclays",
+    "Lloyds Bank",
+    "HSBC UK"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "country": "NL",
+  "brands": {
+    "DigiD": {"phone": "https://www.digid.nl/contact"},
+    "Ziggo": {"phone": "https://www.ziggo.nl/klantenservice/contact"},
+    "Eneco": {"phone": "https://www.eneco.nl/klantenservice/contact/"},
+    "Vattenfall": {"phone": "https://www.vattenfall.nl/klantenservice/contact/"}
+  },
+  "bankApps": {
+    "com.ing.mobile": "https://play.google.com/store/apps/details?id=com.ing.mobile",
+    "nl.rabomobiel": "https://play.google.com/store/apps/details?id=nl.rabomobiel",
+    "com.abnamro.nl.mobile.payments": "https://play.google.com/store/apps/details?id=com.abnamro.nl.mobile.payments",
+    "nl.devolksbank.asn.bankieren": "https://play.google.com/store/apps/details?id=nl.devolksbank.asn.bankieren",
+    "com.triodos.bankingnl": "https://play.google.com/store/apps/details?id=com.triodos.bankingnl",
+    "com.bunq.android": "https://play.google.com/store/apps/details?id=com.bunq.android",
+    "com.abnamro.nl.tikkie": "https://play.google.com/store/apps/details?id=com.abnamro.nl.tikkie",
+    "com.revolut.revolut": "https://play.google.com/store/apps/details?id=com.revolut.revolut"
+  },
+  "contacts": {
+    "police": "https://www.politie.nl/informatie/wat-is-het-verschil-tussen-0900-8844-en-het-alarmnummer-112.html",
+    "cyberCrime": "https://www.fraudehelpdesk.nl/contact/",
+    "consumer": "https://consument.acm.nl/contact",
+    "dataProtection": "https://www.rijksoverheid.nl/contact/contactgids/autoriteit-persoonsgegevens"
+  },
+  "premiumPrefixes": "https://www.consuwijzer.nl/telefoon-internet-en-tv/telefoonnummers/wat-zijn-de-regels-voor-betaalde-informatienummers",
+  "noCallRegister": "https://www.rijksoverheid.nl/onderwerpen/bescherming-van-consumenten/vraag-en-antwoord/ongewenste-telefoontjes-van-bedrijven-en-goede-doelen",
+  "notes": [
+    "WEB SEARCH BUDGET RAN OUT halfway, and most Dutch bank sites (ing.nl, rabobank.nl, abnamro.nl) and postnl.nl timed out or returned 403/503 to the fetcher. So bank, PostNL, Belastingdienst, CJIB, KPN, Odido, Vodafone, Essent, UWV, DUO, SVB phones are LEFT OUT. A reviewer with a browser should add them from the official contact pages.",
+    "Brand phones read on the official page: DigiD 088 123 6555, Eneco 088 895 5955, Ziggo 0900 1884, Vattenfall 0900 0808 (normal call cost per the page).",
+    "CONFLICT: Ziggo and Vattenfall official lines are 0900 numbers, inside premium prefix +31900. ACM rules: customer service on 0900/0906/0909 must not charge more than normal call costs. Reviewer: decide whether the app should skip the premium warning for a brand's own phone, or drop +31900 (keep +31906 / +31909 only).",
+    "Police: 112 is the emergency number; for non-urgent reports (e.g. after a scam) the police number is 0900-8844 (2 cents/min + call cost per politie.nl). Not put in the pack because it is inside +31900. Source page: search only (politie.nl timed out). Online reporting of fraud is via politie.nl.",
+    "Fraudehelpdesk 088-786 7372 (Mon, Tue, Thu, Fri 9:00-12:00 and 13:00-15:30; Wed 13:00-15:30) and report form https://www.fraudehelpdesk.nl/fraude-melden/ read on fraudehelpdesk.nl/contact. Fraudehelpdesk itself warns (20 Oct 2026) about fake calls and SMS in its own name.",
+    "ACM ConsuWijzer: consuwijzer.nl now redirects to consument.acm.nl. Phone 088 070 70 70 (working days 9:30-13:00, normal call cost) read on the page. The report URL /doe-uw-melding-bij-acm-consuwijzer is the relative link on that page (not opened).",
+    "Autoriteit Persoonsgegevens: Informatie- en Meldpunt Privacy +31 88 180 52 50 (Mon-Thu 10:00-12:00) from the Rijksoverheid contact guide (AP's own site returned 403).",
+    "noCallRegister: the Bel-me-niet Register was abolished on 1 July 2021 (opt-in; companies may call with consent, or customers of the last 3 years). WARNING: bel-me-niet.nl now REDIRECTS TO AN UNRELATED SHOP DOMAIN, so the old name is a trap. I kept a 'no register needed' guide pointing to rijksoverheid.nl. Reviewer may prefer null.",
+    "premiumPrefixes: 0900 (information), 0906 (erotic), 0909 (entertainment) = paid information numbers per ACM ConsuWijzer. 18xy short numbers are also paid but are not E.164 prefixes.",
+    "SNS and RegioBank are now ASN Bank (snsbank.nl and regiobank.nl both say so). One brand with all three domains. ASN Bank app nl.devolksbank.asn.bankieren found via the Play link on asnbank.nl and confirmed on Play. Old SNS/RegioBank packages I guessed returned 404; Knab package guess returned 404: left out.",
+    "Bank apps: titles read on Play for ING Netherlands, Rabobank, ABN AMRO, ASN Bank, Triodos Bankieren NL, bunq, Tikkie, Revolut. Tikkie is ABN AMRO's payment-request app (not a bank account app) but fake Tikkie links are a top Dutch scam; reviewer may drop it.",
+    "Scam patterns based on: Fraudehelpdesk current warnings (Dec 2026: fake lenders asking money up front, fake calls from energy suppliers, WhatsApp account takeover, fake Amazon/PayPal/Apple Pay calls, taped 'police' calls), plus long-running Dutch themes: 'Hoi mam' new-number fraud, bank helpdesk fraud (veilige rekening, courier collecting your pas), Marktplaats/Tikkie 1-cent verification, Belastingdienst/toeslagen refund, CJIB fines, PostNL/DHL parcel fees. Advance-fee loan fraud has no matching category, so no pattern for it.",
+    "Patterns use [a-z] instead of \\p{L} so check.py (Python re) can compile them."
+  ]
+}

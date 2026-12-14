@@ -1,0 +1,121 @@
+{
+  "country": "PT",
+  "brands": {
+    "CTT": {
+      "phone": "https://www.ctt.pt/ajuda/particulares/apoio-ao-cliente/contactos/linhas-de-apoio"
+    },
+    "DPD Portugal": {
+      "domains": "https://www.dpd.com/pt/pt/"
+    },
+    "GLS Portugal": {
+      "domains": "https://gls-group.com/PT/en/home/"
+    },
+    "Autoridade Tributária (Finanças)": {
+      "phone": "https://info.portaldasfinancas.gov.pt/pt/destaques/Paginas/AT_contacte_nos__sem_ter_de_se_deslocar.aspx"
+    },
+    "Via Verde": {
+      "phone": "https://viaverde.pt/contactos"
+    },
+    "Caixa Geral de Depósitos": {
+      "phone": "https://www.cgd.pt/Ajuda/Contactos/Pages/Contactos.aspx"
+    },
+    "Millennium bcp": {
+      "phone": "https://www.millenniumbcp.pt/en/contacts"
+    },
+    "novobanco": {
+      "phone": "https://www.novobanco.pt/en/personal/help-and-contacts"
+    },
+    "Santander": {
+      "phone": "https://www.santander.pt/contactos"
+    },
+    "BPI": {
+      "phone": "https://www.bancobpi.pt/particulares/contactos-bpi/contactos"
+    },
+    "Crédito Agrícola": {
+      "phone": "https://www.creditoagricola.pt/para-mim/dia-a-dia/servicos/linha-directa"
+    },
+    "ActivoBank": {
+      "phone": "https://www.activobank.pt/contactos"
+    },
+    "Banco Montepio": {
+      "phone": "https://www.bancomontepio.pt/contactos"
+    },
+    "Banco CTT": {
+      "phone": "https://www.bancoctt.pt/"
+    },
+    "MB WAY": {
+      "phone": "https://www.mbway.pt/contactos/"
+    },
+    "Multibanco (SIBS)": {
+      "domains": "https://www.multibanco.pt/"
+    },
+    "EDP": {
+      "phone": "https://www.edp.pt/particulares/apoio-cliente/perguntas-frequentes/pt/contratos/gestao-de-contrato-e-dados/vou-mudar-de-casa-o-que-devo-fazer-para-continuar-a-ser-cliente-edp-comercial-na-nova-casa/faq-4362/"
+    },
+    "E-REDES": {
+      "phone": "https://www.e-redes.pt/pt-pt/contactos"
+    },
+    "Endesa": {
+      "phone": "https://www.endesa.pt/contactos"
+    },
+    "Galp": {
+      "domains": "https://www.galp.com/pt/"
+    },
+    "MEO": {
+      "phone": "https://en.meo.pt/helplines"
+    },
+    "NOS": {
+      "phone": "https://www.nos.pt/outros/condicoes-da-oferta-do-servico/telefonico-movel"
+    },
+    "Vodafone": {
+      "phone": "https://ajuda.vodafone.pt/perguntas-frequentes/contactos"
+    },
+    "DIGI": {
+      "phone": "https://www.digi.pt/contactos"
+    }
+  },
+  "bankApps": {
+    "cgd.pt.caixadirectaparticulares": "https://play.google.com/store/apps/details?id=cgd.pt.caixadirectaparticulares",
+    "wit.android.bcpBankingApp.millennium": "https://play.google.com/store/apps/details?id=wit.android.bcpBankingApp.millennium",
+    "pt.novobanco.nbsmarter": "https://play.google.com/store/apps/details?id=pt.novobanco.nbsmarter",
+    "pt.santander.oneappparticulares": "https://play.google.com/store/apps/details?id=pt.santander.oneappparticulares",
+    "pt.bancobpi.mobile.fiabilizacao": "https://play.google.com/store/apps/details?id=pt.bancobpi.mobile.fiabilizacao",
+    "pt.bancobpi.AppParticulares": "https://play.google.com/store/apps/details?id=pt.bancobpi.AppParticulares",
+    "ca.mobile.explorer": "https://play.google.com/store/apps/details?id=ca.mobile.explorer",
+    "wit.android.bcpBankingApp.activoBank": "https://play.google.com/store/apps/details?id=wit.android.bcpBankingApp.activoBank",
+    "pt.cemg.BancoMontepio": "https://play.google.com/store/apps/details?id=pt.cemg.BancoMontepio",
+    "caixaeconomica.androidmobile": "https://play.google.com/store/apps/details?id=caixaeconomica.androidmobile",
+    "pt.bctt.appbctt": "https://play.google.com/store/apps/details?id=pt.bctt.appbctt",
+    "pt.moey.app": "https://play.google.com/store/apps/details?id=pt.moey.app",
+    "pt.sibs.android.mbway": "https://play.google.com/store/apps/details?id=pt.sibs.android.mbway",
+    "com.revolut.revolut": "https://play.google.com/store/apps/details?id=com.revolut.revolut"
+  },
+  "contacts": {
+    "police": "https://www.gnr.pt/",
+    "cyberCrime": "https://www.policiajudiciaria.pt/unc3t/",
+    "consumer": "https://www.consumidor.gov.pt",
+    "dataProtection": "https://www.cnpd.pt/"
+  },
+  "premiumPrefixes": "https://www.anacom-consumidor.pt/faq-chamadas-de-audiotexto",
+  "notes": [
+    "All sources are https pages read with certificate checks on; no plain-http page and no page with a certificate warning was used.",
+    "Bank apps: each package opened on Google Play and the developer matched the bank (e.g. 'Banco BPI, S.A.', 'Caixa Geral de Depósitos, SA', 'SIBS FORWARD PAYMENT SOLUTIONS' for MB WAY). caixaeconomica.androidmobile is 'M24' by Caixa Económica Montepio Geral; pt.moey.app is Moey by Crédito Agrícola. com.bpi.ng.app is the PHILIPPINES BPI and is deliberately left out.",
+    "Premium prefixes: ANACOM consumer portal (anacom-consumidor.pt). Audiotexto codes 601, 607 (televoting), 608 (sales/marketing/donations), 646 (contests), 648 (adult) from faq-chamadas-de-audiotexto; single-tariff codes 760 (max 0.60 EUR), 761 (max 1 EUR), 762 (max 2 EUR) per call from https://www.anacom-consumidor.pt/faq-chamadas-para-outros-numeros-de-tarifa-especial-iniciados-por-7-e-8 . 707/708 (capped universal-access numbers, many banks/companies use them) and 808 are NOT added: they are not premium. The ANACOM main site (anacom.pt numbering plan) returned 403 to automated fetches.",
+    "Value-added SMS short codes (5 digits starting 61, 62, 68, 69, per the ANACOM glossary) are not in premiumPrefixes because they are short codes, not E.164 prefixes.",
+    "No-call register: left out on purpose. ANACOM's privacy FAQ (https://www.anacom-consumidor.pt/faq-privacidade-e-dados-pessoais) says Portugal is opt-in: companies may only make marketing calls to people who agreed beforehand and must keep their own list of consenting consumers; unwanted calls are reported to the CNPD (operators' sales calls to ANACOM). No national opt-out list like Spain's Lista Robinson was found. Reviewer may add an 'opt-in' explanation instead if the app supports it.",
+    "Police: 112 is the national emergency number (PSP/GNR); source GNR home page ('SOS Emergência 112'). PSP site did not render for automated fetch.",
+    "Cybercrime: phone 211 967 000 is the PJ headquarters number shown on the UNC3T page (not a dedicated cybercrime hotline). URL is the PJ 'Queixa Eletrónica' page (online complaint).",
+    "Consumer: consumidor.gov.pt (Direção-Geral do Consumidor) is a JavaScript-only site that refused automated fetches (403/empty), so no phone or email was confirmed. Only the URL is given; reviewer should open it and add the DGC phone/email if wanted. Livro de Reclamações (https://www.livroreclamacoes.pt) is the official complaint book and could be an alternative URL; its content could not be read either.",
+    "Data protection: CNPD phone (+351) 213 928 400 and geral@cnpd.pt from cnpd.pt home page; complaint form at /cidadaos/participacoes/.",
+    "Segurança Social: no phone in the pack. Search results point to 'Linha Segurança Social' 300 502 502 / 210 545 400, but seg-social.pt pages only returned a cookie banner to automated fetches, so the number was not seen on the official page. Reviewer: confirm on seg-social.pt and add.",
+    "Galp, DPD, GLS: no phone added (contact pages not readable / not found on official site). Multibanco/SIBS: no phone.",
+    "Phones with more than one official number, the main personal-customer line was chosen: CGD 217 900 790 (24h, also card loss/fraud); Millennium 21 005 24 24 (mobile alternatives 91 827 24 24 etc.); novobanco 218 837 700 (also 707 247 365, premium-cost); BPI 21 720 77 07 (BPI Direto; security line 21 720 77 61); Santander SuperLinha 217 807 364 (fraud 217 807 399); Crédito Agrícola 213 80 56 60 (also 808 20 60 60); MEO 16200 (also 961 001 620); NOS 16990 (also 931 699 000); Vodafone 16912 (also 911 691 200); EDP Comercial 213 53 53 53 (808 53 53 53 appears in older EDP PDFs); E-REDES 218 100 100 (grid operator, outages); DIGI 923 30 90 30 (free from DIGI network).",
+    "CTT phone 21 047 16 16 is the current line for individuals (older documents show 210 471 616 = same digits). Business line 707 200 115 not used.",
+    "Banco CTT phone 212 697 144 is in the header of bancoctt.pt (no dedicated contacts page found).",
+    "Keywords: NOS uses only 'nos comunicacoes' because 'nos' is a common Portuguese word. 'bcp', 'bpi', 'cgd', 'meo', 'edp', 'ctt', 'digi' are matched as whole words by the app.",
+    "Brand domains not separately sourced were taken from the brands' own sites reached during research (redirect targets checked with curl): dpd.pt -> dpd.com/pt, gls-portugal.pt -> gls-group.com/PT, galp.pt -> galp.com/pt.",
+    "Scam patterns: based on Polícia Judiciária 'Alertas' list (https://www.policiajudiciaria.pt/alertas-2/: vishing, 'Mensagem Phishing – Parceria da PJ com a MBWAY', fake PJ notifications, online-banking phishing, fake lottery prizes, pyramid schemes), bank fraud pages (https://www.santander.pt/ciberseguranca/reportar-suspeita , https://www.novobanco.pt/ajuda-contactos/como-reportar-uma-fraude) and well-known Portuguese campaigns: CTT customs/fee SMS, 'Finanças/AT' IRS refund or debt SMS, Segurança Social refund SMS, Via Verde/portagens overdue toll SMS, EDP overdue bill/cut-off, 'Olá mãe/pai, este é o meu novo número' WhatsApp scam, MB WAY ATM association scam (victim is told to go to an ATM and link the scammer's phone number to 'receive' a payment, typically on OLX sales). The last group comes from general knowledge of widely reported campaigns; the specific CTT/AT/Via Verde/Segurança Social warning pages could not be fetched (search budget ran out, several pages JS-only). Reviewer: add citations if needed.",
+    "Pattern tests: run on 20 scam samples (all detected) and 18 normal messages. Only weak (weight 1) hits on normal text: 'reunião urgente' (urgency). Code-request and pay-untraceable patterns skip 'nunca/não/jamais envie...' so bank warnings such as 'Nunca partilhe o seu código' do not match.",
+    "Patterns use [a-z] instead of \\p{L} so they compile in both Kotlin and Python (check.py)."
+  ]
+}

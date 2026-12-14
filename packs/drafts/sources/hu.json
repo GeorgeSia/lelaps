@@ -1,0 +1,94 @@
+{
+  "country": "HU",
+  "brands": {
+    "Magyar Posta": {
+      "phone": "https://posta.hu/customer_service/complaints_compensation"
+    },
+    "GLS": {
+      "phone": "https://gls-group.com/HU/en/contacts/contact-details"
+    },
+    "Foxpost": {
+      "phone": "https://foxpost.hu/kapcsolat"
+    },
+    "DPD": {
+      "phone": "https://www.dpd.com/hu/hu/kapcsolat/"
+    },
+    "OTP Bank": {
+      "phone": "https://www.otpbank.hu/portal/hu/Kapcsolat"
+    },
+    "Erste Bank": {
+      "phone": "https://www.erstebank.hu/"
+    },
+    "MBH Bank": {
+      "phone": "https://www.mbhbank.hu/"
+    },
+    "Raiffeisen Bank": {
+      "phone": "https://www.raiffeisen.hu/kapcsolat"
+    },
+    "CIB Bank": {
+      "phone": "https://www.cib.hu/"
+    },
+    "UniCredit Bank": {
+      "phone": "https://www.unicreditbank.hu/hu/maganszemelyek.html"
+    },
+    "Gránit Bank": {
+      "phone": "https://granitbank.hu/kapcsolat"
+    },
+    "NAV": {
+      "phone": "https://nav.gov.hu/nav/kapcsolat"
+    },
+    "Kormányablak / Ügyfélkapu+": {
+      "phone": "https://kormanyhivatalok.hu/"
+    },
+    "MVM Next": {
+      "phone": "https://www.mvmnext.hu/foldgaz/Contact-us"
+    },
+    "Yettel": {
+      "phone": "https://www.yettel.hu/ugyfelszolgalat/elerhetoseg"
+    },
+    "One": {
+      "phone": "https://www.one.hu/kapcsolat"
+    }
+  },
+  "bankApps": {
+    "hu.otpbank.mobile": "https://play.google.com/store/apps/details?id=hu.otpbank.mobile",
+    "hu.otpbank.corporatemobile": "https://play.google.com/store/apps/details?id=hu.otpbank.corporatemobile",
+    "hu.khb": "https://play.google.com/store/apps/details?id=hu.khb",
+    "hu.cardinal.khb.electra24": "https://play.google.com/store/apps/details?id=hu.cardinal.khb.electra24",
+    "pegasus.project.ebh.mobile.android.bundle.mobilebank": "https://play.google.com/store/apps/details?id=pegasus.project.ebh.mobile.android.bundle.mobilebank",
+    "hu.cardinal.erste.mobilapp": "https://play.google.com/store/apps/details?id=hu.cardinal.erste.mobilapp",
+    "hu.bb.mobilapp": "https://play.google.com/store/apps/details?id=hu.bb.mobilapp",
+    "hu.cardinal.mkb.mobilapp": "https://play.google.com/store/apps/details?id=hu.cardinal.mkb.mobilapp",
+    "hr.asseco.android.intesa.isbd.cib": "https://play.google.com/store/apps/details?id=hr.asseco.android.intesa.isbd.cib",
+    "hu.cardinal.cib.mobilapp": "https://play.google.com/store/apps/details?id=hu.cardinal.cib.mobilapp",
+    "com.rbinternational.retail.mobileapp": "https://play.google.com/store/apps/details?id=com.rbinternational.retail.mobileapp",
+    "hr.asseco.android.jimba.mUCI.hu": "https://play.google.com/store/apps/details?id=hr.asseco.android.jimba.mUCI.hu",
+    "hu.granitbank.granitbankapp": "https://play.google.com/store/apps/details?id=hu.granitbank.granitbankapp",
+    "hu.netbank.netbankdroid": "https://play.google.com/store/apps/details?id=hu.netbank.netbankdroid",
+    "com.revolut.revolut": "https://play.google.com/store/apps/details?id=com.revolut.revolut"
+  },
+  "contacts": {
+    "police": "https://www.police.hu/",
+    "cyberCrime": "https://nki.gov.hu/intezet/tartalom/kapcsolat/",
+    "consumer": "https://www.gvh.hu/",
+    "dataProtection": "https://naih.hu/"
+  },
+  "notes": [
+    "Phone format: international '+36 ...' so it dials correctly from any phone; short codes (1819, 1818, 1220, 1270) as dialled in Hungary. Pages were read 2026-12-14 (curl/WebFetch over https only; no page with a certificate problem was used).",
+    "K&H Bank: kh.hu returns 403 to automated fetches, so its phone is left out. A web search snippet of kh.hu (web/eng/complaints-handling) shows '+36 1/20/30/70 335 3355'; add it after opening kh.hu by hand.",
+    "Magyar Telekom: no current official page with the customer number could be opened (telekom.hu contact URLs 404 or JS-only). 1414 appears only in a 2017 telekom.hu press release seen via search; left out. DIGI (digi.hu 503), NEAK, Magyar Államkincstár, Nemzeti Útdíjfizető, KRÉTA, MagNet Bank: no phone found on an opened official page; left out.",
+    "Magyar Posta phone +36 1 767 8282 is on the posta.hu complaints page; a 2023 posta.hu PDF lists 06-1-767-8272 (likely the business line). Reviewer: confirm 8282 is the consumer line.",
+    "GLS: the recipient/consignee customer service number (+36 29 88 67 00) was used, not the contracted-partner line (+36 29 88 66 70).",
+    "Gránit Bank: +36 1 510 0527 is listed as 'Telefonos ügyfélszolgálat 0-24'. MBH: 06 80 350 350 from banner text on mbhbank.hu home page. CIB: '(+36 1) 4 242 242' from the schema.org data on cib.hu (written +36 1 424 2242). Erste: TeleBank +36 1 298 0222 from erstebank.hu home page data.",
+    "OTP Bank also lists +36 1 366 6800 for reporting phishing/fraud and Raiffeisen lists fraud-prevention lines (+36 1 486 5380); the pack keeps the general customer-service numbers.",
+    "Bank apps: each package opened on Google Play; title and developer checked (OTP Bank Nyrt., K&H Bank Zrt., Erste Bank Hungary Zrt., MBH Bank Nyrt., CIB Bank, UniCredit Bank, GRANIT Bank Nyrt., MagNet Magyar Közösségi Bank, Revolut Ltd). com.rbinternational.retail.mobileapp ('my Raiffeisen') is published by Raiffeisen Bank International AG; its Hungarian listing text refers to accounts at the Hungarian Raiffeisen Bank. hr.asseco.android.jimba.mUCI.hu is 'UniCredit mBanking' by UniCredit Bank (the .hu package; the bank's own docs say the app is on Google Play). hu.cardinal.mkb.mobilapp is the MBH corporate app; hu.mbhbank.banking (account-opening app) was not added.",
+    "premiumPrefixes left empty: Hungarian premium-rate services use the 90 national destination code (06-90, i.e. +3690) under NMHH decree 14/2020 (numbering plan) and 13/2020 (premium services), linked from nmhh.hu/azonositogazdalkodas, but the decree text on njt.hu could not be opened (connection reset), so the range is not confirmed from the regulator. Reviewer: confirm +3690 (and whether 91 is also premium) and add.",
+    "noCallRegister omitted: Hungary has no national telephone do-not-call register that I could confirm. The 'Robinson list' (1995. évi CXIX. törvény) concerns direct-marketing mail by name/address, not phone calls, and no official page was opened for it.",
+    "consumer: the user asked not to use fogyasztovedelem.kormany.hu (it also failed TLS for me), so the general consumer-protection authority (county government offices) is not listed. GVH (Competition Authority) is used: it takes consumer complaints on misleading/unfair commercial practices (phone +36 1 472-8851, ugyfelszolgalat@gvh.hu, complaint form on gvh.hu). Reviewer: decide whether GVH is the right consumer contact or replace it.",
+    "cyberCrime: NBSZ NKI (national CSIRT) takes IT-security incident reports 24/7 (+36 1 336 4833, incidens.nki.gov.hu, CSIRT@nki.gov.hu as printed on the page). Fraud victims should still go to the police (112); Hungary has no separate public cybercrime phone line that I could confirm.",
+    "police: police.hu tells people to call 112 (the single emergency number in Hungary).",
+    "Scam patterns: my web-search budget ran out early, so the patterns are based on well-known Hungarian scam types (fake parcel/customs fee SMS for Magyar Posta/Foxpost/GLS, fake bank call with 'biztonsági számla' and AnyDesk, NAV refund, MVM disconnection - NBSZ NKI published MVM phishing alerts, e.g. nki.gov.hu/wp-content/uploads/2026/01/Riasztas_0121.pdf and .../2025/06/Tajekoztato_MVM_0623.pdf, seen in search results only - 'Szia anya, új számom', e-matrica/útdíj pótdíj, KRÉTA/Ügyfélkapu password expiry, Paysafecard/crypto payment). I did not open police.hu or MNB warning pages for each one. Reviewer: compare with police.hu 'Bűnmegelőzés' and NBSZ NKI weekly alerts.",
+    "Patterns are tested on 21 realistic scam texts (all hit) and 14 normal messages (only 'sürgős' urgency weight 1 hits). Regexes use [a-z] instead of \\p{L} because Hungarian text is pure ASCII after normalisation and Python's re (used by check.py) has no \\p{L}. Negative lookbehinds skip 'ne/soha ne/senkinek ne adja meg' warnings. Brand keyword 'otp' alone was not used (also means one-time password); 'george' was not used (common name).",
+    "News sites (linksOnly): index.hu, telex.hu, 444.hu, hvg.hu, 24.hu, origo.hu, portfolio.hu, blikk.hu, magyarnemzet.hu, rtl.hu - domains from general knowledge, not individually opened."
+  ]
+}

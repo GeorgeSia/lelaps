@@ -1,0 +1,597 @@
+{
+  "schema": 1,
+  "type": "region",
+  "version": 2026121401,
+  "issuedAt": "2026-12-14",
+  "country": "AT",
+  "callingCode": "+43",
+  "languages": [
+    "de"
+  ],
+  "premiumPrefixes": [
+    "+43900",
+    "+43901",
+    "+43930",
+    "+43931",
+    "+43939"
+  ],
+  "scamPatterns": [
+    {
+      "id": "at-courier-fee",
+      "category": "courier",
+      "language": "*",
+      "any": [
+        "paket",
+        "sendung",
+        "zustell",
+        "lieferung",
+        "\\bzoll",
+        "\\bpost\\b",
+        "post\\.at",
+        "\\bdpd\\b",
+        "\\bgls\\b",
+        "dhl"
+      ],
+      "all": [
+        "(gebuhr|nachporto|(be)?zahlen sie|zahlung (von|uber|erforderlich|ausstehend)|begleichen|bestatigen sie|aktualisieren sie|adresse ([a-zß]+ ){0,2}(unvollstandig|falsch|fehlerhaft|ungultig|bestatigen|aktualisieren)|unvollstandige adresse|zustellung ([a-zß]+ ){0,3}(fehlgeschlagen|nicht moglich|ausgesetzt|gestoppt)|konnte nicht zugestellt)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "at-bank-lock",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "konto",
+        "karte",
+        "bank",
+        "online-?banking",
+        "zugang",
+        "sparkasse",
+        "erste bank",
+        "george",
+        "raiffeisen",
+        "\\belba\\b",
+        "bank austria",
+        "bawag",
+        "volksbank",
+        "\\btan\\b",
+        "pushtan"
+      ],
+      "all": [
+        "(gesperrt|sperrung|eingeschrankt|deaktiviert|blockiert|verifizier|bestatigen sie|reaktivier|ungewohnlich|verdachtig|aktualisieren sie|handlungsbedarf)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "at-tan-update",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(pushtan|cardtan|smstan|s ?identity|george ?go|elba|sicherheits-?app|tan-?verfahren|sicherheitsverfahren|freigabe-?app)[^.]{0,60}(lauft ab|ablauf|abgelaufen|aktualisier|erneuer|umstell|freischalt|reaktivier|verlier)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "at-tax-refund",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "finanzamt",
+        "finanzonline",
+        "finanzministerium",
+        "\\bbmf\\b",
+        "steuer",
+        "klimabonus"
+      ],
+      "all": [
+        "(ruckerstattung|erstattung|gutschrift|guthaben|ruckzahlung|anspruch|nachzahlung|mahnung|exekution|pfandung|saumnis)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "at-gov-id",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "id austria",
+        "handy-?signatur",
+        "e-?card",
+        "\\bogk\\b",
+        "gesundheitskasse",
+        "sozialversicherung",
+        "oesterreich\\.gv"
+      ],
+      "all": [
+        "(lauft ab|ablauf|abgelaufen|aktualisier|erneuer|verifizier|bestatigen sie|gesperrt|deaktiviert|ruckerstattung|erstattung|anspruch|guthaben)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "at-broadcast-fee",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "orf-? ?beitrag",
+        "\\bobs\\b",
+        "\\bgis\\b",
+        "rundfunkgebuhr"
+      ],
+      "all": [
+        "(ruckstand|ruckstandig|mahnung|exekution|ruckerstattung|erstattung|guthaben|bezahl|zahlung|bankdaten|lastschrift|sepa)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "at-police-fine",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "polizei",
+        "bundeskriminalamt",
+        "\\bbk\\b",
+        "staatsanwalt",
+        "gericht",
+        "inkasso",
+        "europol",
+        "interpol"
+      ],
+      "all": [
+        "(strafe|organmandat|anonymverfugung|haftbefehl|verfahren gegen|kaution|zahlung|uberweis|exekution|pfandung)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "at-utility-cut",
+      "category": "utility",
+      "language": "*",
+      "any": [
+        "strom",
+        "\\bgas\\b",
+        "energie",
+        "fernwarme",
+        "teilbetrag",
+        "zahlerstand",
+        "wien energie",
+        "\\bevn\\b"
+      ],
+      "all": [
+        "(sperr|abschalt|abstell|unterbrech|einstellung der (versorgung|lieferung)|ruckstand|unbezahlt|offen(e|er|en)? (betrag|rechnung|forderung)|mahnung|ruckerstattung|guthaben)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "at-family-new-number",
+      "category": "family_new_number",
+      "language": "*",
+      "any": [
+        "\\b(mama|papa|mami|papi|mutti|vati|mama und papa|oma|opa)\\b"
+      ],
+      "all": [
+        "(neue (handy|telefon)?nummer|neues handy|handy (ist )?(kaputt|ins wasser|ins klo|verloren|gestohlen|weg)|nummer (ist )?geandert|alte nummer ([a-zß]+ ){0,3}(loschen|nicht mehr))"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "at-prize",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "gewonnen",
+        "gewinnspiel",
+        "gewinner",
+        "verlosung",
+        "hauptgewinn"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "at-prize-strong",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "herzlichen gluckwunsch",
+        "sie haben gewonnen",
+        "du hast gewonnen",
+        "sie wurden ausgewahlt",
+        "du wurdest ausgewahlt",
+        "glucklich(e|er|en) gewinner"
+      ],
+      "all": [
+        "(€|euro|gutschein|iphone|preis|gewinn|bargeld)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "at-investment",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "krypto",
+        "bitcoin",
+        "trading",
+        "investier",
+        "rendite"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "at-investment-strong",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "garantiert(e|en)? (rendite|gewinn|ertrag)",
+        "sicher(e|en)? (rendite|gewinn)",
+        "\\d+\\s*%\\s*(rendite|gewinn)",
+        "\\d+\\s*%\\s*(pro|im|je|in der) (monat|woche|tag)",
+        "passives einkommen",
+        "geld (zu |in [a-zß]+ )?verdoppeln"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "at-urgency",
+      "category": "urgency",
+      "language": "*",
+      "any": [
+        "sofort",
+        "dringend",
+        "umgehend",
+        "unverzuglich",
+        "innerhalb von 24",
+        "binnen 24",
+        "innerhalb (der nachsten )?48",
+        "letzte (mahnung|warnung|erinnerung|aufforderung)",
+        "nur noch heute",
+        "heute noch"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "at-code-request",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(sende|senden|schick|nenn|gib|geben sie|teil|sag|leite|leiten)[a-zß]*[^.]{0,30}(\\bcode\\b|\\bpin\\b|\\btan\\b|passwort|kennwort|bestatigungscode|sms-code)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "at-account-link",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(klicken sie|tippen sie|melden sie sich|loggen sie sich|hier einloggen|uber den (folgenden |unten stehenden )?link|unter folgendem link|folgen sie dem link)"
+      ],
+      "all": [
+        "(konto|karte|online-?banking|bank|zugang|kundendaten|sicherheitsverfahren)"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "at-pay-untraceable",
+      "category": "payment_method",
+      "language": "*",
+      "all": [
+        "(paysafe|gutscheinkarte|guthabenkarte|geschenkkarte|gift ?card|(karte[a-zß]*|code[a-zß]*|gutschein[a-zß]*|voucher) ([a-zß]+ ){0,2}(google ?play|apple|itunes|steam|amazon|paysafe)|(google ?play|apple|itunes|steam) ?([a-zß]+ ){0,2}(karte|code|gutschein|gift|card|voucher)|bitcoin|\\bbtc\\b|\\busdt\\b|krypto|crypto|western union|moneygram|ria money)",
+        "((bezahl|zahl|begleich|kauf|besorg|hol)[a-zß]*[^.]{0,40}(paysafe|gutschein|gift|karte|voucher|bitcoin|btc|usdt|krypto|crypto|western|moneygram)|(schick|send|nenn|gib |geben sie|teil|fotografier|rubbel|kratz)[a-zß]*+(?! (sie |du |ihr |uns )?(niemals|nie|keine?n?|nicht))[^.]{0,40}(code|foto|ruckseite|bitcoin|btc|usdt|krypto|crypto|wallet)|(einzahl|uberweis|tausch|wechsel)[a-zß]*[^.]{0,40}(bitcoin|btc|usdt|krypto|crypto|wallet|automat))"
+      ],
+      "weight": 3
+    }
+  ],
+  "brands": [
+    {
+      "name": "Österreichische Post",
+      "domains": [
+        "post.at"
+      ],
+      "keywords": [
+        "osterreichische post",
+        "post.at",
+        "post ag"
+      ],
+      "phone": "0800 010 100",
+      "ibanCountries": [
+        "AT"
+      ]
+    },
+    {
+      "name": "DPD Austria",
+      "domains": [
+        "dpd.at",
+        "dpd.com"
+      ],
+      "keywords": [
+        "dpd"
+      ],
+      "phone": "05 03 73 420",
+      "ibanCountries": [
+        "AT"
+      ]
+    },
+    {
+      "name": "GLS",
+      "domains": [
+        "gls-group.eu",
+        "gls-group.com"
+      ],
+      "keywords": [
+        "gls"
+      ],
+      "ibanCountries": [
+        "AT"
+      ]
+    },
+    {
+      "name": "Erste Bank und Sparkassen",
+      "domains": [
+        "sparkasse.at",
+        "erstebank.at"
+      ],
+      "keywords": [
+        "erste bank",
+        "sparkasse",
+        "george"
+      ],
+      "phone": "05 0100 53333",
+      "ibanCountries": [
+        "AT"
+      ]
+    },
+    {
+      "name": "Raiffeisen",
+      "domains": [
+        "raiffeisen.at"
+      ],
+      "keywords": [
+        "raiffeisen",
+        "mein elba"
+      ],
+      "ibanCountries": [
+        "AT"
+      ]
+    },
+    {
+      "name": "Bank Austria",
+      "domains": [
+        "bankaustria.at"
+      ],
+      "keywords": [
+        "bank austria",
+        "unicredit"
+      ],
+      "ibanCountries": [
+        "AT"
+      ]
+    },
+    {
+      "name": "BAWAG",
+      "domains": [
+        "bawag.at"
+      ],
+      "keywords": [
+        "bawag"
+      ],
+      "phone": "05 99 05 995",
+      "ibanCountries": [
+        "AT"
+      ]
+    },
+    {
+      "name": "easybank",
+      "domains": [
+        "easybank.at"
+      ],
+      "keywords": [
+        "easybank"
+      ],
+      "ibanCountries": [
+        "AT"
+      ]
+    },
+    {
+      "name": "Volksbank",
+      "domains": [
+        "volksbank.at"
+      ],
+      "keywords": [
+        "volksbank",
+        "hausbanking"
+      ],
+      "ibanCountries": [
+        "AT"
+      ]
+    },
+    {
+      "name": "Finanzamt / FinanzOnline (BMF)",
+      "domains": [
+        "bmf.gv.at"
+      ],
+      "keywords": [
+        "finanzamt",
+        "finanzonline",
+        "bmf"
+      ],
+      "ibanCountries": [
+        "AT"
+      ]
+    },
+    {
+      "name": "oesterreich.gv.at / ID Austria",
+      "domains": [
+        "oesterreich.gv.at"
+      ],
+      "keywords": [
+        "oesterreich.gv.at",
+        "id austria",
+        "handy-signatur"
+      ],
+      "ibanCountries": [
+        "AT"
+      ]
+    },
+    {
+      "name": "ÖGK",
+      "domains": [
+        "gesundheitskasse.at",
+        "oegk.at"
+      ],
+      "keywords": [
+        "ogk",
+        "gesundheitskasse",
+        "e-card"
+      ],
+      "ibanCountries": [
+        "AT"
+      ]
+    },
+    {
+      "name": "ORF-Beitrag (OBS)",
+      "domains": [
+        "obs.at"
+      ],
+      "keywords": [
+        "orf-beitrag",
+        "orf beitrag",
+        "obs",
+        "gis"
+      ],
+      "phone": "050 200 800",
+      "ibanCountries": [
+        "AT"
+      ]
+    },
+    {
+      "name": "A1",
+      "domains": [
+        "a1.net"
+      ],
+      "keywords": [
+        "a1"
+      ],
+      "phone": "0800 664 100",
+      "ibanCountries": [
+        "AT"
+      ]
+    },
+    {
+      "name": "Magenta",
+      "domains": [
+        "magenta.at"
+      ],
+      "keywords": [
+        "magenta",
+        "t-mobile"
+      ],
+      "phone": "0676 2000",
+      "ibanCountries": [
+        "AT"
+      ]
+    },
+    {
+      "name": "Drei",
+      "domains": [
+        "drei.at"
+      ],
+      "keywords": [
+        "drei.at",
+        "hutchison drei"
+      ],
+      "ibanCountries": [
+        "AT"
+      ]
+    },
+    {
+      "name": "Wien Energie",
+      "domains": [
+        "wienenergie.at"
+      ],
+      "keywords": [
+        "wien energie"
+      ],
+      "ibanCountries": [
+        "AT"
+      ]
+    },
+    {
+      "name": "Wiener Netze",
+      "domains": [
+        "wienernetze.at"
+      ],
+      "keywords": [
+        "wiener netze"
+      ],
+      "ibanCountries": [
+        "AT"
+      ]
+    },
+    {
+      "name": "EVN",
+      "domains": [
+        "evn.at"
+      ],
+      "keywords": [
+        "evn"
+      ],
+      "phone": "0800 800 100",
+      "ibanCountries": [
+        "AT"
+      ]
+    }
+  ],
+  "bankApps": [
+    "at.erstebank.george",
+    "at.rsg.pfp",
+    "com.bankaustria.android.olb",
+    "at.volksbank.volksbankmobile",
+    "com.revolut.revolut"
+  ],
+  "contacts": {
+    "police": {
+      "name": {
+        "el": "Αστυνομία",
+        "en": "Police"
+      },
+      "phone": "133"
+    },
+    "cyberCrime": {
+      "name": {
+        "el": "Γραφείο αναφορών ηλεκτρονικού εγκλήματος (Bundeskriminalamt)",
+        "en": "Cybercrime reporting office (Federal Criminal Police)"
+      },
+      "url": "https://bundeskriminalamt.at/602/start.aspx",
+      "email": "against-cybercrime@bmi.gv.at"
+    },
+    "consumer": {
+      "name": {
+        "el": "Ένωση Καταναλωτών (VKI)",
+        "en": "Consumer association (VKI)"
+      },
+      "url": "https://vki.at"
+    },
+    "dataProtection": {
+      "name": {
+        "el": "Αρχή Προστασίας Δεδομένων Αυστρίας",
+        "en": "Austrian Data Protection Authority"
+      },
+      "phone": "01 52 152 0",
+      "url": "https://www.dsb.gv.at",
+      "email": "dsb@dsb.gv.at"
+    }
+  },
+  "news": [],
+  "companies": [
+    "A1",
+    "Magenta",
+    "Drei",
+    "Wien Energie",
+    "EVN",
+    "Verbund",
+    "Erste Bank",
+    "Sparkasse",
+    "Raiffeisen",
+    "Bank Austria",
+    "BAWAG",
+    "Volksbank"
+  ]
+}

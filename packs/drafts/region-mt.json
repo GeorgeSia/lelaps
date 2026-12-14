@@ -1,0 +1,522 @@
+{
+  "schema": 1,
+  "type": "region",
+  "country": "MT",
+  "version": 2026121401,
+  "issuedAt": "2026-12-14",
+  "callingCode": "+356",
+  "languages": [
+    "mt",
+    "en"
+  ],
+  "premiumPrefixes": [
+    "+35651",
+    "+35652",
+    "+35654"
+  ],
+  "scamPatterns": [
+    {
+      "id": "mt-courier-fee",
+      "category": "courier",
+      "language": "*",
+      "any": [
+        "malta ?post",
+        "pakkett",
+        "kunsinna",
+        "customs",
+        "tat-?tba[hħ][hħ]ir"
+      ],
+      "all": [
+        "(customs (fee|charge|duty|clearance)|re-?deliver|reschedul|(delivery|shipping|postage|handling) (fee|charge|cost)|unpaid|outstanding|on hold|held at|\\bpay\\b|settle|[hħ]las|t?[hħ]allas|im[hħ]allas|jigi (r)?ritornat|(confirm|update|verify|correct)\\b[^.]{0,25}\\b(address|details|indirizz)|(could|can) ?not (be )?deliver|(failed|missed|attempted) delivery)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "mt-bank-brand",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "\\bbov\\b",
+        "bank of valletta",
+        "\\bhsbc\\b",
+        "\\baps\\b",
+        "\\bbnf\\b",
+        "lombard",
+        "medirect",
+        "\\bkont\\b"
+      ],
+      "all": [
+        "(suspend|locked|blocked|frozen|restricted|deactivat|unusual|suspicious|new (payee|device)|(verify|update|confirm|validate|reactivate) (your )?(account|details|identity|information|security|card))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "mt-tax",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "commissioner for revenue",
+        "\\bcfr\\b",
+        "\\bmtca\\b",
+        "tax and customs",
+        "income tax",
+        "\\bvat\\b",
+        "rifuzjoni",
+        "taxxa",
+        "tax (refund|rebate|cheque)"
+      ],
+      "all": [
+        "(refund|rebate|rifuzjoni|overpa|\\bowe\\b|owed|outstanding|penalt|eligible|\\bclaim|pending|unpaid|(verify|confirm|update) (your )?(details|identity|bank))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "mt-fines",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "transport malta",
+        "\\blesa\\b",
+        "local enforcement",
+        "(traffic|parking|speeding) (fine|ticket|contravention)",
+        "\\bmulta\\b",
+        "kontravenzjoni"
+      ],
+      "all": [
+        "(unpaid|outstanding|overdue|\\bpay\\b|settle|penalt|court|tribunal|ħlas|ħallas|hallas|increase|final (notice|reminder))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "mt-police-fine",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "\\bpolice\\b",
+        "\\bpulizija\\b"
+      ],
+      "all": [
+        "(\\bfine\\b|\\bmulta\\b|penalt|kontravenzjoni)",
+        "(\\bpay\\b|settle|[hħ]las|t?[hħ]allas|online|card|link)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "mt-utility",
+      "category": "utility",
+      "language": "*",
+      "any": [
+        "enemalta",
+        "\\barms\\b",
+        "water services",
+        "\\bwsc\\b",
+        "electricity",
+        "\\bdawl\\b",
+        "melita"
+      ],
+      "all": [
+        "(disconnect|overdue|unpaid|outstanding|refund|rebate|overpa|cut off|suspend|maqtug|(update|confirm|verify) (your )?(payment|bank|card|details))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "mt-gov-benefit",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "social security",
+        "servizz",
+        "identita",
+        "gov\\.mt",
+        "cost of living",
+        "children.?s allowance",
+        "\\bcola\\b"
+      ],
+      "all": [
+        "(\\bclaim|verify|(update|confirm) (your )?(details|identity|bank|information)|eligible|entitled|bonus|refund|suspend|pending|unclaimed)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "mt-safe-account",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(?<!never ask you to )(?<!not ask you to )\\b(move|transfer)\\b (all |of )?(your |the )?(money|funds|savings|balance)[^.]{0,20} (in)?to (a |an )?(new |secure |safe |holding |protected )+account"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "mt-code-request",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(?<!never )(?<!not )(?<!n't )\\b(send|give|tell|share|read|forward|text)\\b (it |me |us |back |over )*(the |your |that |this )?(verification code|security code|one.time (pass)?code|(6|six).digit code|\\botp\\b|passcode|\\bpin\\b)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "mt-family-new-number",
+      "category": "family_new_number",
+      "language": "*",
+      "any": [
+        "\\b(mum|mummy|ma|mamma|ommi|dad|daddy|papa|missier|nanna|nannu)\\b"
+      ],
+      "all": [
+        "((new (number|phone|mobile)|(phone|mobile) ?(is |was |has )?(broke|broken|smashed|died|dead|stolen)|(lost|dropped|broke|smashed) my (phone|mobile)|save (this|my new) number|temporary number|old (number|phone) (doesn.?t|does not|isn.?t|is not|no longer)|text me (on|here)|this is my number now)|numru (l-?)?gdid|in-?numru l-?gdid|mobile (l-?)?gdid|(il-?)?mobile (inkiser|waqa)|tlift il-?mobile)"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "mt-investment-celebrity",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "robert abela",
+        "joseph muscat",
+        "dragons.? den",
+        "elon musk"
+      ],
+      "all": [
+        "(invest|crypto|bitcoin|trading|platform|profit|returns|earn)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "mt-prize",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "national lottery",
+        "\\blotto\\b",
+        "super ?5",
+        "rbaht",
+        "rebaht"
+      ],
+      "all": [
+        "(you (have |'ve )?won|winner|prize|claim|unclaimed|jackpot|rbaht|rebaht|premju)"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "mt-urgency",
+      "category": "urgency",
+      "language": "*",
+      "any": [
+        "by midnight",
+        "within (24|48|72) ?(h|hours)",
+        "final (reminder|warning)",
+        "last chance",
+        "(will be|is being) (closed|suspended|cancelled) today",
+        "illum stess",
+        "minnufih"
+      ],
+      "weight": 1
+    }
+  ],
+  "brands": [
+    {
+      "name": "MaltaPost",
+      "domains": [
+        "maltapost.com"
+      ],
+      "keywords": [
+        "maltapost",
+        "malta post"
+      ],
+      "phone": "2122 4421",
+      "ibanCountries": [
+        "MT"
+      ]
+    },
+    {
+      "name": "Bank of Valletta",
+      "domains": [
+        "bov.com"
+      ],
+      "keywords": [
+        "bov",
+        "bank of valletta"
+      ],
+      "ibanCountries": [
+        "MT"
+      ]
+    },
+    {
+      "name": "HSBC Malta",
+      "domains": [
+        "hsbc.com.mt"
+      ],
+      "keywords": [
+        "hsbc"
+      ],
+      "phone": "2380 2380",
+      "ibanCountries": [
+        "MT"
+      ]
+    },
+    {
+      "name": "APS Bank",
+      "domains": [
+        "apsbank.com.mt"
+      ],
+      "keywords": [
+        "aps bank",
+        "apsbank"
+      ],
+      "phone": "2122 6644",
+      "ibanCountries": [
+        "MT"
+      ]
+    },
+    {
+      "name": "BNF Bank",
+      "domains": [
+        "bnf.bank"
+      ],
+      "keywords": [
+        "bnf"
+      ],
+      "phone": "2260 1000",
+      "ibanCountries": [
+        "MT"
+      ]
+    },
+    {
+      "name": "Lombard Bank",
+      "domains": [
+        "lombardmalta.com"
+      ],
+      "keywords": [
+        "lombard"
+      ],
+      "phone": "2558 1117",
+      "ibanCountries": [
+        "MT"
+      ]
+    },
+    {
+      "name": "MeDirect",
+      "domains": [
+        "medirect.com.mt"
+      ],
+      "keywords": [
+        "medirect"
+      ],
+      "phone": "2557 4400",
+      "ibanCountries": [
+        "MT"
+      ]
+    },
+    {
+      "name": "Malta Tax and Customs Administration",
+      "domains": [
+        "mtca.gov.mt",
+        "cfr.gov.mt"
+      ],
+      "keywords": [
+        "mtca",
+        "commissioner for revenue",
+        "cfr",
+        "tax and customs"
+      ],
+      "ibanCountries": [
+        "MT"
+      ]
+    },
+    {
+      "name": "Social Security (Servizz.gov)",
+      "domains": [
+        "socialsecurity.gov.mt",
+        "servizz.gov.mt",
+        "gov.mt"
+      ],
+      "keywords": [
+        "social security",
+        "servizz",
+        "sigurta socjali"
+      ],
+      "phone": "+356 2125 5153",
+      "ibanCountries": [
+        "MT"
+      ]
+    },
+    {
+      "name": "Identità",
+      "domains": [
+        "identita.gov.mt"
+      ],
+      "keywords": [
+        "identita"
+      ],
+      "phone": "2590 4000",
+      "ibanCountries": [
+        "MT"
+      ]
+    },
+    {
+      "name": "Transport Malta",
+      "domains": [
+        "transport.gov.mt"
+      ],
+      "keywords": [
+        "transport malta"
+      ],
+      "phone": "2122 2203",
+      "ibanCountries": [
+        "MT"
+      ]
+    },
+    {
+      "name": "LESA",
+      "domains": [
+        "les.gov.mt",
+        "lesa.gov.mt"
+      ],
+      "keywords": [
+        "lesa",
+        "local enforcement"
+      ],
+      "phone": "2347 7400",
+      "ibanCountries": [
+        "MT"
+      ]
+    },
+    {
+      "name": "Enemalta",
+      "domains": [
+        "enemalta.com.mt"
+      ],
+      "keywords": [
+        "enemalta"
+      ],
+      "ibanCountries": [
+        "MT"
+      ]
+    },
+    {
+      "name": "ARMS",
+      "domains": [
+        "arms.com.mt"
+      ],
+      "keywords": [
+        "arms ltd",
+        "arms"
+      ],
+      "phone": "8007 2222",
+      "ibanCountries": [
+        "MT"
+      ]
+    },
+    {
+      "name": "Water Services Corporation",
+      "domains": [
+        "wsc.com.mt"
+      ],
+      "keywords": [
+        "water services",
+        "wsc"
+      ],
+      "phone": "8007 6400",
+      "ibanCountries": [
+        "MT"
+      ]
+    },
+    {
+      "name": "GO",
+      "domains": [
+        "go.com.mt"
+      ],
+      "keywords": [
+        "go plc",
+        "go.com.mt"
+      ],
+      "phone": "8007 2121",
+      "ibanCountries": [
+        "MT"
+      ]
+    },
+    {
+      "name": "Epic",
+      "domains": [
+        "epic.com.mt"
+      ],
+      "keywords": [
+        "epic.com.mt",
+        "epic malta"
+      ],
+      "phone": "9999 9247",
+      "ibanCountries": [
+        "MT"
+      ]
+    },
+    {
+      "name": "Melita",
+      "domains": [
+        "melita.com"
+      ],
+      "keywords": [
+        "melita"
+      ],
+      "phone": "2727 0270",
+      "ibanCountries": [
+        "MT"
+      ]
+    }
+  ],
+  "bankApps": [
+    "bov.bankingapp.android",
+    "mt.hsbc.hsbcmt",
+    "eu.newfrontier.iBanking.mobile.APS",
+    "com.bnf.prod",
+    "com.medirect.MobileApp",
+    "com.lombardmobiletoken"
+  ],
+  "contacts": {
+    "police": {
+      "name": {
+        "en": "Malta Police (emergency)",
+        "el": "Αστυνομία Μάλτας (έκτακτη ανάγκη)"
+      },
+      "phone": "112"
+    },
+    "cyberCrime": {
+      "name": {
+        "en": "Malta Police Cyber Crime Unit",
+        "el": "Μονάδα Ηλεκτρονικού Εγκλήματος της Αστυνομίας Μάλτας"
+      },
+      "phone": "2294 2231",
+      "email": "computer.crime@gov.mt"
+    },
+    "consumer": {
+      "name": {
+        "en": "Malta Competition and Consumer Affairs Authority (MCCAA)",
+        "el": "Αρχή Ανταγωνισμού και Καταναλωτικών Υποθέσεων Μάλτας (MCCAA)"
+      },
+      "phone": "8007 4400",
+      "url": "https://mccaa.org.mt"
+    },
+    "dataProtection": {
+      "name": {
+        "en": "Information and Data Protection Commissioner (IDPC)",
+        "el": "Επίτροπος Πληροφοριών και Προστασίας Δεδομένων (IDPC)"
+      },
+      "phone": "2328 7100",
+      "url": "https://idpc.org.mt"
+    }
+  },
+  "news": [],
+  "companies": [
+    "GO",
+    "Epic",
+    "Melita",
+    "Enemalta",
+    "ARMS",
+    "Water Services Corporation",
+    "Bank of Valletta",
+    "HSBC Malta",
+    "APS Bank",
+    "BNF Bank",
+    "MeDirect"
+  ]
+}

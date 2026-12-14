@@ -1,0 +1,103 @@
+{
+  "country": "RO",
+  "brands": {
+    "Poșta Română": {
+      "phone": "https://www.posta-romana.ro/contact.html"
+    },
+    "FAN Courier": {
+      "phone": "https://www.fancourier.ro/contact/"
+    },
+    "Sameday": {
+      "phone": "https://sameday.ro/contact/"
+    },
+    "Cargus": {
+      "phone": "https://www.cargus.ro/"
+    },
+    "DPD România": {
+      "phone": "https://www.dpd.com/ro/ro/suport-dpd/contact/"
+    },
+    "Banca Transilvania": {
+      "phone": "https://www.bancatransilvania.ro/call-center"
+    },
+    "BCR": {
+      "phone": "https://www.bcr.ro/ro/contact"
+    },
+    "BRD": {
+      "phone": "https://www.brd.ro/contacteaza-ne"
+    },
+    "ING Bank": {
+      "phone": "https://ing.ro/ing-in-romania/contact"
+    },
+    "Raiffeisen Bank": {
+      "phone": "https://www.raiffeisen.ro/ro/persoane-fizice/contacteaza-ne.html"
+    },
+    "CEC Bank": {
+      "phone": "https://www.cec.ro/contact"
+    },
+    "UniCredit Bank": {
+      "phone": "https://www.unicredit.ro/ro/persoane-fizice/asistenta.html"
+    },
+    "ANAF": {
+      "phone": "https://www.anaf.ro/portal/contact"
+    },
+    "Vodafone": {
+      "phone": "https://www.vodafone.ro/asistenta/modalitati-de-contact/contact-telefonic"
+    },
+    "Electrica Furnizare": {
+      "phone": "https://www.electricafurnizare.ro/contact/"
+    },
+    "PPC Energie": {
+      "phone": "https://www.ppcenergy.ro/contact/"
+    },
+    "E.ON": {
+      "phone": "https://www.eon.ro/contact"
+    },
+    "ENGIE": {
+      "phone": "https://www.engie.ro/contact/"
+    }
+  },
+  "bankApps": {
+    "ro.btrl.pay": "https://play.google.com/store/apps/details?id=ro.btrl.pay",
+    "ro.bcr.georgego": "https://play.google.com/store/apps/details?id=ro.bcr.georgego",
+    "ro.brd.udp.prd": "https://play.google.com/store/apps/details?id=ro.brd.udp.prd",
+    "brd.bankingapp.android": "https://play.google.com/store/apps/details?id=brd.bankingapp.android",
+    "ro.ing.mobile.banking.android.activity": "https://play.google.com/store/apps/details?id=ro.ing.mobile.banking.android.activity",
+    "ro.raiffeisen.smartmobile": "https://play.google.com/store/apps/details?id=ro.raiffeisen.smartmobile",
+    "hr.asseco.android.jimba.cecro": "https://play.google.com/store/apps/details?id=hr.asseco.android.jimba.cecro",
+    "hr.asseco.android.jimba.mUCI.ro": "https://play.google.com/store/apps/details?id=hr.asseco.android.jimba.mUCI.ro",
+    "libra.mobile.banking": "https://play.google.com/store/apps/details?id=libra.mobile.banking",
+    "com.garantibank.cepsubesiro": "https://play.google.com/store/apps/details?id=com.garantibank.cepsubesiro",
+    "com.revolut.revolut": "https://play.google.com/store/apps/details?id=com.revolut.revolut"
+  },
+  "contacts": {
+    "police": "https://www.politiaromana.ro/ro/contact",
+    "cyberCrime": "https://pnrisc.dnsc.ro/",
+    "consumer": "https://www.anpc.ro/",
+    "dataProtection": "https://www.dataprotection.ro/?page=contact&lang=ro"
+  },
+  "notes": [
+    "Web search budget ran out early, so every fact here comes from opening the official page itself (scripted https fetch or the built-in browser). Nothing was taken from third-party directories. Only https pages with valid certificates were used.",
+    "Play Store: ro.btrl.mobile (BT24) now returns 404 on Google Play (unpublished; BT now sends customers to BT Pay), so it was left out. com.advantage.RaiffeisenBank (old Raiffeisen app) also returns 404. com.garantibank.cepsubesiro is now listed as 'Garanti RBI' (Garanti BBVA is being merged into Raiffeisen); the reviewer may drop it later. brd.bankingapp.android (MyBRD Mobile) is BRD's older app, still listed.",
+    "Poșta Română: 021 9393 is on the contact page, but the home page shows a notice that this call center is temporarily unavailable. Check before publishing.",
+    "Sameday: 021 637 06 60 is the company contact number on sameday.ro/contact (next to the head office address). The site gives no separate customer line; customers are pointed to the app/chat.",
+    "Cargus: 021 9330 appears in the header of cargus.ro with no label; cargus.ro/contact returns 404. Confirm it is the customer line.",
+    "BCR: 021 407 42 00 is labelled 'from abroad, normal tariff'; inside Romania BCR lists *2227 (a star code, which the phone format does not allow). BCR's fraud line 0373 514 228 (24/7) is on the same page.",
+    "ING: the page lists '031 406 2ING / 031 406 2464'. Card Stop 021 402 8599 is on ing.ro.",
+    "Raiffeisen: 021 306 3002 (the page writes 004 021 306 3002); *2000 also exists.",
+    "UniCredit Bank Romania: 021 200 2020 (24/7, normal tariff) is on the 'Asistență' page.",
+    "Vodafone: the page writes 0372.02.2222 (Relații Clienți). Stored as '0372 02 2222'.",
+    "No phone for Orange (the only non-short number on orange.ro/contact, 0374 300 300, is shown with a Business consultant text), Digi (contact page needs a login), Hidroelectrica (site did not respond), Ghișeul.ro (blocks scripted access, no phone checked), CNPP, eMAG, Revolut, Libra.",
+    "Libra Internet Bank: its app (libra.mobile.banking) is listed, but it is not a brand, to keep the list at 25.",
+    "Revolut and DPD have no ibanCountries: Revolut issues LT IBANs, and DPD Romania uses the global dpd.com domain.",
+    "ANPC: anpc.ro shows 'Telefonul Consumatorului: 021 9551' and the online complaint form at eservicii.anpc.ro. The old TelVerde 0800 080 999 is NOT used (it seems outdated). The site has a browser check that passed on its own in the built-in browser; no challenge was solved. www.anpc.gov.ro has a certificate error and was not used.",
+    "DNSC: www.dnsc.ro blocks scripted access. 1911 (24/7) and the reporting form come from DNSC's official reporting platform pnrisc.dnsc.ro. The email alerts@dnsc.ro seen in press reports could not be checked on an official page, so it was left out.",
+    "Police: politiaromana.ro/ro/contact says to call 112 for emergencies, and that emergencies cannot be reported through the site or by email. The page has no dedicated online-fraud reporting channel.",
+    "ANSPDCP: central phone +40 318 059 211 (stored as 031 805 9211) and anspdcp@dataprotection.ro.",
+    "Premium prefixes: ANCOM Decision 375/2013 (National Numbering Plan, consolidated 15 Feb 2023), art. 26: 0900 and 0903 = special-tariff information/entertainment/games/contests, 0906 = adult entertainment. 0901, 0902, 0904, 0905 and 0907–0909 are reserved, not allocated.",
+    "No-call register: no national phone do-not-call (Robinson) register for Romania was found. Marketing calls depend on consent under GDPR and Law 506/2004. The search budget ran out before this could be fully confirmed, so noCallRegister was left out. The reviewer should confirm.",
+    "Scam patterns: based on the scam types in the brief, on BRD's home-page warning (seen on brd.ro: ANAF, banks or other authorities never ask you to move money; never make 'test bank transactions' requested by phone), and on DNSC vishing alerts (fake Police/BNR/DNSC calls asking to move money to a 'safe account' or pay a fine) as reported in press coverage of DNSC (digi24.ro, antena3.ro, bzi.ro). The DNSC originals on dnsc.ro could not be opened by script. Also covered: fake courier fees (FAN/Sameday/Poșta Română), ANAF refunds, utility disconnection, 'Mama, am număr nou', fake investment platforms (DNSC warned about fake news sites promising quick gains), rovinietă/fines, and payment by Paysafe, gift cards, crypto or Bitcoin ATMs. Each pattern was tested on 15 sample scam texts (all matched) and 10 everyday texts (only weight-1 hits: 'castigat' and 'imediat').",
+    "Pattern note: the GR pack uses \\p{L}, which Python's re rejects, so these patterns use [a-z] / [а-я] and ASCII \\b only (on normalised text, Romanian is ASCII).",
+    "Languages: ['ro'] only (the pack format allows any list; GR has el and en)."
+  ],
+  "premiumPrefixes": "https://www.ancom.ro/uploads/forms_files/Decizia_ANCOM_Nr_375_2013_Consolidata_15_feb_20231702643537.pdf"
+}

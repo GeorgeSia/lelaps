@@ -1,0 +1,147 @@
+{
+  "country": "SI",
+  "brands": {
+    "Pošta Slovenije": {
+      "domains": "https://www.posta.si/",
+      "phone": "https://www.posta.si/"
+    },
+    "GLS": {
+      "domains": "https://www.gls-group.com/"
+    },
+    "DPD": {
+      "domains": "https://www.dpd.si/"
+    },
+    "NLB": {
+      "domains": "https://www.nlb.si/",
+      "phone": "https://www.nlb.si/kontakt"
+    },
+    "OTP banka": {
+      "domains": "https://www.otpbanka.si/",
+      "phone": "https://www.otpbanka.si/kontakt"
+    },
+    "Intesa Sanpaolo Bank": {
+      "domains": "https://www.intesasanpaolobank.si/",
+      "phone": "https://www.intesasanpaolobank.si/"
+    },
+    "Addiko Bank": {
+      "domains": "https://www.addiko.si/",
+      "phone": "https://www.addiko.si/kontakti/"
+    },
+    "Banka Sparkasse": {
+      "domains": "https://www.sparkasse.si/",
+      "phone": "https://www.sparkasse.si/sl/prebivalstvo/pomoc/kontakt"
+    },
+    "Gorenjska banka": {
+      "domains": "https://www.gbkr.si/",
+      "phone": "https://www.gbkr.si/"
+    },
+    "Delavska hranilnica": {
+      "domains": "https://www.dh.si/",
+      "phone": "https://www.dh.si/"
+    },
+    "Deželna banka Slovenije": {
+      "domains": "https://www.dbs.si/",
+      "phone": "https://www.dbs.si/osebne-finance/kontakt"
+    },
+    "UniCredit Banka Slovenija": {
+      "domains": "https://www.unicreditbank.si/",
+      "phone": "https://www.unicreditbank.si/"
+    },
+    "FURS": {
+      "domains": "https://www.fu.gov.si/",
+      "phone": "https://www.fu.gov.si/kontakti/kontaktni_center_furs/"
+    },
+    "eUprava": {
+      "domains": "https://www.gov.si/",
+      "phone": "https://e-uprava.gov.si/"
+    },
+    "ZZZS": {
+      "domains": "https://www.zzzs.si/",
+      "phone": "https://www.zzzs.si/"
+    },
+    "ZPIZ": {
+      "domains": "https://www.zpiz.si/"
+    },
+    "DARS": {
+      "domains": "https://www.dars.si/",
+      "phone": "https://www.dars.si/"
+    },
+    "Telekom Slovenije": {
+      "domains": "https://www.telekom.si/",
+      "phone": "https://www.telekom.si/"
+    },
+    "A1 Slovenija": {
+      "domains": "https://www.a1.si/",
+      "phone": "https://www.a1.si/"
+    },
+    "Telemach": {
+      "domains": "https://www.telemach.si/",
+      "phone": "https://www.telemach.si/kontakt"
+    },
+    "T-2": {
+      "domains": "https://www.t-2.net/",
+      "phone": "https://www.t-2.net/"
+    },
+    "GEN-I": {
+      "domains": "https://www.gen-i.si/",
+      "phone": "https://www.gen-i.si/"
+    },
+    "Elektro energija": {
+      "domains": "https://www.elektro-energija.si/",
+      "phone": "https://www.elektro-energija.si/"
+    },
+    "Petrol": {
+      "domains": "https://www.petrol.si/",
+      "phone": "https://www.petrol.si/"
+    },
+    "ECE": {
+      "domains": "https://www.ece.si/",
+      "phone": "https://www.ece.si/"
+    },
+    "Energija plus": {
+      "domains": "https://www.energijaplus.si/",
+      "phone": "https://www.energijaplus.si/"
+    },
+    "Bolha": {
+      "domains": "https://www.bolha.com/"
+    }
+  },
+  "bankApps": {
+    "co.infinum.nlb": "https://play.google.com/store/apps/details?id=co.infinum.nlb",
+    "co.infinum.nlb.pro": "https://play.google.com/store/apps/details?id=co.infinum.nlb.pro",
+    "si.nlbpay.slovenija": "https://play.google.com/store/apps/details?id=si.nlbpay.slovenija",
+    "si.nkbm.bnk.android": "https://play.google.com/store/apps/details?id=si.nkbm.bnk.android",
+    "hr.asseco.android.intesa.isbd.isps": "https://play.google.com/store/apps/details?id=hr.asseco.android.intesa.isbd.isps",
+    "com.comtrade.banking.mhyposi": "https://play.google.com/store/apps/details?id=com.comtrade.banking.mhyposi",
+    "com.halcom.mobile.hybrid.ext2.kspksi22": "https://play.google.com/store/apps/details?id=com.halcom.mobile.hybrid.ext2.kspksi22",
+    "com.abtechgroup.leonus.gbkr.retail.prod": "https://play.google.com/store/apps/details?id=com.abtechgroup.leonus.gbkr.retail.prod",
+    "com.abtechgroup.leonus.gbkr": "https://play.google.com/store/apps/details?id=com.abtechgroup.leonus.gbkr",
+    "com.hrc.eb.mobile.android.hibismobiledbs": "https://play.google.com/store/apps/details?id=com.hrc.eb.mobile.android.hibismobiledbs",
+    "com.hrc.eb.mobile.android.hibismobiledh": "https://play.google.com/store/apps/details?id=com.hrc.eb.mobile.android.hibismobiledh",
+    "hr.asseco.android.jimba.mUCI.si": "https://play.google.com/store/apps/details?id=hr.asseco.android.jimba.mUCI.si",
+    "com.revolut.revolut": "https://play.google.com/store/apps/details?id=com.revolut.revolut"
+  },
+  "contacts": {
+    "police": "https://www.policija.si/",
+    "cyberCrime": "https://www.cert.si/prijava-incidenta/",
+    "consumer": "https://www.gov.si/drzavni-organi/organi-v-sestavi/trzni-inspektorat/",
+    "dataProtection": "https://www.ip-rs.si/"
+  },
+  "notes": [
+    "DRAFT. Researched 2026-12-14. Every brand phone was read on the company's own site (page in brands[name].phone); bank apps were opened on Google Play and the developer checked (NLB d.d., OTP banka d.d., Intesa Sanpaolo Bank, Addiko Bank, Banka Sparkasse d.d., Gorenjska Banka d.d., UniCredit Banka Slovenija d.d., HRC d.o.o. for mDBS/DH Mobilni). Most packages were also found as links on the bank's own site.",
+    "mDBS (Deželna banka Slovenije) and DH Mobilni (Delavska hranilnica) are published by HRC d.o.o., the banks' software vendor, not the banks. mDBS is linked from dbs.si and its Play description names Deželna banka Slovenije; dh.si names the app 'DH Mobilni' but I did not see a Play link on dh.si. Reviewer: confirm.",
+    "Flik Pay (si.bankart.flik, linked from dbs.si) left out: the Play page did not load for me. NLB Pay (si.nlbpay.slovenija) is a wallet app from NLB d.d.; kept like the Greek pack keeps helper apps.",
+    "OTP banka: SKB and NKBM merged into OTP banka; the surviving app is mBank@Net (si.nkbm.bnk.android). Old SKB app not included.",
+    "eUprava phone 080 2002 is the portal's technical help line (e-uprava.gov.si 'Za tehnično pomoč'). Kept because scammers copy eUprava, but the reviewer may prefer no phone.",
+    "Telekom Slovenije 041 700 700 is labelled 'Kontakt' on telekom.si. DARS 01 518 83 50 is the 24/7 toll call centre (dars.si); evinjeta.dars.si is the only official e-vignette shop per dars.si. darsgo.si added from memory as the DARS Go toll domain: reviewer confirm.",
+    "Intesa Sanpaolo Bank and UniCredit sites block automated fetches (403); numbers were read from the raw homepage HTML ('Kontaktni center 080 13 18', 'Kontaktni center +386 (0) 1 5876 600').",
+    "No phone for GLS, DPD, ZPIZ, Bolha: not confirmed on their own sites (dpd.si refused connection, GLS page empty). Bolha says it never offers courier pickup.",
+    "Brand keyword 'posta' alone was avoided because 'e-pošta' means e-mail; 'telekom', 'petrol', 'ece', 'a1', 'otp', 'dbs' are short and may be noisy: reviewer check.",
+    "premiumPrefixes left EMPTY: the Slovenian 090 range is used for premium-rate services (Telekom Slovenije's '090' terms, telekom.si), but I could not read the AKOS numbering plan itself (uradni-list.si certificate error from this machine; AKOS PDF not machine-readable). Per the no-insecure-pages rule, the uradni-list.si page was skipped, not bypassed. Likely value: +38690. Reviewer: confirm on akos-rs.si / Splošni akt o načrtu oštevilčenja (Uradni list RS 55/23, 124/23).",
+    "No national do-not-call register found in Slovenia. ZEKom-2 Art. 226 requires prior consent for automated marketing calls; an older directory opt-out mark existed (24ur.com, 2013). noCallRegister omitted.",
+    "Contacts: police 113 (policija.si 'Klic v sili 113'; anonymous line 080 1200 also exists). Cyber: SI-CERT, report by e-mail to cert@cert.si (cert.si/prijava-incidenta; SI-CERT gives no phone support for reports; phishing@cert.si is cited in news but not on that page, so left out). Consumer: Tržni inšpektorat RS (TIRS) 01 280 87 00, complaints via eUprava form. Data protection: Informacijski pooblaščenec 01 230 97 30 (ip-rs.si footer). Greek names are my translations.",
+    "Scam patterns based on: Pošta Slovenije warnings (only 'POSTA'/'Paketomat' senders, never prepayment only, check sledenje.posta.si / 080 14 00) as quoted by 24ur/n1info/zurnal24; SI-CERT / Varni na internetu reports of SMS and Viber/WhatsApp smishing (rtvslo.si); Združenje bank Slovenije warning 'Živjo, mama in očka, moj telefon je pokvarjen. To je moja nova mobilna številka' (n1info.si, svet24.si); FURS warnings about fake tax refund SMS/e-mail (gov.si news 2023-08-17, n1info 'Furs opozarja: ne klikajte, nimate preplačanega davka'); gov.si 2026-05-18 warning of fake SMS in the name of NCUP (traffic fine); DARS vignette/toll SMS phishing (svet24.si); police warnings about fake SMS traffic fines; Bolha fake buyer / courier links (siol.net, n1info Delavska hranilnica warning).",
+    "Patterns were tested in Python on normalised text (16 scam samples, 18 normal messages incl. real bank OTP SMS 'Kode ne posredujte nikomur', parcel delivered notices, birthday wishes). Patterns use [a-z] instead of \\p{L} so check.py (Python re) can compile them; the app's Java regex reads them the same way.",
+    "Known weak spots: si-tax-refund and si-utility-cut also match genuine reminders (same as the Greek pack); si-bank-lock 'racun' also means 'bill'."
+  ]
+}

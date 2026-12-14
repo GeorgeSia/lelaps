@@ -1,0 +1,547 @@
+{
+  "schema": 1,
+  "type": "region",
+  "country": "FR",
+  "version": 2026121401,
+  "issuedAt": "2026-12-14",
+  "callingCode": "+33",
+  "languages": [
+    "fr"
+  ],
+  "premiumPrefixes": [
+    "+3389"
+  ],
+  "scamPatterns": [
+    {
+      "id": "fr-courier-fee",
+      "category": "courier",
+      "language": "*",
+      "any": [
+        "\\bcolis\\b",
+        "colissimo",
+        "chronopost",
+        "la poste",
+        "\\blivraison",
+        "\\bdouane",
+        "\\bdpd\\b",
+        "mondial relay",
+        "\\bcoursier"
+      ],
+      "all": [
+        "(frais (de |d.)?(livraison|douane|port|envoi|reexpedition|reprogrammation|stockage|traitement|dedouanement|reception)|droits? de douane|dedouan|payer|paye[rz]\\b|reglez|regler|reglement|paiement|confirme[rz]? (votre |vos |l.)?(adresse|coordonnees|livraison)|mettre a jour (votre |vos |l.)?(adresse|coordonnees)|adresse (de livraison )?(incomplete|incorrecte|erronee|invalide|manquante)|en attente de (paiement|reglement|confirmation))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "fr-bank-lock",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "\\bcompte",
+        "\\bcarte\\b",
+        "\\bbanque",
+        "bancaire",
+        "\\bvirement",
+        "espace client",
+        "\\bacces\\b"
+      ],
+      "all": [
+        "(suspendu|suspension|bloque|blocage|desactive|restreint|verrouille|operation (suspecte|inhabituelle|frauduleuse)|activite (suspecte|inhabituelle)|paiement (suspect|inhabituel)|tentative de (paiement|connexion)|verifie[rz] (votre|vos)|confirme[rz] (votre|vos) (identite|coordonnees|informations|donnees)|certificat (de securite|electronique)|(expire|expiration) (de votre|de la|du)? ?(carte|compte|acces|cle))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "fr-bank-not-you",
+      "category": "bank",
+      "language": "*",
+      "all": [
+        "(si (ce n.est pas vous|vous n.etes pas (a l.origine|l.auteur))|pas a l.origine|non autorise|n.avez pas effectue)",
+        "(operation|paiement|virement|achat|transaction|prelevement|commande)",
+        "(contacte[rz]|appele[rz]|rappele[rz]|composez|cliquez|annule[rz]|opposition|service (des )?fraudes?|conseiller)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "fr-safe-account",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "compte (securise|de securite|protege|temporaire|sequestre|tampon)",
+        "(mettre|placer|transferer) (votre argent|vos fonds|votre epargne|vos economies) (a l.abri|en securite)",
+        "(coursier|agent|livreur|technicien)[^.]{0,40}(recuperer|chercher|passer prendre|recupere)[^.]{0,20}(votre |vos )?(carte|cartes|chequier)"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "fr-code-request",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(?<!ne )(?<!ne le )(?<!ne nous )(?<!ne les )(envoye[rz]|communique[rz]|donne[rz]|transmet(tez|tre)|dicte[rz]|indique[rz]|lisez|recopiez|renvoye[rz])[^.]{0,30}(code|otp|mot de passe|identifiant|cryptogramme)(?![^.]{0,25}(a personne|jamais))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "fr-gov-refund",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "impots",
+        "\\bdgfip\\b",
+        "tresor public",
+        "finances publiques",
+        "\\bameli\\b",
+        "assurance maladie",
+        "carte vitale",
+        "\\bcaf\\b",
+        "\\bcpf\\b",
+        "compte formation",
+        "france travail",
+        "\\bants\\b",
+        "\\burssaf\\b",
+        "gouv\\.fr"
+      ],
+      "all": [
+        "(rembourse|remboursement|trop[- ]percu|restitution|regularis|en attente de (paiement|versement)|droits? (cpf|a la formation)|droits? (expire|perdu)|expire|renouvel|mettre a jour|mise a jour|impaye|majoration|penalite|dossier (incomplet|en attente|bloque)|nouvelle carte vitale|versement)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "fr-fine-toll",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "\\bamende",
+        "contravention",
+        "\\bantai\\b",
+        "proces[- ]verbal",
+        "\\bpeage",
+        "stationnement",
+        "exces de vitesse",
+        "crit.?air",
+        "bip ?& ?go",
+        "\\bulys\\b",
+        "\\bsanef\\b",
+        "autoroute"
+      ],
+      "all": [
+        "(payer|paye[rz]\\b|reglez|regler|reglement|paiement|impaye|majoration|majoree|en attente|avant le|sous \\d+ ?(jours|h))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "fr-utility-cut",
+      "category": "utility",
+      "language": "*",
+      "any": [
+        "\\bedf\\b",
+        "engie",
+        "totalenergies",
+        "electricite",
+        "\\bgaz\\b",
+        "compteur",
+        "linky",
+        "facture",
+        "\\bsfr\\b",
+        "bouygues",
+        "\\borange\\b",
+        "free mobile",
+        "freebox",
+        "abonnement",
+        "cheque energie"
+      ],
+      "all": [
+        "(coupure|suspension|resiliation|impaye|retard de paiement|echec (du |de |de votre )?(paiement|prelevement)|prelevement (a echoue|rejete|refuse)|regularis|remboursement|trop[- ]percu|cheque energie)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "fr-family-new-number",
+      "category": "family_new_number",
+      "language": "*",
+      "any": [
+        "\\bmaman\\b",
+        "\\bpapa\\b",
+        "\\bmamie\\b",
+        "\\bpapy\\b",
+        "\\bpapi\\b",
+        "\\bmam\\b"
+      ],
+      "all": [
+        "(nouveau (numero|num|portable|telephone|tel)\\b|(change|perdu|casse) (de |mon )?(numero|telephone|portable|tel)\\b|mon (telephone|portable|tel) (est )?(casse|tombe|perdu|en panne|hs)\\b|c.est mon nouveau|enregistre[rz]? (ce|mon) (nouveau )?numero)"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "fr-prize",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "\\bgagne",
+        "gagnant",
+        "\\bcadeau",
+        "tirage au sort",
+        "\\blot\\b",
+        "recompense"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "fr-prize-strong",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "felicitations",
+        "vous avez (ete )?(gagne|selectionne|tire au sort)",
+        "(heureux|grand) gagnant",
+        "vous etes (le |l.un des |l.une des )?(heureux |heureuse )?gagnant"
+      ],
+      "all": [
+        "(cadeau|\\blot\\b|\\bprix\\b|recompense|€|euros?\\b|carte cadeau|iphone|tirage|gagne)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "fr-investment",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "crypto",
+        "bitcoin",
+        "investissement",
+        "investir",
+        "rendement",
+        "trading",
+        "placement"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "fr-investment-strong",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "rendements? (garanti|assure|eleve)",
+        "gains? (garanti|assure|rapide)",
+        "\\d+ ?% (par|chaque|tous les) (mois|semaine|jour)",
+        "doubler (votre|vos|son|sa) (capital|argent|mise|investissement)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "fr-urgency",
+      "category": "urgency",
+      "language": "*",
+      "any": [
+        "\\burgent",
+        "immediatement",
+        "sous 24 ?h",
+        "sous 48 ?h",
+        "dans les 24 ?h",
+        "avant minuit",
+        "dernier (avis|rappel|delai)",
+        "derniere (relance|chance)",
+        "sans (action|reponse) de votre part",
+        "aujourd.hui (seulement|uniquement|dernier delai)"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "fr-account-link",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(cliquez|cliquer|connectez[- ]vous|suivez le lien|mettez a jour vos (informations|coordonnees))"
+      ],
+      "all": [
+        "(compte|carte|banque|bancaire|espace client|acces)"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "fr-pay-untraceable",
+      "category": "payment_method",
+      "language": "*",
+      "all": [
+        "(paysafe|\\bpcs\\b|neosurf|transcash|toneo|cartes? cadeaux?|coupons? (pcs|neosurf|transcash|paysafe)|recharges? (pcs|neosurf|transcash|paysafe)|gift ?card|(carte|code|coupon|ticket)s? ([a-z]+ ){0,2}(google ?play|apple|itunes|steam|amazon)|(google ?play|apple|itunes|steam) ([a-z]+ ){0,2}(carte|code|gift|card|coupon)|bitcoin|\\bbtc\\b|\\busdt\\b|cryptomonnaie|crypto|western union|moneygram)",
+        "((payer|paye[rz]|reglez|regler|paiement|achete[rz]|acheter)[a-z]*[^.]{0,40}(paysafe|pcs|neosurf|transcash|toneo|cadeau|gift|coupon|recharge|bitcoin|btc|usdt|crypto|western|moneygram)|(?<!ne )(?<!ne les )(?<!ne le )(envoye|transmet|communique|donne[rz]? |dicte|photographi|grattez|prenez en photo)[a-z]*[^.]{0,40}(code|photo|recharge|coupon|ticket|bitcoin|btc|usdt|crypto|wallet|portefeuille)|(depos|transfer|convert|verse)[a-z]*[^.]{0,40}(bitcoin|btc|usdt|crypto|wallet|portefeuille|distributeur))"
+      ],
+      "weight": 3
+    }
+  ],
+  "brands": [
+    {
+      "name": "La Poste / Colissimo",
+      "domains": ["laposte.fr", "colissimo.fr"],
+      "keywords": ["la poste", "laposte", "colissimo"],
+      "phone": "3631",
+      "ibanCountries": ["FR"]
+    },
+    {
+      "name": "Chronopost",
+      "domains": ["chronopost.fr"],
+      "keywords": ["chronopost"],
+      "phone": "09 69 39 13 91",
+      "ibanCountries": ["FR"]
+    },
+    {
+      "name": "DPD France",
+      "domains": ["dpd.fr"],
+      "keywords": ["dpd"],
+      "ibanCountries": ["FR"]
+    },
+    {
+      "name": "Mondial Relay",
+      "domains": ["mondialrelay.fr"],
+      "keywords": ["mondial relay", "mondialrelay"],
+      "ibanCountries": ["FR"]
+    },
+    {
+      "name": "BNP Paribas",
+      "domains": ["mabanque.bnpparibas", "bnpparibas.com"],
+      "keywords": ["bnp paribas", "bnp"],
+      "phone": "3477",
+      "ibanCountries": ["FR"]
+    },
+    {
+      "name": "Société Générale",
+      "domains": ["sg.fr", "societegenerale.fr"],
+      "keywords": ["societe generale"],
+      "phone": "3933",
+      "ibanCountries": ["FR"]
+    },
+    {
+      "name": "Crédit Agricole",
+      "domains": ["credit-agricole.fr"],
+      "keywords": ["credit agricole"],
+      "ibanCountries": ["FR"]
+    },
+    {
+      "name": "LCL",
+      "domains": ["lcl.fr"],
+      "keywords": ["lcl"],
+      "phone": "09 69 36 30 30",
+      "ibanCountries": ["FR"]
+    },
+    {
+      "name": "Caisse d'Epargne",
+      "domains": ["caisse-epargne.fr"],
+      "keywords": ["caisse d'epargne", "caisse depargne", "caisse epargne"],
+      "ibanCountries": ["FR"]
+    },
+    {
+      "name": "Banque Populaire",
+      "domains": ["banquepopulaire.fr"],
+      "keywords": ["banque populaire"],
+      "ibanCountries": ["FR"]
+    },
+    {
+      "name": "Crédit Mutuel",
+      "domains": ["creditmutuel.fr"],
+      "keywords": ["credit mutuel"],
+      "ibanCountries": ["FR"]
+    },
+    {
+      "name": "CIC",
+      "domains": ["cic.fr"],
+      "keywords": ["cic"],
+      "ibanCountries": ["FR"]
+    },
+    {
+      "name": "La Banque Postale",
+      "domains": ["labanquepostale.fr"],
+      "keywords": ["banque postale", "labanquepostale"],
+      "phone": "3639",
+      "ibanCountries": ["FR"]
+    },
+    {
+      "name": "BoursoBank",
+      "domains": ["boursobank.com", "boursorama.com"],
+      "keywords": ["boursobank", "boursorama"],
+      "ibanCountries": ["FR"]
+    },
+    {
+      "name": "impots.gouv.fr",
+      "domains": ["impots.gouv.fr"],
+      "keywords": ["impots", "dgfip", "finances publiques", "tresor public"],
+      "phone": "0809 401 401",
+      "ibanCountries": ["FR"]
+    },
+    {
+      "name": "Assurance Maladie (ameli)",
+      "domains": ["ameli.fr"],
+      "keywords": ["ameli", "assurance maladie", "carte vitale"],
+      "phone": "3646",
+      "ibanCountries": ["FR"]
+    },
+    {
+      "name": "CAF",
+      "domains": ["caf.fr"],
+      "keywords": ["caf"],
+      "phone": "3230",
+      "ibanCountries": ["FR"]
+    },
+    {
+      "name": "France Travail",
+      "domains": ["francetravail.fr"],
+      "keywords": ["france travail", "pole emploi"],
+      "phone": "3949",
+      "ibanCountries": ["FR"]
+    },
+    {
+      "name": "Mon Compte Formation (CPF)",
+      "domains": ["moncompteformation.gouv.fr"],
+      "keywords": ["cpf", "mon compte formation", "compte formation"],
+      "ibanCountries": ["FR"]
+    },
+    {
+      "name": "ANTS",
+      "domains": ["ants.gouv.fr"],
+      "keywords": ["ants"],
+      "ibanCountries": ["FR"]
+    },
+    {
+      "name": "ANTAI (amendes)",
+      "domains": ["antai.gouv.fr", "amendes.gouv.fr"],
+      "keywords": ["antai", "amendes.gouv"],
+      "ibanCountries": ["FR"]
+    },
+    {
+      "name": "gouv.fr",
+      "domains": ["gouv.fr"],
+      "keywords": ["gouv.fr"],
+      "ibanCountries": ["FR"]
+    },
+    {
+      "name": "Orange",
+      "domains": ["orange.fr", "sosh.fr"],
+      "keywords": ["orange", "sosh"],
+      "phone": "3900",
+      "ibanCountries": ["FR"]
+    },
+    {
+      "name": "SFR",
+      "domains": ["sfr.fr"],
+      "keywords": ["sfr", "red by sfr"],
+      "ibanCountries": ["FR"]
+    },
+    {
+      "name": "Bouygues Telecom",
+      "domains": ["bouyguestelecom.fr"],
+      "keywords": ["bouygues", "bouygues telecom"],
+      "ibanCountries": ["FR"]
+    },
+    {
+      "name": "Free",
+      "domains": ["free.fr"],
+      "keywords": ["free mobile", "freebox"],
+      "ibanCountries": ["FR"]
+    },
+    {
+      "name": "EDF",
+      "domains": ["edf.fr"],
+      "keywords": ["edf"],
+      "ibanCountries": ["FR"]
+    },
+    {
+      "name": "Engie",
+      "domains": ["engie.fr"],
+      "keywords": ["engie"],
+      "ibanCountries": ["FR"]
+    },
+    {
+      "name": "TotalEnergies",
+      "domains": ["totalenergies.fr"],
+      "keywords": ["totalenergies", "total energies"],
+      "ibanCountries": ["FR"]
+    },
+    {
+      "name": "leboncoin",
+      "domains": ["leboncoin.fr"],
+      "keywords": ["leboncoin", "le bon coin"],
+      "ibanCountries": ["FR"]
+    }
+  ],
+  "bankApps": [
+    "net.bnpparibas.mescomptes",
+    "mobi.societegenerale.mobile.lappli",
+    "fr.creditagricole.androidapp",
+    "fr.lcl.android.customerarea",
+    "fr.banquepopulaire.cyberplus",
+    "com.cm_prod.bad",
+    "com.cic_prod.bad",
+    "com.fullsix.android.labanquepostale.accountaccess",
+    "com.boursorama.android.clients",
+    "com.revolut.revolut"
+  ],
+  "contacts": {
+    "police": {
+      "name": {
+        "el": "Αστυνομία / Χωροφυλακή",
+        "en": "Police / Gendarmerie"
+      },
+      "phone": "17"
+    },
+    "cyberCrime": {
+      "name": {
+        "el": "17Cyber και γραμμή Info Escroqueries",
+        "en": "17Cyber and Info Escroqueries scam line"
+      },
+      "phone": "0805 805 817",
+      "url": "https://www.17cyber.gouv.fr"
+    },
+    "consumer": {
+      "name": {
+        "el": "SignalConso (Υπηρεσία Προστασίας Καταναλωτή DGCCRF)",
+        "en": "SignalConso (consumer protection, DGCCRF)"
+      },
+      "url": "https://signal.conso.gouv.fr"
+    },
+    "dataProtection": {
+      "name": {
+        "el": "CNIL (Αρχή Προστασίας Δεδομένων)",
+        "en": "CNIL (data protection authority)"
+      },
+      "phone": "01 53 73 22 22",
+      "url": "https://www.cnil.fr"
+    }
+  },
+  "noCallRegister": {
+    "name": {
+      "el": "Κανόνας προηγούμενης συγκατάθεσης (το Bloctel έκλεισε)",
+      "en": "Prior consent rule (Bloctel has closed)"
+    },
+    "steps": {
+      "el": [
+        "Από τις 11 Αυγούστου 2026, οι εταιρείες μπορούν να σας καλούν για διαφήμιση μόνο αν συμφωνήσατε πρώτα ή για σύμβαση που ήδη έχετε.",
+        "Δεν χρειάζεται εγγραφή πουθενά. Το Bloctel δεν υπάρχει πια.",
+        "Αν σας καλέσει εταιρεία χωρίς τη συμφωνία σας, πείτε ότι δεν θέλετε κλήσεις.",
+        "Αναφέρετε την κλήση στο SignalConso."
+      ],
+      "en": [
+        "Since 11 August 2026, companies may call you for marketing only if you agreed first, or about a contract you already have.",
+        "You do not need to sign up anywhere. Bloctel no longer exists.",
+        "If a company calls you without your agreement, say that you do not want calls.",
+        "Report the call on SignalConso."
+      ]
+    },
+    "url": "https://www.service-public.gouv.fr/particuliers/actualites/A19003"
+  },
+  "news": [],
+  "companies": [
+    "Orange",
+    "SFR",
+    "Bouygues Telecom",
+    "Free",
+    "EDF",
+    "Engie",
+    "TotalEnergies",
+    "BNP Paribas",
+    "Société Générale",
+    "Crédit Agricole",
+    "La Banque Postale",
+    "Caisse d'Epargne",
+    "LCL",
+    "Crédit Mutuel"
+  ]
+}

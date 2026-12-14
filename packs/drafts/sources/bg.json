@@ -1,0 +1,95 @@
+{
+  "country": "BG",
+  "brands": {
+    "Български пощи": {
+      "phone": "https://www.bgpost.bg/bg/contacts"
+    },
+    "Еконт": {
+      "phone": "https://www.econt.com/client-center"
+    },
+    "УниКредит Булбанк": {
+      "phone": "https://www.unicreditbulbank.bg/bg/individualni-klienti/"
+    },
+    "ОББ": {
+      "phone": "https://ubb.bg/"
+    },
+    "Пощенска банка": {
+      "phone": "https://www.postbank.bg/"
+    },
+    "Fibank": {
+      "phone": "https://www.fibank.bg/bg"
+    },
+    "ЦКБ": {
+      "phone": "https://www.ccbank.bg/bg/kontakti"
+    },
+    "НАП": {
+      "phone": "https://nra.bg/wps/portal/nra/nachalo"
+    },
+    "НОИ": {
+      "phone": "https://www.noi.bg/"
+    },
+    "МВР": {
+      "phone": "https://www.mvr.bg/"
+    },
+    "A1": {
+      "phone": "https://www.a1.bg/bg"
+    },
+    "Yettel": {
+      "phone": "https://www.yettel.bg/bg/kontakti"
+    },
+    "EVN": {
+      "phone": "https://www.evn.bg/"
+    },
+    "Електрохолд": {
+      "phone": "https://electrohold.bg/bg/"
+    },
+    "Софийска вода": {
+      "phone": "https://www.sofiyskavoda.bg/"
+    },
+    "Топлофикация София": {
+      "phone": "https://toplo.bg/"
+    }
+  },
+  "bankApps": {
+    "bg.dskbank.DSKmobile": "https://play.google.com/store/apps/details?id=bg.dskbank.DSKmobile",
+    "bg.dskbank.dskmtoken.android": "https://play.google.com/store/apps/details?id=bg.dskbank.dskmtoken.android",
+    "hr.asseco.android.jimba.mUCI.bg": "https://play.google.com/store/apps/details?id=hr.asseco.android.jimba.mUCI.bg",
+    "bg.ubb.mobile": "https://play.google.com/store/apps/details?id=bg.ubb.mobile",
+    "bg.postbank.mobile.android.release": "https://play.google.com/store/apps/details?id=bg.postbank.mobile.android.release",
+    "com.bfs.fibank": "https://play.google.com/store/apps/details?id=com.bfs.fibank",
+    "bg.ccbmobile.app": "https://play.google.com/store/apps/details?id=bg.ccbmobile.app",
+    "bg.allianz.banking": "https://play.google.com/store/apps/details?id=bg.allianz.banking",
+    "com.revolut.revolut": "https://play.google.com/store/apps/details?id=com.revolut.revolut"
+  },
+  "contacts": {
+    "police": "https://www.mvr.bg/",
+    "cyberCrime": "https://www.cybercrime.bg/",
+    "consumer": "https://kzp.bg/"
+  },
+  "notes": [
+    "Web search budget ran out early, so every fact here comes from opening the official page itself (scripted https fetch or the built-in browser). Nothing was taken from third-party directories. Only https pages with valid certificates were used.",
+    "dataProtection (KZLD / CPDP) is MISSING: cpdp.bg refused connections or timed out from here, both by script and in the browser, so no contact detail could be confirmed. The reviewer must add it (official site expected at cpdp.bg).",
+    "Play Store: com.openintegra.android.dsksmart (DSK Smart) now returns 404 and was replaced by DSK Mobile (bg.dskbank.DSKmobile). bg.dskbank.dskmtoken.android is DSK's transaction-confirmation app. All listed packages were opened on Google Play and show the right bank as developer.",
+    "No phone for: Speedy (speedy.bg shows a Cloudflare 'Just a moment' check; it was not bypassed), Banka DSK (the help page offers only chat and a business line 0700 33 944), Vivacom (only the short code 123, too short for the phone format), Energo-Pro (the contacts page mixes the sales line and the grid operator's lines, 0700 800 61 / 0700 161 61, unclear which is which), Allianz Bank (bank.allianz.bg did not respond), Revolut.",
+    "Allianz Bank Bulgaria: the domain bank.allianz.bg comes from the developer e-mail on its Google Play page (mobileapps@bank.allianz.bg), because the site itself did not load. Verify.",
+    "Bulgarian Posts: 02 962 50 50 and *7678 'for clients' on bgpost.bg/bg/contacts. The 0700 18 668 on the home page is for the food-voucher service and is not used.",
+    "Econt: the page writes '0 7001 7300' (Bulgaria, city-call price); stored as 0700 17 300. Abroad: +359 88 565 43 21.",
+    "Fibank: +359 2 818 0007 is listed for calls from abroad. Inside Bulgaria Fibank lists *2265 and 0800 11 011, which is free only for VIVACOM fixed lines. Stored as '+359 2 818 0007' so it works from any phone.",
+    "UBB: 0700 1 17 17 is the national line; +359 2 483 17 17 works from Bulgaria and abroad; *7171 for mobile users.",
+    "CCB: 02 9266 666 / 02 9266 668 are for CCB Mobile help; the 24/7 card line is *5050 or 02 9266 500.",
+    "A1: the site shows '*88 или +359 88123'. Stored as '+359 88 123'. Yettel: '089 123 – for customers of other operators' (123 from Yettel).",
+    "MVR: 02 982 5000 is the ministry switchboard printed on mvr.bg (written 029825000). It is not an emergency line; 112 is.",
+    "NAP: nap.bg now redirects to nra.bg. Information center 0700 18 700 (also +359 2 9859 6801).",
+    "NOI: the home page header shows 0700 14 802 and 02 902 0506.",
+    "Toplofikatsia Sofia: 0700 111 11 for customer service (from abroad +359 2 902 49 50). Sofiyska voda: free 24/7 line 0800 1 21 21. EVN: 0700 1 7777. Electrohold: 0700 10 010.",
+    "Cybercrime: cybercrime.bg (GDBOP-MVR) gives no phone or email on its pages. Victims are told to report at the nearest police station or through the online form report.cybercrime.bg. Only the url is stored.",
+    "KZP: hotline 0700 111 22 (also *2211) on kzp.bg.",
+    "Premium prefixes: in the CRC National Numbering Plan (crc.bg/files/_bg/NNP-2014.pdf, last amended State Gazette 42/2014), NDC 90 is 'access code for value-added services', so all of +35990 is flagged. Check whether CRC has published a newer plan, and whether the whole 090 range is really premium-rate.",
+    "No-call register: Bulgaria has no national phone do-not-call list that we could find. kzp.bg keeps a register only for e-mail addresses of legal entities that refuse unsolicited commercial e-mail, so noCallRegister was left out.",
+    "Keywords and patterns are written in the app's normalised form: й becomes и (e.g. 'софииска вода', 'иетел', 'онлаин', 'даите', 'пеисеиф', 'портфеил'). Latin-letter Bulgarian (e.g. 'mamo, noviya mi nomer', 'potvardete adresa') is covered in courier, bank, tax, utility, family, investment, code-request and payment patterns.",
+    "Java's \\b is ASCII-only, so Cyrillic word edges use (?<![а-я]) / (?![а-я]) lookarounds. These work in Java and Python.",
+    "Scam patterns: based on the scam types in the brief and on cybercrime.bg's own topics (phishing feed, investment fraud list, 'replaced bank account' warnings). Covered: fake Econt/Speedy/Bulgarian Posts fees, bank card blocked, NAP refund or debt, EVN/water/heating disconnection, 'Мамо, нов номер' (Cyrillic and Latin), prizes, fake investment platforms, KAT/MVR fines, 'safe account' vishing, and payment by Paysafe, gift cards, crypto or Bitcoin ATMs. Since 1 Jan 2026 amounts may be in euro, so prize patterns accept лв, лева, евро and €. Tested on 15 sample scam texts (all matched) and 10 everyday texts (one weight-1 hit: 'подаръка').",
+    "Languages: ['bg'] only."
+  ],
+  "premiumPrefixes": "https://crc.bg/files/_bg/NNP-2014.pdf"
+}

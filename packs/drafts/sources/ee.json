@@ -1,0 +1,104 @@
+{
+  "country": "EE",
+  "brands": {
+    "Swedbank": {
+      "phone": "https://www.swedbank.ee/private/home/more/contacts"
+    },
+    "SEB": {
+      "phone": "https://www.seb.ee/kontakt"
+    },
+    "LHV": {
+      "phone": "https://www.lhv.ee/en/contact/customer-support"
+    },
+    "Luminor": {
+      "domains": "https://www.luminor.ee/"
+    },
+    "Coop Pank": {
+      "phone": "https://www.cooppank.ee/kontakt"
+    },
+    "Citadele": {
+      "domains": "https://www.citadele.ee/et/private/"
+    },
+    "Omniva": {
+      "phone": "https://www.omniva.ee/era/kontakt"
+    },
+    "DPD": {
+      "phone": "https://www.dpd.com/ee/et/kontakt/"
+    },
+    "SmartPosti": {
+      "phone": "https://www.smartposti.ee/klienditeenindus",
+      "domains": "https://www.smartpost.ee/"
+    },
+    "Maksu- ja Tolliamet": {
+      "phone": "https://www.emta.ee/eraklient/amet-uudised-ja-kontakt/kontaktid/klienditugi"
+    },
+    "Politsei- ja Piirivalveamet": {
+      "domains": "https://www.politsei.ee/et/juhend/kaitse-ennast-kelmide-eest"
+    },
+    "Smart-ID": {
+      "phone": "https://www.smart-id.com/help/customer-service/",
+      "domains": "https://www.skidsolutions.eu/contact/"
+    },
+    "eesti.ee": {
+      "domains": "https://www.eesti.ee/"
+    },
+    "Sotsiaalkindlustusamet": {
+      "phone": "https://www.sotsiaalkindlustusamet.ee/"
+    },
+    "Telia": {
+      "domains": "https://www.telia.ee/kontakt"
+    },
+    "Elisa": {
+      "phone": "https://www.elisa.ee/et/kontakt"
+    },
+    "Tele2": {
+      "phone": "https://tele2.ee/kontaktid"
+    },
+    "Enefit (Eesti Energia)": {
+      "phone": "https://www.enefit.ee/et/era/abi",
+      "domains": "https://www.energia.ee/"
+    },
+    "Elektrilevi": {
+      "phone": "https://elektrilevi.ee/et/ettevottest/kontaktid"
+    },
+    "Tallinna Vesi": {
+      "phone": "https://www.tallinnavesi.ee/kontaktid"
+    }
+  },
+  "bankApps": {
+    "com.swedbank": "https://play.google.com/store/apps/details?id=com.swedbank",
+    "se.seb.estonia": "https://play.google.com/store/apps/details?id=se.seb.estonia",
+    "ee.lhv.lhv": "https://play.google.com/store/apps/details?id=ee.lhv.lhv",
+    "com.luminorgroup.luminor": "https://play.google.com/store/apps/details?id=com.luminorgroup.luminor",
+    "ee.cooppank.mbankapp": "https://play.google.com/store/apps/details?id=ee.cooppank.mbankapp",
+    "lv.citadele.mobile": "https://play.google.com/store/apps/details?id=lv.citadele.mobile",
+    "com.smart_id": "https://play.google.com/store/apps/details?id=com.smart_id"
+  },
+  "contacts": {
+    "police": "https://www.politsei.ee/et/juhend/kaitse-ennast-kelmide-eest",
+    "cyberCrime": "https://www.ria.ee/kuberturvalisus/kuberintsidentide-kasitlemine-cert-ee/kuberintsidendist-teavitamine",
+    "consumer": "https://ttja.ee/",
+    "dataProtection": "https://www.aki.ee/"
+  },
+  "premiumPrefixes": "https://ttja.ee/eraklient/side-ja-infouhiskond/sideteenused/numeratsioon",
+  "notes": [
+    "All facts were read from https pages only; no page with a certificate warning was used and no check was bypassed.",
+    "Phones were read on each company's own page listed under brands.*.phone (customer service for private customers). Formats copied from the page (e.g. Swedbank '6 310 310', LHV '6 800 400', SmartPosti '60 11 000', Tele2 '6866 866').",
+    "No phone for Luminor: luminor.ee refused automated access (403 / connection reset), so the number could not be read on the official site. Domain luminor.ee is the bank's own (redirects there); please add the phone by hand.",
+    "No phone for Citadele and Bigbank: no number found on the pages fetched (Bigbank site returned 403). Politsei- ja Piirivalveamet and eesti.ee have no brand phone on purpose: PPA's own guide says to call 112 or the state help line 1247 (1247 is the general state info line, not police).",
+    "Police contact uses 112 (emergency). PPA's own scam guide tells people to call 112 or 1247 and their bank. The old police info line 612 3000 was not found on politsei.ee and is NOT used.",
+    "Telia: no brand phone - its customer line is the 3-digit short number 123 (telia.ee/kontakt), which the checker rejects (needs 4+ digits); reviewer may add it if short numbers are allowed. Sotsiaalkindlustusamet 612 1360 is the general line in the site footer. Smart-ID 715 1606 is SK ID Solutions' Smart-ID customer service in Estonia (smart-id.com); the company's office line 610 1880 was not used.",
+    "Enefit = Eesti Energia's retail brand; energia.ee redirects to enefit.ee. Elektrilevi (grid) 777 1545 is a separate company; its outage line is 1343.",
+    "Data Protection Inspectorate phone 5620 2341 is its advice line (Mon-Thu 13-16) shown on aki.ee. TTJA consumer advice line 620 1707 (Mon-Thu 10-14) shown on ttja.ee; TTJA main line is 667 2000.",
+    "CERT-EE: RIA's incident-reporting page says simple reports can be sent by e-mail to cert@cert.ee. RIA's main line 663 0200 not used as it is not a victim line. Phishing help also on itvaatlik.ee (RIA prevention portal).",
+    "Premium prefix: TTJA numbering page says 900-series service numbers are charged at a special tariff, so +372900 is listed. Short numbers (1xxx) can also be special-tariff but are not a prefix; not listed.",
+    "No-call register: none found. TTJA pages (unfair trading practices, numbering) mention no national do-not-call or Robinson list; Estonia relies on consent rules for marketing. noCallRegister omitted - reviewer please confirm.",
+    "Bank apps confirmed on Google Play (title / developer): com.swedbank 'Swedbank Eestis' (Swedbank); se.seb.estonia 'SEB Estonia' (Skandinaviska Enskilda Banken AB); ee.lhv.lhv 'LHV' (AS LHV Pank); com.luminorgroup.luminor 'Luminor Eesti' (Luminor Bank AS); ee.cooppank.mbankapp 'Coop Pank' (Coop Pank AS); lv.citadele.mobile 'Citadele Bank' (Citadele, one app for all Baltic countries); com.smart_id 'Smart-ID' (SK ID Solutions AS) - a login/signing app, not a bank; reviewer decide if it belongs in bankApps.",
+    "Not added: Luminor Bloom (com.luminorgroup.bbma, Luminor Bank AS) - country unclear (mentions Rimi cashback); Bigbank and Inbank Android apps not found; Revolut (com.revolut.revolut) is popular in Estonia but foreign (LT IBAN), left out.",
+    "News sites (linksOnly) added like the Greek pack because scammers copy them for fake celebrity investment ads: ERR, Postimees, Delfi, Ohtuleht, Aripaev (all reached over https).",
+    "Scam patterns are based on: PPA guide https://www.politsei.ee/et/juhend/kaitse-ennast-kelmide-eest (stranger asks to confirm a Smart-ID/Mobiil-ID control code, asks for PINs, asks to move money, asks to put the bank card in a parcel locker, pushes WhatsApp/Telegram/Viber), LHV https://lhv.ee/en/fraud-prevention ('secure account' calls, fake SMS with foreign links, calls asking to enter PINs, investment scams with very high returns, hijacked friend accounts). Parcel-fee, tax-refund, utility-cut, family-new-number and gift-card/crypto patterns follow the Greek pack, adapted to Estonian and Russian wording; not checked against a specific Estonian warning (web search budget ran out).",
+    "Patterns include Russian (Cyrillic) variants for parcel, bank lock, code request, tax, police/safe account, utility, family, prize, investment, urgency and payment method. Text is normalised (no diacritics, й->и, ё->е).",
+    "Weak points for review: ee-tax-refund may match real EMTA/Sotsiaalkindlustusamet notices about refunds; ee-family-new-number fires on real 'Ema, see on mu uus number' messages (weight 3, same as Greek pack); ee-courier-fee may match shop delivery ads in Russian ('доставка и оплата').",
+    "companies: Alexela, Elenger and 220 Energia are added as energy sellers that phone people; they have no brand entry and no checked phone."
+  ]
+}

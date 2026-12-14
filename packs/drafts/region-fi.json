@@ -1,0 +1,695 @@
+{
+  "schema": 1,
+  "type": "region",
+  "country": "FI",
+  "version": 2026121401,
+  "issuedAt": "2026-12-14",
+  "callingCode": "+358",
+  "languages": [
+    "fi",
+    "sv"
+  ],
+  "premiumPrefixes": [
+    "+358600",
+    "+358700"
+  ],
+  "scamPatterns": [
+    {
+      "id": "fi-courier-fee",
+      "category": "courier",
+      "language": "*",
+      "any": [
+        "paket",
+        "lahety",
+        "toimitu",
+        "posti",
+        "matkahuolto",
+        "\\btulli",
+        "tullaus",
+        "forsandels",
+        "leverans"
+      ],
+      "all": [
+        "(maksa|maksu|maksamat|suorita|tullimaks|toimitusmaks|paivit|vahvist|tayden|tayta|osoitetie|osoitteesi|osoite on (puutteel|virheel|vaara)|betala|avgift|uppdatera|bekrafta|adressen (ar )?(felaktig|ofullstandig))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "fi-bank-lock",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "pankki",
+        "pankkitunnu",
+        "\\btili",
+        "kortti",
+        "tunnukse",
+        "\\bbank",
+        "konto",
+        "\\bkort(et)?\\b"
+      ],
+      "all": [
+        "(lukit|lukkiutu|suljet|suljett|sulkeutu|estet|estett|jaadyt|tunnistaudu|varmenna|vahvista|epailyttav|epatavallis|poikkeuksellis|sparr|blocker|(ar|har blivit|blivit) last|bekrafta|verifiera|ovanlig|misstankt)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "fi-tax-refund",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "verohallinto",
+        "omavero",
+        "vero\\.fi",
+        "veronpalautu",
+        "veroja",
+        "ajoneuvovero",
+        "\\bkela\\b",
+        "kelan\\b",
+        "traficom",
+        "suomi\\.fi",
+        "skatteforvaltning",
+        "skatteaterbaring"
+      ],
+      "all": [
+        "(palautu|palautet|takaisin|maksamat|erapaiva|jaamamaks|velka|velkaa|perinta|ulosott|aterbaring|obetald|skuld|restskatt)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "fi-utility-cut",
+      "category": "utility",
+      "language": "*",
+      "any": [
+        "sahko",
+        "fortum",
+        "helen",
+        "vattenfall",
+        "oomi",
+        "vesilasku",
+        "laskusi",
+        "\\blasku",
+        "elrakning",
+        "elavtal",
+        "\\belen\\b",
+        "faktura"
+      ],
+      "all": [
+        "(katkais|katkaist|katkea|erapaiva on ylit|erapaivan ylit|maksamaton|maksamatta|myohassa|perinta|stangs av|stanga av|avstang|obetald|forfallen)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "fi-family-new-number",
+      "category": "family_new_number",
+      "language": "*",
+      "any": [
+        "\\b(aiti|aitee|isi|iska|isa|mummi|mummo|ukki|faija|mutsi)\\b",
+        "\\b(mamma|pappa|mormor|farmor|morfar|farfar)\\b"
+      ],
+      "all": [
+        "(uusi (numero|puhelinnumero|liittyma)|uus numero|tama on (minun |mun )?uusi|puhelin (meni rikki|hajosi|hajos|putosi)|puhelimeni (hajosi|meni rikki|on rikki)|kanny (hajos|meni rikki)|vaihdoin numero|nytt nummer|(mitt )?nya nummer|ny telefon|min telefon (gick sonder|ar trasig)|bytt nummer|tappade (min )?telefon)"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "fi-prize",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "voitt",
+        "voitit",
+        "arvont",
+        "arvonna",
+        "palkinto",
+        "vunnit",
+        "vinnare",
+        "utlottning"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "fi-urgency",
+      "category": "urgency",
+      "language": "*",
+      "any": [
+        "valittomasti",
+        "kiireellinen",
+        "24 tunnin sisalla",
+        "viimeinen muistutus",
+        "viimeistaan tanaan",
+        "tanaan viimeistaan",
+        "toimi heti",
+        "maksa heti",
+        "omedelbart",
+        "inom 24 timmar",
+        "sista paminnelse",
+        "bradskande",
+        "senast idag"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "fi-investment",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "krypto",
+        "bitcoin",
+        "sijoitu",
+        "sijoita",
+        "passiivi(sta|nen|sia) tulo",
+        "investering",
+        "avkastning"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "fi-code-request",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(?<!ala )(?<!ala koskaan )(laheta|lahettaa|lahetatko|kerro|kerrotko|anna|annatko|kirjoita|sano|sanele|lue)(?! (koskaan|kenellekaan))[^.]{0,30}(tunnusluku|koodi|avainluku|turvakoodi|\\bpin\\b|\\botp\\b)",
+        "(skicka|ge mig|beratta|las upp|uppge)(?! (aldrig|inte))[^.]{0,30}(\\bkod|\\bpin\\b|engangskod|bankid)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "fi-police-fine",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "poliisi",
+        "\\bpolis",
+        "ulosotto",
+        "\\btulli\\b",
+        "tullin\\b"
+      ],
+      "all": [
+        "(sakko|sakon|sakkosi|rikesakko|maksamat|maksa(t|kaa)?\\b|ulosott|haaste|boter|\\bbot\\b|obetald|betala)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "fi-account-link",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(klikkaa|klikkaamalla|paina linkki|avaa linkki|linkista|linkin kautta|kirjaudu|tunnistaudu|paivita (tietosi|tiedot|tunnukse)|vanhene|klicka|logga in|uppdatera (dina )?uppgifter)"
+      ],
+      "all": [
+        "(pankki|tunnuks|\\btili|kortti|\\bbank|konto|\\bkort(et)?\\b)"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "fi-prize-strong",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "onnittelu",
+        "olet voittanut",
+        "voitit",
+        "sinut on valittu",
+        "onnekas",
+        "grattis",
+        "du har vunnit",
+        "du ar utvald"
+      ],
+      "all": [
+        "(palkinto|palkinnon|lunast|€|euroa|iphone|lahjakort|\\bpris\\b|vinst|presentkort|hamta ut)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "fi-investment-strong",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "taattu (tuotto|voitto)",
+        "takuu(varma)? tuotto",
+        "\\d+ ?% (kuukaudessa|kuussa|viikossa|paivassa)",
+        "tuplaa (rahasi|sijoituksesi)",
+        "riskiton (sijoitus|tuotto)",
+        "garanterad avkastning",
+        "\\d+ ?% (i manaden|per manad|i veckan|per dag)",
+        "dubbla (dina pengar|din investering)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "fi-pay-untraceable",
+      "category": "payment_method",
+      "language": "*",
+      "all": [
+        "(paysafe|lahjakort|gift ?card|presentkort|(kortti|koodi|voucher|kort|kod)[a-z]* ([a-z]+ ){0,2}(google ?play|apple|itunes|steam|amazon|paysafe)|(google ?play|apple|itunes|steam)[ -]([a-z]+ ){0,2}(kortti|koodi|kort|kod|gift|card|voucher)|bitcoin|\\bbtc\\b|\\busdt\\b|krypto|crypto|western union|moneygram)",
+        "((maksa|maksu|suorita|betala)[a-z]*[^.]{0,40}(paysafe|lahjakort|presentkort|gift|kortti|kort|voucher|bitcoin|btc|usdt|krypto|crypto|western|moneygram)|(?<!ala )(?<!aldrig )(laheta|lahet|kerro|anna|kuvaa|raaputa|skicka|fota|skrapa)[a-z]*[^.]{0,40}(koodi|\\bkod|kuva[a-z]* (kortin|koodi|takapuol)|bild (pa|av) (koden|kortet|baksidan)|bitcoin|btc|usdt|krypto|crypto|lompako|wallet|planbok)|(talleta|siirra|vaihda|satt in|overfor|vaxla)[a-z]*[^.]{0,40}(bitcoin|btc|usdt|krypto|crypto|lompako|wallet|planbok|automaat|atm))"
+      ],
+      "weight": 3
+    }
+  ],
+  "brands": [
+    {
+      "name": "Posti",
+      "domains": [
+        "posti.fi"
+      ],
+      "keywords": [
+        "posti",
+        "omaposti"
+      ],
+      "phone": "0100 5577",
+      "ibanCountries": [
+        "FI"
+      ]
+    },
+    {
+      "name": "Matkahuolto",
+      "domains": [
+        "matkahuolto.fi"
+      ],
+      "keywords": [
+        "matkahuolto"
+      ],
+      "ibanCountries": [
+        "FI"
+      ]
+    },
+    {
+      "name": "OP",
+      "domains": [
+        "op.fi"
+      ],
+      "keywords": [
+        "op-mobiili",
+        "op mobiili",
+        "op-ryhma",
+        "op ryhma",
+        "op financial",
+        "osuuspankki op"
+      ],
+      "phone": "0100 0500",
+      "ibanCountries": [
+        "FI"
+      ]
+    },
+    {
+      "name": "Nordea",
+      "domains": [
+        "nordea.fi",
+        "nordea.com"
+      ],
+      "keywords": [
+        "nordea"
+      ],
+      "phone": "0200 70 000",
+      "ibanCountries": [
+        "FI"
+      ]
+    },
+    {
+      "name": "Danske Bank",
+      "domains": [
+        "danskebank.fi"
+      ],
+      "keywords": [
+        "danske bank",
+        "danskebank",
+        "danske"
+      ],
+      "phone": "0200 2580",
+      "ibanCountries": [
+        "FI"
+      ]
+    },
+    {
+      "name": "S-Pankki",
+      "domains": [
+        "s-pankki.fi"
+      ],
+      "keywords": [
+        "s-pankki",
+        "s-mobiili",
+        "s pankki"
+      ],
+      "phone": "010 765 800",
+      "ibanCountries": [
+        "FI"
+      ]
+    },
+    {
+      "name": "Aktia",
+      "domains": [
+        "aktia.fi"
+      ],
+      "keywords": [
+        "aktia"
+      ],
+      "phone": "010 247 010",
+      "ibanCountries": [
+        "FI"
+      ]
+    },
+    {
+      "name": "Säästöpankki",
+      "domains": [
+        "saastopankki.fi"
+      ],
+      "keywords": [
+        "saastopankki",
+        "sparbanken"
+      ],
+      "phone": "0100 5252",
+      "ibanCountries": [
+        "FI"
+      ]
+    },
+    {
+      "name": "POP Pankki",
+      "domains": [
+        "poppankki.fi"
+      ],
+      "keywords": [
+        "pop pankki",
+        "poppankki",
+        "pop mobiili"
+      ],
+      "phone": "010 248 4700",
+      "ibanCountries": [
+        "FI"
+      ]
+    },
+    {
+      "name": "Oma Säästöpankki",
+      "domains": [
+        "omasp.fi"
+      ],
+      "keywords": [
+        "oma saastopankki",
+        "omasp",
+        "omamobiili"
+      ],
+      "phone": "020 764 0600",
+      "ibanCountries": [
+        "FI"
+      ]
+    },
+    {
+      "name": "MobilePay",
+      "domains": [
+        "mobilepay.fi",
+        "vippsmobilepay.com"
+      ],
+      "keywords": [
+        "mobilepay"
+      ]
+    },
+    {
+      "name": "Verohallinto",
+      "domains": [
+        "vero.fi"
+      ],
+      "keywords": [
+        "verohallinto",
+        "omavero",
+        "skatteforvaltningen",
+        "minskatt"
+      ],
+      "phone": "029 497 002",
+      "ibanCountries": [
+        "FI"
+      ]
+    },
+    {
+      "name": "Kela",
+      "domains": [
+        "kela.fi"
+      ],
+      "keywords": [
+        "kela",
+        "omakela",
+        "fpa"
+      ],
+      "ibanCountries": [
+        "FI"
+      ]
+    },
+    {
+      "name": "Traficom",
+      "domains": [
+        "traficom.fi",
+        "kyberturvallisuuskeskus.fi"
+      ],
+      "keywords": [
+        "traficom",
+        "ajoneuvovero",
+        "kyberturvallisuuskeskus"
+      ],
+      "phone": "029 534 5125",
+      "ibanCountries": [
+        "FI"
+      ]
+    },
+    {
+      "name": "Tulli",
+      "domains": [
+        "tulli.fi"
+      ],
+      "keywords": [
+        "tulli",
+        "tullen"
+      ],
+      "phone": "0295 5201",
+      "ibanCountries": [
+        "FI"
+      ]
+    },
+    {
+      "name": "Poliisi",
+      "domains": [
+        "poliisi.fi"
+      ],
+      "keywords": [
+        "poliisi",
+        "polisen"
+      ],
+      "ibanCountries": [
+        "FI"
+      ]
+    },
+    {
+      "name": "Suomi.fi",
+      "domains": [
+        "suomi.fi"
+      ],
+      "keywords": [
+        "suomi.fi"
+      ],
+      "ibanCountries": [
+        "FI"
+      ]
+    },
+    {
+      "name": "Elisa",
+      "domains": [
+        "elisa.fi"
+      ],
+      "keywords": [
+        "elisa",
+        "omaelisa"
+      ],
+      "phone": "010 190 240",
+      "ibanCountries": [
+        "FI"
+      ]
+    },
+    {
+      "name": "Telia",
+      "domains": [
+        "telia.fi"
+      ],
+      "keywords": [
+        "telia",
+        "minun telia"
+      ],
+      "phone": "020 690 400",
+      "ibanCountries": [
+        "FI"
+      ]
+    },
+    {
+      "name": "DNA",
+      "domains": [
+        "dna.fi"
+      ],
+      "keywords": [
+        "dna",
+        "oma dna"
+      ],
+      "phone": "044 144 044",
+      "ibanCountries": [
+        "FI"
+      ]
+    },
+    {
+      "name": "Fortum",
+      "domains": [
+        "fortum.fi",
+        "fortum.com"
+      ],
+      "keywords": [
+        "fortum",
+        "oma fortum"
+      ],
+      "ibanCountries": [
+        "FI"
+      ]
+    },
+    {
+      "name": "Helen",
+      "domains": [
+        "helen.fi"
+      ],
+      "keywords": [
+        "helen oy",
+        "helen sahko",
+        "helen.fi"
+      ],
+      "phone": "09 617 8080",
+      "ibanCountries": [
+        "FI"
+      ]
+    },
+    {
+      "name": "Yle",
+      "domains": [
+        "yle.fi"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Helsingin Sanomat",
+      "domains": [
+        "hs.fi"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Ilta-Sanomat",
+      "domains": [
+        "is.fi"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Iltalehti",
+      "domains": [
+        "iltalehti.fi"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "MTV Uutiset",
+      "domains": [
+        "mtvuutiset.fi"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Hufvudstadsbladet",
+      "domains": [
+        "hbl.fi"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Kauppalehti",
+      "domains": [
+        "kauppalehti.fi"
+      ],
+      "linksOnly": true
+    }
+  ],
+  "bankApps": [
+    "fi.op.android.opmobiili",
+    "fi.nordea.mobilebank",
+    "com.danskebank.mobilebank3.fi",
+    "fi.spankki",
+    "com.aktia.mobilebank",
+    "fi.saastopankki"
+  ],
+  "contacts": {
+    "police": {
+      "name": {
+        "el": "Αστυνομία (αριθμός έκτακτης ανάγκης)",
+        "en": "Police (emergency number)"
+      },
+      "phone": "112",
+      "url": "https://poliisi.fi/en/report-a-crime"
+    },
+    "cyberCrime": {
+      "name": {
+        "el": "Εθνικό Κέντρο Κυβερνοασφάλειας της Φινλανδίας",
+        "en": "National Cyber Security Centre Finland"
+      },
+      "url": "https://www.kyberturvallisuuskeskus.fi/en/report"
+    },
+    "consumer": {
+      "name": {
+        "el": "Συμβουλευτική Υπηρεσία Καταναλωτών (KKV)",
+        "en": "Consumer Advisory Services (KKV)"
+      },
+      "phone": "09 5110 1200",
+      "url": "https://www.kkv.fi/en/consumer-advice/"
+    },
+    "dataProtection": {
+      "name": {
+        "el": "Γραφείο του Επιτρόπου Προστασίας Δεδομένων",
+        "en": "Office of the Data Protection Ombudsman"
+      },
+      "phone": "029 566 6700",
+      "url": "https://tietosuoja.fi/en",
+      "email": "tietosuoja@om.fi"
+    }
+  },
+  "noCallRegister": {
+    "name": {
+      "el": "Puhelin-Robinson (υπηρεσία περιορισμού τηλεφωνικών πωλήσεων)",
+      "en": "Puhelin-Robinson (telemarketing block)"
+    },
+    "steps": {
+      "el": [
+        "Καλέστε το 0600 13404, Δευτέρα με Παρασκευή, 8:00–18:00.",
+        "Η κλήση κοστίζει 0,39 € το λεπτό και τη χρέωση της κλήσης. Η αναμονή είναι δωρεάν.",
+        "Μόνο ο ενήλικος κάτοχος της γραμμής μπορεί να γραφτεί.",
+        "Η εγγραφή ισχύει 3 χρόνια.",
+        "Οι εταιρείες τη λαμβάνουν μέσα σε έναν μήνα. Εταιρείες όπου είστε ήδη πελάτης μπορεί ακόμα να σας καλούν."
+      ],
+      "en": [
+        "Call 0600 13404, Monday to Friday, 8:00–18:00.",
+        "The call costs 0.39 € a minute plus the normal call price. Waiting in the queue is free.",
+        "Only the adult owner of the phone line can sign up.",
+        "The block lasts 3 years.",
+        "Companies get it within one month. Companies you are already a customer of may still call you."
+      ]
+    },
+    "url": "https://asml.fi/kieltopalvelut/"
+  },
+  "news": [],
+  "companies": [
+    "Elisa",
+    "Telia",
+    "DNA",
+    "Fortum",
+    "Helen",
+    "Vattenfall",
+    "Oomi",
+    "OP",
+    "Nordea",
+    "Danske Bank",
+    "S-Pankki",
+    "Aktia",
+    "Säästöpankki",
+    "POP Pankki"
+  ]
+}

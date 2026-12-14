@@ -1,0 +1,665 @@
+{
+  "schema": 1,
+  "type": "region",
+  "country": "ES",
+  "version": 2026121401,
+  "issuedAt": "2026-12-14",
+  "callingCode": "+34",
+  "languages": [
+    "es",
+    "en"
+  ],
+  "premiumPrefixes": [],
+  "scamPatterns": [
+    {
+      "id": "es-courier-fee",
+      "category": "courier",
+      "language": "*",
+      "any": [
+        "paquete",
+        "envio",
+        "entrega",
+        "correos",
+        "aduana",
+        "seur",
+        "\\bmrw\\b",
+        "\\bgls\\b",
+        "\\bdhl\\b",
+        "repartidor"
+      ],
+      "all": [
+        "(pag(ar|ue|ue[sn]?|a)\\b|abon(ar|e|ad)|tasa[s]? |arancel|aduaner|gastos de (envio|entrega|aduana|reenvio|almacen|gestion)|tarifa de (envio|entrega|aduana|reenvio)|direccion (incompleta|incorrecta|erronea|no valida)|(confirm|actualic|actualiz|verifiqu|verific|complet)[a-z]* (\\w+ ){0,2}(direccion|datos|entrega)|reprogram|no (se )?(ha )?(podido|sido posible) (ser )?entreg|retenid)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "es-bank-lock",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "cuenta",
+        "tarjeta",
+        "banca",
+        "banco",
+        "acceso",
+        "clave",
+        "transferencia",
+        "movimiento",
+        "cargo",
+        "compra"
+      ],
+      "all": [
+        "(bloque[a-z]*|suspendid[ao]|desactivad[ao]|restringid[ao]|cancelad[ao]|(verifi|valid|confirm)(que|e|ar|a) (su|tu|sus|tus) (identidad|datos|cuenta|acceso)|actividad (inusual|sospechosa)|(cargo|pago|operacion|transferencia|acceso|movimiento|compra) (no (autorizad|reconocid)|sospechos|inusual|irregular))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "es-tax-refund",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "agencia tributaria",
+        "hacienda",
+        "\\baeat\\b",
+        "declaracion de la renta",
+        "\\birpf\\b"
+      ],
+      "all": [
+        "(reembols|devolucion|reintegro|deuda|pendiente|sancion|multa|recargo|embargo|a (su|tu) favor)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "es-social-security",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "seguridad social",
+        "\\binss\\b",
+        "\\btgss\\b",
+        "\\bsepe\\b",
+        "ingreso minimo vital",
+        "tarjeta sanitaria"
+      ],
+      "all": [
+        "(reembols|devolucion|deuda|pendiente|actualic|actualiz|verifiqu|verific|confirm|suspend|bloque|caducad|renov)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "es-traffic-fine",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "\\bdgt\\b",
+        "direccion general de trafico",
+        "multa de trafico",
+        "sancion de trafico",
+        "infraccion de trafico",
+        "\\bradar\\b",
+        "\\bpeaje"
+      ],
+      "all": [
+        "(pag|abon|pendiente|impagad|recargo|descuento|reduccion|plazo|notificacion|expediente)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "es-utility-cut",
+      "category": "utility",
+      "language": "*",
+      "any": [
+        "endesa",
+        "iberdrola",
+        "naturgy",
+        "repsol",
+        "totalenergies",
+        "factura",
+        "suministro",
+        "contador"
+      ],
+      "all": [
+        "(corte|cortar|suspension|suspender|impagad|pendiente de pago|vencid|reembols|devolucion|cobro (indebido|duplicado|en exceso))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "es-family-new-number",
+      "category": "family_new_number",
+      "language": "*",
+      "any": [
+        "\\bmama\\b",
+        "\\bpapa\\b",
+        "\\bmami\\b",
+        "\\bpapi\\b",
+        "\\babuel[ao]\\b",
+        "\\bhij[ao]\\b"
+      ],
+      "all": [
+        "(nuevo (numero|movil|telefono)|numero nuevo|(cambiado|cambie) (de )?(numero|movil|telefono)|se me (ha )?(roto|caido|estropeado|mojado) el (movil|telefono)|movil (roto|estropeado)|guarda (este|mi|el) (nuevo )?numero)"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "es-prize",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "\\bganado",
+        "ganador",
+        "premio",
+        "sorteo",
+        "regalo"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "es-prize-strong",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "enhorabuena",
+        "(ha|has) (sido )?(ganado|seleccionad|elegid)",
+        "afortunad"
+      ],
+      "all": [
+        "(premio|sorteo|regalo|€|euros|tarjeta regalo|iphone|cheque)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "es-investment",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "cripto",
+        "bitcoin",
+        "inversion",
+        "invertir",
+        "rentabilidad",
+        "ganancias"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "es-investment-strong",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "rentabilidad garantizada",
+        "(beneficio|ganancia|rendimiento)s? garantizad",
+        "\\d+ ?% (al|cada|por) (mes|dia|semana)",
+        "\\d+ ?% (mensual|diario|semanal)",
+        "duplica(r|s|ra)? (tu|su) (dinero|inversion)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "es-urgency",
+      "category": "urgency",
+      "language": "*",
+      "any": [
+        "urgente",
+        "de inmediato",
+        "inmediatamente",
+        "en (las proximas |un plazo de )?(24|48) ?(h|horas)\\b",
+        "ultimo aviso",
+        "ultima notificacion",
+        "plazo (ha )?(vence|expira|finaliza)"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "es-code-request",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(envia|enviame|mandame|manda|dime|dame|facilita|facilitenos|reenvia|pasame|indica|indiquenos|digame)[a-z]*[^.]{0,30}(codigo(?! postal)|clave|\\bpin\\b|\\botp\\b|contrasena)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "es-account-link",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(pulse|pincha|pinche|haga clic|haz clic|clic aqui|clica|acceda|inicie sesion|entra en el enlace|siga el enlace|en el siguiente enlace)"
+      ],
+      "all": [
+        "(cuenta|tarjeta|banca|banco|clave|acceso)"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "es-pay-untraceable",
+      "category": "payment_method",
+      "language": "*",
+      "all": [
+        "(paysafe|tarjetas? regalo|gift ?card|(tarjeta|codigo|cupon|voucher)[a-z]* (\\w+ ){0,2}(google ?play|apple|itunes|steam|amazon|paysafe)|(google ?play|apple|itunes|steam) (\\w+ ){0,2}(tarjeta|codigo|gift|card|voucher)|bitcoin|\\bbtc\\b|\\busdt\\b|criptomoneda|\\bcripto|crypto|western union|moneygram)",
+        "((pag|abon|ingres|deposit|compr)[a-z]*[^.]{0,40}(paysafe|regalo|gift|tarjeta|voucher|bitcoin|btc|usdt|cripto|crypto|western|moneygram)|(?<!no )(envi|mand|pas[ae] |dicta|rasca|fotograf|haz una foto)[a-z]*[^.]{0,40}(codigo|foto|detras|bitcoin|btc|usdt|cripto|crypto|wallet|monedero|cartera)|(transfier|convier|ingres)[a-z]*[^.]{0,40}(bitcoin|btc|usdt|cripto|crypto|wallet|monedero|cajero)|(cajero|maquina)[a-z]* (\\w+ ){0,2}(bitcoin|cripto|crypto))"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "es-bizum-reverse",
+      "category": "payment_method",
+      "language": "*",
+      "all": [
+        "bizum",
+        "((acept|confirm|aprueb|autoric|autoriz)[a-z]* (\\w+ ){0,3}(solicitud|peticion|operacion)[^.]{0,50}(recibir|cobrar|devolucion|reembolso|pago)|(solicitud|peticion)[^.]{0,40}(acept|confirm|aprueb|autoric|autoriz)[^.]{0,40}(recibir|cobrar|devolucion|reembolso)|para (recibir|cobrar) (el|tu|su) (dinero|pago|reembolso|importe|devolucion)[^.]{0,50}(acept|confirm|aprueb|autoric|autoriz))"
+      ],
+      "weight": 2
+    }
+  ],
+  "brands": [
+    {
+      "name": "Correos",
+      "domains": [
+        "correos.es"
+      ],
+      "keywords": [
+        "correos"
+      ],
+      "phone": "915 197 197",
+      "ibanCountries": [
+        "ES"
+      ]
+    },
+    {
+      "name": "SEUR",
+      "domains": [
+        "seur.com"
+      ],
+      "keywords": [
+        "seur"
+      ],
+      "ibanCountries": [
+        "ES"
+      ]
+    },
+    {
+      "name": "MRW",
+      "domains": [
+        "mrw.es"
+      ],
+      "keywords": [
+        "mrw"
+      ],
+      "ibanCountries": [
+        "ES"
+      ]
+    },
+    {
+      "name": "GLS",
+      "domains": [
+        "gls-spain.es"
+      ],
+      "keywords": [
+        "gls"
+      ],
+      "ibanCountries": [
+        "ES"
+      ]
+    },
+    {
+      "name": "Agencia Tributaria",
+      "domains": [
+        "agenciatributaria.gob.es",
+        "agenciatributaria.es"
+      ],
+      "keywords": [
+        "agencia tributaria",
+        "hacienda",
+        "aeat"
+      ],
+      "phone": "91 554 87 70",
+      "ibanCountries": [
+        "ES"
+      ]
+    },
+    {
+      "name": "Seguridad Social",
+      "domains": [
+        "seg-social.es"
+      ],
+      "keywords": [
+        "seguridad social",
+        "inss",
+        "tgss"
+      ],
+      "phone": "91 542 11 76",
+      "ibanCountries": [
+        "ES"
+      ]
+    },
+    {
+      "name": "DGT",
+      "domains": [
+        "dgt.es",
+        "dgt.gob.es"
+      ],
+      "keywords": [
+        "dgt",
+        "direccion general de trafico"
+      ],
+      "ibanCountries": [
+        "ES"
+      ]
+    },
+    {
+      "name": "BBVA",
+      "domains": [
+        "bbva.es"
+      ],
+      "keywords": [
+        "bbva"
+      ],
+      "ibanCountries": [
+        "ES"
+      ]
+    },
+    {
+      "name": "Banco Santander",
+      "domains": [
+        "bancosantander.es"
+      ],
+      "keywords": [
+        "santander"
+      ],
+      "phone": "915 123 123",
+      "ibanCountries": [
+        "ES"
+      ]
+    },
+    {
+      "name": "CaixaBank",
+      "domains": [
+        "caixabank.es"
+      ],
+      "keywords": [
+        "caixabank",
+        "la caixa"
+      ],
+      "phone": "900 40 40 90",
+      "ibanCountries": [
+        "ES"
+      ]
+    },
+    {
+      "name": "Banco Sabadell",
+      "domains": [
+        "bancsabadell.com"
+      ],
+      "keywords": [
+        "sabadell"
+      ],
+      "ibanCountries": [
+        "ES"
+      ]
+    },
+    {
+      "name": "Bankinter",
+      "domains": [
+        "bankinter.com"
+      ],
+      "keywords": [
+        "bankinter"
+      ],
+      "phone": "91 657 88 00",
+      "ibanCountries": [
+        "ES"
+      ]
+    },
+    {
+      "name": "ING",
+      "domains": [
+        "ing.es"
+      ],
+      "keywords": [
+        "ing direct"
+      ],
+      "ibanCountries": [
+        "ES"
+      ]
+    },
+    {
+      "name": "Unicaja",
+      "domains": [
+        "unicajabanco.es"
+      ],
+      "keywords": [
+        "unicaja"
+      ],
+      "phone": "952 60 67 67",
+      "ibanCountries": [
+        "ES"
+      ]
+    },
+    {
+      "name": "ABANCA",
+      "domains": [
+        "abanca.com"
+      ],
+      "keywords": [
+        "abanca"
+      ],
+      "ibanCountries": [
+        "ES"
+      ]
+    },
+    {
+      "name": "Kutxabank",
+      "domains": [
+        "kutxabank.es"
+      ],
+      "keywords": [
+        "kutxabank"
+      ],
+      "ibanCountries": [
+        "ES"
+      ]
+    },
+    {
+      "name": "Openbank",
+      "domains": [
+        "openbank.es"
+      ],
+      "keywords": [
+        "openbank"
+      ],
+      "phone": "91 177 33 10",
+      "ibanCountries": [
+        "ES"
+      ]
+    },
+    {
+      "name": "Bizum",
+      "domains": [
+        "bizum.es"
+      ],
+      "keywords": [
+        "bizum"
+      ],
+      "ibanCountries": [
+        "ES"
+      ]
+    },
+    {
+      "name": "Endesa",
+      "domains": [
+        "endesa.com"
+      ],
+      "keywords": [
+        "endesa"
+      ],
+      "phone": "800 76 09 09",
+      "ibanCountries": [
+        "ES"
+      ]
+    },
+    {
+      "name": "Iberdrola",
+      "domains": [
+        "iberdrola.es"
+      ],
+      "keywords": [
+        "iberdrola"
+      ],
+      "ibanCountries": [
+        "ES"
+      ]
+    },
+    {
+      "name": "Naturgy",
+      "domains": [
+        "naturgy.es"
+      ],
+      "keywords": [
+        "naturgy"
+      ],
+      "ibanCountries": [
+        "ES"
+      ]
+    },
+    {
+      "name": "Repsol",
+      "domains": [
+        "repsol.es"
+      ],
+      "keywords": [
+        "repsol"
+      ],
+      "phone": "900 118 866",
+      "ibanCountries": [
+        "ES"
+      ]
+    },
+    {
+      "name": "Movistar",
+      "domains": [
+        "movistar.es"
+      ],
+      "keywords": [
+        "movistar"
+      ],
+      "phone": "1004",
+      "ibanCountries": [
+        "ES"
+      ]
+    },
+    {
+      "name": "Vodafone",
+      "domains": [
+        "vodafone.es"
+      ],
+      "keywords": [
+        "vodafone"
+      ],
+      "ibanCountries": [
+        "ES"
+      ]
+    },
+    {
+      "name": "Orange",
+      "domains": [
+        "orange.es"
+      ],
+      "keywords": [
+        "orange"
+      ],
+      "ibanCountries": [
+        "ES"
+      ]
+    }
+  ],
+  "bankApps": [
+    "com.bbva.bbvacontigo",
+    "es.bancosantander.apps",
+    "es.lacaixa.mobile.android.newwapicon",
+    "net.inverline.bancosabadell.officelocator.android",
+    "com.bankinter.launcher",
+    "www.ingdirect.nativeframe",
+    "es.unicajabanco.app",
+    "com.kutxabank.android",
+    "com.abanca.bancamovil.particulares",
+    "es.ibercaja.ibercajaapp",
+    "com.grupocajamar.wefferent",
+    "es.openbank.mobile",
+    "com.rsi.nba",
+    "com.imaginbank.app",
+    "es.evobanco.bancamovil",
+    "com.revolut.revolut"
+  ],
+  "contacts": {
+    "police": {
+      "name": {
+        "en": "Guardia Civil (emergencies)",
+        "el": "Guardia Civil (έκτακτη ανάγκη)"
+      },
+      "phone": "062"
+    },
+    "cyberCrime": {
+      "name": {
+        "en": "INCIBE cybersecurity helpline",
+        "el": "Γραμμή βοήθειας κυβερνοασφάλειας INCIBE"
+      },
+      "phone": "017",
+      "url": "https://www.incibe.es/linea-de-ayuda-en-ciberseguridad"
+    },
+    "consumer": {
+      "name": {
+        "en": "Ministry of Consumer Affairs: how to complain",
+        "el": "Υπουργείο Καταναλωτή: πώς να κάνετε παράπονο"
+      },
+      "url": "https://www.dsca.gob.es/es/consumo/como-reclamar-conflicto-consumo"
+    },
+    "dataProtection": {
+      "name": {
+        "en": "Spanish Data Protection Agency (AEPD)",
+        "el": "Ισπανική Αρχή Προστασίας Δεδομένων (AEPD)"
+      },
+      "phone": "900 293 183",
+      "url": "https://www.aepd.es"
+    }
+  },
+  "noCallRegister": {
+    "name": {
+      "en": "Lista Robinson",
+      "el": "Lista Robinson"
+    },
+    "steps": {
+      "en": [
+        "Open listarobinson.es and tap the sign-up button.",
+        "Fill in the form, then open the link sent to your email.",
+        "Add the phone numbers, email or address you want to protect.",
+        "This is free.",
+        "It can take up to two months to work fully."
+      ],
+      "el": [
+        "Ανοίξτε το listarobinson.es και πατήστε το κουμπί εγγραφής.",
+        "Συμπληρώστε τη φόρμα και ανοίξτε τον σύνδεσμο που θα έρθει στο email σας.",
+        "Προσθέστε τα τηλέφωνα, το email ή τη διεύθυνση που θέλετε να προστατέψετε.",
+        "Η εγγραφή είναι δωρεάν.",
+        "Μπορεί να χρειαστούν έως δύο μήνες για να ισχύσει πλήρως."
+      ]
+    },
+    "url": "https://www.listarobinson.es"
+  },
+  "news": [],
+  "companies": [
+    "Movistar",
+    "Vodafone",
+    "Orange",
+    "MásMóvil",
+    "Digi",
+    "Endesa",
+    "Iberdrola",
+    "Naturgy",
+    "Repsol",
+    "TotalEnergies",
+    "BBVA",
+    "Santander",
+    "CaixaBank",
+    "Sabadell"
+  ]
+}

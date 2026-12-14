@@ -1,0 +1,115 @@
+{
+  "country": "DK",
+  "brands": {
+    "Danske Bank": {
+      "phone": "https://danskebank.dk/privat/find-hjaelp/kontakt-os",
+      "domains": "https://danskebank.dk/privat/find-hjaelp/kontakt-os"
+    },
+    "Nordea": {
+      "phone": "https://www.nordea.dk/privat/find-hjaelp/udsat-for-svindel.html",
+      "domains": "https://www.nordea.dk/privat/find-hjaelp/udsat-for-svindel.html"
+    },
+    "Jyske Bank": {
+      "phone": "https://www.jyskebank.dk/kontakt",
+      "domains": "https://www.jyskebank.dk/kontakt"
+    },
+    "Nykredit": {
+      "phone": "https://www.nykredit.dk/kundeservice/kontakt-os/",
+      "domains": "https://www.nykredit.dk/kundeservice/kontakt-os/"
+    },
+    "Spar Nord": {
+      "phone": "https://www.sparnord.dk/kontakt/",
+      "domains": "https://www.sparnord.dk/kontakt/"
+    },
+    "AL Sydbank": {
+      "phone": "https://www.al-bank.dk/kontakt",
+      "domains": "https://www.al-bank.dk/kontakt"
+    },
+    "Lunar": {
+      "domains": "https://www.lunar.app/da/"
+    },
+    "MobilePay / Vipps": {
+      "phone": "https://www.mobilepay.dk/mobilepayskifternavn",
+      "domains": "https://www.mobilepay.dk/"
+    },
+    "MitID": {
+      "phone": "https://www.borger.dk/hjaelp-og-vejledning/hvad-har-du-brug-for-hjaelp-til/mitid"
+    },
+    "Skattestyrelsen": {
+      "phone": "https://skat.dk/kontakt",
+      "domains": "https://skat.dk/en-us/security/watch-out-for-fake-emails-and-identity-theft/how-to-spot-fake-emails-and-texts"
+    },
+    "Gældsstyrelsen": {
+      "phone": "https://gaeldst.dk/en-us/about-the-debt-collection-agency/contact",
+      "domains": "https://gaeldst.dk/en-us/about-the-debt-collection-agency/contact"
+    },
+    "Udbetaling Danmark": {
+      "phone": "https://lifeindenmark.borger.dk/pension/state-pension/contact-pension",
+      "domains": "https://www.atp.dk/kontakt"
+    },
+    "Politiet": {
+      "domains": "https://politi.dk/"
+    },
+    "Telenor": {
+      "phone": "https://www.telenor.dk/kundeservice/kontakt/",
+      "domains": "https://www.telenor.dk/kundeservice/kontakt/"
+    },
+    "3 (Hi3G)": {
+      "phone": "https://www.3.dk/om3/kontakt/",
+      "domains": "https://www.3.dk/om3/kontakt/"
+    },
+    "Norlys": {
+      "phone": "https://norlys.dk/kontakt/mobil/",
+      "domains": "https://norlys.dk/kontakt/mobil/"
+    },
+    "Andel Energi": {
+      "phone": "https://andelenergi.dk/kundeservice/kontakt/",
+      "domains": "https://andelenergi.dk/kundeservice/kontakt/"
+    }
+  },
+  "bankApps": {
+    "com.danskebank.mobilebank3.dk": "https://play.google.com/store/apps/details?id=com.danskebank.mobilebank3.dk",
+    "com.danskebank.danskeid": "https://play.google.com/store/apps/details?id=com.danskebank.danskeid",
+    "dk.nordea.mobilebank": "https://play.google.com/store/apps/details?id=dk.nordea.mobilebank",
+    "dk.jyskebank.drb": "https://play.google.com/store/apps/details?id=dk.jyskebank.drb",
+    "dk.sydbank.drb": "https://play.google.com/store/apps/details?id=dk.sydbank.drb",
+    "dk.bec.android.mb1.b00020.prod": "https://play.google.com/store/apps/details?id=dk.bec.android.mb1.b00020.prod",
+    "dk.bec.android.mb1.b00032.prod": "https://play.google.com/store/apps/details?id=dk.bec.android.mb1.b00032.prod",
+    "com.lunarway.app": "https://play.google.com/store/apps/details?id=com.lunarway.app",
+    "dk.danskebank.mobilepay": "https://play.google.com/store/apps/details?id=dk.danskebank.mobilepay",
+    "dk.mitid.app.android": "https://play.google.com/store/apps/details?id=dk.mitid.app.android",
+    "com.revolut.revolut": "https://play.google.com/store/apps/details?id=com.revolut.revolut"
+  },
+  "contacts": {
+    "police": "https://politi.dk/",
+    "cyberCrime": "https://www.borger.dk/internet-og-sikkerhed/gode-raad-til-en-sikker-digital-hverdag/cyberhotline-for-digital-sikkerhed",
+    "consumer": "https://forbrug.dk/om-forbrugdk/kontaktmuligheder",
+    "dataProtection": "https://www.datatilsynet.dk/kontakt"
+  },
+  "premiumPrefixes": "https://digst.dk/media/4knkrjpk/nummervejledning-2025.pdf",
+  "noCallRegister": "https://www.borger.dk/samfund-og-rettigheder/folkeregister-og-cpr/robinsonlisten-markedsfoeringsbeskyttelse",
+  "notes": [
+    "Phones: every brand phone was read with WebFetch on the page given in brands[name].phone. Brands without a phone: the official page could not be read (HTTP 403: sydbank.dk, postnord.dk, dao.as, mitid.dk) or showed no general number (Lunar, e-Boks, Bring, YouSee, borger.dk, GLS redirect).",
+    "PostNord: its customer service page says phone support was stopped (chat in the PostNord app and a web form only). Do not add a phone. PostNord warned that fraudsters spoof its press number 70 11 12 20.",
+    "MitID: mitid.dk returns 403 to automated fetches. The MitID Support number 33 98 00 10 was read on borger.dk (the official citizen portal), not on mitid.dk. Please confirm on mitid.dk.",
+    "AL Sydbank: Sydbank, Arbejdernes Landsbank and Vestjysk Bank merged in December 2025 into AL Sydbank. al-bank.dk says 'AL Sydbank, formerly Arbejdernes Landsbank' and lists 38 48 48 48. sydbank.dk is kept as a separate brand without phone (403; search results gave 70 10 78 79, not confirmed on the site). vestjyskbank.dk not checked. Reviewer: merge the two brands once the IT platform and domains are unified.",
+    "Spar Nord: now part of Nykredit (sparnord.dk shows Nykredit links; the shared app is named 'Nykredit & Spar Nord'). Phone 96 34 40 03 is from sparnord.dk/kontakt.",
+    "Gældsstyrelsen: the English contact page lists 72 22 27 27; Danish search snippets also show 70 15 73 04 for citizens. Used 72 22 27 27 (seen on the official page). Please confirm which one citizens should call.",
+    "Udbetaling Danmark: phone 70 12 80 61 is the Pension line (lifeindenmark.borger.dk). Family benefits use 70 12 80 62 (not confirmed on the page). Domain atp.dk only (Udbetaling Danmark is run by ATP); no separate udbetaling domain was confirmed.",
+    "Norlys: Telia Denmark is now Norlys, so telia.dk is listed under Norlys. 80 40 40 40 is the private mobile/internet line on norlys.dk; no private electricity number was found.",
+    "MobilePay: mobilepay.dk says MobilePay changes its name to Vipps from 12 January (app icon from 6 October) and warns that scammers use the name change. Support 70 80 39 00 is from that page. The brand has both keywords. No ibanCountries (Nordic company).",
+    "Skattestyrelsen keyword: 'skat' alone also means 'darling' in Danish, so the brand keywords avoid it. The tax pattern uses \\bskat\\b only together with refund/debt words.",
+    "Keywords 'gls', 'dao', 'lunar', 'atp' are short or common words. Reviewer: check false brand hits.",
+    "Bring (bring.dk) left out: the word 'bring' is common English and bring.dk showed no private phone.",
+    "News sites (linksOnly): DR, TV 2, Politiken, Berlingske, Jyllands-Posten, B.T., Ekstra Bladet, Børsen. Danish police warn that fake celebrity investment ads copy news sites. Domains from general knowledge, not fetched.",
+    "Bank apps: each package opened on Google Play with WebFetch; the page title showed the right app (Mobilbank DK, Danske ID, Nordea Mobile - Denmark, Jyske Bank, Sydbanks Mobilbank Privat, AL Mobilbank Privat, Nykredit & Spar Nord, Lunar, MobilePay, MitID, Revolut). The AL and Nykredit package ids were taken from Google Play links on al-bank.dk and nykredit.dk. MitID is a login app, not a bank app: included because it is used to approve every bank login and payment; remove if bankApps must be banks only. Not found: apps of smaller banks (Bankdata/BEC/SDC shared apps such as Ringkjøbing Landbobank, Vestjysk), Nordea ID.",
+    "Police: phone 114 (non-emergency, also used to report fraud). Emergency is 112. The url is the online fraud report form on politi.dk.",
+    "cyberCrime: Denmark has no single cybercrime report line for citizens other than the police form. Used the national Cyberhotline for digital security (33 37 00 37, 24 hours for urgent cases such as identity theft), listed on borger.dk and by Nordea. Fraud itself is reported to the police (see police url).",
+    "Consumer: forbrug.dk is run by Konkurrence- og Forbrugerstyrelsen (KFST, 41 71 50 00). Complaints go to Nævnenes Hus (no phone shown). Forbrugerombudsmanden 41 71 51 51 was seen only in search snippets.",
+    "Premium prefixes: DIGST numbering guide 2025 (Danish numbering moved from Energistyrelsen to Digitaliseringsstyrelsen): series 901-905 = premium information/content services, 909 = other premium services. The 90 series also contains 906-908 and 900, which the guide does not name as premium; left out.",
+    "No-call register: Robinsonlisten (CPR). borger.dk: telephone sales are mostly banned without consent; the list also blocks the allowed exceptions (newspapers, books, insurance, patient transport). Free; up to 3 months to take effect.",
+    "Scam patterns based on: skat.dk 'how to spot fake emails and texts' (refunds to NemKonto are automatic, never by card; fake MobilePay requests from 'SKTST/Skattekontoen'; callers ask for MitID); mobilepay.dk name-change warning (verify/reactivate via link, 'safe account'); borger.dk 'spot falske e-mails, beskeder og opkald' (bank/police impersonation, MitID); politi.dk investment fraud page (celebrity ads, guaranteed returns, crypto, remote access); politi.dk fraud report categories (MobilePay, phone/SMS fraud); PostNord search snippets (fake fee SMS, customs/VAT links only on postnord.dk/postnord.com). The 'Hej mor/far, nyt nummer' pattern follows widely reported Danish police and bank warnings, but the web search budget ran out before I could cite a specific official page. Please add one.",
+    "Patterns use [a-zøæ] for Danish letters (ø, æ do not decompose; å becomes a). No \\p{L} (Python re cannot compile it). English variants are inside the same patterns.",
+    "Not checked because the web search limit was reached: Bring and GLS private phone numbers, YouSee general number (70 70 40 40 seen only in an old forum post), Vestjysk Bank domain, the Ørsted/OK company names in 'companies' (picked as well-known energy/fuel sellers, not verified)."
+  ]
+}

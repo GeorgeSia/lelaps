@@ -1,0 +1,702 @@
+{
+  "schema": 1,
+  "type": "region",
+  "country": "LV",
+  "version": 2026121401,
+  "issuedAt": "2026-12-14",
+  "callingCode": "+371",
+  "languages": [
+    "lv",
+    "ru",
+    "en"
+  ],
+  "premiumPrefixes": [
+    "+37190"
+  ],
+  "scamPatterns": [
+    {
+      "id": "lv-courier-fee",
+      "category": "courier",
+      "language": "*",
+      "any": [
+        "\\bpak(a|as|u|ai|e)\\b",
+        "sutijum",
+        "piegad",
+        "pakomat",
+        "latvijas pasts",
+        "\\bdpd\\b",
+        "omniva",
+        "muit",
+        "посылк",
+        "отправлени",
+        "доставк",
+        "таможн"
+      ],
+      "all": [
+        "(samaks|apmaks|nomaks|maksa par|muitas (nodok|maks)|atjaunin|precizej|norad(iet|i) (pareiz[a-z]* |savu |jaunu )?adres|nepareiz[a-z]* adres|nepilnig[a-z]* adres|adrese (nav|ir) (pareiz|nepilnig|nepareiz)|оплат|заплат|пошлин|уточнит|обновит|неверн[а-я]* адрес|неполн[а-я]* адрес|адрес (указан )?неверн)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "lv-bank-lock",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "\\bkont(s|a|u|am|i|us|os)\\b",
+        "\\bkart(e|es|i|ei)\\b",
+        "internetbank",
+        "smart-?id",
+        "\\bbank(a|as|u|ai|s)\\b",
+        "swedbank",
+        "\\bseb\\b",
+        "citadele",
+        "luminor",
+        "счет",
+        "карт(а|у|ы|е)\\b",
+        "банк",
+        "смарт-?ид"
+      ],
+      "all": [
+        "(blok(et|e|es)|apturet|\\baptur(et|ets|eta|ejam)\\b|\\b(at)?slegt(s|a|ais|i)?\\b|ierobezot|aizdomig|nesankcion|apstipriniet (savu )?identit|verific|parbaud(iet|it) (sava |savu )?(kont|identit)|заблокир|блокир|приостановл|ограничен|подозрительн|несанкционир|подтвердите (свою )?личност|верифик)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "lv-code-request",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(nosauc|pasak|sutiet|nosutiet|nosuti|atsuti|iesutiet|diktej|ierakstiet)[a-z]*[^.]{0,30}(pin|kod|parol)",
+        "(назовите|назови|скажите|скажи|продиктуите|сообщите|отправьте|пришлите|пришли)[^.]{0,30}(пин|pin|код|парол)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "lv-safe-account",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "dros[a-z]* kont",
+        "rezerves kont",
+        "безопасн[а-я]* счет",
+        "резервн[а-я]* счет"
+      ],
+      "all": [
+        "(parskait|parvied|parvietot|nosutiet naud|перевед|перевест|переве|перечисл)"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "lv-gov-refund",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "\\bvid\\b",
+        "valsts ienemumu",
+        "vsaa",
+        "latvija\\.gov",
+        "latvija\\.lv",
+        "nodok",
+        "налог",
+        "\\bсгд\\b",
+        "государственных доходов"
+      ],
+      "all": [
+        "(atmaks|parmaks|kompensac|pabalst|\\bparad(s|u|a)\\b|\\bsod(s|a|u)\\b|soda naud|nesamaks|возврат|переплат|компенсац|пособи|задолженн|долг|штраф)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "lv-police",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "polic",
+        "prokurat",
+        "latvijas bank",
+        "полиц",
+        "прокурат",
+        "банк(а|е)? латвии"
+      ],
+      "all": [
+        "(sodanaud|soda naud|\\bsods\\b|krimin|izmeklesan|aizdomas|aizdomur|naudas parskait|jusu kont|уголовн|расследован|штраф|подозрева|ваш(ем|его|и)? счет|перевод денег)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "lv-utility-cut",
+      "category": "utility",
+      "language": "*",
+      "any": [
+        "elektr",
+        "latvenergo",
+        "\\bgaze",
+        "gaso",
+        "rigas udens",
+        "\\budens",
+        "rekin",
+        "электроэнерг",
+        "электричеств",
+        "газоснабж",
+        "счет за"
+      ],
+      "all": [
+        "(atsleg|\\bparad(s|u|a)\\b|nesamaks|kavet|отключ|задолженн|неоплач|просроч)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "lv-family-new-number",
+      "category": "family_new_number",
+      "language": "*",
+      "any": [
+        "\\bmamm",
+        "\\bmam(a|i|in|uk)",
+        "\\btet(i|e|is|uk)\\b",
+        "vecmamm",
+        "vectet",
+        "\\bмам(а|у|очка|уля)",
+        "\\bпап(а|у)\\b",
+        "бабушк",
+        "дедушк"
+      ],
+      "all": [
+        "(jaun(s|ais|o|u) (numur|telefon)|sabojaj[a-z]* telefon|salauz[a-z]* telefon|telefons (ir )?(salauzt|sabojaj|pazud)|nomainiju numur|pazaudeju telefon|нов(ыи|ого|ому) номер|сломал(ся|а|ась)? телефон|телефон сломал|потерял(а)? телефон|сменил(а)? номер)"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "lv-prize",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "laimej",
+        "\\bbalv",
+        "izloz",
+        "davan",
+        "выигр",
+        "\\bприз",
+        "розыгрыш",
+        "подар"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "lv-prize-strong",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "apsveicam",
+        "esat laimej",
+        "tu laimeji",
+        "esat izlozet",
+        "поздравляем",
+        "вы выиграли",
+        "вы стали победител"
+      ],
+      "all": [
+        "(balv|davan|€|eiro|euro|naud|приз|подар|евро|денежн)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "lv-investment",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "kripto",
+        "bitcoin",
+        "investic",
+        "investej",
+        "pasiv[a-z]* ienakum",
+        "крипто",
+        "инвестиц",
+        "биткоин",
+        "пассивн[а-я]* доход"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "lv-investment-strong",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "garantet[a-z]* (pelna|pelnu|ienakum|atdev|ienesigum)",
+        "garantej[a-z]* (pelnu|ienakum)",
+        "\\d+\\s*%\\s*(mene|diena|nedel)",
+        "dubulto(t|si|jiet)",
+        "гарантированн[а-я]* (доход|прибыл)",
+        "\\d+\\s*%\\s*(в|за) (месяц|день|недел)",
+        "удво(ить|ите|им)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "lv-urgency",
+      "category": "urgency",
+      "language": "*",
+      "any": [
+        "nekavejoties",
+        "steidzam",
+        "(24|48) stundu laika",
+        "pedejais bridinajum",
+        "pedeja iespeja",
+        "tikai sodien",
+        "срочно",
+        "в течение (24|48)",
+        "немедленно",
+        "последнее предупреждение"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "lv-pay-untraceable",
+      "category": "payment_method",
+      "language": "*",
+      "all": [
+        "(paysafe|davanu kart|gift ?card|(kart[a-z]*|kod[a-z]*|voucher) ([a-z]+ ){0,2}(google ?play|apple|itunes|steam|amazon|paysafe)|(google ?play|apple|itunes|steam) ([a-z]+ ){0,2}(kart|kod|gift|card|voucher)|bitcoin|\\bbtc\\b|\\busdt\\b|kriptovalut|crypto|western union|moneygram|подарочн[а-я]* карт|криптовалют|биткоин)",
+        "((samaks|apmaks|nomaks|maksajum)[a-z]*[^.]{0,40}(paysafe|davanu|gift|kart|voucher|bitcoin|btc|usdt|kripto|crypto|western|moneygram)|(nosut|atsut|nosauc|pasak|nofotograf|iesut|nokasi)[a-z]*[^.]{0,40}(kod|foto|bitcoin|btc|usdt|kripto|crypto|maku|wallet)|(iemaks|parskait|parvied|konvert)[a-z]*[^.]{0,40}(bitcoin|btc|usdt|kripto|crypto|maku|wallet|bankomat|atm)|(оплат|заплат|переве|отправ|пришл|сфотограф|внес|купи)[а-я]*[^.]{0,40}(paysafe|подарочн|gift|карт|код|биткоин|bitcoin|btc|usdt|крипто|crypto|кошел|western|банкомат))"
+      ],
+      "weight": 3
+    }
+  ],
+  "brands": [
+    {
+      "name": "Swedbank",
+      "domains": [
+        "swedbank.lv"
+      ],
+      "keywords": [
+        "swedbank"
+      ],
+      "phone": "6744 4444",
+      "ibanCountries": [
+        "LV"
+      ]
+    },
+    {
+      "name": "SEB",
+      "domains": [
+        "seb.lv"
+      ],
+      "keywords": [
+        "seb banka",
+        "seb"
+      ],
+      "phone": "2666 8777",
+      "ibanCountries": [
+        "LV"
+      ]
+    },
+    {
+      "name": "Citadele",
+      "domains": [
+        "citadele.lv"
+      ],
+      "keywords": [
+        "citadele"
+      ],
+      "phone": "6701 0000",
+      "ibanCountries": [
+        "LV"
+      ]
+    },
+    {
+      "name": "Luminor",
+      "domains": [
+        "luminor.lv"
+      ],
+      "keywords": [
+        "luminor"
+      ],
+      "ibanCountries": [
+        "LV"
+      ]
+    },
+    {
+      "name": "BluOr Bank",
+      "domains": [
+        "bluorbank.lv"
+      ],
+      "keywords": [
+        "bluor"
+      ],
+      "ibanCountries": [
+        "LV"
+      ]
+    },
+    {
+      "name": "Rietumu",
+      "domains": [
+        "rietumu.lv",
+        "rietumu.com"
+      ],
+      "keywords": [
+        "rietumu"
+      ],
+      "ibanCountries": [
+        "LV"
+      ]
+    },
+    {
+      "name": "Latvijas Banka",
+      "domains": [
+        "bank.lv"
+      ],
+      "keywords": [
+        "latvijas banka",
+        "банк латвии"
+      ],
+      "phone": "6702 2300",
+      "ibanCountries": [
+        "LV"
+      ]
+    },
+    {
+      "name": "Latvijas Pasts",
+      "domains": [
+        "pasts.lv",
+        "manspasts.lv"
+      ],
+      "keywords": [
+        "latvijas pasts",
+        "pasts.lv",
+        "латвииская почта"
+      ],
+      "phone": "2700 8001",
+      "ibanCountries": [
+        "LV"
+      ]
+    },
+    {
+      "name": "DPD Latvija",
+      "domains": [
+        "dpd.lv",
+        "dpd.com"
+      ],
+      "keywords": [
+        "dpd"
+      ],
+      "phone": "6738 7284",
+      "ibanCountries": [
+        "LV"
+      ]
+    },
+    {
+      "name": "Omniva",
+      "domains": [
+        "omniva.lv"
+      ],
+      "keywords": [
+        "omniva"
+      ],
+      "phone": "2704 2424",
+      "ibanCountries": [
+        "LV"
+      ]
+    },
+    {
+      "name": "VID",
+      "domains": [
+        "vid.gov.lv"
+      ],
+      "keywords": [
+        "valsts ienemumu dienests",
+        "vid",
+        "служба государственных доходов",
+        "сгд"
+      ],
+      "phone": "6712 0000",
+      "ibanCountries": [
+        "LV"
+      ]
+    },
+    {
+      "name": "VSAA",
+      "domains": [
+        "vsaa.gov.lv"
+      ],
+      "keywords": [
+        "vsaa",
+        "valsts socialas apdrosinasanas agentura"
+      ],
+      "phone": "6450 7020",
+      "ibanCountries": [
+        "LV"
+      ]
+    },
+    {
+      "name": "Valsts policija",
+      "domains": [
+        "vp.gov.lv"
+      ],
+      "keywords": [
+        "valsts policija",
+        "государственная полиция"
+      ],
+      "phone": "6707 5333",
+      "ibanCountries": [
+        "LV"
+      ]
+    },
+    {
+      "name": "Latvija.gov.lv",
+      "domains": [
+        "latvija.gov.lv",
+        "latvija.lv"
+      ],
+      "keywords": [
+        "latvija.gov.lv",
+        "latvija.lv"
+      ],
+      "ibanCountries": [
+        "LV"
+      ]
+    },
+    {
+      "name": "Smart-ID",
+      "domains": [
+        "smart-id.com"
+      ],
+      "keywords": [
+        "smart-id",
+        "smart id"
+      ]
+    },
+    {
+      "name": "eParaksts (LVRTC)",
+      "domains": [
+        "eparaksts.lv",
+        "lvrtc.lv"
+      ],
+      "keywords": [
+        "eparaksts",
+        "lvrtc"
+      ],
+      "phone": "6710 8787",
+      "ibanCountries": [
+        "LV"
+      ]
+    },
+    {
+      "name": "LMT",
+      "domains": [
+        "lmt.lv"
+      ],
+      "keywords": [
+        "lmt"
+      ],
+      "phone": "8076 8076",
+      "ibanCountries": [
+        "LV"
+      ]
+    },
+    {
+      "name": "Tele2",
+      "domains": [
+        "tele2.lv"
+      ],
+      "keywords": [
+        "tele2"
+      ],
+      "ibanCountries": [
+        "LV"
+      ]
+    },
+    {
+      "name": "Bite",
+      "domains": [
+        "bite.lv"
+      ],
+      "keywords": [
+        "bite latvija",
+        "bite"
+      ],
+      "phone": "1601",
+      "ibanCountries": [
+        "LV"
+      ]
+    },
+    {
+      "name": "Tet",
+      "domains": [
+        "tet.lv"
+      ],
+      "keywords": [
+        "tet"
+      ],
+      "phone": "6700 0177",
+      "ibanCountries": [
+        "LV"
+      ]
+    },
+    {
+      "name": "Elektrum (Latvenergo)",
+      "domains": [
+        "elektrum.lv",
+        "latvenergo.lv",
+        "elektrumgroup.com"
+      ],
+      "keywords": [
+        "elektrum",
+        "latvenergo"
+      ],
+      "ibanCountries": [
+        "LV"
+      ]
+    },
+    {
+      "name": "Rīgas ūdens",
+      "domains": [
+        "rigasudens.lv"
+      ],
+      "keywords": [
+        "rigas udens"
+      ],
+      "phone": "8000 2122",
+      "ibanCountries": [
+        "LV"
+      ]
+    },
+    {
+      "name": "Latvijas Gāze",
+      "domains": [
+        "lg.lv"
+      ],
+      "keywords": [
+        "latvijas gaze"
+      ],
+      "ibanCountries": [
+        "LV"
+      ]
+    },
+    {
+      "name": "Lidl",
+      "domains": [
+        "lidl.lv"
+      ],
+      "keywords": [
+        "lidl"
+      ]
+    },
+    {
+      "name": "LSM",
+      "domains": [
+        "lsm.lv"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Delfi",
+      "domains": [
+        "delfi.lv"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "TVNET",
+      "domains": [
+        "tvnet.lv"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Apollo",
+      "domains": [
+        "apollo.lv"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Jauns.lv",
+      "domains": [
+        "jauns.lv"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "TV3",
+      "domains": [
+        "tv3.lv"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Neatkarīgā",
+      "domains": [
+        "nra.lv"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Latvijas Avīze",
+      "domains": [
+        "la.lv"
+      ],
+      "linksOnly": true
+    }
+  ],
+  "bankApps": [
+    "lv.swedbank.mobile",
+    "se.seb.latvia",
+    "lv.citadele.mobile",
+    "lv.apps.luminor",
+    "ru.appkode.blueorange",
+    "com.rietumu.ibank",
+    "com.signetbank.ib.app",
+    "com.smart_id",
+    "lv.eparaksts.mobile",
+    "com.revolut.revolut"
+  ],
+  "contacts": {
+    "police": {
+      "name": {
+        "el": "Αστυνομία",
+        "en": "Police"
+      },
+      "phone": "112",
+      "url": "https://www.vp.gov.lv/lv/ka-zinot-policijai"
+    },
+    "cyberCrime": {
+      "name": {
+        "el": "CERT.LV (Ομάδα απόκρισης σε περιστατικά ασφάλειας πληροφορικής)",
+        "en": "CERT.LV (IT security incident response team)"
+      },
+      "phone": "6708 5888",
+      "email": "cert@cert.lv",
+      "url": "https://cert.lv/lv/kontakti"
+    },
+    "consumer": {
+      "name": {
+        "el": "Κέντρο Προστασίας Δικαιωμάτων Καταναλωτή (PTAC)",
+        "en": "Consumer Rights Protection Centre (PTAC)"
+      },
+      "phone": "6545 2554",
+      "url": "https://www.ptac.gov.lv"
+    },
+    "dataProtection": {
+      "name": {
+        "el": "Κρατική Επιθεώρηση Δεδομένων",
+        "en": "Data State Inspectorate"
+      },
+      "phone": "6722 3131",
+      "url": "https://www.dvi.gov.lv"
+    }
+  },
+  "news": [],
+  "companies": [
+    "LMT",
+    "Tele2",
+    "Bite",
+    "Tet",
+    "Elektrum",
+    "Enefit",
+    "Ignitis",
+    "Latvijas Gāze",
+    "Swedbank",
+    "SEB",
+    "Citadele",
+    "Luminor",
+    "Latvijas Pasts"
+  ]
+}

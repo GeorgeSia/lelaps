@@ -1,0 +1,753 @@
+{
+  "schema": 1,
+  "type": "region",
+  "country": "DK",
+  "version": 2026121401,
+  "issuedAt": "2026-12-14",
+  "callingCode": "+45",
+  "languages": [
+    "da",
+    "en"
+  ],
+  "premiumPrefixes": [
+    "+45901",
+    "+45902",
+    "+45903",
+    "+45904",
+    "+45905",
+    "+45909"
+  ],
+  "scamPatterns": [
+    {
+      "id": "dk-courier-fee",
+      "category": "courier",
+      "language": "*",
+      "any": [
+        "pakke",
+        "forsendelse",
+        "levering",
+        "postnord",
+        "\\bgls\\b",
+        "\\bdao\\b",
+        "\\bbring\\b",
+        "toldbehandl",
+        "parcel",
+        "package",
+        "delivery",
+        "shipment"
+      ],
+      "all": [
+        "(betal (nu|her|venligst|gebyr|told|fragt|\\d)|skal betales|afventer (din )?betaling|mangler (din )?betaling|ubetalt|gebyr|told(gebyr|afgift|betaling)|fragtgebyr|opdater[a-zøæ]* (din |dine )?(adresse|leveringsadresse|oplysning)|bekræft[a-zøæ]* (din |dine )?(adresse|leveringsadresse|oplysning)|(ufuldstændig|mangelfuld|forkert|ugyldig)[a-zøæ]* (leverings)?adresse|kunne ikke (leveres|levere|afleveres)|ikke kunne (leveres|afleveres)|sendes retur|returneres til afsender|\\bpay (now|here|the|a|your)|\\bfee\\b|customs|update (your )?(address|details)|confirm (your )?(address|details)|could not be delivered|incomplete address)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "dk-bank-lock",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "konto",
+        "\\bkort",
+        "netbank",
+        "mobilbank",
+        "mitid",
+        "nemid",
+        "\\bbank",
+        "account",
+        "\\bcard\\b"
+      ],
+      "all": [
+        "(spærre[ts]|blokere[ts]|suspender|deaktiver|begrænse[ts]|lukke[ts] (ned|midlertidigt)|bekræft[a-zøæ]* (din |dine )?(identitet|oplysninger|konto)|verificer|usædvanlig|mistænkelig|ukendt (aktivitet|login|transaktion|enhed)|sikker konto|sikkerhedskonto|blocked|suspended|locked|deactivated|unusual activity|suspicious activity|verify your|safe account)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "dk-tax-refund",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "skattestyrelsen",
+        "\\bskat\\b",
+        "sktst",
+        "skattekonto",
+        "udbetaling danmark",
+        "borger\\.dk",
+        "digital post",
+        "e-?boks",
+        "gældsstyrelsen",
+        "gaeldsstyrelsen",
+        "nemkonto",
+        "tax agency",
+        "danish tax"
+      ],
+      "all": [
+        "(tilbagebetal|penge tilbage|tilgode|refusion|refund|restskat|ubetalt|rykker|udlæg|lønindeholdelse|inddriv|mobilepay|vipps|overpaid|tax return)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "dk-utility-cut",
+      "category": "utility",
+      "language": "*",
+      "any": [
+        "\\bel(regning|forsyning|aftale|selskab)?\\b",
+        "strøm",
+        "fjernvarme",
+        "\\bvarme",
+        "\\bvand",
+        "norlys",
+        "andel energi",
+        "ørsted",
+        "orsted",
+        "elregning",
+        "electricity",
+        "power bill"
+      ],
+      "all": [
+        "(afbryde[st]? (for|din|jeres)|lukke[st]? for|lukning af|frakobl|inkasso|ubetalt|forfalden regning|disconnect|cut off|overdue|unpaid)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "dk-family-new-number",
+      "category": "family_new_number",
+      "language": "*",
+      "any": [
+        "\\bmor\\b",
+        "\\bfar\\b",
+        "\\bmormor\\b",
+        "\\bmorfar\\b",
+        "\\bfarmor\\b",
+        "\\bfarfar\\b",
+        "\\bmom\\b",
+        "\\bmum\\b",
+        "\\bdad\\b"
+      ],
+      "all": [
+        "(nyt (nummer|mobilnummer|telefonnummer)|ny (telefon|mobil)\\b|skiftet (nummer|telefon|mobil)|mistet (min )?(telefon|mobil)|tabt (min )?(telefon|mobil)|(telefon|mobil)(en)? (er )?(gaet i stykker|i stykker|ødelagt|smadret)|new (number|phone)|lost my phone|broke my phone|phone (is )?broken)"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "dk-prize",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "vundet",
+        "gevinst",
+        "præmie",
+        "lodtrækning",
+        "udtrukket",
+        "you won",
+        "winner"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "dk-prize-strong",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "du har vundet",
+        "du er (blevet )?udtrukket",
+        "tillykke[^.]{0,40}(vundet|vinder|udtrukket)",
+        "heldig[a-z]* vinder",
+        "congratulations",
+        "you (have )?won"
+      ],
+      "all": [
+        "(gavekort|præmie|gevinst|kr\\.?|kroner|dkk|iphone|€|gift ?card|prize)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "dk-investment",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "krypto",
+        "bitcoin",
+        "investering",
+        "investere",
+        "afkast",
+        "trading",
+        "passiv indkomst",
+        "crypto"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "dk-investment-strong",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "garanteret[a-zøæ]* (afkast|gevinst|overskud|profit)",
+        "sikker[a-zøæ]* (afkast|gevinst|profit)",
+        "\\d+ ?% (om|pr\\.?|per|hver) (maned|uge|dag)",
+        "fordoble",
+        "doble (dine|din) penge",
+        "guaranteed (return|profit)",
+        "double your money",
+        "risikofri[a-zøæ]* (investering|afkast|gevinst)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "dk-urgency",
+      "category": "urgency",
+      "language": "*",
+      "any": [
+        "straks",
+        "haster(?! ikke)",
+        "inden for 24",
+        "inden 24 timer",
+        "sidste (frist|chance|advarsel|pamindelse|rykker)",
+        "hurtigst muligt",
+        "urgent",
+        "within 24 hours",
+        "immediately",
+        "final notice"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "dk-code-request",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(send|giv|oplys|fortæl|skriv|læs op|sig)[a-zøæ]*[^.]{0,30}(engangskode|pinkode|\\bpin\\b|mitid|nøglekort|nøgleapp|sikkerhedskode|kortnummer|kortoplysning|\\bkode(n)? (fra|i) (din |dit |appen|sms|banken|mitid))",
+        "(send|give|tell|share|read)[a-z]*[^.]{0,30}(code|\\bpin\\b|otp|mitid)",
+        "godkend[a-z]* [^.]{0,20}(i|med) (din |appen |mitid)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "dk-police-fine",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "politi",
+        "\\bbøde",
+        "fartbøde",
+        "parkeringsafgift",
+        "fartkontrol",
+        "police",
+        "\\bfine\\b"
+      ],
+      "all": [
+        "(betal|ubetalt|udestående|forfalden|anholdelse|retssag|pay|unpaid|outstanding|arrest)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "dk-account-link",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(klik|tryk) (pa|her)",
+        "log (ind|pa) (her|via|pa linket)",
+        "opdater (dine|din) (oplysninger|konto)",
+        "bekræft (dine|din) (oplysninger|identitet|konto)",
+        "click here",
+        "log in here",
+        "update your (details|account)"
+      ],
+      "all": [
+        "(konto|\\bkort|netbank|mobilbank|mitid|nemid|\\bbank|mobilepay|vipps|account|card)"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "dk-pay-untraceable",
+      "category": "payment_method",
+      "language": "*",
+      "all": [
+        "(paysafe|gavekort|gift ?card|(kort|kode|voucher)[a-zøæ]* ([a-zøæ]+ ){0,2}(google ?play|apple|itunes|steam|amazon|paysafe)|(google ?play|apple|itunes|steam) ([a-zøæ]+ ){0,2}(kort|kode|gift|card|voucher)|bitcoin|\\bbtc\\b|\\busdt\\b|krypto|crypto|western union|moneygram)",
+        "((betal|indbetal|overfør|afregn)[a-zøæ]*[^.]{0,40}(paysafe|gavekort|gift|voucher|bitcoin|btc|usdt|krypto|crypto|western|moneygram)|(send|giv|oplys|skriv|fotografer|skrab|tag et billede)[a-zøæ]*[^.]{0,40}(kode|billede|foto|bagside|bitcoin|btc|usdt|krypto|crypto|wallet|tegnebog)|(indsæt|sæt|overfør|veksl)[a-zøæ]*[^.]{0,40}(bitcoin|btc|usdt|krypto|crypto|wallet|tegnebog|automat|atm)|(atm|automat)[a-zøæ]* ([a-zøæ]+ ){0,2}(bitcoin|krypto|crypto)|(pay|send)[a-z]*[^.]{0,40}(gift ?card|paysafe|bitcoin|btc|usdt|crypto|western union|moneygram))"
+      ],
+      "weight": 3
+    }
+  ],
+  "brands": [
+    {
+      "name": "Danske Bank",
+      "domains": [
+        "danskebank.dk",
+        "danskebank.com"
+      ],
+      "keywords": [
+        "danske bank",
+        "danskebank",
+        "danske id"
+      ],
+      "phone": "70 123 456",
+      "ibanCountries": [
+        "DK"
+      ]
+    },
+    {
+      "name": "Nordea",
+      "domains": [
+        "nordea.dk",
+        "nordea.com"
+      ],
+      "keywords": [
+        "nordea"
+      ],
+      "phone": "70 33 33 33",
+      "ibanCountries": [
+        "DK"
+      ]
+    },
+    {
+      "name": "Jyske Bank",
+      "domains": [
+        "jyskebank.dk"
+      ],
+      "keywords": [
+        "jyske bank",
+        "jyskebank"
+      ],
+      "phone": "89 89 89 89",
+      "ibanCountries": [
+        "DK"
+      ]
+    },
+    {
+      "name": "Nykredit",
+      "domains": [
+        "nykredit.dk"
+      ],
+      "keywords": [
+        "nykredit"
+      ],
+      "phone": "70 10 90 00",
+      "ibanCountries": [
+        "DK"
+      ]
+    },
+    {
+      "name": "Spar Nord",
+      "domains": [
+        "sparnord.dk"
+      ],
+      "keywords": [
+        "spar nord",
+        "sparnord"
+      ],
+      "phone": "96 34 40 03",
+      "ibanCountries": [
+        "DK"
+      ]
+    },
+    {
+      "name": "AL Sydbank",
+      "domains": [
+        "al-bank.dk"
+      ],
+      "keywords": [
+        "al sydbank",
+        "arbejdernes landsbank",
+        "al-bank",
+        "al bank"
+      ],
+      "phone": "38 48 48 48",
+      "ibanCountries": [
+        "DK"
+      ]
+    },
+    {
+      "name": "Sydbank",
+      "domains": [
+        "sydbank.dk"
+      ],
+      "keywords": [
+        "sydbank"
+      ],
+      "ibanCountries": [
+        "DK"
+      ]
+    },
+    {
+      "name": "Lunar",
+      "domains": [
+        "lunar.app"
+      ],
+      "keywords": [
+        "lunar"
+      ],
+      "ibanCountries": [
+        "DK"
+      ]
+    },
+    {
+      "name": "MobilePay / Vipps",
+      "domains": [
+        "mobilepay.dk",
+        "vippsmobilepay.com"
+      ],
+      "keywords": [
+        "mobilepay",
+        "vipps"
+      ],
+      "phone": "70 80 39 00",
+      "ibanCountries": [
+        "DK"
+      ]
+    },
+    {
+      "name": "MitID",
+      "domains": [
+        "mitid.dk"
+      ],
+      "keywords": [
+        "mitid",
+        "nemid"
+      ],
+      "phone": "33 98 00 10",
+      "ibanCountries": [
+        "DK"
+      ]
+    },
+    {
+      "name": "PostNord",
+      "domains": [
+        "postnord.dk",
+        "postnord.com"
+      ],
+      "keywords": [
+        "postnord",
+        "post nord"
+      ],
+      "ibanCountries": [
+        "DK"
+      ]
+    },
+    {
+      "name": "GLS",
+      "domains": [
+        "gls-group.com",
+        "gls-group.eu"
+      ],
+      "keywords": [
+        "gls"
+      ],
+      "ibanCountries": [
+        "DK"
+      ]
+    },
+    {
+      "name": "DAO",
+      "domains": [
+        "dao.as"
+      ],
+      "keywords": [
+        "dao"
+      ],
+      "ibanCountries": [
+        "DK"
+      ]
+    },
+    {
+      "name": "Skattestyrelsen",
+      "domains": [
+        "skat.dk",
+        "sktst.dk"
+      ],
+      "keywords": [
+        "skattestyrelsen",
+        "sktst",
+        "skattekonto",
+        "skat.dk"
+      ],
+      "phone": "72 22 18 18",
+      "ibanCountries": [
+        "DK"
+      ]
+    },
+    {
+      "name": "Gældsstyrelsen",
+      "domains": [
+        "gaeldst.dk"
+      ],
+      "keywords": [
+        "gældsstyrelsen",
+        "gaeldsstyrelsen",
+        "gaeldst"
+      ],
+      "phone": "72 22 27 27",
+      "ibanCountries": [
+        "DK"
+      ]
+    },
+    {
+      "name": "Udbetaling Danmark",
+      "domains": [
+        "atp.dk"
+      ],
+      "keywords": [
+        "udbetaling danmark",
+        "atp"
+      ],
+      "phone": "70 12 80 61",
+      "ibanCountries": [
+        "DK"
+      ]
+    },
+    {
+      "name": "borger.dk / Digital Post",
+      "domains": [
+        "borger.dk",
+        "mit.dk"
+      ],
+      "keywords": [
+        "borger.dk",
+        "digital post",
+        "mit.dk"
+      ],
+      "ibanCountries": [
+        "DK"
+      ]
+    },
+    {
+      "name": "e-Boks",
+      "domains": [
+        "e-boks.com",
+        "e-boks.dk"
+      ],
+      "keywords": [
+        "e-boks",
+        "eboks"
+      ],
+      "ibanCountries": [
+        "DK"
+      ]
+    },
+    {
+      "name": "Politiet",
+      "domains": [
+        "politi.dk"
+      ],
+      "keywords": [
+        "politiet",
+        "politi.dk"
+      ],
+      "ibanCountries": [
+        "DK"
+      ]
+    },
+    {
+      "name": "YouSee",
+      "domains": [
+        "yousee.dk"
+      ],
+      "keywords": [
+        "yousee"
+      ],
+      "ibanCountries": [
+        "DK"
+      ]
+    },
+    {
+      "name": "Telenor",
+      "domains": [
+        "telenor.dk"
+      ],
+      "keywords": [
+        "telenor"
+      ],
+      "phone": "72 100 100",
+      "ibanCountries": [
+        "DK"
+      ]
+    },
+    {
+      "name": "3 (Hi3G)",
+      "domains": [
+        "3.dk"
+      ],
+      "keywords": [
+        "3.dk",
+        "hi3g"
+      ],
+      "phone": "70 31 33 13",
+      "ibanCountries": [
+        "DK"
+      ]
+    },
+    {
+      "name": "Norlys",
+      "domains": [
+        "norlys.dk",
+        "telia.dk"
+      ],
+      "keywords": [
+        "norlys",
+        "telia"
+      ],
+      "phone": "80 40 40 40",
+      "ibanCountries": [
+        "DK"
+      ]
+    },
+    {
+      "name": "Andel Energi",
+      "domains": [
+        "andelenergi.dk"
+      ],
+      "keywords": [
+        "andel energi",
+        "andelenergi"
+      ],
+      "phone": "70 29 23 23",
+      "ibanCountries": [
+        "DK"
+      ]
+    },
+    {
+      "name": "DR",
+      "domains": [
+        "dr.dk"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "TV 2",
+      "domains": [
+        "tv2.dk"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Politiken",
+      "domains": [
+        "politiken.dk"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Berlingske",
+      "domains": [
+        "berlingske.dk"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Jyllands-Posten",
+      "domains": [
+        "jp.dk"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "B.T.",
+      "domains": [
+        "bt.dk"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Ekstra Bladet",
+      "domains": [
+        "ekstrabladet.dk"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Børsen",
+      "domains": [
+        "borsen.dk"
+      ],
+      "linksOnly": true
+    }
+  ],
+  "bankApps": [
+    "com.danskebank.mobilebank3.dk",
+    "com.danskebank.danskeid",
+    "dk.nordea.mobilebank",
+    "dk.jyskebank.drb",
+    "dk.sydbank.drb",
+    "dk.bec.android.mb1.b00020.prod",
+    "dk.bec.android.mb1.b00032.prod",
+    "com.lunarway.app",
+    "dk.danskebank.mobilepay",
+    "dk.mitid.app.android",
+    "com.revolut.revolut"
+  ],
+  "contacts": {
+    "police": {
+      "name": {
+        "en": "Police (non-emergency 114, emergency 112)",
+        "el": "Αστυνομία (114 για μη επείγοντα, 112 για επείγοντα)"
+      },
+      "phone": "114",
+      "url": "https://politi.dk/anmeld-kriminalitet/digital-kriminalitet/anmeld-oekonomisk-svindel-paa-nettet-og-digital-kriminalitet"
+    },
+    "cyberCrime": {
+      "name": {
+        "en": "Cyber hotline for digital security",
+        "el": "Γραμμή βοήθειας για την ψηφιακή ασφάλεια (Cyberhotline)"
+      },
+      "phone": "33 37 00 37",
+      "url": "https://sikkerdigital.dk/cyberhotline"
+    },
+    "consumer": {
+      "name": {
+        "en": "Danish Competition and Consumer Authority (forbrug.dk)",
+        "el": "Αρχή Ανταγωνισμού και Καταναλωτών της Δανίας (forbrug.dk)"
+      },
+      "phone": "41 71 50 00",
+      "url": "https://forbrug.dk"
+    },
+    "dataProtection": {
+      "name": {
+        "en": "Danish Data Protection Agency (Datatilsynet)",
+        "el": "Αρχή Προστασίας Δεδομένων της Δανίας (Datatilsynet)"
+      },
+      "phone": "33 19 32 00",
+      "email": "dt@datatilsynet.dk",
+      "url": "https://www.datatilsynet.dk"
+    }
+  },
+  "noCallRegister": {
+    "name": {
+      "en": "Robinson list (Robinsonlisten)",
+      "el": "Λίστα Robinson (Robinsonlisten)"
+    },
+    "steps": {
+      "en": [
+        "Most sales calls are already banned in Denmark, unless you said yes to them.",
+        "The Robinson list also stops calls that are still allowed, such as newspaper or insurance sales.",
+        "Go to borger.dk and search for Robinsonlisten.",
+        "Sign up in the self-service. It is free.",
+        "It can take up to 3 months to start working.",
+        "No MitID? Book a time at your local citizen service (borgerservice)."
+      ],
+      "el": [
+        "Στη Δανία οι περισσότερες κλήσεις πωλήσεων απαγορεύονται ήδη, εκτός αν συμφωνήσατε.",
+        "Η λίστα Robinson σταματά και κλήσεις που ακόμα επιτρέπονται, όπως πωλήσεις εφημερίδων ή ασφαλειών.",
+        "Μπείτε στο borger.dk και αναζητήστε «Robinsonlisten».",
+        "Εγγραφείτε στην ηλεκτρονική υπηρεσία. Είναι δωρεάν.",
+        "Μπορεί να χρειαστούν έως 3 μήνες για να ισχύσει.",
+        "Δεν έχετε MitID; Κλείστε ραντεβού στο κέντρο εξυπηρέτησης του δήμου σας (borgerservice)."
+      ]
+    },
+    "url": "https://www.borger.dk/samfund-og-rettigheder/folkeregister-og-cpr/robinsonlisten-markedsfoeringsbeskyttelse"
+  },
+  "news": [],
+  "companies": [
+    "YouSee",
+    "Telenor",
+    "Norlys",
+    "3",
+    "Andel Energi",
+    "Ørsted",
+    "OK",
+    "Danske Bank",
+    "Nordea",
+    "Jyske Bank",
+    "Nykredit",
+    "AL Sydbank",
+    "Lunar"
+  ]
+}

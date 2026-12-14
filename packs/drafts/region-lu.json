@@ -1,0 +1,528 @@
+{
+  "schema": 1,
+  "type": "region",
+  "version": 2026121401,
+  "issuedAt": "2026-12-14",
+  "country": "LU",
+  "callingCode": "+352",
+  "languages": [
+    "lb",
+    "fr",
+    "de"
+  ],
+  "premiumPrefixes": [
+    "+352900",
+    "+352901",
+    "+352905"
+  ],
+  "scamPatterns": [
+    {
+      "id": "lu-courier-fee",
+      "category": "courier",
+      "language": "*",
+      "any": [
+        "colis",
+        "envoi",
+        "livraison",
+        "paket",
+        "sendung",
+        "zustell",
+        "\\bpost\\b",
+        "dhl",
+        "\\bdpd\\b",
+        "douane",
+        "\\bzoll"
+      ],
+      "all": [
+        "(frais|droits de douane|payer|paiement|reglez|regler|confirmez|mettez a jour|adresse ([a-zß]+ ){0,2}(incomplete|incorrecte|erronee|invalide)|reprogramm|echec de (la )?livraison|n.a pas pu etre livr|gebuhr|nachporto|bezahlen sie|zahlung (von|uber|erforderlich|ausstehend)|bestatigen sie|aktualisieren sie|adresse ([a-zß]+ ){0,2}(unvollstandig|falsch|fehlerhaft)|konnte nicht zugestellt)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "lu-bank-lock",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "compte",
+        "carte",
+        "banque",
+        "luxtrust",
+        "s-?net",
+        "web ?banking",
+        "bilnet",
+        "\\bkonto",
+        "karte",
+        "\\bbank"
+      ],
+      "all": [
+        "(bloque|suspendu|desactive|restreint|verifiez|verification de (votre|vos)|confirmez|inhabituel|suspect|reactiv|mettez a jour|gesperrt|eingeschrankt|deaktiviert|verifizier|bestatigen sie|ungewohnlich|verdachtig)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "lu-luxtrust-update",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(luxtrust|token|certificat|s-?net|payconiq|wero|pushtan|tan-?verfahren)[^.]{0,60}(expir|renouvel|mettez a jour|mise a jour|reactiv|activez|validez|lauft ab|ablauf|abgelaufen|aktualisier|erneuer)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "lu-tax-refund",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "impots",
+        "contributions directes",
+        "\\bacd\\b",
+        "guichet",
+        "finanzamt",
+        "steuer",
+        "\\bccss\\b",
+        "\\bcns\\b",
+        "caisse nationale",
+        "securite sociale"
+      ],
+      "all": [
+        "(rembours|trop.percu|restitution|credit d.impot|vous avez droit|amende|penalit|arriere|ruckerstattung|erstattung|guthaben|anspruch|mahnung)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "lu-utility-cut",
+      "category": "utility",
+      "language": "*",
+      "any": [
+        "electricite",
+        "\\bgaz\\b",
+        "enovos",
+        "sudenergie",
+        "\\bleo\\b",
+        "creos",
+        "energie",
+        "strom",
+        "facture"
+      ],
+      "all": [
+        "(coupure|interrompu|suspension|impaye|arriere|retard de paiement|rembours|trop.percu|sperr|abschalt|unbezahlt|mahnung|ruckerstattung)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "lu-family-new-number",
+      "category": "family_new_number",
+      "language": "*",
+      "any": [
+        "\\b(maman|papa|mamie|papy|mamm|papp|mama|mami|papi|bomi|bopi|oma|opa)\\b"
+      ],
+      "all": [
+        "(nouveau numero|nouveau (telephone|portable)|(telephone|portable) (est )?(casse|perdu|vole|tombe)|change de numero|nei nummer|neien (handy|telefon)|neue (handy)?nummer|neues handy|handy (ist )?(kaputt|verloren|gestohlen))"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "lu-prize",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "gagne",
+        "gagnant",
+        "tirage au sort",
+        "loterie",
+        "gewonnen",
+        "gewinnspiel",
+        "verlosung"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "lu-prize-strong",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "felicitations",
+        "vous avez gagne",
+        "vous etes (l(e|a|’|') ?)?(grand(e)? )?gagnant",
+        "vous avez ete selectionne",
+        "herzlichen gluckwunsch",
+        "sie haben gewonnen"
+      ],
+      "all": [
+        "(€|euro|cadeau|bon d.achat|iphone|prix|\\blot\\b|gutschein|gewinn)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "lu-investment",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "crypto",
+        "bitcoin",
+        "trading",
+        "investiss",
+        "rendement",
+        "krypto",
+        "rendite"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "lu-investment-strong",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "rendement garanti",
+        "(gains?|profits?|benefices?) garanti",
+        "\\d+\\s*%\\s*(par|chaque) (mois|semaine|jour)",
+        "doubler (votre|ton) (argent|capital|investissement)",
+        "revenu passif",
+        "garantiert(e|en)? (rendite|gewinn)",
+        "\\d+\\s*%\\s*(pro|im) (monat|woche|tag)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "lu-urgency",
+      "category": "urgency",
+      "language": "*",
+      "any": [
+        "immediatement",
+        "urgent",
+        "sous 24",
+        "dans les 24",
+        "dernier (avis|rappel)",
+        "aujourd.hui seulement",
+        "sans delai",
+        "sofort",
+        "dringend",
+        "innerhalb von 24",
+        "letzte mahnung"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "lu-code-request",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(envoy|donn|communiqu|transmet|indiqu|dites|dis-moi)[a-zß]*[^.]{0,30}(\\bcode\\b|\\bpin\\b|mot de passe|code sms)",
+        "(sende|senden|schick|nenn|gib|teil)[a-zß]*[^.]{0,30}(\\bcode\\b|\\bpin\\b|\\btan\\b|passwort)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "lu-police-fine",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "police",
+        "polizei",
+        "parquet",
+        "tribunal",
+        "huissier",
+        "radar",
+        "inkasso",
+        "europol",
+        "interpol"
+      ],
+      "all": [
+        "(amende|avertissement taxe|payer|paiement|infraction|proces.verbal|poursuite|mandat d.arret|strafe|bussgeld|bußgeld|zahlung)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "lu-account-link",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(cliquez|appuyez|connectez-vous|via le lien|lien ci-dessous|mettez a jour vos (donnees|informations)|klicken sie|melden sie sich)"
+      ],
+      "all": [
+        "(compte|carte|banque|luxtrust|acces|konto|karte|bank)"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "lu-pay-untraceable",
+      "category": "payment_method",
+      "language": "*",
+      "all": [
+        "(paysafe|cartes? cadeaux?|gift ?card|gutscheinkarte|neosurf|transcash|\\bpcs\\b|(carte[a-zß]*|code[a-zß]*|recharge[a-zß]*|coupon[a-zß]*|voucher|karte[a-zß]*|gutschein[a-zß]*) ([a-zß]+ ){0,2}(google ?play|apple|itunes|steam|amazon|paysafe|neosurf|transcash)|(google ?play|apple|itunes|steam) ([a-zß]+ ){0,2}(carte|code|gift|card|karte|gutschein)|bitcoin|\\bbtc\\b|\\busdt\\b|crypto|krypto|western union|moneygram)",
+        "((pay|regl|achet|acquer|bezahl|zahl|kauf)[a-zß]*[^.]{0,40}(paysafe|cadeau|coupon|gift|carte|recharge|voucher|neosurf|transcash|pcs|gutschein|karte|bitcoin|btc|usdt|crypto|krypto|western|moneygram)|(envoy|donn|communiqu|transmet|photographi|gratt|schick|send|nenn|gib )[a-zß]*+(?! (moi |nous |sie |du |uns )?(jamais|pas|aucun|niemals|nie|keine?n?|nicht))[^.]{0,40}(code|photo|foto|verso|ruckseite|bitcoin|btc|usdt|crypto|krypto|wallet|portefeuille)|(depos|vers(ez|er) |transfer|convert|einzahl|uberweis)[a-zß]*[^.]{0,40}(bitcoin|btc|usdt|crypto|krypto|wallet|portefeuille|distributeur|automat))"
+      ],
+      "weight": 3
+    }
+  ],
+  "brands": [
+    {
+      "name": "POST Luxembourg",
+      "domains": [
+        "post.lu"
+      ],
+      "keywords": [
+        "post luxembourg",
+        "post.lu"
+      ],
+      "phone": "8002 8004",
+      "ibanCountries": [
+        "LU"
+      ]
+    },
+    {
+      "name": "Spuerkeess (BCEE)",
+      "domains": [
+        "spuerkeess.lu"
+      ],
+      "keywords": [
+        "spuerkeess",
+        "bcee",
+        "s-net"
+      ],
+      "ibanCountries": [
+        "LU"
+      ]
+    },
+    {
+      "name": "BGL BNP Paribas",
+      "domains": [
+        "bgl.lu"
+      ],
+      "keywords": [
+        "bgl"
+      ],
+      "ibanCountries": [
+        "LU"
+      ]
+    },
+    {
+      "name": "BIL",
+      "domains": [
+        "bil.com"
+      ],
+      "keywords": [
+        "bilnet",
+        "banque internationale"
+      ],
+      "phone": "4590 5000",
+      "ibanCountries": [
+        "LU"
+      ]
+    },
+    {
+      "name": "Banque Raiffeisen",
+      "domains": [
+        "raiffeisen.lu"
+      ],
+      "keywords": [
+        "raiffeisen"
+      ],
+      "ibanCountries": [
+        "LU"
+      ]
+    },
+    {
+      "name": "ING Luxembourg",
+      "domains": [
+        "ing.lu"
+      ],
+      "keywords": [
+        "ing luxembourg"
+      ],
+      "ibanCountries": [
+        "LU"
+      ]
+    },
+    {
+      "name": "LuxTrust",
+      "domains": [
+        "luxtrust.com",
+        "luxtrust.lu"
+      ],
+      "keywords": [
+        "luxtrust"
+      ],
+      "phone": "24 550 550",
+      "ibanCountries": [
+        "LU"
+      ]
+    },
+    {
+      "name": "Payconiq / Wero",
+      "domains": [
+        "payconiq.lu",
+        "wero-wallet.eu"
+      ],
+      "keywords": [
+        "payconiq",
+        "wero"
+      ],
+      "ibanCountries": [
+        "LU"
+      ]
+    },
+    {
+      "name": "Guichet.lu",
+      "domains": [
+        "guichet.public.lu"
+      ],
+      "keywords": [
+        "guichet",
+        "myguichet"
+      ],
+      "ibanCountries": [
+        "LU"
+      ]
+    },
+    {
+      "name": "Administration des contributions directes",
+      "domains": [
+        "impotsdirects.public.lu"
+      ],
+      "keywords": [
+        "contributions directes",
+        "impots directs",
+        "acd"
+      ],
+      "ibanCountries": [
+        "LU"
+      ]
+    },
+    {
+      "name": "CCSS",
+      "domains": [
+        "ccss.public.lu"
+      ],
+      "keywords": [
+        "ccss",
+        "centre commun de la securite sociale"
+      ],
+      "phone": "40141 1",
+      "ibanCountries": [
+        "LU"
+      ]
+    },
+    {
+      "name": "CNS",
+      "domains": [
+        "cns.public.lu"
+      ],
+      "keywords": [
+        "cns",
+        "caisse nationale de sante"
+      ],
+      "phone": "27 57 1",
+      "ibanCountries": [
+        "LU"
+      ]
+    },
+    {
+      "name": "Police Grand-Ducale",
+      "domains": [
+        "police.public.lu"
+      ],
+      "keywords": [
+        "police grand-ducale",
+        "police lux"
+      ],
+      "ibanCountries": [
+        "LU"
+      ]
+    },
+    {
+      "name": "Tango",
+      "domains": [
+        "tango.lu"
+      ],
+      "keywords": [
+        "tango"
+      ],
+      "ibanCountries": [
+        "LU"
+      ]
+    },
+    {
+      "name": "Orange Luxembourg",
+      "domains": [
+        "orange.lu",
+        "orangeluxembourg.lu"
+      ],
+      "keywords": [
+        "orange luxembourg"
+      ],
+      "phone": "800 61 606",
+      "ibanCountries": [
+        "LU"
+      ]
+    },
+    {
+      "name": "Enovos",
+      "domains": [
+        "enovos.lu"
+      ],
+      "keywords": [
+        "enovos"
+      ],
+      "phone": "8006 6000",
+      "ibanCountries": [
+        "LU"
+      ]
+    }
+  ],
+  "bankApps": [
+    "lu.bcee.snetmobile",
+    "lu.bgl.spm.retail",
+    "com.bil.android",
+    "com.LuxTrustMobile",
+    "com.revolut.revolut"
+  ],
+  "contacts": {
+    "police": {
+      "name": {
+        "el": "Αστυνομία",
+        "en": "Police"
+      },
+      "phone": "113",
+      "url": "https://police.public.lu"
+    },
+    "cyberCrime": {
+      "name": {
+        "el": "Ηλεκτρονική καταγγελία στην Αστυνομία (E-Commissariat)",
+        "en": "Online police report (E-Commissariat)"
+      },
+      "url": "https://police.public.lu/fr/commissariat-virtuel/plainte-en-ligne.html"
+    },
+    "consumer": {
+      "name": {
+        "el": "Ένωση Καταναλωτών Λουξεμβούργου (ULC)",
+        "en": "Luxembourg Consumers' Union (ULC)"
+      },
+      "phone": "49 60 22 1",
+      "url": "https://www.ulc.lu",
+      "email": "info@ulc.lu"
+    },
+    "dataProtection": {
+      "name": {
+        "el": "Εθνική Επιτροπή Προστασίας Δεδομένων (CNPD)",
+        "en": "National Commission for Data Protection (CNPD)"
+      },
+      "phone": "26 10 60 1",
+      "url": "https://cnpd.public.lu"
+    }
+  },
+  "news": [],
+  "companies": [
+    "POST",
+    "Tango",
+    "Orange",
+    "Enovos",
+    "Sudenergie",
+    "Leo",
+    "Spuerkeess",
+    "BGL BNP Paribas",
+    "BIL",
+    "Raiffeisen",
+    "ING"
+  ]
+}

@@ -1,0 +1,564 @@
+{
+  "schema": 1,
+  "type": "region",
+  "country": "BE",
+  "version": 2026121401,
+  "issuedAt": "2026-12-14",
+  "callingCode": "+32",
+  "languages": [
+    "nl",
+    "fr",
+    "de"
+  ],
+  "premiumPrefixes": [
+    "+3290"
+  ],
+  "scamPatterns": [
+    {
+      "id": "be-courier-fee",
+      "category": "courier",
+      "language": "*",
+      "any": [
+        "\\bcolis\\b",
+        "\\bpakket",
+        "\\bzending",
+        "\\bbezorg",
+        "\\blevering",
+        "\\blivraison",
+        "\\bbpost\\b",
+        "\\bpostnl\\b",
+        "\\bdpd\\b",
+        "\\bgls\\b",
+        "\\bdhl\\b",
+        "\\bdouane"
+      ],
+      "all": [
+        "(frais (de |d.)?(livraison|douane|port|envoi|reexpedition|stockage|traitement|dedouanement)|droits? de douane|dedouan|payer|paye[rz]\\b|reglez|regler|paiement|confirme[rz]? (votre |vos |l.)?(adresse|coordonnees|livraison)|adresse (de livraison )?(incomplete|incorrecte|erronee|invalide)|betaal|betaling|verzendkosten|bezorgkosten|douanekosten|invoerrechten|inklaring|bevestig (uw|je) (adres|gegevens)|(adres|gegevens) (bevestig|bijwerk|aanpass|controleer)|(onvolledig|onjuist|incorrect) adres|adres (is )?(onvolledig|onjuist|incorrect))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "be-bank-lock",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "\\bcompte",
+        "\\bcarte\\b",
+        "\\bbanque",
+        "bancaire",
+        "\\brekening",
+        "bankkaart",
+        "betaalkaart",
+        "debetkaart",
+        "\\bbank",
+        "kaartlezer",
+        "lecteur de carte",
+        "digipass",
+        "\\bacces\\b",
+        "toegang"
+      ],
+      "all": [
+        "(suspendu|suspension|bloque|blocage|desactive|restreint|verrouille|operation (suspecte|inhabituelle)|activite (suspecte|inhabituelle)|verifie[rz] (votre|vos)|confirme[rz] (votre|vos) (identite|coordonnees|informations|donnees)|expire|expiration|geblokkeerd|blokkade|opgeschort|gedeactiveerd|beperkt|afgesloten|verloopt|verlopen|vervalt|ongebruikelijke|verdachte (activiteit|transactie|betaling|aanmelding)|verifieer|verificatie|bevestig (uw|je) (identiteit|gegevens)|(nouvelle|ancienne) carte|nieuwe (bank|betaal|debet)?kaart|(oude|vorige) (bank|betaal|debet)?kaart)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "be-safe-account",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "compte (securise|de securite|protege|temporaire)",
+        "(veilige|beveiligde|tijdelijke|kluis)[ -]?rekening",
+        "(geld|spaargeld|saldo) (in )?(veilig|in veiligheid) (stellen|zetten|brengen)",
+        "(mettre|placer|transferer) (votre argent|vos fonds|votre epargne) (a l.abri|en securite)",
+        "(coursier|agent|livreur|koerier|medewerker|bankmedewerker)[^.]{0,40}(recuperer|chercher|passer prendre|ophalen|komt halen|haalt)[^.]{0,30}(carte|kaart|pas)",
+        "(koerier|medewerker|bankmedewerker)[^.]{0,40}(kaart|pas)[^.]{0,20}(ophalen|op te halen|komt halen)"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "be-code-request",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(?<!ne )(?<!ne le )(?<!ne nous )(envoye[rz]|communique[rz]|donne[rz]|transmet(tez|tre)|dicte[rz]|lisez|recopiez)[^.]{0,30}(code|otp|mot de passe|identifiant|response|reponse)(?![^.]{0,25}(a personne|jamais))",
+        "(?<!nooit )(?<!niet )(stuur|geef|deel|noem|vertel|lees|bezorg)[a-z]* [^.]{0,30}(code|pincode|wachtwoord|responscode|antwoordcode)(?![^.]{0,25}(nooit|niet|met niemand))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "be-itsme",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "itsme"
+      ],
+      "all": [
+        "(expir|verloop|verlopen|vervalt|bloqu|geblokkeerd|desactiv|gedeactiveerd|renouvel|vernieuw|reactiv|heractiv|mettre a jour|mise a jour|bijwerken|verifie|verifieer|bevestig|confirme)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "be-tax-refund",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "spf finances",
+        "fod financien",
+        "myminfin",
+        "tax-?on-?web",
+        "\\bimpots?\\b",
+        "belasting",
+        "\\bfisc",
+        "belgium\\.be",
+        "\\bebox\\b"
+      ],
+      "all": [
+        "(rembourse|remboursement|restitution|trop[- ]percu|terugbetaling|teruggave|terugstorting|tegoed|en attente|impaye|achterstand|openstaand|majoration|verhoging|amende|boete|mettre a jour|bijwerken|confirme|bevestig|verifie)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "be-health-fund",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "mutualite",
+        "mutuelle",
+        "mutualiteit",
+        "ziekenfonds",
+        "solidaris",
+        "partenamut",
+        "\\bhelan\\b",
+        "\\bmloz\\b",
+        "carte europeenne d.assurance maladie",
+        "europese ziekteverzekeringskaart",
+        "\\bceam\\b",
+        "\\behic\\b"
+      ],
+      "all": [
+        "(rembourse|remboursement|terugbetaling|teruggave|tegoed|expire|expiration|verloopt|verlopen|vervalt|renouvel|vernieuw|nouvelle carte|nieuwe kaart|mettre a jour|bijwerken|confirme|bevestig|en attente|in behandeling)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "be-fine",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "\\bamende",
+        "contravention",
+        "proces[- ]verbal",
+        "\\bboete",
+        "verkeersboete",
+        "\\bparquet\\b",
+        "\\bparket\\b",
+        "stationnement",
+        "parkeer",
+        "exces de vitesse",
+        "snelheidsovertreding",
+        "\\bpeage",
+        "\\btol\\b"
+      ],
+      "all": [
+        "(payer|paye[rz]\\b|reglez|regler|paiement|impaye|majoration|majoree|betaal|betaling|openstaand|verhoging|verhoogd|binnen \\d+ ?(dagen|uur|u)|sous \\d+ ?(jours|h)|avant le|uiterlijk)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "be-utility-cut",
+      "category": "utility",
+      "language": "*",
+      "any": [
+        "engie",
+        "electrabel",
+        "luminus",
+        "totalenergies",
+        "eneco",
+        "electricite",
+        "\\bgaz\\b",
+        "elektriciteit",
+        "\\bstroom",
+        "\\benergie",
+        "compteur",
+        "\\bmeter",
+        "proximus",
+        "telenet",
+        "\\borange\\b",
+        "facture",
+        "factuur",
+        "abonnement"
+      ],
+      "all": [
+        "(coupure|suspension|resiliation|impaye|retard de paiement|echec (du |de )?(paiement|domiciliation)|remboursement|trop[- ]percu|afsluit|afgesloten|stopzetting|achterstand|openstaand|onbetaald|niet betaald|mislukt|terugbetaling|teruggave|tegoed|compensatie|domiciliering (mislukt|geweigerd))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "be-family-new-number",
+      "category": "family_new_number",
+      "language": "*",
+      "any": [
+        "\\bmaman\\b",
+        "\\bpapa\\b",
+        "\\bmamie\\b",
+        "\\bpapy\\b",
+        "\\bmam\\b",
+        "\\bmama\\b",
+        "\\bpap\\b",
+        "\\boma\\b",
+        "\\bopa\\b",
+        "\\bmoeke\\b",
+        "\\bvake\\b"
+      ],
+      "all": [
+        "(nouveau (numero|num|portable|gsm|telephone|tel)\\b|(change|perdu|casse) (de |mon )?(numero|telephone|portable|gsm|tel)\\b|mon (telephone|portable|gsm|tel) (est )?(casse|tombe|perdu|en panne)\\b|c.est mon nouveau|nieuw (nummer|nr|telefoonnummer|gsm-?nummer)|nieuwe (telefoon|gsm|gsm-?nummer)|(telefoon|gsm|mobiel) (is )?(kapot|stuk|gevallen|kwijt|gestolen)|dit is mijn (nieuwe )?nummer|sla (dit|mijn) (nieuwe )?nummer op)"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "be-prize",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "\\bgagne",
+        "gagnant",
+        "\\bcadeau",
+        "tirage au sort",
+        "gewonnen",
+        "winnaar",
+        "\\bprijs\\b",
+        "winactie",
+        "loterij"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "be-prize-strong",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "felicitations",
+        "gefeliciteerd",
+        "vous avez (ete )?(gagne|selectionne|tire au sort)",
+        "(je|u) (hebt|heeft) [^.]{0,25}gewonnen",
+        "(je|u) bent (de )?(gelukkige )?winnaar",
+        "(heureux|grand) gagnant"
+      ],
+      "all": [
+        "(cadeau|\\blot\\b|\\bprix\\b|\\bprijs\\b|recompense|€|euros?\\b|cadeaukaart|bon d.achat|iphone|tirage|gewonnen|gagne)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "be-investment",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "crypto",
+        "bitcoin",
+        "investissement",
+        "investir",
+        "rendement",
+        "beleggen",
+        "belegging",
+        "investering",
+        "trading"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "be-investment-strong",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "rendements? (garanti|assure)",
+        "gains? (garanti|assure)",
+        "gegarandeerde? (rendement|winst)",
+        "(rendement|winst) gegarandeerd",
+        "\\d+ ?% (par|chaque|per|elke|iedere) (mois|semaine|jour|maand|week|dag)",
+        "doubler (votre|vos) (capital|argent|mise)",
+        "(geld|inleg|vermogen) verdubbel"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "be-urgency",
+      "category": "urgency",
+      "language": "*",
+      "any": [
+        "\\burgent",
+        "immediatement",
+        "sous 24 ?h",
+        "dans les 24 ?h",
+        "dernier (avis|rappel)",
+        "sans (action|reponse) de votre part",
+        "\\bdringend",
+        "onmiddellijk",
+        "binnen 24 ?(uur|u)\\b",
+        "vandaag nog",
+        "laatste (herinnering|waarschuwing|kans)"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "be-account-link",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(cliquez|cliquer|connectez[- ]vous|suivez le lien|klik hier|klik op|log (in|u in|je in)|meld (u|je) aan)"
+      ],
+      "all": [
+        "(compte|carte|banque|bancaire|acces|rekening|bankkaart|betaalkaart|\\bbank|toegang|itsme)"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "be-pay-untraceable",
+      "category": "payment_method",
+      "language": "*",
+      "all": [
+        "(paysafe|cartes? cadeaux?|cadeaukaart|gift ?card|(carte|code|coupon|kaart|bon)s? ([a-z]+ ){0,2}(google ?play|apple|itunes|steam|amazon)|(google ?play|apple|itunes|steam) ([a-z]+ ){0,2}(carte|kaart|code|gift|card|coupon)|bitcoin|\\bbtc\\b|\\busdt\\b|cryptomonnaie|cryptomunt|crypto|western union|moneygram)",
+        "((payer|paye[rz]|reglez|regler|paiement|achete[rz]|acheter|betaal|betaling|koop|kopen)[a-z]*[^.]{0,40}(paysafe|cadeau|gift|kaart|coupon|bitcoin|btc|usdt|crypto|western|moneygram)|(?<!ne )(?<!ne le )(?<!niet )(?<!nooit )(envoye|transmet|communique|donne[rz]? |photographi|grattez|stuur|geef|deel|fotografeer|kras)[a-z]*[^.]{0,40}(code|photo|foto|achterkant|bitcoin|btc|usdt|crypto|wallet|portefeuille|portemonnee)|(depos|transfer|convert|verse|stort|wissel)[a-z]*[^.]{0,40}(bitcoin|btc|usdt|crypto|wallet|portefeuille|portemonnee|distributeur|automaat))"
+      ],
+      "weight": 3
+    }
+  ],
+  "brands": [
+    {
+      "name": "bpost",
+      "domains": ["bpost.be"],
+      "keywords": ["bpost"],
+      "phone": "02 278 50 14",
+      "ibanCountries": ["BE"]
+    },
+    {
+      "name": "PostNL",
+      "domains": ["postnl.be", "postnl.nl"],
+      "keywords": ["postnl"],
+      "ibanCountries": ["BE", "NL"]
+    },
+    {
+      "name": "DPD Belgium",
+      "domains": ["dpd.be"],
+      "keywords": ["dpd"],
+      "ibanCountries": ["BE"]
+    },
+    {
+      "name": "BNP Paribas Fortis",
+      "domains": ["bnpparibasfortis.be"],
+      "keywords": ["bnp paribas fortis", "fortis", "easy banking"],
+      "ibanCountries": ["BE"]
+    },
+    {
+      "name": "KBC",
+      "domains": ["kbc.be"],
+      "keywords": ["kbc"],
+      "phone": "078 152 154",
+      "ibanCountries": ["BE"]
+    },
+    {
+      "name": "CBC",
+      "domains": ["cbc.be"],
+      "keywords": ["cbc"],
+      "ibanCountries": ["BE"]
+    },
+    {
+      "name": "Belfius",
+      "domains": ["belfius.be"],
+      "keywords": ["belfius"],
+      "phone": "02 222 46 00",
+      "ibanCountries": ["BE"]
+    },
+    {
+      "name": "ING Belgium",
+      "domains": ["ing.be"],
+      "keywords": ["ing"],
+      "ibanCountries": ["BE"]
+    },
+    {
+      "name": "Argenta",
+      "domains": ["argenta.be"],
+      "keywords": ["argenta"],
+      "ibanCountries": ["BE"]
+    },
+    {
+      "name": "Crelan",
+      "domains": ["crelan.be"],
+      "keywords": ["crelan"],
+      "ibanCountries": ["BE"]
+    },
+    {
+      "name": "Beobank",
+      "domains": ["beobank.be"],
+      "keywords": ["beobank"],
+      "ibanCountries": ["BE"]
+    },
+    {
+      "name": "Keytrade Bank",
+      "domains": ["keytradebank.be"],
+      "keywords": ["keytrade"],
+      "ibanCountries": ["BE"]
+    },
+    {
+      "name": "Card Stop",
+      "domains": ["cardstop.be"],
+      "keywords": ["card stop", "cardstop"],
+      "phone": "078 170 170",
+      "ibanCountries": ["BE"]
+    },
+    {
+      "name": "itsme",
+      "domains": ["itsme-id.com"],
+      "keywords": ["itsme"],
+      "ibanCountries": ["BE"]
+    },
+    {
+      "name": "SPF Finances / FOD Financiën",
+      "domains": ["finances.belgium.be", "financien.belgium.be", "myminfin.be"],
+      "keywords": ["spf finances", "fod financien", "myminfin", "tax-on-web", "taxonweb"],
+      "ibanCountries": ["BE"]
+    },
+    {
+      "name": "belgium.be",
+      "domains": ["belgium.be", "fgov.be"],
+      "keywords": ["belgium.be"],
+      "ibanCountries": ["BE"]
+    },
+    {
+      "name": "Mutualité chrétienne / CM",
+      "domains": ["mc.be", "cm.be"],
+      "keywords": ["mutualite chretienne", "christelijke mutualiteit"],
+      "ibanCountries": ["BE"]
+    },
+    {
+      "name": "Solidaris",
+      "domains": ["solidaris.be"],
+      "keywords": ["solidaris"],
+      "ibanCountries": ["BE"]
+    },
+    {
+      "name": "Proximus",
+      "domains": ["proximus.be"],
+      "keywords": ["proximus"],
+      "phone": "0800 33 800",
+      "ibanCountries": ["BE"]
+    },
+    {
+      "name": "Orange Belgium",
+      "domains": ["orange.be"],
+      "keywords": ["orange"],
+      "ibanCountries": ["BE"]
+    },
+    {
+      "name": "Telenet",
+      "domains": ["telenet.be"],
+      "keywords": ["telenet"],
+      "ibanCountries": ["BE"]
+    },
+    {
+      "name": "ENGIE Belgium",
+      "domains": ["engie.be"],
+      "keywords": ["engie", "electrabel"],
+      "ibanCountries": ["BE"]
+    },
+    {
+      "name": "Luminus",
+      "domains": ["luminus.be"],
+      "keywords": ["luminus"],
+      "ibanCountries": ["BE"]
+    },
+    {
+      "name": "TotalEnergies Belgium",
+      "domains": ["totalenergies.be"],
+      "keywords": ["totalenergies", "total energies"],
+      "ibanCountries": ["BE"]
+    },
+    {
+      "name": "2ememain / 2dehands",
+      "domains": ["2ememain.be", "2dehands.be"],
+      "keywords": ["2ememain", "2dehands"],
+      "ibanCountries": ["BE"]
+    }
+  ],
+  "bankApps": [
+    "com.bnpp.easybanking",
+    "com.kbc.mobile.android.phone.kbc",
+    "com.kbc.mobile.android.phone.cbc",
+    "be.belfius.directmobile.android",
+    "com.ing.banking",
+    "be.argenta.bankieren",
+    "be.bmid.itsme",
+    "com.revolut.revolut"
+  ],
+  "contacts": {
+    "police": {
+      "name": {
+        "el": "Αστυνομία",
+        "en": "Police"
+      },
+      "phone": "101"
+    },
+    "cyberCrime": {
+      "name": {
+        "el": "Safeonweb (Κέντρο Κυβερνοασφάλειας Βελγίου)",
+        "en": "Safeonweb (Centre for Cybersecurity Belgium)"
+      },
+      "email": "suspect@safeonweb.be",
+      "url": "https://safeonweb.be"
+    },
+    "consumer": {
+      "name": {
+        "el": "ConsumerConnect (Ομοσπονδιακή Υπηρεσία Οικονομίας)",
+        "en": "ConsumerConnect (FPS Economy)"
+      },
+      "phone": "0800 120 33",
+      "url": "https://consumerconnect.be/fr/signalez-nous-une-infraction"
+    },
+    "dataProtection": {
+      "name": {
+        "el": "Αρχή Προστασίας Δεδομένων (APD/GBA)",
+        "en": "Data Protection Authority (APD/GBA)"
+      },
+      "phone": "02 274 48 00",
+      "email": "contact@apd-gba.be",
+      "url": "https://www.autoriteprotectiondonnees.be"
+    }
+  },
+  "noCallRegister": {
+    "name": {
+      "el": "Λίστα «Μη με καλείτε» (Ne m'appelez plus / Bel-me-niet-meer)",
+      "en": "Do Not Call Me list (Ne m'appelez plus / Bel-me-niet-meer)"
+    },
+    "steps": {
+      "el": [
+        "Καλέστε το 02 882 19 75 από τον αριθμό που θέλετε να προσθέσετε.",
+        "Ακολουθήστε τις φωνητικές οδηγίες.",
+        "Η εγγραφή γίνεται μόνο τηλεφωνικά, όχι στον ιστότοπο.",
+        "Επαναλάβετε για κάθε αριθμό σας (κινητό και σταθερό)."
+      ],
+      "en": [
+        "Call 02 882 19 75 from the number you want to add.",
+        "Follow the spoken instructions.",
+        "You can sign up only by phone, not on the website.",
+        "Repeat for each of your numbers (mobile and landline)."
+      ]
+    },
+    "url": "https://www.donotcallme.be/fr"
+  },
+  "news": [],
+  "companies": [
+    "Proximus",
+    "Orange Belgium",
+    "Telenet",
+    "BASE",
+    "ENGIE",
+    "Luminus",
+    "TotalEnergies",
+    "BNP Paribas Fortis",
+    "KBC",
+    "Belfius",
+    "ING",
+    "Argenta"
+  ]
+}

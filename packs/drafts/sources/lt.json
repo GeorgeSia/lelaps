@@ -1,0 +1,98 @@
+{
+  "country": "LT",
+  "brands": {
+    "Swedbank": {
+      "phone": "https://www.swedbank.lt/private",
+      "domains": "https://www.swedbank.lt/private"
+    },
+    "SEB": {
+      "phone": "https://www.seb.lt/en/contacts",
+      "domains": "https://www.seb.lt/en/contacts"
+    },
+    "Citadele": {
+      "phone": "https://citadele.lt/en/contacts",
+      "domains": "https://citadele.lt/en/contacts"
+    },
+    "Lietuvos paštas": {
+      "phone": "https://www.post.lt/kontaktai",
+      "domains": "https://www.post.lt/kontaktai"
+    },
+    "DPD": {
+      "phone": "https://www.dpd.com/lt/lt/pagalba/kontaktai/",
+      "domains": "https://www.dpd.com/lt/lt/"
+    },
+    "Omniva": {
+      "phone": "https://www.omniva.lt/",
+      "domains": "https://www.omniva.lt/"
+    },
+    "VMI": {
+      "phone": "https://www.vmi.lt/evmi/kontaktai",
+      "domains": "https://www.vmi.lt/evmi/kontaktai"
+    },
+    "Bitė": {
+      "phone": "https://www.bite.lt/apie/kontaktai",
+      "domains": "https://www.bite.lt/"
+    },
+    "Tele2": {
+      "phone": "https://tele2.lt/kontaktai",
+      "domains": "https://tele2.lt/kontaktai"
+    },
+    "Ignitis": {
+      "phone": "https://ignitis.lt/pagalbos-centras/pagalba-telefonu",
+      "domains": "https://ignitis.lt/pagalbos-centras/pagalba-telefonu"
+    },
+    "ESO": {
+      "phone": "https://www.eso.lt/namams",
+      "domains": "https://www.eso.lt/namams"
+    },
+    "Vilniaus vandenys": {
+      "phone": "https://www.vv.lt/",
+      "domains": "https://www.vv.lt/"
+    },
+    "Smart-ID": {
+      "domains": "https://www.smart-id.com/"
+    },
+    "Revolut": {
+      "domains": "https://www.revolut.com/lt-LT/"
+    },
+    "Artea (Šiaulių bankas)": {
+      "domains": "https://www.artea.lt/en/about/artea-the-new-name-of-siauliu-bankas"
+    }
+  },
+  "bankApps": {
+    "lt.swedbank.mobile": "https://play.google.com/store/apps/details?id=lt.swedbank.mobile",
+    "se.seb.lithuania": "https://play.google.com/store/apps/details?id=se.seb.lithuania",
+    "lt.apps.luminor": "https://play.google.com/store/apps/details?id=lt.apps.luminor",
+    "lt.sb.mobileapp": "https://play.google.com/store/apps/details?id=lt.sb.mobileapp",
+    "lv.citadele.mobile": "https://play.google.com/store/apps/details?id=lv.citadele.mobile",
+    "com.revolut.revolut": "https://play.google.com/store/apps/details?id=com.revolut.revolut",
+    "com.smart_id": "https://play.google.com/store/apps/details?id=com.smart_id"
+  },
+  "contacts": {
+    "police": "https://www.112.lt/",
+    "cyberCrime": "https://www.nksc.lt/pranesti.html",
+    "consumer": "https://vvtat.lrv.lt",
+    "dataProtection": "https://vdai.lrv.lt"
+  },
+  "premiumPrefixes": "https://www.itu.int/dms_pub/itu-t/oth/02/02/T020200007C0002PDFE.pdf",
+  "notes": [
+    "All pages were opened over https without certificate warnings; no insecure page was used. Many official Lithuanian sites (all *.lrv.lt incl. police, VVTAT, VDAI; nksc.lt; sodra.lt; telia.lt; luminor.lt; artea.lt) answered automated requests with HTTP 403 / a bot check. These were NOT bypassed, so facts only those pages give are left out or flagged below.",
+    "Phone format: numbers are stored in +370 form exactly as the company site shows them, or as short numbers. Lithuania changed the national trunk prefix from 8 to 0 (numbering plan adopted 2023-09-01; ITU communication of 2025-03-06), so a domestic '8 ...' form would be outdated and '0 ...' is not yet familiar to everyone. Vilniaus vandenys shows '0 800 19118' on its site; stored as +370 800 19118.",
+    "DPD: the site writes '+370 521 06 777'; stored with normal grouping '+370 5 210 6777' (same digits).",
+    "Bitė: the short number 1501 works from the Bitė network; stored the number that works from any network, '+370 699 23230' (site: 'skambinant iš užsienio'). Reviewer may prefer 1501. Tele2: same choice — 117 is from the Tele2 network, '+370 684 00117' from other networks.",
+    "Ignitis page lists ESO customer service as +370 697 61852, but eso.lt itself shows +370 660 01852 (used). Reviewer: confirm which is current.",
+    "Omniva: +37070055077 is in the help-center block of the omniva.lt home page (call cost per Telia tariff).",
+    "Phones left out (could not open the official page): Luminor (search index of luminor.lt/en/contacts shows +370 5 239 3444), Artea (search index shows +370 610 44447), Sodra (sodra.lt documents in search index show +370 5 250 0883; short 1883 only in a 2012 article), Telia (bot check), LP Express, Venipak, Paysera, Revolut, Regitra, Lietuvos bankas, Smart-ID, e-valdžios vartai, Policija (contacts.police has 112).",
+    "Šiaulių bankas renamed to Artea in 2025; sb.lt redirects to artea.lt. Play app lt.sb.mobileapp is now titled 'Artea', developer 'Artea bankas, AB'.",
+    "Bank apps checked on Google Play (title / developer): lt.swedbank.mobile = Swedbank Lietuva / Swedbank; se.seb.lithuania = SEB Lithuania / Skandinaviska Enskilda Banken AB (publ) (package taken from the Play link on seb.lt); lt.apps.luminor = Luminor Lietuva / Luminor Bank AS; lt.sb.mobileapp = Artea / Artea bankas, AB; lv.citadele.mobile = Citadele Bank / Citadele (Play link on citadele.lt download page; one app for all Baltic countries); com.revolut.revolut = Revolut (Revolut Bank UAB is a Lithuanian bank, app is pan-EU); com.smart_id = Smart-ID (login/signing app used by all LT banks, not a bank app — keep only if bankApps may hold authenticator apps, as the Greek pack does with gr.nbg.iauth). Paysera and Medicinos bankas apps were not confirmed (package names not found) and are left out.",
+    "Revolut and Paysera have no LT phone and are listed because they are Lithuanian-licensed and heavily used; ibanCountries LT because their Lithuanian entities issue LT IBANs (reviewer: Revolut also issues other IBANs).",
+    "Premium prefixes: RRT's own numbering-plan pages/PDF moved (old URLs give 404) and the new plan TN-340 (in force 2025-07-01) could not be opened. Source used is RRT's official communication to ITU (6.III.2025, plan adopted 01.09.2023): 900, 902, 903, 910 = value added tariff services, 909 = value added tariff adult services; 901 = dial-in via Internet (left out). RRT numbers page: https://rrt.lt/veiklos-sritys/elektroniniai-rysiai/rysio-numeriai-domenai-ir-kodai/rysio-numeriai . Reviewer: check TN-340 for changes in the 9XX block.",
+    "No-call register: none found. Lithuania uses prior consent (opt-in) for marketing calls (Law on Electronic Communications art. 81; supervised by VDAI). Field left out.",
+    "Contacts: police 112 confirmed on 112.lt (Bendrasis pagalbos centras) and in RRT numbering plan ('112 Single emergency response number'). NKSC report form https://www.nksc.lt/pranesti.html and cert@nksc.lt come from search snippets quoting official texts; nksc.lt itself blocked automated access — reviewer must open it. VVTAT (vvtat.lrv.lt) and VDAI (vdai.lrv.lt) are the official domains but the pages could not be opened (bot check); no phone numbers added for them. Police online reporting e.policija.lt exists (epolicija.lt answered) but its content could not be read; not added as url.",
+    "Brands without a phone are added for lookalike-domain and sender-name checks only. Keywords 'seb', 'eso' and 'bite' are short/ambiguous ('bite' is also an English word); reviewer may drop them.",
+    "News sites (linksOnly, like the Greek pack): LRT, Delfi, 15min, Lrytas, TV3, Verslo žinios, LNK — copied by fake celebrity-investment ads.",
+    "Scam pattern basis: DPD Lietuva home page warning about SMS scams with links (dpd.com/lt); NKSC/Lithuania Post phishing exercise on fake 'undelivered parcel, update your details' messages (LRT, 2023-12-12); CERT-LT (RRT) warning on fake bank payment SMS with shortened links to fake e-banking (tv3.lt, 2017); Citadele contacts page scam advice; Luminor warning on fake messages (LRT). Safe-account, Smart-ID/PIN code, police/fine, VMI/Sodra refund, 'Labas mama, naujas numeris', gift-card/crypto patterns follow widely reported Lithuanian police and bank warnings; the web-search budget ran out before more primary police/Lietuvos bankas pages could be cited — reviewer should add primary citations.",
+    "Language: patterns are written for normalized Lithuanian (no diacritics) plus Russian variants for courier, bank-lock, safe-account, code-request, family, prize, investment, urgency, police and payment patterns (Russian й becomes и after normalization, e.g. 'продиктуите'). Polish (largest minority language) not covered.",
+    "Lithuanian negation is a prefix 'ne-' (nesiųskite, nemokėkite); payment/code verbs use a (?<!ne) lookbehind so bank warnings like 'niekada nesumokėkite dovanų kortelėmis' do not match."
+  ]
+}

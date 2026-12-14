@@ -1,0 +1,737 @@
+{
+  "schema": 1,
+  "type": "region",
+  "country": "HR",
+  "version": 2026121401,
+  "issuedAt": "2026-12-14",
+  "callingCode": "+385",
+  "languages": [
+    "hr"
+  ],
+  "premiumPrefixes": [
+    "+38560",
+    "+38561",
+    "+38564",
+    "+38565",
+    "+38569"
+  ],
+  "scamPatterns": [
+    {
+      "id": "hr-courier-fee",
+      "category": "courier",
+      "language": "*",
+      "any": [
+        "paket",
+        "posiljk",
+        "dostav",
+        "hrvatsk[a-z]* post",
+        "\\bgls\\b",
+        "overseas",
+        "\\bdpd\\b",
+        "box ?now",
+        "kurir"
+      ],
+      "all": [
+        "(doplat|plati(te)?\\b|placanj|uplat(a|u|e|i|ite)?\\b|naknad|carinsk[a-z]* (pristojb|davanj|troskov|obvez)|pristojb|potvrdi(te)? (adres|podatk|dostav|placanj)|azurira(j|jte) (adres|podatk)|(nepotpun|pogresn|netocn|neispravn)[a-z]* (kucn[a-z]* )?adres|adres[a-z]* (je )?(nepotpun|pogresn|netocn|neispravn))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "hr-bank-lock",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "racun",
+        "kartic",
+        "bank",
+        "m-?banking",
+        "bankarstv",
+        "pristup"
+      ],
+      "all": [
+        "(blokira|blokad|zakljucan|suspend|privremeno (onemogucen|ogranicen)|ogranicen[a-z]* pristup|deaktivira|potvrdi(te)? (svoj|vas|identitet|podatk)|verificira|neuobicajen[a-z]* (aktivnost|transakc|prijav)|sumnjiv[a-z]* (aktivnost|transakc|prijav))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "hr-safe-account",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(sigurn|zasticen|privremen|rezervn)[a-z]* racun",
+        "(prebac|premjest|prenes)[a-z]* (svoj[a-z]* |vas[a-z]* )?(novac|sredstv|usted)",
+        "anydesk",
+        "teamviewer",
+        "rustdesk",
+        "quick ?support"
+      ],
+      "all": [
+        "(bank|hnb|narodn[a-z]* bank|policij|djelatnik|zaposlenik|sluzb|racun)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "hr-code-request",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(posalji(te)?|recite|reci|daj(te)?|upisi(te)?|napisi(te)?|procitaj(te)?|proslijedi(te)?|diktiraj(te)?)[^.]{0,30}(\\bkod|\\bpin\\b|\\botp\\b|lozink|zapork|m-?token)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "hr-tax-refund",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "porezn[a-z]* uprav",
+        "eporezn",
+        "e-?gra(d|đ)ani",
+        "gov\\.hr",
+        "\\bhzzo\\b",
+        "\\bhzmo\\b",
+        "\\bfina\\b",
+        "carinsk[a-z]* uprav"
+      ],
+      "all": [
+        "(povrat|preplat|\\bdug(a|om)?\\b|dugovanj|neplacen|kazn|zaostal|isplat)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "hr-utility-cut",
+      "category": "utility",
+      "language": "*",
+      "any": [
+        "\\bhep\\b",
+        "struj",
+        "elektricn",
+        "\\bplin",
+        "\\bvod(a|e|u|om)\\b",
+        "vodoopskrb",
+        "\\bracun"
+      ],
+      "all": [
+        "(iskljucen|iskljucit|iskljucuj|obustav|prekid (opskrbe|isporuke)|dospjel|neplacen|\\bdug\\b|dugovanj|opomen)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "hr-family-new-number",
+      "category": "family_new_number",
+      "language": "*",
+      "any": [
+        "\\bmam(a|o|ice|ica)\\b",
+        "\\btat(a|o|ice|ica)\\b",
+        "\\bbak(a|o)\\b",
+        "\\bdjed(e|a)?\\b"
+      ],
+      "all": [
+        "(novi (broj|mobitel)|ovo je moj (novi )?broj|promijeni[a-z]* (sam )?(broj|mobitel)|razbi(o|la) (sam )?mobitel|razbio mi se|razbila mi se|pokvario (mi )?se mobitel|izgubi(o|la) (sam )?mobitel|spremi (ovaj|novi|moj) broj|stari (mi )?(je )?(broj|mobitel) (vise )?(ne radi|pokvaren|razbijen))"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "hr-prize-strong",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "cestitamo",
+        "cestitke",
+        "osvojili ste",
+        "osvoji(o|la) si",
+        "dobitnik",
+        "dobitnica",
+        "izabrani ste",
+        "sretn[a-z]* (dobitn|pobjedn)"
+      ],
+      "all": [
+        "(nagrad|poklon|izvlacenj|€|\\beur|\\bbon\\b|iphone|vauc|voucher)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "hr-investment",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "kripto",
+        "bitcoin",
+        "investic",
+        "ulaganj",
+        "trgovanj",
+        "zarad(a|ite|iti)\\b"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "hr-investment-strong",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "(zajamcen|garantiran|sigurn)[a-z]* (prinos|zarad|dobit|povrat)",
+        "\\d+ ?% (mjesecno|tjedno|dnevno|na mjesec|svaki mjesec|mjesecn)",
+        "udvostruc",
+        "pasivn[a-z]* (prihod|zarad)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "hr-urgency",
+      "category": "urgency",
+      "language": "*",
+      "any": [
+        "hitno",
+        "\\bodmah\\b",
+        "u roku od (24|48|2|1) (sat|h\\b)",
+        "jos danas",
+        "danas istjece",
+        "(zadnja|posljednja) (opomena|obavijest)"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "hr-marketplace-buyer",
+      "category": "courier",
+      "language": "*",
+      "any": [
+        "njuskalo",
+        "oglas",
+        "artikl",
+        "kupac",
+        "prodaj"
+      ],
+      "all": [
+        "(primi(te)? (novac|uplat|placanj|sredstv)|preuzmi(te)? (novac|uplat|sredstv)|novac (je )?(rezerviran|uplacen|na cekanju)|uplat[a-z]* (je )?(izvrsen|rezerviran|na cekanju)|potvrdi(te)? (prodaj|primitak|isplat)|kurir[a-z]* (ce )?(preuzet|doci po)|sigurn[a-z]* (kupnj|dostav|placanj))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "hr-police-fine",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "policij",
+        "\\bmup\\b",
+        "\\bhac\\b",
+        "\\benc\\b",
+        "autocest",
+        "cestarin",
+        "prekrsaj",
+        "prometn[a-z]* kazn"
+      ],
+      "all": [
+        "(plati|uplat|podmir|neplacen|\\bdug\\b|dugovanj|kazn|nadoplat|doplat|opomen)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "hr-pay-untraceable",
+      "category": "payment_method",
+      "language": "*",
+      "all": [
+        "(paysafe|poklon ?bon|poklon ?kartic|gift ?card|(kartic[a-z]*|kod[a-z]*|bon[a-z]*|vauc[a-z]*|voucher) ([a-zđ]+ ){0,2}(google ?play|apple|itunes|steam|amazon|paysafe)|(google ?play|apple|itunes|steam) ([a-zđ]+ ){0,2}(kartic|kod|gift|card|bon|voucher)|bitcoin|\\bbtc\\b|\\busdt\\b|kriptovalut|crypto|western union|moneygram)",
+        "((plat|uplat|podmir|placanj)[a-zđ]*[^.]{0,40}(paysafe|poklon|gift|kartic|bon|vauc|voucher|bitcoin|btc|usdt|kripto|crypto|western|moneygram)|(?<!nemoj )(?<!nemojte )(?<!ne )(posalj|daj(te)? |reci(te)? |napis|fotografir|slikaj|ostru|ogreb)[a-zđ]*[^.]{0,40}(kod|slik|fotografij|bitcoin|btc|usdt|kripto|crypto|wallet|novcanik)|(uplat|prebac|pretvor|ubac|stav)[a-zđ]*[^.]{0,40}(bitcoin|btc|usdt|kripto|crypto|wallet|novcanik|atm|bankomat))"
+      ],
+      "weight": 3
+    }
+  ],
+  "brands": [
+    {
+      "name": "Hrvatska pošta",
+      "domains": [
+        "posta.hr"
+      ],
+      "keywords": [
+        "hrvatska posta",
+        "posta.hr"
+      ],
+      "phone": "072 303 304",
+      "ibanCountries": [
+        "HR"
+      ]
+    },
+    {
+      "name": "GLS",
+      "domains": [
+        "gls-group.com"
+      ],
+      "keywords": [
+        "gls"
+      ],
+      "phone": "+385 1 2042 672",
+      "ibanCountries": [
+        "HR"
+      ]
+    },
+    {
+      "name": "Overseas Express",
+      "domains": [
+        "overseas.hr"
+      ],
+      "keywords": [
+        "overseas"
+      ],
+      "ibanCountries": [
+        "HR"
+      ]
+    },
+    {
+      "name": "DPD",
+      "domains": [
+        "dpd.com"
+      ],
+      "keywords": [
+        "dpd"
+      ],
+      "ibanCountries": [
+        "HR"
+      ]
+    },
+    {
+      "name": "BOX NOW",
+      "domains": [
+        "boxnow.hr"
+      ],
+      "keywords": [
+        "box now",
+        "boxnow"
+      ],
+      "phone": "+385 1 7000 900",
+      "ibanCountries": [
+        "HR"
+      ]
+    },
+    {
+      "name": "Zagrebačka banka",
+      "domains": [
+        "zaba.hr"
+      ],
+      "keywords": [
+        "zagrebacka banka",
+        "zaba",
+        "m-zaba"
+      ],
+      "phone": "0800 00 24",
+      "ibanCountries": [
+        "HR"
+      ]
+    },
+    {
+      "name": "PBZ",
+      "domains": [
+        "pbz.hr"
+      ],
+      "keywords": [
+        "pbz",
+        "privredna banka"
+      ],
+      "phone": "0800 365 365",
+      "ibanCountries": [
+        "HR"
+      ]
+    },
+    {
+      "name": "Erste banka",
+      "domains": [
+        "erstebank.hr"
+      ],
+      "keywords": [
+        "erste banka",
+        "erstebank",
+        "erste"
+      ],
+      "phone": "0800 7890",
+      "ibanCountries": [
+        "HR"
+      ]
+    },
+    {
+      "name": "OTP banka",
+      "domains": [
+        "otpbanka.hr"
+      ],
+      "keywords": [
+        "otp banka",
+        "otpbanka",
+        "otpgo"
+      ],
+      "phone": "0800 21 00 21",
+      "ibanCountries": [
+        "HR"
+      ]
+    },
+    {
+      "name": "Raiffeisenbank (RBA)",
+      "domains": [
+        "rba.hr"
+      ],
+      "keywords": [
+        "raiffeisen",
+        "rba",
+        "mojarba"
+      ],
+      "phone": "072 62 62 62",
+      "ibanCountries": [
+        "HR"
+      ]
+    },
+    {
+      "name": "Addiko Bank",
+      "domains": [
+        "addiko.hr"
+      ],
+      "keywords": [
+        "addiko"
+      ],
+      "phone": "0800 1414",
+      "ibanCountries": [
+        "HR"
+      ]
+    },
+    {
+      "name": "HPB",
+      "domains": [
+        "hpb.hr"
+      ],
+      "keywords": [
+        "hpb",
+        "hrvatska postanska banka"
+      ],
+      "phone": "0800 472 472",
+      "ibanCountries": [
+        "HR"
+      ]
+    },
+    {
+      "name": "KEKS Pay",
+      "domains": [
+        "kekspay.hr"
+      ],
+      "keywords": [
+        "keks pay",
+        "kekspay"
+      ],
+      "ibanCountries": [
+        "HR"
+      ]
+    },
+    {
+      "name": "Aircash",
+      "domains": [
+        "aircash.eu"
+      ],
+      "keywords": [
+        "aircash"
+      ],
+      "phone": "+385 800 22 66",
+      "ibanCountries": [
+        "HR"
+      ]
+    },
+    {
+      "name": "Porezna uprava",
+      "domains": [
+        "porezna-uprava.gov.hr",
+        "porezna-uprava.hr",
+        "porezna.gov.hr"
+      ],
+      "keywords": [
+        "porezna uprava",
+        "eporezna"
+      ],
+      "phone": "0800 1001",
+      "ibanCountries": [
+        "HR"
+      ]
+    },
+    {
+      "name": "e-Građani",
+      "domains": [
+        "gov.hr"
+      ],
+      "keywords": [
+        "e-građani",
+        "e-gradani",
+        "egradani",
+        "gov.hr"
+      ],
+      "ibanCountries": [
+        "HR"
+      ]
+    },
+    {
+      "name": "HZZO",
+      "domains": [
+        "hzzo.hr"
+      ],
+      "keywords": [
+        "hzzo"
+      ],
+      "phone": "0800 7979",
+      "ibanCountries": [
+        "HR"
+      ]
+    },
+    {
+      "name": "HZMO",
+      "domains": [
+        "mirovinsko.hr"
+      ],
+      "keywords": [
+        "hzmo",
+        "mirovinsko"
+      ],
+      "phone": "+385 1 45 95 011",
+      "ibanCountries": [
+        "HR"
+      ]
+    },
+    {
+      "name": "FINA",
+      "domains": [
+        "fina.hr"
+      ],
+      "keywords": [
+        "fina"
+      ],
+      "phone": "0800 0080",
+      "ibanCountries": [
+        "HR"
+      ]
+    },
+    {
+      "name": "Carinska uprava",
+      "domains": [
+        "carina.gov.hr"
+      ],
+      "keywords": [
+        "carinska uprava"
+      ],
+      "ibanCountries": [
+        "HR"
+      ]
+    },
+    {
+      "name": "HEP",
+      "domains": [
+        "hep.hr"
+      ],
+      "keywords": [
+        "hep",
+        "hep elektra",
+        "hep opskrba"
+      ],
+      "phone": "0800 300 303",
+      "ibanCountries": [
+        "HR"
+      ]
+    },
+    {
+      "name": "HAC (ENC)",
+      "domains": [
+        "hac.hr"
+      ],
+      "keywords": [
+        "hac",
+        "hrvatske autoceste",
+        "enc"
+      ],
+      "phone": "0800 0422",
+      "ibanCountries": [
+        "HR"
+      ]
+    },
+    {
+      "name": "Hrvatski Telekom",
+      "domains": [
+        "hrvatskitelekom.hr"
+      ],
+      "keywords": [
+        "hrvatski telekom"
+      ],
+      "ibanCountries": [
+        "HR"
+      ]
+    },
+    {
+      "name": "A1 Hrvatska",
+      "domains": [
+        "a1.hr"
+      ],
+      "keywords": [
+        "a1"
+      ],
+      "ibanCountries": [
+        "HR"
+      ]
+    },
+    {
+      "name": "Telemach",
+      "domains": [
+        "telemach.hr"
+      ],
+      "keywords": [
+        "telemach"
+      ],
+      "ibanCountries": [
+        "HR"
+      ]
+    },
+    {
+      "name": "Njuškalo",
+      "domains": [
+        "njuskalo.hr"
+      ],
+      "keywords": [
+        "njuskalo"
+      ]
+    },
+    {
+      "name": "Index.hr",
+      "domains": [
+        "index.hr"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "24sata",
+      "domains": [
+        "24sata.hr"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Jutarnji list",
+      "domains": [
+        "jutarnji.hr"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Večernji list",
+      "domains": [
+        "vecernji.hr"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "HRT",
+      "domains": [
+        "hrt.hr"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Net.hr",
+      "domains": [
+        "net.hr"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "tportal",
+      "domains": [
+        "tportal.hr"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Slobodna Dalmacija",
+      "domains": [
+        "slobodnadalmacija.hr"
+      ],
+      "linksOnly": true
+    }
+  ],
+  "bankApps": [
+    "hr.asseco.android.zaba.new",
+    "hr.asseco.android.intesa.isbd.pbz",
+    "hr.pbz.digi4biz",
+    "hr.erstebank.george",
+    "com.infinum.erste",
+    "agency.sevenofnine.erstewallet.production",
+    "co.infinum.rba.eva",
+    "hr.rba.mojarbabiz",
+    "hr.asseco.android.ae.otp",
+    "hr.asseco.android.jimba.otphrcorp",
+    "com.comtrade.HYPOnetmBankarstvo",
+    "co.infinum.hpb",
+    "hr.kentbank.mkent",
+    "com.aircash.aircash",
+    "com.revolut.revolut"
+  ],
+  "contacts": {
+    "police": {
+      "name": {
+        "el": "Αστυνομία",
+        "en": "Police"
+      },
+      "phone": "192"
+    },
+    "cyberCrime": {
+      "name": {
+        "el": "Εθνικό CERT της Κροατίας (CERT.hr)",
+        "en": "National CERT (CERT.hr)"
+      },
+      "phone": "+385 1 6661 650",
+      "email": "incident@cert.hr",
+      "url": "https://www.cert.hr"
+    },
+    "consumer": {
+      "name": {
+        "el": "Κρατική Επιθεώρηση (καταγγελίες καταναλωτών)",
+        "en": "State Inspectorate (consumer complaints)"
+      },
+      "url": "https://dirh.gov.hr/podnosenje-prijava/83"
+    },
+    "dataProtection": {
+      "name": {
+        "el": "Οργανισμός Προστασίας Προσωπικών Δεδομένων (AZOP)",
+        "en": "Personal Data Protection Agency (AZOP)"
+      },
+      "phone": "+385 1 4609 000",
+      "email": "azop@azop.hr",
+      "url": "https://azop.hr"
+    }
+  },
+  "noCallRegister": {
+    "name": {
+      "el": "Μητρώο «NE ZOVI» (Μην καλείτε)",
+      "en": "\"NE ZOVI\" register (Do not call)"
+    },
+    "steps": {
+      "el": [
+        "Συμπληρώστε το έντυπο για το μητρώο «NE ZOVI» (στη σελίδα της HAKOM).",
+        "Δώστε το στην εταιρεία κινητής ή σταθερής τηλεφωνίας σας.",
+        "Η εγγραφή είναι δωρεάν.",
+        "Η εταιρεία πρέπει να γράψει τον αριθμό σας μέσα σε 7 ημέρες. Μετά, οι εταιρείες δεν επιτρέπεται να σας καλούν ή να σας στέλνουν μηνύματα για διαφήμιση.",
+        "Αν συνεχίσουν, καταγγείλτε τους στην Κρατική Επιθεώρηση."
+      ],
+      "en": [
+        "Fill in the form for the \"NE ZOVI\" register (on the HAKOM website).",
+        "Give it to your mobile or landline provider.",
+        "This is free.",
+        "Your provider must add your number within 7 days. After that, companies may not call or text you for marketing.",
+        "If they still do, report them to the State Inspectorate."
+      ]
+    },
+    "url": "https://www.hakom.hr/hr/registar-ne-zovi-12107/12107"
+  },
+  "news": [],
+  "companies": [
+    "Hrvatski Telekom",
+    "A1",
+    "Telemach",
+    "HEP",
+    "E.ON",
+    "Gradska plinara Zagreb",
+    "Zagrebačka banka",
+    "PBZ",
+    "Erste banka",
+    "OTP banka",
+    "Raiffeisenbank",
+    "Addiko",
+    "HPB"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "country": "IE",
+  "brands": {
+    "An Post": {
+      "phone": "https://www.anpost.com/Help-Support/Contact-Us"
+    },
+    "AIB": {
+      "phone": "https://www.aib.ie/contact-details"
+    },
+    "Bank of Ireland": {
+      "phone": "https://www.bankofireland.com/help-centre/contact-us/"
+    },
+    "PTSB": {
+      "phone": "https://www.ptsb.ie/contact-us/contact-numbers/"
+    },
+    "Department of Social Protection": {
+      "phone": "https://www.gov.ie/en/department-of-social-protection/collections/social-welfare-phone-numbers/"
+    },
+    "MyGovID": {
+      "phone": "https://www.gov.ie/en/department-of-social-protection/collections/social-welfare-phone-numbers/"
+    },
+    "Electric Ireland": {
+      "phone": "https://www.electricireland.ie/residential/about-us/contact-us"
+    },
+    "Bord Gáis Energy": {
+      "phone": "https://www.bordgaisenergy.ie/home/help"
+    },
+    "Energia": {
+      "phone": "https://www.energia.ie/contact-us"
+    },
+    "Uisce Éireann": {
+      "phone": "https://www.water.ie/contact"
+    },
+    "eFlow": {
+      "phone": "https://www.eflow.ie/contact-us"
+    },
+    "An Garda Síochána fixed charge notices": {
+      "phone": "https://www.garda.ie/en/roads-policing/fixed-charge-notices/"
+    },
+    "eir": {
+      "phone": "https://www.eir.ie/about/contact/"
+    },
+    "Vodafone Ireland": {
+      "phone": "https://n.vodafone.ie/support.html"
+    },
+    "Three Ireland": {
+      "phone": "https://www.three.ie/contact-us/"
+    }
+  },
+  "bankApps": {
+    "aib.ibank.android": "https://play.google.com/store/apps/details?id=aib.ibank.android",
+    "com.bankofireland.mobilebanking": "https://play.google.com/store/apps/details?id=com.bankofireland.mobilebanking",
+    "com.nearform.ptsb": "https://play.google.com/store/apps/details?id=com.nearform.ptsb",
+    "com.anpost.eco.apm": "https://play.google.com/store/apps/details?id=com.anpost.eco.apm",
+    "ie.anpost.mobileapp": "https://play.google.com/store/apps/details?id=ie.anpost.mobileapp"
+  },
+  "contacts": {
+    "police": "https://www.garda.ie/en/contact-us/",
+    "cyberCrime": "https://www.garda.ie/en/crime/fraud/",
+    "consumer": "https://www.ccpc.ie/contact-us/",
+    "dataProtection": "https://www.dataprotection.ie/en/contact/how-contact-us"
+  },
+  "premiumPrefixes": "https://www.comreg.ie/advice-information/premium-rate/about-premium-rate-services/",
+  "noCallRegister": "https://www.comreg.ie/advice-information/unsolicited-contacts-national-directory-database/",
+  "notes": [
+    "All facts checked on 2026-12-14 on https pages of each organisation's own site; Play Store pages opened for every bank app.",
+    "Premium rate: ComReg numbering conventions (ComReg 15/136R3, https://www.comreg.ie/media/2021/07/ComReg-15136R3.pdf) list 15XX + 6 digits as premium rate: 1512-1518, 1520-1590, 1598, 1599. Written here as E.164 prefixes (+35315xx). Not confirmed whether these numbers can be reached or show up as +353 15...: the reviewer should check how the app normalises local 15xx numbers. Premium SMS short codes (5xxxx) are not included.",
+    "No phone in the pack (not found on the official site): DPD Ireland (web form only), Credit Union (no central number), Revenue (only the ROS technical helpdesk 01 738 3699 was confirmed, not a general/PAYE line, so it was left out), SSE Airtricity, ESB Networks (not checked).",
+    "Telecom numbers are the short codes shown on the official pages (eir 1901, Vodafone 1907 bill pay, Three 1913); they work only from that network. From abroad the pages list eir +353 1 766 2599, Vodafone +353 1 203 8232, Three +353 83 333 3333.",
+    "MyGovID phone 0818 927 999 comes from the gov.ie social welfare phone number list; mygovid.ie itself did not render, so the domain is assumed from the service name: reviewer, please confirm.",
+    "Electric Ireland says its genuine outbound calls come from 01 902 5245 (https://www.electricireland.ie/residential/about-us/contact-us).",
+    "Bank of Ireland also has a 24h fraud freephone 1800 946 764; PTSB fraud 24/7 +353 1 669 5851 (same source pages).",
+    "Nuvo (ex-Fastway) left out: nuvo.ie redirected to plain http. uisceeireann.ie did not resolve, so only water.ie is listed for Uisce Éireann.",
+    "cyberCrime: there is no separate public reporting unit; the Garda fraud page tells people to report to their local Garda station and their bank. Data Protection Commission lists no phone, only an online form.",
+    "No-call register: ComReg NDD page plus https://www.dataprotection.ie/en/organisations/rules-electronic-and-direct-marketing/ndd-faqs. Mobile and ex-directory numbers are opted out of marketing calls automatically.",
+    "Scam patterns are based on: An Post (never asks for customs payment by SMS link) https://www.anpost.com/Security ; DPD https://www.dpd.ie/fraudulent-communications/ ; Revenue https://www.revenue.ie/en/corporate/communications/fraudulent-emails/index.aspx ; eFlow unpaid toll texts https://www.eflow.ie/eflow-security-hub ; Garda smishing and 'relative needs help' warnings https://www.garda.ie/en/about-us/our-departments/office-of-corporate-communications/news-media/beware-of-scams.html and fake Department of Social Protection calls https://www.garda.ie/en/about-us/our-departments/office-of-corporate-communications/news-media/scam-warning-phone-calls-and-texts.html ; FraudSMART gov.ie benefit texts and 'safe account' https://www.fraudsmart.ie/2024/09/10/fraud-alert-beware-of-scam-texts-posting-as-gov-ie/ , https://www.fraudsmart.ie/2024/10/23/new-directdebit-scam/ ; CCPC customs payment links https://www.ccpc.ie/news-and-media/news/article/2026/06/25/ccpc-warns-of-scams-and-unexpected-charges-as-new-customs-rules-are--introduced .",
+    "Patterns ie-investment-celebrity (names of Irish TV presenters used in fake ads) and ie-prize are from general knowledge of reported fake-ad scams, not from a cited page: reviewer should check the names.",
+    "Brand 'An Garda Síochána fixed charge notices' uses the Fixed Charge Processing Office number; garda.ie is also the police site."
+  ]
+}

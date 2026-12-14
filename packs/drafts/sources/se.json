@@ -1,0 +1,144 @@
+{
+  "country": "SE",
+  "brands": {
+    "PostNord": {
+      "phone": "https://intl.postnord.com/en/contact-us",
+      "domains": "https://intl.postnord.com/en/contact-us"
+    },
+    "Budbee": {
+      "phone": "https://budbee.com/sv-se/kundservice",
+      "domains": "https://budbee.com/sv-se/kundservice"
+    },
+    "Instabox": {
+      "domains": "https://www.instabox.com/"
+    },
+    "Skatteverket": {
+      "phone": "https://skatteverket.se/ringa",
+      "domains": "https://skatteverket.se/ringa"
+    },
+    "Kronofogden": {
+      "phone": "https://www.kronofogden.se/kontakta-oss",
+      "domains": "https://www.kronofogden.se/kontakta-oss"
+    },
+    "Försäkringskassan": {
+      "phone": "https://www.forsakringskassan.se/kontakt",
+      "domains": "https://www.forsakringskassan.se/kontakt"
+    },
+    "Pensionsmyndigheten": {
+      "phone": "https://www.pensionsmyndigheten.se/kontakta-oss",
+      "domains": "https://www.pensionsmyndigheten.se/kontakta-oss"
+    },
+    "Polisen": {
+      "phone": "https://polisen.se/kontakt/",
+      "domains": "https://polisen.se/kontakt/"
+    },
+    "Transportstyrelsen": {
+      "domains": "https://www.transportstyrelsen.se/"
+    },
+    "BankID": {
+      "domains": "https://www.bankid.com/"
+    },
+    "Swish": {
+      "domains": "https://www.swish.nu/"
+    },
+    "Swedbank": {
+      "phone": "https://www.swedbank.se/privat/kundservice-privat.html",
+      "domains": "https://www.swedbank.se/privat/kundservice-privat.html"
+    },
+    "Handelsbanken": {
+      "phone": "https://www.handelsbanken.se/sv/kontakta-oss",
+      "domains": "https://www.handelsbanken.se/sv/kontakta-oss"
+    },
+    "SEB": {
+      "phone": "https://seb.se/kontakta-oss",
+      "domains": "https://seb.se/kontakta-oss"
+    },
+    "Nordea": {
+      "phone": "https://www.nordea.se/privat/kundservice/kontakta-oss.html",
+      "domains": "https://www.nordea.se/privat/kundservice/kontakta-oss.html"
+    },
+    "Danske Bank": {
+      "phone": "https://danskebank.se/privat/kundservice/kort",
+      "domains": "https://danskebank.se/privat/kundservice/kort"
+    },
+    "Länsförsäkringar": {
+      "phone": "https://www.lansforsakringar.se/other-languages/english/contact-us/",
+      "domains": "https://www.lansforsakringar.se/other-languages/english/contact-us/"
+    },
+    "ICA Banken": {
+      "domains": "https://www.icabanken.se/"
+    },
+    "Klarna": {
+      "phone": "https://www.klarna.com/se/kundservice/",
+      "domains": "https://www.klarna.com/se/kundservice/"
+    },
+    "Telia": {
+      "phone": "https://www.telia.se/kontakt",
+      "domains": "https://www.telia.se/kontakt"
+    },
+    "Tele2": {
+      "phone": "https://www.tele2.se/kundservice/kontakta-oss",
+      "domains": "https://www.tele2.se/kundservice/kontakta-oss"
+    },
+    "Telenor": {
+      "phone": "https://www.telenor.se/kundservice/kontakta-oss/",
+      "domains": "https://www.telenor.se/kundservice/kontakta-oss/"
+    },
+    "Tre": {
+      "phone": "https://www.tre.se/kundservice",
+      "domains": "https://www.tre.se/kundservice"
+    },
+    "Vattenfall": {
+      "phone": "https://www.vattenfall.se/kundservice/",
+      "domains": "https://www.vattenfall.se/kundservice/"
+    },
+    "E.ON": {
+      "domains": "https://www.eon.se/"
+    }
+  },
+  "bankApps": {
+    "se.swedbank.mobil": "https://play.google.com/store/apps/details?id=se.swedbank.mobil",
+    "com.handelsbanken.mobile.android": "https://play.google.com/store/apps/details?id=com.handelsbanken.mobile.android",
+    "se.seb.privatkund": "https://play.google.com/store/apps/details?id=se.seb.privatkund",
+    "se.nordea.mobilebank": "https://play.google.com/store/apps/details?id=se.nordea.mobilebank",
+    "com.danskebank.mobilebank3.se": "https://play.google.com/store/apps/details?id=com.danskebank.mobilebank3.se",
+    "se.lf.mobile.android": "https://play.google.com/store/apps/details?id=se.lf.mobile.android",
+    "se.icabanken": "https://play.google.com/store/apps/details?id=se.icabanken",
+    "se.avanzabank.androidapplikation": "https://play.google.com/store/apps/details?id=se.avanzabank.androidapplikation",
+    "com.myklarnamobile": "https://play.google.com/store/apps/details?id=com.myklarnamobile",
+    "com.bankid.bus": "https://play.google.com/store/apps/details?id=com.bankid.bus",
+    "se.bankgirot.swish": "https://play.google.com/store/apps/details?id=se.bankgirot.swish"
+  },
+  "contacts": {
+    "police": "https://polisen.se/kontakt/",
+    "cyberCrime": "https://polisen.se/utsatt-for-brott/skydda-dig-mot-brott/bedrageri/natfiske-phishing-/",
+    "consumer": "https://www.konsumentverket.se/kontakta-oss/",
+    "dataProtection": "https://www.imy.se/om-oss/kontakta-oss/"
+  },
+  "premiumPrefixes": "https://pts.se/globalassets/globala-block/nummertillstand/the-swedish-numbering-plan-for-telephony-according-to-itu---2024-01-08.pdf",
+  "noCallRegister": "https://www.konsumentverket.se/konsumentratt/minska-mangden-saljsamtal-fran-telefonforsaljare/",
+  "notes": [
+    "Draft built 2026-12-14. Phones were read with WebFetch (or curl of the same page) on the brand's own page listed under brands[name].phone. Reviewer: open each page once more before publishing.",
+    "Police: pack uses 114 14 (police non-emergency, also for reporting fraud by phone). Emergency number is 112 ('Ring alltid 112 vid pågående brott', polisen.se/kontakt). Decide whether the app should show 112 instead.",
+    "cyberCrime: Sweden has no citizen-facing cybercrime unit like Greece. Used the police fraud/phishing report path (114 14 + polisen.se e-services 'Anmäl brott' > 'Bedrägerier, ekonomiska brott och it-brott'). CERT-SE (cert.se, 010-382 80 00, now at NCSC-SE/FRA) serves organisations only, so it was not used. Police also advise forwarding scam SMS to 7726 (all operators) — could be added to the app as advice.",
+    "consumer: Konsumentverket/Hallå konsument 0771-525 525 (hallakonsument.se now redirects to konsumentverket.se).",
+    "dataProtection: IMY 08-657 61 00 (phone hours weekdays 09.30–11.30), imy@imy.se.",
+    "premiumPrefixes: from the PTS 'Swedish numbering plan for telephony according to ITU' (2024-01-08): NDC 900, 939, 944 = Premium rate services; NDC 99 = Mass call services (televoting, charged). +4699 is included because Telekområdgivarna lists 099 among premium-rate calls; remove it if only true premium rate is wanted. PTS web pages are behind a bot check; the PDF was read by extracting its text.",
+    "noCallRegister: Konsumentverket page gives NIX-Telefon phone 077-228 00 00, web registration only for mobile numbers at nixtelefon.org, free except the call, up to two months to take effect, valid until removed or the number changes. nixtelefon.org itself (and nix.se/nix.nu seen in old sources) could not be opened from here — reviewer should open nixtelefon.org. Konsumentverket has proposed replacing NIX with a ban or opt-in system (not law as of this draft).",
+    "Danske Bank phone 0771-570 570 is 'Kundservice Kort' (card customer service, also for blocking a lost card); a general Danske Bank Sweden number was only found in a third-party directory and was not used.",
+    "Länsförsäkringar phone 0771-666 555 is the telephone bank (from the English contact page); Länsförsäkringar is 23 regional companies with different office numbers; card blocking is 08-588 400 11.",
+    "Handelsbanken card/BankID blocking is 020-41 12 12; SEB card blocking 0774-24 24 24; Swedbank Mobilt BankID blocking 08 411 10 11 — not in the pack (one phone per brand), useful for a future 'block my card' feature.",
+    "PostNord: postnord.se blocks automated fetches (403); number 0771-33 33 10 is from PostNord's own international site intl.postnord.com ('Private', Sweden).",
+    "Telenor: number 020-222 222 (and 222 from a Telenor mobile, +46 708 222 222 from abroad) is in the page data of telenor.se/kundservice/kontakta-oss/ (read with curl; WebFetch showed only the title).",
+    "Tre: 0735 300 400 is the 'B2C - Ring oss' link on tre.se/kundservice (page data, read with curl). Keyword is 'tre.se' only because 'tre' is the Swedish word for three.",
+    "Telia: 90 200 on telia.se/kontakt (page data).",
+    "No phone (not found on the official site from here): Instabox (instabox.com contact page 404), Transportstyrelsen (contact page does not list numbers directly), BankID (support is via your bank), Swish (support via your bank), ICA Banken (icabanken.se returned 403), E.ON (eon.se returned 403).",
+    "Domain sources for brands without a phone point at the brand's home page; domains were not each opened. Budbee states on its page that it uses only budbee.com. instabox.se and instabox.io redirect to instabox.com.",
+    "Brand keyword 'swish' and 'seb' are short/common; 'swish' appears in many normal payment messages. Reviewer: check how brand keywords are used before keeping them.",
+    "Bank apps confirmed by Play Store page titles (2026-12-14): se.swedbank.mobil 'Swedbank private', com.handelsbanken.mobile.android 'Handelsbanken SE – Privat', se.seb.privatkund 'SEB', se.nordea.mobilebank 'Nordea Mobile - Sweden', com.danskebank.mobilebank3.se 'Mobilbank SE – Danske Bank', se.lf.mobile.android 'Länsförsäkringar', se.icabanken 'ICA Banken', se.avanzabank.androidapplikation 'Avanza', com.myklarnamobile 'Klarna', com.bankid.bus 'BankID security app', se.bankgirot.swish 'Swish payments'. Developer names were not shown in the fetched pages. Not found / not confirmed: SBAB, Skandia, Nordnet, Sparbanken (Sparbanker use the Swedbank app). Note com.swedbank is the Estonian app, not Swedish.",
+    "News sites (linksOnly): SVT, Sveriges Radio, Aftonbladet, Expressen, DN, SvD, Dagens industri, TV4 — copied by fake celebrity investment ads. Domains from general knowledge, not fetched.",
+    "Scam patterns are based on: Polisen phishing page (fake Skatteverket refund email, lookalike polisens.se, 'SMS-barn' new-number messages asking for Swish/bank transfer, 7726); Swedbank 'varningstecken bedrägeri' (BankID misuse, unpaid freight/customs fee SMS, investment offers with large fast returns, loan-in-your-name urgency calls, fake ads, crypto, deepfake celebrities); BankID/bank warnings about 'blocked BankID' SMS and calls asking to 'stop a fraud' with BankID; Budbee warning that it only uses budbee.com. Klarna lists a fraud report line 08-120 120 12.",
+    "se-safe-account (weight 3) targets the 'move your money to a safe account' script used in bank/police impersonation calls and SMS. se-gov-tax also covers police/parking/congestion-tax fines (Transportstyrelsen trängselskatt SMS). Patterns were sanity-tested in Python on sample scam and normal messages; Java compatibility: no \\p{L}, no variable lookbehind.",
+    "Web search budget ran out during the work, so some phones (Transportstyrelsen, Instabox, E.ON, ICA Banken, Ellevio, Avanza) were left out instead of searched further."
+  ]
+}

@@ -19,6 +19,16 @@ class PackValidatorTest {
     }
 
     @Test
+    fun `every draft country pack is valid`() {
+        // Drafts (packs/drafts) wait for a human check and are never published; they must still be readable.
+        val draftName = Regex("region-[a-z]{2}\\.json")
+        val drafts = repoFile("packs/drafts").listFiles().orEmpty().filter { draftName.matches(it.name) }
+        val problems =
+            drafts.flatMap { f -> PackValidator.validate("region", f.readBytes()).map { "${f.name}: $it" } }
+        assertEquals(emptyList<String>(), problems)
+    }
+
+    @Test
     fun `bad company phone and bank account country are reported`() {
         val json =
             """

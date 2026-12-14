@@ -1,0 +1,640 @@
+{
+  "schema": 1,
+  "type": "region",
+  "country": "CZ",
+  "version": 2026121401,
+  "issuedAt": "2026-12-14",
+  "callingCode": "+420",
+  "languages": [
+    "cs"
+  ],
+  "premiumPrefixes": [
+    "+420900",
+    "+420906",
+    "+420908",
+    "+420909"
+  ],
+  "scamPatterns": [
+    {
+      "id": "cz-courier-fee",
+      "category": "courier",
+      "language": "*",
+      "any": [
+        "zasilk",
+        "balik",
+        "doruc",
+        "posta",
+        "packeta",
+        "\\bppl\\b",
+        "\\bdpd\\b",
+        "\\bgls\\b",
+        "kuryr",
+        "celni"
+      ],
+      "all": [
+        "(doplat|uhradte|uhradit|zaplatte|zaplat(it)? (\\w+ ){0,2}(poplat|clo|dopl|castk)|nezaplacen[a-z]* (clo|clu|poplat|dopl)|\\bcl[aou]\\b|celni (poplat|rizeni|dluh)|(neupln|nespravn|chybn|nepresn)[a-z]* (\\w+ )?adres|(aktualizuj|aktualizujte|potvrd|potvrdte|opravte|doplnte|zadejte|overte) (\\w+ ){0,2}(adres|udaj)|poplat[a-z]* (za )?(doruc|skladov|preprav|opetovn))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "cz-bank-lock",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "ucet",
+        "uct[uyem]",
+        "kart[auyo]\\b",
+        "bankovnictv",
+        "internet ?bank",
+        "\\bbank[ay]\\b",
+        "prihlas",
+        "pristup"
+      ],
+      "all": [
+        "(zablokov|pozastav|omezen[a-z]* (pristup|ucet|uct)|deaktiv|over(te|it)? (\\w+ )?(totoznost|identit|ucet|uct|udaje|kart)|podezrel[a-z]* (transakc|platb|aktivit|prihlas|pohyb)|neobvykl[a-z]* (transakc|platb|aktivit|prihlas)|neopravnen[a-z]* (pristup|transakc|platb|prihlas))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "cz-safe-account",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(?<!zadny )(?<!zadne )(?<!neexistuje )(?<!takzvany )bezpecn[a-z]* (ucet|uct[uey]|uctem)(?! (neexist|nikdy|neni))",
+        "\\b(prevedte|preved|prevest|presunte|presunout|poslete|vlozte|ulozte)\\b[^.]{0,40}(bezpecn|chranen|rezervn)[a-z]* (ucet|uct[uey])"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "cz-code-request",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "\\b(poslete|posli|sdelte|sdel|reknete|rekni|napiste|napis|nadiktujte|nadiktuj|preposlete|preposli|prectete)\\b[^.]{0,30}(kod|\\bpin\\b|heslo|\\botp\\b)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "cz-tax-refund",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "financni sprav",
+        "financni urad",
+        "moje dane",
+        "danov",
+        "\\bdan[eiu]? z prijm",
+        "\\bcssz\\b",
+        "\\bvzp\\b",
+        "portal obcana",
+        "gov\\.cz"
+      ],
+      "all": [
+        "(preplat|vraceni|vratime|vratit|nedoplat|pokut|penale|narok|neuhrazen|exekuc)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "cz-utility-cut",
+      "category": "utility",
+      "language": "*",
+      "any": [
+        "\\bcez\\b",
+        "\\be\\.?on\\b",
+        "prazska energetika",
+        "elektrin",
+        "\\bproud",
+        "\\bplyn",
+        "\\bvod[ay]\\b",
+        "vodne",
+        "energi",
+        "vyuctovani",
+        "faktur"
+      ],
+      "all": [
+        "(odpojen|odpojime|preruseni dodav|preruseni (\\w+ )?dodav|nedoplat|neuhrazen|po splatnosti|dluzn)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "cz-family-new-number",
+      "category": "family_new_number",
+      "language": "*",
+      "any": [
+        "\\bmam[io]\\b",
+        "\\bmamko\\b",
+        "maminko",
+        "\\btat[io]\\b",
+        "tatinku",
+        "\\bbabi\\b",
+        "babicko",
+        "\\bdedo\\b",
+        "dedecku"
+      ],
+      "all": [
+        "(nov[a-z]* (\\w+ )?cislo|tohle je moje (nove )?cislo|zmenil[a-z]* (jsem )?cislo|pisu (ti |vam )?z (\\w+ )?(noveho|jineho|ciziho|kamaradova|kamaradcina) (cisla|telefonu|mobilu)|uloz(te)? si (toto |tohle |moje )?(nove )?cislo(?! (na|od|do|pro))\\b)"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "cz-prize",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "(vyhral[a-z]* jste|jste vyhral|vyhravate|stastn[a-z]* (vyherc|vitez)|byl[a-z]* jste vybran|vybran[a-z]* jako vyherc)"
+      ],
+      "all": [
+        "(vyhr|darek|cen[auy]\\b|odmen|kc\\b|korun|€|eur\\b|iphone|poukaz|voucher|kupon|losovan|soutez)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "cz-investment",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "kryptomen",
+        "bitcoin",
+        "investic",
+        "investov",
+        "pasivni prijem",
+        "\\bforex\\b",
+        "\\btrading"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "cz-investment-strong",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "zarucen[a-z]* (vynos|zisk|zhodnoc)",
+        "jist[a-z]* (zisk|vynos)",
+        "\\d+\\s*%\\s*(mesicne|denne|tydne|za mesic|za den|za tyden|kazdy mesic)",
+        "zdvojnas[a-z]* (\\w+ )?(penize|vklad|investic)",
+        "(zisk|vynos|investic)[a-z]* bez rizika"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "cz-urgency",
+      "category": "urgency",
+      "language": "*",
+      "any": [
+        "okamzite",
+        "\\bihned\\b",
+        "nalehav",
+        "do 24 hodin",
+        "do 24 h\\b",
+        "do 12 hodin",
+        "jeste dnes",
+        "posledni (upozorneni|vyzva|sance|moznost)",
+        "jinak bude (vas |vase )?(ucet|zasilka|karta|balik)"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "cz-pay-untraceable",
+      "category": "payment_method",
+      "language": "*",
+      "all": [
+        "(paysafe|darkov[a-z]* (karta|karty|kartu|poukaz)|gift ?card|(kart[a-z]*|kod[a-z]*|voucher|kupon) (\\w+ ){0,2}(google ?play|apple|itunes|steam|amazon|paysafe)|(google ?play|apple|itunes|steam) (\\w+ ){0,2}(kart|kod|gift|card|voucher)|bitcoin|\\bbtc\\b|\\busdt\\b|kryptomen|crypto|western union|moneygram|bitcoinomat|vkladomat|krypto ?automat)",
+        "(\\b(zaplatte|zaplat|zaplatit|uhradte|uhradit|kupte|kup|zakupte|nakupte|kupit)\\b[^.]{0,40}(paysafe|darkov|gift|kart|kupon|voucher|bitcoin|btc|usdt|krypto|crypto|western|moneygram)|(?<!ne)\\b(posl|sdel|nadiktuj|vyfot|napis|preps|setr)[a-z]*[^.]{0,40}(kod|fotk|fotograf|bitcoin|btc|usdt|krypto|crypto|penezenk|wallet)|\\b(vloz|vlozte|preved|prevest|prevedte|vyber|vyberte|vyberte si)[a-z]*[^.]{0,40}(bitcoin|btc|usdt|krypto|crypto|penezenk|wallet|automat|vkladomat|bitcoinomat))"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "cz-police-fine",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "policie",
+        "policejn",
+        "\\bpcr\\b",
+        "exekut"
+      ],
+      "all": [
+        "(pokut|uhradte|uhradit|zaplatte|zaplatit|nezaplacen|predvolan|zatykac|trestni (oznameni|stihani))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "cz-marketplace-payment",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "bazos",
+        "sbazar",
+        "vinted",
+        "marketplace",
+        "(pro|k|abyste) (prijeti|obdrzeni|prevzeti|ziskani) (vasi |sve )?(platby|penez)",
+        "(prijmout|obdrzet|prevzit) (\\w+ )?(platbu|penize)"
+      ],
+      "all": [
+        "(prijet[a-z]* (platb|penez)|obdrz[a-z]* (platb|penez)|prevz[a-z]* (platb|penez|penize)|prijmout (platbu|penize)|platba (byla )?(odeslan|zaplacen|pripraven|rezervovan)|udaj[a-z]* (o |k |z |vasi |sve )?kart|cisl[a-z]* (vasi |sve )?kart|kuryr[a-z]* (si )?(vyzvedne|prijede))"
+      ],
+      "weight": 2
+    }
+  ],
+  "brands": [
+    {
+      "name": "Česká pošta",
+      "domains": [
+        "ceskaposta.cz",
+        "cpost.cz",
+        "balikovna.cz"
+      ],
+      "keywords": [
+        "ceska posta",
+        "cpost",
+        "balikovna"
+      ],
+      "ibanCountries": [
+        "CZ"
+      ]
+    },
+    {
+      "name": "Zásilkovna",
+      "domains": [
+        "zasilkovna.cz",
+        "packeta.com"
+      ],
+      "keywords": [
+        "zasilkovna",
+        "packeta"
+      ],
+      "phone": "216 216 516",
+      "ibanCountries": [
+        "CZ"
+      ]
+    },
+    {
+      "name": "PPL",
+      "domains": [
+        "ppl.cz"
+      ],
+      "keywords": [
+        "ppl"
+      ],
+      "ibanCountries": [
+        "CZ"
+      ]
+    },
+    {
+      "name": "DPD",
+      "domains": [
+        "dpd.cz",
+        "dpd.com"
+      ],
+      "keywords": [
+        "dpd"
+      ],
+      "phone": "225 373 373",
+      "ibanCountries": [
+        "CZ"
+      ]
+    },
+    {
+      "name": "Česká spořitelna",
+      "domains": [
+        "csas.cz"
+      ],
+      "keywords": [
+        "ceska sporitelna",
+        "csas",
+        "sporitelna"
+      ],
+      "phone": "277 207 207",
+      "ibanCountries": [
+        "CZ"
+      ]
+    },
+    {
+      "name": "ČSOB",
+      "domains": [
+        "csob.cz"
+      ],
+      "keywords": [
+        "csob"
+      ],
+      "phone": "495 300 300",
+      "ibanCountries": [
+        "CZ"
+      ]
+    },
+    {
+      "name": "Komerční banka",
+      "domains": [
+        "kb.cz"
+      ],
+      "keywords": [
+        "komercni banka"
+      ],
+      "phone": "955 551 505",
+      "ibanCountries": [
+        "CZ"
+      ]
+    },
+    {
+      "name": "Raiffeisenbank",
+      "domains": [
+        "rb.cz"
+      ],
+      "keywords": [
+        "raiffeisenbank",
+        "raiffeisen"
+      ],
+      "phone": "412 440 000",
+      "ibanCountries": [
+        "CZ"
+      ]
+    },
+    {
+      "name": "MONETA Money Bank",
+      "domains": [
+        "moneta.cz"
+      ],
+      "keywords": [
+        "moneta"
+      ],
+      "ibanCountries": [
+        "CZ"
+      ]
+    },
+    {
+      "name": "Air Bank",
+      "domains": [
+        "airbank.cz"
+      ],
+      "keywords": [
+        "air bank",
+        "airbank"
+      ],
+      "phone": "515 202 202",
+      "ibanCountries": [
+        "CZ"
+      ]
+    },
+    {
+      "name": "Fio banka",
+      "domains": [
+        "fio.cz"
+      ],
+      "keywords": [
+        "fio banka",
+        "fio"
+      ],
+      "phone": "224 346 800",
+      "ibanCountries": [
+        "CZ"
+      ]
+    },
+    {
+      "name": "UniCredit Bank",
+      "domains": [
+        "unicreditbank.cz"
+      ],
+      "keywords": [
+        "unicredit"
+      ],
+      "ibanCountries": [
+        "CZ"
+      ]
+    },
+    {
+      "name": "mBank",
+      "domains": [
+        "mbank.cz"
+      ],
+      "keywords": [
+        "mbank"
+      ],
+      "phone": "222 111 999",
+      "ibanCountries": [
+        "CZ"
+      ]
+    },
+    {
+      "name": "Finanční správa",
+      "domains": [
+        "financnisprava.gov.cz",
+        "financnisprava.cz"
+      ],
+      "keywords": [
+        "financni sprava",
+        "financni urad",
+        "moje dane"
+      ],
+      "ibanCountries": [
+        "CZ"
+      ]
+    },
+    {
+      "name": "ČSSZ",
+      "domains": [
+        "cssz.gov.cz",
+        "cssz.cz"
+      ],
+      "keywords": [
+        "cssz",
+        "ceska sprava socialniho zabezpeceni"
+      ],
+      "phone": "800 050 248",
+      "ibanCountries": [
+        "CZ"
+      ]
+    },
+    {
+      "name": "VZP",
+      "domains": [
+        "vzp.cz"
+      ],
+      "keywords": [
+        "vzp",
+        "vseobecna zdravotni pojistovna"
+      ],
+      "phone": "952 222 222",
+      "ibanCountries": [
+        "CZ"
+      ]
+    },
+    {
+      "name": "Portál občana",
+      "domains": [
+        "gov.cz"
+      ],
+      "keywords": [
+        "portal obcana",
+        "identita obcana",
+        "gov.cz"
+      ],
+      "ibanCountries": [
+        "CZ"
+      ]
+    },
+    {
+      "name": "ČEZ",
+      "domains": [
+        "cez.cz"
+      ],
+      "keywords": [
+        "cez"
+      ],
+      "phone": "800 810 820",
+      "ibanCountries": [
+        "CZ"
+      ]
+    },
+    {
+      "name": "E.ON",
+      "domains": [
+        "eon.cz"
+      ],
+      "keywords": [
+        "e.on",
+        "eon"
+      ],
+      "phone": "800 77 33 22",
+      "ibanCountries": [
+        "CZ"
+      ]
+    },
+    {
+      "name": "PRE",
+      "domains": [
+        "pre.cz"
+      ],
+      "keywords": [
+        "prazska energetika"
+      ],
+      "phone": "800 550 055",
+      "ibanCountries": [
+        "CZ"
+      ]
+    },
+    {
+      "name": "O2",
+      "domains": [
+        "o2.cz"
+      ],
+      "keywords": [
+        "o2"
+      ],
+      "phone": "800 02 02 02",
+      "ibanCountries": [
+        "CZ"
+      ]
+    },
+    {
+      "name": "T-Mobile",
+      "domains": [
+        "t-mobile.cz"
+      ],
+      "keywords": [
+        "t-mobile",
+        "tmobile"
+      ],
+      "phone": "800 73 73 73",
+      "ibanCountries": [
+        "CZ"
+      ]
+    },
+    {
+      "name": "Vodafone",
+      "domains": [
+        "vodafone.cz"
+      ],
+      "keywords": [
+        "vodafone"
+      ],
+      "phone": "800 77 00 77",
+      "ibanCountries": [
+        "CZ"
+      ]
+    },
+    {
+      "name": "Bazoš",
+      "domains": [
+        "bazos.cz"
+      ],
+      "keywords": [
+        "bazos"
+      ]
+    },
+    {
+      "name": "Vinted",
+      "domains": [
+        "vinted.cz"
+      ],
+      "keywords": [
+        "vinted"
+      ]
+    }
+  ],
+  "bankApps": [
+    "cz.csas.georgego",
+    "cz.csob.smart",
+    "cz.csob.smartklic",
+    "cz.kb.ndb",
+    "cz.kb.paatproduction",
+    "eu.inmite.prj.kb.mobilbank",
+    "cz.rb.app.smartphonebanking",
+    "cz.moneta.smartbanka",
+    "cz.airbank.android",
+    "cz.fio.sb2",
+    "hr.asseco.android.jimba.mUCI.cz",
+    "cz.mbank",
+    "com.revolut.revolut"
+  ],
+  "contacts": {
+    "police": {
+      "name": {
+        "en": "Police of the Czech Republic",
+        "el": "Αστυνομία της Τσεχίας"
+      },
+      "phone": "158",
+      "url": "https://policie.gov.cz"
+    },
+    "cyberCrime": {
+      "name": {
+        "en": "CSIRT.CZ (national cyber security team)",
+        "el": "CSIRT.CZ (εθνική ομάδα κυβερνοασφάλειας)"
+      },
+      "url": "https://csirt.cz/cs/hlaseni-incidentu/formular-na-hlaseni/"
+    },
+    "consumer": {
+      "name": {
+        "en": "Czech Trade Inspection Authority (ČOI)",
+        "el": "Τσεχική Επιθεώρηση Εμπορίου (ČOI)"
+      },
+      "phone": "222 703 404",
+      "url": "https://www.coi.gov.cz/pro-spotrebitele/rady-a-informace-prava-spotrebitelu/podani-stiznosti-podnetu-dotazu/"
+    },
+    "dataProtection": {
+      "name": {
+        "en": "Office for Personal Data Protection (ÚOOÚ)",
+        "el": "Αρχή Προστασίας Προσωπικών Δεδομένων (ÚOOÚ)"
+      },
+      "phone": "234 665 800",
+      "url": "https://uoou.gov.cz",
+      "email": "posta@uoou.gov.cz"
+    }
+  },
+  "news": [],
+  "companies": [
+    "O2",
+    "T-Mobile",
+    "Vodafone",
+    "ČEZ",
+    "E.ON",
+    "PRE",
+    "Česká spořitelna",
+    "ČSOB",
+    "Komerční banka",
+    "MONETA",
+    "Air Bank",
+    "Raiffeisenbank",
+    "Fio banka",
+    "UniCredit Bank"
+  ]
+}

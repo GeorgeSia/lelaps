@@ -1,0 +1,43 @@
+{
+  "country": "BE",
+  "brands": {
+    "bpost": {"phone": "https://www.bpost.be/fr/contact"},
+    "KBC": {"phone": "https://www.kbc.be/particuliers/fr/contact.html"},
+    "Belfius": {"phone": "https://www.belfius.be/retail/fr/contact/index.aspx"},
+    "Card Stop": {"phone": "https://www.cardstop.be/"},
+    "Proximus": {"phone": "https://www.proximus.be/support/fr/id_cr_contact/particuliers/support/contactez-service-client-proximus.html"}
+  },
+  "bankApps": {
+    "com.bnpp.easybanking": "https://play.google.com/store/apps/details?id=com.bnpp.easybanking",
+    "com.kbc.mobile.android.phone.kbc": "https://play.google.com/store/apps/details?id=com.kbc.mobile.android.phone.kbc",
+    "com.kbc.mobile.android.phone.cbc": "https://play.google.com/store/apps/details?id=com.kbc.mobile.android.phone.cbc",
+    "be.belfius.directmobile.android": "https://play.google.com/store/apps/details?id=be.belfius.directmobile.android",
+    "com.ing.banking": "https://play.google.com/store/apps/details?id=com.ing.banking",
+    "be.argenta.bankieren": "https://play.google.com/store/apps/details?id=be.argenta.bankieren",
+    "be.bmid.itsme": "https://play.google.com/store/apps/details?id=be.bmid.itsme",
+    "com.revolut.revolut": "https://play.google.com/store/apps/details?id=com.revolut.revolut"
+  },
+  "contacts": {
+    "police": "https://www.police.be/5290/fr/contact/numeros-durgence",
+    "cyberCrime": "https://www.police.be/5337/actualites/pourquoi-envoyer-les-messages-suspects-a-suspectsafeonwebbe",
+    "consumer": "https://economie.fgov.be/fr/contact/contact-center",
+    "dataProtection": "https://www.autoriteprotectiondonnees.be/citoyen/contact"
+  },
+  "premiumPrefixes": "https://bipt.be/consumers/premium-calls-sms",
+  "noCallRegister": "https://www.donotcallme.be/fr",
+  "notes": [
+    "WEB SEARCH BUDGET RAN OUT halfway, and many Belgian sites (police.be, safeonweb.be, ccb.belgium.be, economie.fgov.be, finances.belgium.be, orange.be) return 403 or a captcha to the fetcher. Items marked 'search only' below were seen in search results on the official domain but not opened.",
+    "Brand phones read on the official page: bpost 02 278 50 14 (individuals, 'tarif zonal'), KBC Live 078 152 154, Card Stop 078 170 170 (cardstop.be), Proximus 0800 33 800 (residential).",
+    "Belfius: the contact page gives NO general customer number; the phone in the pack is 'Belfius Fraude' 24/7 for suspicious transactions (+32 2 222 46 00) from belfius.be. Reviewer: keep (right number for a scam victim) or drop.",
+    "No phone (not found on own site or site blocked): PostNL, DPD, BNP Paribas Fortis (site 503), CBC, ING Belgium, Argenta, Crelan, Beobank, Keytrade, itsme (help only via support.itsme-id.com), SPF Finances (captcha), belgium.be, CM, Solidaris, Orange Belgium (403), Telenet (chat only), ENGIE (only 078 35 33 33 / 078 78 20 20 seen, both for changing customer type, not clearly the general line), Luminus, TotalEnergies, 2ememain.",
+    "Police 101 (112 also works and forwards police calls to 101): search only, police.be page 403.",
+    "Safeonweb suspect@safeonweb.be (FR/NL pages; English pages say suspicious@safeonweb.be, same inbox): search only (police.be and ccb.belgium.be pages, 403). Safeonweb is run by the Centre for Cybersecurity Belgium.",
+    "ConsumerConnect: the FPS Economy 'Point de contact' page (pointdecontact.belgique.be) says consumers must now use ConsumerConnect, report URL https://consumerconnect.be/fr/signalez-nous-une-infraction (read). Phone 0800 120 33 (FPS Economy Contact Center, free, working days 9-17): search only.",
+    "APD/GBA phone 02 274 48 00 (working days 9:00-12:00) and contact@apd-gba.be read on the official contact page.",
+    "noCallRegister: dncm.be redirects to donotcallme.be (Do Not Call Me VZW, officially manages the list since 28 June 2015). The page says registration is ONLY by phone, 02 882 19 75, from the number to register. Price and delay not on the page (press: free except normal call cost, active within about 5 working days). A bill to switch Belgium to opt-in (Chamber doc 56-1081, committee report 30 April 2026) was pending; I found no proof it passed. Reviewer: check before publishing.",
+    "premiumPrefixes: BIPT lists 070 and 0900-0909 as premium-rate. Only +3290 included; 070 (+3270) left out because many real companies use 070 lines. Reviewer may add +3270.",
+    "Bank apps: titles read for Easy Banking App (BNP Paribas Fortis), Belfius Mobi, ING Banking (ING Belgium; the Dutch app is com.ing.mobile), Argenta Belgium, itsme, Revolut. KBC and CBC: Play page exists (HTTP 200, not 404) but title not readable by the fetcher: reviewer must open. Not found (404 on guessed package, left out): Crelan, Hello bank!, Keytrade. Beobank not tried. itsme is the national login/payment-approval app, not a bank: included because scammers target it; reviewer may move it.",
+    "Scam patterns cover French and Dutch in the same pattern. Based on: Safeonweb/CCB yearly reports (about 10 million forwarded messages in 2025; themes: bank/card renewal, itsme expiry, parcels, tax refunds MyMinfin, mutuality refunds and European health card, fines), Card Stop and bank warnings about fake bank staff and couriers collecting cards. I could not open safeonweb.be news pages (403), so the theme list comes from search summaries and should be reviewed.",
+    "Patterns use [a-z] instead of \\p{L} so check.py (Python re) can compile them. BE Dutch 'gsm' and 'moeke/vake' included for the family-new-number scam."
+  ]
+}

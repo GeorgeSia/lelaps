@@ -1,0 +1,129 @@
+{
+  "country": "FI",
+  "brands": {
+    "Posti": {
+      "phone": "https://www.posti.fi/vastaanottaminen/lahetyksen-noutaminen",
+      "domains": "https://www.posti.fi/vastaanottaminen/lahetyksen-noutaminen"
+    },
+    "Matkahuolto": {
+      "domains": "https://www.matkahuolto.fi/"
+    },
+    "OP": {
+      "phone": "https://www.op.fi/en/cooperative-banks/op-uusimaa/banks-services/",
+      "domains": "https://www.op.fi/en/cooperative-banks/op-uusimaa/banks-services/"
+    },
+    "Nordea": {
+      "phone": "https://www.nordea.fi/en/personal/get-help/how-to-call-nordea.html",
+      "domains": "https://www.nordea.fi/en/personal/get-help/how-to-call-nordea.html"
+    },
+    "Danske Bank": {
+      "phone": "https://danskebank.fi/sinulle/asiakaspalvelu",
+      "domains": "https://danskebank.fi/sinulle/asiakaspalvelu"
+    },
+    "S-Pankki": {
+      "phone": "https://www.s-pankki.fi/fi/asiakaspalvelu/",
+      "domains": "https://www.s-pankki.fi/fi/asiakaspalvelu/"
+    },
+    "Aktia": {
+      "phone": "https://www.aktia.fi/fi/asiakaspalvelu",
+      "domains": "https://www.aktia.fi/fi/asiakaspalvelu"
+    },
+    "Säästöpankki": {
+      "phone": "https://www.saastopankki.fi/fi-fi/asiakaspalvelu/yhteydenottokanavat/puhelinnumerot",
+      "domains": "https://www.saastopankki.fi/fi-fi/asiakaspalvelu/yhteydenottokanavat/puhelinnumerot"
+    },
+    "POP Pankki": {
+      "phone": "https://www.poppankki.fi/tutustu-pop-pankkiin/asiakaspalvelu",
+      "domains": "https://www.poppankki.fi/tutustu-pop-pankkiin/asiakaspalvelu"
+    },
+    "Oma Säästöpankki": {
+      "phone": "https://www.omasp.fi/konttorit/asiakaspalvelu",
+      "domains": "https://www.omasp.fi/konttorit/asiakaspalvelu"
+    },
+    "MobilePay": {
+      "domains": "https://www.mobilepay.fi/"
+    },
+    "Verohallinto": {
+      "phone": "https://www.vero.fi/tietoa-verohallinnosta/yhteystiedot-ja-asiointi/soita/henkiloasiakkaat/",
+      "domains": "https://www.vero.fi/tietoa-verohallinnosta/yhteystiedot-ja-asiointi/soita/henkiloasiakkaat/"
+    },
+    "Kela": {
+      "domains": "https://www.kela.fi/call-kela"
+    },
+    "Traficom": {
+      "phone": "https://www.traficom.fi/fi/yhteystiedot/asiakaspalvelu/ajoneuvoveron-autoveron-ja-polttoainemaksun-asiakaspalvelu",
+      "domains": "https://www.kyberturvallisuuskeskus.fi/en/report"
+    },
+    "Tulli": {
+      "phone": "https://tulli.fi/en/customer-service/for-individuals",
+      "domains": "https://tulli.fi/en/customer-service/for-individuals"
+    },
+    "Poliisi": {
+      "domains": "https://poliisi.fi/en/contact-information"
+    },
+    "Suomi.fi": {
+      "domains": "https://www.suomi.fi/"
+    },
+    "Elisa": {
+      "phone": "https://elisa.fi/asiakaspalvelu/yhteystiedot/",
+      "domains": "https://elisa.fi/asiakaspalvelu/yhteystiedot/"
+    },
+    "Telia": {
+      "phone": "https://www.telia.fi/asiakastuki/yhteystiedot",
+      "domains": "https://www.telia.fi/asiakastuki/yhteystiedot"
+    },
+    "DNA": {
+      "phone": "https://www.dna.fi/tuki/asiakkuus/nettiostaminen/tilaaminen",
+      "domains": "https://www.dna.fi/tuki/asiakkuus/nettiostaminen/tilaaminen"
+    },
+    "Fortum": {
+      "domains": "https://www.fortum.com/fi/tietoa-meista/ota-yhteytta/kaikki-yhteystiedot"
+    },
+    "Helen": {
+      "phone": "https://www.helen.fi/en/about-us/contact-us2/contact-details",
+      "domains": "https://www.helen.fi/en/about-us/contact-us2/contact-details"
+    }
+  },
+  "bankApps": {
+    "fi.op.android.opmobiili": "https://play.google.com/store/apps/details?id=fi.op.android.opmobiili",
+    "fi.nordea.mobilebank": "https://play.google.com/store/apps/details?id=fi.nordea.mobilebank",
+    "com.danskebank.mobilebank3.fi": "https://play.google.com/store/apps/details?id=com.danskebank.mobilebank3.fi",
+    "fi.spankki": "https://play.google.com/store/apps/details?id=fi.spankki",
+    "com.aktia.mobilebank": "https://play.google.com/store/apps/details?id=com.aktia.mobilebank",
+    "fi.saastopankki": "https://play.google.com/store/apps/details?id=fi.saastopankki"
+  },
+  "contacts": {
+    "police": "https://poliisi.fi/en/contact-information",
+    "cyberCrime": "https://www.kyberturvallisuuskeskus.fi/en/report",
+    "consumer": "https://www.kkv.fi/en/consumer-advice/",
+    "dataProtection": "https://www.tietosuoja.fi/en/about-us/contact-information/"
+  },
+  "premiumPrefixes": "https://www.traficom.fi/fi/puhelin-ja-laajakaista/traficomin-myontamat-numerot/mita-ovat-palvelunumerot",
+  "noCallRegister": "https://asml.fi/kieltopalvelut/",
+  "notes": [
+    "Phones: every brand phone was read on the company's own page with WebFetch (URL in brands[name].phone). Format is the domestic number as dialled, spaces kept as on the page.",
+    "OP 0100 0500: OP's central contact pages render numbers with scripts and showed none; the number was read on the OP Uusimaa page on op.fi, which lists it as 'Banking services for private customers' (same number on many OP cooperative bank pages).",
+    "Nordea: two numbers exist on nordea.fi. 0200 70 000 is on the newer English 'How to call Nordea' page; older Finnish pages and the card terms PDF still say 0200 3000. Reviewer: confirm which one Nordea uses now.",
+    "Säästöpankki: page shows +358 100 5252; written in the pack as 0100 5252. Local savings banks also have their own numbers.",
+    "Verohallinto has no single general number; 029 497 002 is the line for personal income taxation (the most common topic of tax-refund scams). Tax card line is 029 497 000.",
+    "Traficom phone 029 534 5125 is the vehicle-tax line (fake 'ajoneuvovero' messages are common). Traficom has many other topic lines.",
+    "Tulli phone 0295 5201 is general advice for private customers; customs clearance advice is 0295 5206.",
+    "No phone in the pack for: Kela (no general number, only topic lines; Kela calls customers from 020 692 219 or 020 634 1611), Fortum (fortum.fi now redirects to fortum.com/fi; the fetched contact page showed only the business line 0200 19100 and switchboard 010 4511; a search snippet said consumers use 0200 19000 but I could not see it on an official page), Matkahuolto, MobilePay (support is via help.vippsmobilepay.com), Poliisi (use 112), Suomi.fi.",
+    "Blocking line shared by Finnish banks: 020 333 (24 h), seen on S-Pankki, Aktia, POP Pankki, Säästöpankki and Nordea pages. Not in the schema; mention in UI copy if useful.",
+    "Helen keyword: 'helen' alone is a common English first name, so the keywords are 'helen oy', 'helen sahko', 'helen.fi'. 'helen' is still in the fi-utility-cut 'any' list, together with a cut-off word.",
+    "Fortum domains: fortum.fi redirects (301) to fortum.com/fi, so both are listed.",
+    "MobilePay: company is Vipps MobilePay AS (Norwegian), so ibanCountries is left empty. Domains mobilepay.fi and vippsmobilepay.com (help site) seen on the mobilepay.fi page.",
+    "OP keywords avoid the bare word 'op' (too short). 'osuuspankki' alone was not used because POP Pankki banks are also osuuspankki.",
+    "Bank apps: each confirmed by the Play page title: OP-mobile, Nordea Mobile - Finland, Mobiilipankki FI - Danske Bank, S-mobiili, Aktia Mobile Bank, Savings Bank Mobile (Säästöpankki). Nordea's package was taken from the Google Play link on nordea.fi/mobilebank.",
+    "Bank apps NOT included (package not found before the shared web search budget ran out): POP Mobiili (POP Pankki), OmaMobiili (Oma Säästöpankki; omasp.fi pages mention Google Play but have no link), Ålandsbanken Finland, Handelsbanken. Also the separate login apps (OP ID / Nordea ID / Danske ID / Aktia ID com.aktia.authentication, not checked on Play) are not included. Reviewer: add after checking Play.",
+    "Premium prefixes: Traficom 'Mitä ovat palvelunumerot' says 0700 numbers are reserved for entertainment and adult services and 0600 numbers for transaction services ('asiointipalvelut'); the page says calls to 'lisämaksullisiin palvelunumeroihin' can be barred but does not give prices. 0600/0700 numbers carry a service charge in practice (e.g. the Puhelin-Robinson line 0600 13404 costs 0.39 €/min on asml.fi). 0601 (public-benefit) and 0602 are separate ranges and are not covered by +358600. Reviewer: confirm 0600 should be flagged as premium.",
+    "No-call register: Puhelin-Robinson (Puhelintarjonnan rajoituspalvelu) run by ASML (Finnish data and marketing association), registration only by phone 0600 13404, 0.39 €/min, valid 3 years, cannot be cancelled, reaches companies within a month, does not stop companies you are a customer of. No web form. Note: the register line itself is a 0600 number, so the app will mark it as premium-rate; that is correct (it is charged).",
+    "Contacts: Finland has no separate non-emergency police number in this pack; police phone is 112 (poliisi.fi contact page lists 'Emergency number 112'), url = online crime report page. Cyber: NCSC-FI (Traficom) report page; the actual form is https://eservices.traficom.fi/ContactForms/tree/ktkyhteydenotto?langid=en. Consumer: KKV Consumer Advisory Services 09 5110 1200 (phone service in Finnish only). Data protection: switchboard +358 29 566 6700, registry email tietosuoja(at)om.fi.",
+    "Scam patterns are based on: Traficom/NCSC 'Pakettihuijaus' (parcel messages claiming a missing fee or asking to update delivery details, bank login or card data), 'Huijauspuhelut' (fake bank, police, Traficom and Verohallinto staff; bank credentials asked by phone; 'safe account'; payment in virtual currency or gift cards; remote-access apps), 'Huijausta vai ei' (urgency, lookalike links, banks never ask credentials by SMS or email); matkahuolto.fi phishing warning; suomi.fi news 26.11.2026 'Varo Suomi.fin nimissä lähetettyjä huijausviestejä'. URLs: https://www.traficom.fi/fi/pakettihuijaus-tunnista-huijaus-ja-toimi-oikein , https://www.traficom.fi/fi/huijauspuhelut-tunnista-huijaus-ja-toimi-oikein , https://www.traficom.fi/fi/arjen-tietoturva/huijausta-vai-ei-mista-sen-voi-tietaa",
+    "Not confirmed on an official page in this session: the 'Hei äiti, uusi numero' (family new number) wording, Kela and OmaVero refund lures, and investment ads with celebrities on copied news sites. These are widely reported in Finland but I could not open a police or NCSC page that describes them (poliisi.fi scam pages returned 404 and web search budget ran out). Reviewer: add a citation.",
+    "Patterns: every pattern uses language '*'; Finnish and Swedish variants are in the same pattern. English variants come from the global pack (en-*), so they are not repeated here. Python 're' does not support \\p{L}, so word letters are written as [a-z].",
+    "Weak spots for review: fi-courier-fee 'any' includes 'posti' (also means 'mail') and 'toimitu'; together with 'maksu'/'vahvista' a real Posti cash-on-delivery notice can match (weight 2, like the Greek pack). fi-code-request includes 'anna ... koodi' which may match real parcel-locker texts that say 'anna koodi'. fi-police-fine needs a payment/fine word together with poliisi/tulli/ulosotto. fi-pay-untraceable: 'osta'/'köp' (buy) were left out of the pay verbs because 'ostan lahjakortin äidille' is a normal message; a warning text such as 'Älä lähetä kuvaa kortin koodista ... lahjakortti' still matches through the verb 'kuvaa' (the 'älä' guard only covers the word right before the verb).",
+    "News sites (linksOnly): Yle, Helsingin Sanomat, Ilta-Sanomat, Iltalehti, MTV Uutiset, Hufvudstadsbladet, Kauppalehti. Added because fake celebrity investment ads copy news sites. Domains are the well-known ones; their home pages were not fetched.",
+    "Companies list includes Vattenfall and Oomi (energy sellers that phone customers) which are not brands in the pack."
+  ]
+}

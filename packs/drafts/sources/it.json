@@ -1,0 +1,91 @@
+{
+  "country": "IT",
+  "brands": {
+    "Poste Italiane": {
+      "phone": "https://www.poste.it/assistenza/chiamaci",
+      "domains": "https://www.poste.it/assistenza/chiamaci"
+    },
+    "SDA": {
+      "domains": "https://www.sda.it/"
+    },
+    "GLS Italy": {
+      "domains": "https://www.gls-italy.com/"
+    },
+    "Agenzia delle Entrate": {
+      "phone": "https://www.agenziaentrate.gov.it/portale/contatta/assistenza-fiscale/con-una-chiamata"
+    },
+    "INPS": {
+      "phone": "https://www.inps.it/it/it/sedi-e-contatti/contatti/contact-center-multicanale.html"
+    },
+    "Intesa Sanpaolo": {
+      "phone": "https://www.intesasanpaolo.com/content/internetbanking/it/faq/common/faqHome/parla-con-noi.privati.html"
+    },
+    "UniCredit": {
+      "phone": "https://www.unicredit.it/it/privati/servizi-digitali/tutti-i-servizi/altro/banca-via-telefono.html"
+    },
+    "Enel Energia": {
+      "phone": "https://www.enel.it/en-us/assistenza/contatti"
+    },
+    "Plenitude": {
+      "phone": "https://eniplenitude.com/info/contatore-gas-chiuso"
+    },
+    "Vodafone": {
+      "phone": "https://privati.vodafone.it/privati/area-supporto/contattaci.html"
+    },
+    "Fastweb": {
+      "phone": "https://www.fastweb.it/assistenza/"
+    }
+  },
+  "bankApps": {
+    "com.latuabancaperandroid": "https://play.google.com/store/apps/details?id=com.latuabancaperandroid",
+    "com.unicredit": "https://play.google.com/store/apps/details?id=com.unicredit",
+    "com.posteitaliane.spim": "https://play.google.com/store/apps/details?id=com.posteitaliane.spim",
+    "posteitaliane.posteapp.appposteid": "https://play.google.com/store/apps/details?id=posteitaliane.posteapp.appposteid",
+    "it.gruppobper.ams.android.bper": "https://play.google.com/store/apps/details?id=it.gruppobper.ams.android.bper",
+    "com.lynxspa.bancopopolare": "https://play.google.com/store/apps/details?id=com.lynxspa.bancopopolare",
+    "it.copergmps.rt.pf.android.sp.bmps": "https://play.google.com/store/apps/details?id=it.copergmps.rt.pf.android.sp.bmps",
+    "com.fineco.it": "https://play.google.com/store/apps/details?id=com.fineco.it",
+    "com.CredemMobile": "https://play.google.com/store/apps/details?id=com.CredemMobile",
+    "it.ing.banking": "https://play.google.com/store/apps/details?id=it.ing.banking",
+    "com.mediolanum.android.fullbanca": "https://play.google.com/store/apps/details?id=com.mediolanum.android.fullbanca",
+    "it.bnl.apps.banking": "https://play.google.com/store/apps/details?id=it.bnl.apps.banking",
+    "it.caitalia.apphub": "https://play.google.com/store/apps/details?id=it.caitalia.apphub",
+    "it.hype.app": "https://play.google.com/store/apps/details?id=it.hype.app",
+    "it.widiba.bol": "https://play.google.com/store/apps/details?id=it.widiba.bol",
+    "it.relaxbanking": "https://play.google.com/store/apps/details?id=it.relaxbanking",
+    "com.vipera.chebanca": "https://play.google.com/store/apps/details?id=com.vipera.chebanca",
+    "com.revolut.revolut": "https://play.google.com/store/apps/details?id=com.revolut.revolut"
+  },
+  "contacts": {
+    "police": "https://www.112.gov.it/",
+    "cyberCrime": "https://www.commissariatodips.it/",
+    "consumer": "https://www.agcm.it/chi-siamo/contatti",
+    "dataProtection": "https://www.garanteprivacy.it/home/contatti"
+  },
+  "premiumPrefixes": "https://www.agcom.it/sites/default/files/migration/attachment/Allegato%2020-2-2015.pdf",
+  "noCallRegister": "https://www.registrodelleopposizioni.it/",
+  "notes": [
+    "Draft made 2026-12-14. Web search budget ran out midway, so bank phone numbers for BPER, Banco BPM, MPS, Fineco, BNL, Credit Agricole, ING and Nexi were not looked up: these brands have no phone on purpose.",
+    "Bank apps: each package opened on Google Play; title and developer match the bank (e.g. com.posteitaliane.spim = 'Poste Italiane' by Poste Italiane S.p.A., which now holds BancoPosta and Postepay; the old separate BancoPosta/Postepay packages return Not Found). it.relaxbanking is the app of the BCC (cooperative banks) group, developer BCC Sistemi Informatici. com.vipera.chebanca is Mediobanca Premier (ex CheBanca!). it.hype.app is HYPE by Banca Sella.",
+    "Poste Italiane phone: the chiamaci page lists many numbers. We used 800 003 322 (free; card blocking, account security code, PosteID). Parcels and letters use 803 160 (landline) / +39 06 4526 3160. Reviewer: decide which one fits best.",
+    "Agenzia delle Entrate: 800 90 96 96 is free from landlines only; from mobile it is 06 97617689 (same page). Some older AdE pages show 06 96668907 for mobile.",
+    "INPS: 803 164 is from landlines; 06 164 164 from mobiles (same page).",
+    "Enel Energia: the contacts page is inconsistent. It shows 800900860, also 140 and 800 069 419, and a placeholder-like '333 333333'. 800 900 860 also appears in Enel's bill guide and contract papers. Reviewer: check the Italian page https://www.enel.it/it-it/assistenza/contatti before publishing.",
+    "Plenitude: 800 900 700 is from landlines; from mobile 02 444141.",
+    "Short codes left out: the checker needs at least 4 digits in a phone, so TIM (187 home lines / 119 mobile, https://www.tim.it/assistenza/per-la-tua-linea/come-contattare-tim), WindTre (159, https://www.windtre.it/come-contattare-windtre) and Iliad (177, https://www.iliad.it/contact.html) have no phone, although their official pages confirm these numbers. Reviewer: decide whether the app should accept 3-digit service numbers.",
+    "Vodafone: we used 800 100 195 (free from landlines and other operators' mobiles); from Vodafone lines the number is 190 (same page).",
+    "Fastweb page shows the number as '192-193' (stored as '192 193').",
+    "Domains: all brand domains open over https with a valid certificate (checked 2026-12-14). gls-italy.com now redirects to gls-group.com (both listed); sda.it redirects to poste.it (SDA is part of Poste). A2A, Edison, Hera, Sorgenia are only in 'companies', not brands.",
+    "Security: every source is an https page with a valid certificate; no plain http page and no page with a certificate warning was used, and no check was bypassed. No fact had to be dropped for this reason.",
+    "Police: 112 per the Ministry of the Interior site 112.gov.it. The single 112 centre is not yet active in every region (the site lists Campania as coming and Veneto in progress); where not active, 112 still reaches the Carabinieri. 113 (Polizia di Stato) also works everywhere.",
+    "Cyber crime: Polizia Postale has no public phone line on commissariatodips.it; reports go through 'Segnala online' and 'Denuncia per reati telematici' forms on that site. URL only.",
+    "Consumer: AGCM page shows 'Numero verde Tutela del consumatore 800.166.661' (weekdays). Not MIMIT.",
+    "Data protection: Garante contacts page shows switchboard +39 06.696771; we give the url only, like the Greek pack.",
+    "Premium prefixes: from AGCOM Piano di numerazione (delibera 8/15/CIR, annex art. 20): 892 and 893 social-information, 895 professional help, 894 mass calling, 899 entertainment and sales. Not included: other premium ranges in arts. 21-23 (e.g. SMS/data services, 4xx codes) and 0878 televoting; the AGCOM page notes the plan was updated by delibera 21/26/CIR (29/04/2026), which we could not open. Reviewer: check 21/26/CIR did not change the 89x codes.",
+    "No-call register: registrodelleopposizioni.it home page says the service is free, covers landline and mobile numbers, and that signing up also cancels earlier consents. It lists web form, phone and email channels; the page shows 800 957 766 and 06 42986411 but we did not confirm which caller uses which, so the steps do not give numbers. Time to take effect was not shown, so the steps do not promise a date.",
+    "Scam patterns are based on well known Italian warnings: Polizia Postale (commissariatodips.it) alerts on fake parcel SMS, bank 'smishing'/'vishing' with code requests and 'safe account' calls, fake investment/trading sites, the WhatsApp 'Ciao mamma, ho cambiato numero' scam, fake fines; Agenzia delle Entrate and INPS warnings on fake refund/bonus emails and SMS; Poste Italiane security page (sicurezza) on fake Postepay/BancoPosta block messages and the ricarica Postepay scam in online sales; Enel/Plenitude warnings on fake bill/disconnection messages. Because the search budget ran out, specific warning page URLs were not collected: reviewer should add them.",
+    "Patterns use plain [a-z] (not \\p{L}) so Python's checker can compile them; text is accent-free after normalisation. 'it-code-request' and 'it-pay-untraceable' skip phrases preceded by 'non '/'mai ' so bank advice like 'non comunicare mai il codice' does not match. 'it-pay-postepay-recharge' is weight 2 (not 3) because family members legitimately ask for Postepay top-ups; it needs a second sign (code, unlock, parcel, deposit, prize).",
+    "'it-tax-refund' also matches a normal chat like 'ho ricevuto un rimborso dall'agenzia delle entrate' (weight 2). Kept because fake refund messages are the main AdE scam; reviewer may lower it to 1.",
+    "'it-bank-lock' can match a genuine bank fraud alert ('operazione sospetta sulla carta'). Weight 2 only; the alert action should still be 'call the number on your card'."
+  ]
+}

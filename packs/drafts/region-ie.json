@@ -1,0 +1,592 @@
+{
+  "schema": 1,
+  "type": "region",
+  "country": "IE",
+  "version": 2026121401,
+  "issuedAt": "2026-12-14",
+  "callingCode": "+353",
+  "languages": [
+    "en",
+    "ga"
+  ],
+  "premiumPrefixes": [
+    "+3531512",
+    "+3531513",
+    "+3531514",
+    "+3531515",
+    "+3531516",
+    "+3531517",
+    "+3531518",
+    "+353152",
+    "+353153",
+    "+353154",
+    "+353155",
+    "+353156",
+    "+353157",
+    "+353158",
+    "+3531590",
+    "+3531598",
+    "+3531599"
+  ],
+  "scamPatterns": [
+    {
+      "id": "ie-courier-fee",
+      "category": "courier",
+      "language": "*",
+      "any": [
+        "\\ban ?post\\b",
+        "\\bdpd\\b",
+        "\\bnuvo\\b",
+        "fastway",
+        "\\bgls\\b",
+        "customs"
+      ],
+      "all": [
+        "(customs (fee|charge|duty|clearance)|\\bvat\\b|re-?deliver|reschedul|(delivery|shipping|postage|handling) (fee|charge|cost)|unpaid|outstanding|on hold|held at|\\bpay\\b|settle|(confirm|update|verify|correct)\\b[^.]{0,25}\\b(address|details|eircode)|(could|can) ?not (be )?deliver|(failed|missed|attempted) delivery)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "ie-revenue",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "revenue (commissioners|ireland|\\.ie)",
+        "revenue:",
+        "\\brevenue\\b[^.]{0,30}\\b(refund|rebate|tax)",
+        "myaccount",
+        "\\bros\\b",
+        "tax (refund|rebate|credit|return)"
+      ],
+      "all": [
+        "(refund|rebate|overpa|\\bowe\\b|owed|outstanding|penalt|eligible|\\bclaim|pending|unpaid|(verify|confirm|update) (your )?(details|identity|bank))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "ie-toll",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "e-?flow",
+        "\\bm50\\b",
+        "\\btolls?\\b",
+        "parking (fine|charge|penalty|ticket)"
+      ],
+      "all": [
+        "(unpaid|outstanding|overdue|penalt|\\bfine\\b|\\bpay\\b|settle|balance|increase|final (notice|reminder))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "ie-welfare",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "social protection",
+        "mywelfare",
+        "\\bdsp\\b",
+        "welfare",
+        "mygovid",
+        "\\bpps ?(number|no)\\b",
+        "child benefit",
+        "intreo"
+      ],
+      "all": [
+        "(suspend|verify|(update|confirm) (your )?(details|identity|bank|information)|\\bclaim|eligible|entitled|bonus|grant|refund|overpa|unclaimed|pending)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "ie-utility",
+      "category": "utility",
+      "language": "*",
+      "any": [
+        "electric ireland",
+        "bord gais",
+        "airtricity",
+        "energia",
+        "flogas",
+        "pinergy",
+        "uisce",
+        "irish water",
+        "\\besb\\b",
+        "(energy|electricity) credit"
+      ],
+      "all": [
+        "(disconnect|overdue|unpaid|outstanding|refund|rebate|overpa|cut off|suspend|\\bclaim|eligible|(update|confirm|verify) (your )?(payment|bank|card|details))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "ie-bank-brand",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "\\baib\\b",
+        "bank of ireland",
+        "\\bboi\\b",
+        "365 ?online",
+        "banking 365",
+        "\\bptsb\\b",
+        "permanent tsb",
+        "credit union",
+        "an post money"
+      ],
+      "all": [
+        "(suspend|locked|blocked|frozen|restricted|deactivat|unusual|suspicious|new (payee|device)|(verify|update|confirm|validate|reactivate) (your )?(account|details|identity|information|security|card))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "ie-safe-account",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(?<!never ask you to )(?<!not ask you to )\\b(move|transfer)\\b (all |of )?(your |the )?(money|funds|savings|balance)[^.]{0,20} (in)?to (a |an )?(new |secure |safe |holding |protected )+account"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "ie-code-request",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(?<!never )(?<!not )(?<!n't )\\b(send|give|tell|share|read|forward|text)\\b (it |me |us |back |over )*(the |your |that |this )?(verification code|security code|one.time (pass)?code|(6|six).digit code|\\botp\\b|passcode|\\bpin\\b)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "ie-garda-fine",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "\\bgarda",
+        "fixed (charge|penalty)",
+        "speeding",
+        "penalty points"
+      ],
+      "all": [
+        "(\\bfine\\b|unpaid|outstanding|\\bpay\\b|penalt|court|summons|warrant|arrest)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "ie-family-new-number",
+      "category": "family_new_number",
+      "language": "*",
+      "any": [
+        "\\b(mam|mammy|mum|mummy|ma|da|dad|daddy|nana|nan|granny|grandad)\\b"
+      ],
+      "all": [
+        "(new (number|phone|mobile)|(phone|mobile) ?(is |was |has )?(broke|broken|smashed|died|dead|stolen)|(lost|dropped|broke|smashed) my (phone|mobile)|save (this|my new) number|temporary number|old (number|phone) (doesn.?t|does not|isn.?t|is not|no longer)|text me (on|here)|this is my number now)"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "ie-investment-celebrity",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "ryan tubridy",
+        "miriam o.?callaghan",
+        "bill cullen",
+        "dragons.? den",
+        "elon musk",
+        "martin lewis"
+      ],
+      "all": [
+        "(invest|crypto|bitcoin|trading|platform|profit|returns|earn)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "ie-prize",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "\\blotto\\b",
+        "euromillions",
+        "national lottery"
+      ],
+      "all": [
+        "(you (have |'ve )?won|winner|prize|claim|unclaimed|jackpot)"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "ie-urgency",
+      "category": "urgency",
+      "language": "*",
+      "any": [
+        "by midnight",
+        "within (24|48|72) ?(h|hours)",
+        "final (reminder|warning)",
+        "last chance",
+        "(will be|is being) (closed|suspended|cancelled) today",
+        "avoid (further )?(charges|penalt|late fees)"
+      ],
+      "weight": 1
+    }
+  ],
+  "brands": [
+    {
+      "name": "An Post",
+      "domains": [
+        "anpost.com",
+        "anpostmoney.com"
+      ],
+      "keywords": [
+        "an post",
+        "anpost"
+      ],
+      "phone": "01 705 7600",
+      "ibanCountries": [
+        "IE"
+      ]
+    },
+    {
+      "name": "DPD Ireland",
+      "domains": [
+        "dpd.ie"
+      ],
+      "keywords": [
+        "dpd ireland",
+        "dpd"
+      ],
+      "ibanCountries": [
+        "IE"
+      ]
+    },
+    {
+      "name": "AIB",
+      "domains": [
+        "aib.ie"
+      ],
+      "keywords": [
+        "aib",
+        "allied irish"
+      ],
+      "phone": "0818 724 724",
+      "ibanCountries": [
+        "IE"
+      ]
+    },
+    {
+      "name": "Bank of Ireland",
+      "domains": [
+        "bankofireland.com",
+        "365online.com"
+      ],
+      "keywords": [
+        "bank of ireland",
+        "boi",
+        "365 online",
+        "365online"
+      ],
+      "phone": "0818 365 365",
+      "ibanCountries": [
+        "IE"
+      ]
+    },
+    {
+      "name": "PTSB",
+      "domains": [
+        "ptsb.ie",
+        "permanenttsb.ie"
+      ],
+      "keywords": [
+        "ptsb",
+        "permanent tsb"
+      ],
+      "phone": "0818 50 24 24",
+      "ibanCountries": [
+        "IE"
+      ]
+    },
+    {
+      "name": "Credit Union",
+      "domains": [
+        "creditunion.ie"
+      ],
+      "keywords": [
+        "credit union"
+      ],
+      "ibanCountries": [
+        "IE"
+      ]
+    },
+    {
+      "name": "Revenue",
+      "domains": [
+        "revenue.ie",
+        "ros.ie"
+      ],
+      "keywords": [
+        "revenue commissioners",
+        "revenue ireland",
+        "revenue.ie",
+        "ros.ie",
+        "myaccount"
+      ],
+      "ibanCountries": [
+        "IE"
+      ]
+    },
+    {
+      "name": "Department of Social Protection",
+      "domains": [
+        "gov.ie",
+        "mywelfare.ie",
+        "welfare.ie"
+      ],
+      "keywords": [
+        "social protection",
+        "mywelfare",
+        "intreo"
+      ],
+      "phone": "0818 625 625",
+      "ibanCountries": [
+        "IE"
+      ]
+    },
+    {
+      "name": "MyGovID",
+      "domains": [
+        "mygovid.ie"
+      ],
+      "keywords": [
+        "mygovid"
+      ],
+      "phone": "0818 927 999",
+      "ibanCountries": [
+        "IE"
+      ]
+    },
+    {
+      "name": "Electric Ireland",
+      "domains": [
+        "electricireland.ie"
+      ],
+      "keywords": [
+        "electric ireland"
+      ],
+      "phone": "1800 372 372",
+      "ibanCountries": [
+        "IE"
+      ]
+    },
+    {
+      "name": "ESB Networks",
+      "domains": [
+        "esbnetworks.ie"
+      ],
+      "keywords": [
+        "esb networks",
+        "esb"
+      ],
+      "ibanCountries": [
+        "IE"
+      ]
+    },
+    {
+      "name": "Bord Gáis Energy",
+      "domains": [
+        "bordgaisenergy.ie"
+      ],
+      "keywords": [
+        "bord gais"
+      ],
+      "phone": "01 611 0101",
+      "ibanCountries": [
+        "IE"
+      ]
+    },
+    {
+      "name": "SSE Airtricity",
+      "domains": [
+        "sseairtricity.com"
+      ],
+      "keywords": [
+        "airtricity"
+      ],
+      "ibanCountries": [
+        "IE"
+      ]
+    },
+    {
+      "name": "Energia",
+      "domains": [
+        "energia.ie"
+      ],
+      "keywords": [
+        "energia"
+      ],
+      "phone": "0818 405 405",
+      "ibanCountries": [
+        "IE"
+      ]
+    },
+    {
+      "name": "Uisce Éireann",
+      "domains": [
+        "water.ie"
+      ],
+      "keywords": [
+        "uisce eireann",
+        "irish water"
+      ],
+      "phone": "1800 278 278",
+      "ibanCountries": [
+        "IE"
+      ]
+    },
+    {
+      "name": "eFlow",
+      "domains": [
+        "eflow.ie"
+      ],
+      "keywords": [
+        "eflow",
+        "m50"
+      ],
+      "phone": "0818 50 10 50",
+      "ibanCountries": [
+        "IE"
+      ]
+    },
+    {
+      "name": "An Garda Síochána fixed charge notices",
+      "domains": [
+        "garda.ie"
+      ],
+      "keywords": [
+        "garda",
+        "an garda siochana",
+        "fixed charge notice"
+      ],
+      "phone": "0818 50 60 80",
+      "ibanCountries": [
+        "IE"
+      ]
+    },
+    {
+      "name": "eir",
+      "domains": [
+        "eir.ie"
+      ],
+      "keywords": [
+        "eir"
+      ],
+      "phone": "1901",
+      "ibanCountries": [
+        "IE"
+      ]
+    },
+    {
+      "name": "Vodafone Ireland",
+      "domains": [
+        "vodafone.ie"
+      ],
+      "keywords": [
+        "vodafone"
+      ],
+      "phone": "1907",
+      "ibanCountries": [
+        "IE"
+      ]
+    },
+    {
+      "name": "Three Ireland",
+      "domains": [
+        "three.ie"
+      ],
+      "keywords": [
+        "three ireland",
+        "three.ie"
+      ],
+      "phone": "1913",
+      "ibanCountries": [
+        "IE"
+      ]
+    }
+  ],
+  "bankApps": [
+    "aib.ibank.android",
+    "com.bankofireland.mobilebanking",
+    "com.nearform.ptsb",
+    "com.anpost.eco.apm",
+    "ie.anpost.mobileapp"
+  ],
+  "contacts": {
+    "police": {
+      "name": {
+        "en": "An Garda Síochána (emergency)",
+        "el": "Αστυνομία Ιρλανδίας (έκτακτη ανάγκη)"
+      },
+      "phone": "999"
+    },
+    "cyberCrime": {
+      "name": {
+        "en": "An Garda Síochána fraud advice",
+        "el": "Αστυνομία Ιρλανδίας: απάτες και ηλεκτρονικό έγκλημα"
+      },
+      "url": "https://www.garda.ie/en/crime/fraud/"
+    },
+    "consumer": {
+      "name": {
+        "en": "Competition and Consumer Protection Commission",
+        "el": "Επιτροπή Ανταγωνισμού και Προστασίας Καταναλωτή"
+      },
+      "phone": "01 402 5555",
+      "url": "https://www.ccpc.ie"
+    },
+    "dataProtection": {
+      "name": {
+        "en": "Data Protection Commission",
+        "el": "Επιτροπή Προστασίας Δεδομένων"
+      },
+      "url": "https://www.dataprotection.ie/en/contact/how-contact-us"
+    }
+  },
+  "noCallRegister": {
+    "name": {
+      "en": "National Directory Database (NDD) opt-out",
+      "el": "Εθνική Βάση Καταλόγου (NDD): άρνηση κλήσεων"
+    },
+    "steps": {
+      "en": [
+        "Call your mobile or landline provider.",
+        "Ask them to record your number as \"do not call\" in the National Directory Database.",
+        "This is free.",
+        "It can take up to 5 working days.",
+        "If marketing calls go on, complain to the Data Protection Commission."
+      ],
+      "el": [
+        "Καλέστε την εταιρεία κινητής ή σταθερής τηλεφωνίας σας.",
+        "Ζητήστε να καταγραφεί ο αριθμός σας ως «μην καλείτε» στην Εθνική Βάση Καταλόγου (NDD).",
+        "Η εγγραφή είναι δωρεάν.",
+        "Μπορεί να χρειαστούν έως 5 εργάσιμες ημέρες.",
+        "Αν οι διαφημιστικές κλήσεις συνεχιστούν, κάντε καταγγελία στην Επιτροπή Προστασίας Δεδομένων."
+      ]
+    },
+    "url": "https://www.comreg.ie/advice-information/unsolicited-contacts-national-directory-database/"
+  },
+  "news": [],
+  "companies": [
+    "eir",
+    "Vodafone",
+    "Three",
+    "Sky Ireland",
+    "Virgin Media",
+    "Electric Ireland",
+    "Bord Gáis Energy",
+    "SSE Airtricity",
+    "Energia",
+    "Flogas",
+    "Pinergy",
+    "AIB",
+    "Bank of Ireland",
+    "PTSB"
+  ]
+}

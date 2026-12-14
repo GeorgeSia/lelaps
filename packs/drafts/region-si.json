@@ -1,0 +1,683 @@
+{
+  "schema": 1,
+  "type": "region",
+  "country": "SI",
+  "version": 2026121401,
+  "issuedAt": "2026-12-14",
+  "callingCode": "+386",
+  "languages": [
+    "sl"
+  ],
+  "premiumPrefixes": [],
+  "scamPatterns": [
+    {
+      "id": "si-courier-fee",
+      "category": "courier",
+      "language": "*",
+      "any": [
+        "paket",
+        "posiljk",
+        "dostav",
+        "posta slovenije",
+        "paketomat",
+        "\\bgls\\b",
+        "\\bdpd\\b",
+        "carin"
+      ],
+      "all": [
+        "(doplac|placaj|placil|poravna(jte|ti)|carin(a|o|e|sk)|postnin|potrdi(te)? (svoj[a-z]* )?(naslov|podatk)|posodobi(te)? (svoj[a-z]* )?(naslov|podatk)|(nepopoln|napacn|nepravil|manjkajoc|neveljav)[a-z]* (je )?(naslov|podatk)|ponovn[a-z]* dostav)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "si-bank-lock",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "racun",
+        "kartic",
+        "\\bbank",
+        "\\bnlb\\b",
+        "\\bklik\\b",
+        "dostop",
+        "transakcij"
+      ],
+      "all": [
+        "(blokira|zaklenjen|zaklenil|onemogocen|deaktivira|zamrznjen|suspendira|preveri(te)? (svojo |vaso )?identitet|potrdi(te)? (svojo |vaso )?identitet|(nenavadn|sumljiv|neobicajn)[a-z]* (aktivnost|transakcij|prijav|dostop))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "si-code-request",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(?<!ne )(posredujte|posreduj|sporocite|sporoci|povejte|povej|poslji(te)?|preberite|preberi|narekuj(te)?)[^.]{0,30}(sms[ -]?kod|(varnostn|potrditven|enkratn|aktivacijsk)[a-z]* kod|kod[a-z]*,? (iz sms|ki (ste|vam|jo|smo))|\\bpin\\b|\\botp\\b|gesl[oa] (za )?(klik|spletn|mobiln|bank|bancn|racun|kartic))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "si-tax-refund",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "\\bfurs\\b",
+        "financn[a-z]* uprav",
+        "e-?davki",
+        "davk",
+        "gov\\.si",
+        "e-?uprava",
+        "\\bzzzs\\b",
+        "\\bzpiz\\b"
+      ],
+      "all": [
+        "(vracil|vrnitev|preplac|dolg|neporavnan|zamudn|terjatev|upravicen[a-z]* (ste )?do)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "si-utility-cut",
+      "category": "utility",
+      "language": "*",
+      "any": [
+        "elektri",
+        "elektro",
+        "gen-i",
+        "\\bpetrol\\b",
+        "energij",
+        "\\bplin",
+        "\\bvod[aoe]\\b",
+        "komunal",
+        "\\bece\\b",
+        "racun"
+      ],
+      "all": [
+        "(odklop|izklop|prekin[a-z]* dobav|neplacan|zapadl|opomin|neporavnan)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "si-family-new-number",
+      "category": "family_new_number",
+      "language": "*",
+      "any": [
+        "\\bmam(i|a|ica|ka)\\b",
+        "\\boc(i|ka|e|ek)\\b",
+        "\\batek\\b",
+        "\\bbabi(ca)?\\b",
+        "\\bdedi\\b"
+      ],
+      "all": [
+        "(nov[a-z]* (mobiln[a-z]* )?stevilk|to je moja (nova )?stevilk|telefon (mi )?(je )?(pokvarjen|padel|crknil|razbit|unicen)|(pokvaril|razbil|izgubil|unicil)[a-z]* (se )?(mi )?(je |sem )?telefon|zamenjal[a-z]* (sem )?(stevilk|telefon))"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "si-prize",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "zadel",
+        "nagrad",
+        "dobitek",
+        "izzreban",
+        "zrebanj",
+        "darilo"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "si-investment",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "kripto",
+        "bitcoin",
+        "investic",
+        "nalozb",
+        "donos",
+        "trgovanj"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "si-urgency",
+      "category": "urgency",
+      "language": "*",
+      "any": [
+        "\\btakoj\\b",
+        "\\bnujno\\b",
+        "v 24 urah",
+        "v roku 24",
+        "se danes",
+        "zadnje opozorilo",
+        "zadnji opomin",
+        "v najkrajsem",
+        "cim prej"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "si-account-link",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(kliknite|pritisnite|prijavite se|posodobite (svoje )?podatke|odprite povezavo)"
+      ],
+      "all": [
+        "(racun|kartic|\\bbank|\\bklik\\b|dostop|transakcij)"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "si-prize-strong",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "cestitamo",
+        "cestitke",
+        "zadeli ste",
+        "izzrebani ste",
+        "postali ste (srecn|dobitn|zmagoval)",
+        "srecnez",
+        "srecni dobitnik"
+      ],
+      "all": [
+        "(nagrad|dobit|daril|€|\\beur|\\bbon\\b|iphone)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "si-investment-strong",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "zajamcen[a-z]* (donos|dobic|zasluz)",
+        "zagotovljen[a-z]* (donos|dobic|zasluz)",
+        "brez tveganja",
+        "\\d+\\s*%\\s*(na|vsak) (mesec|teden|dan)",
+        "podvoji(te|mo)? (vas|svoj)",
+        "pasivn[a-z]* zasluz"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "si-police-fine",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "policij",
+        "prometn[a-z]* prekrs",
+        "radar",
+        "vinjet",
+        "cestnin",
+        "\\bdars\\b",
+        "\\bncup\\b",
+        "upravljanje prometa"
+      ],
+      "all": [
+        "(placaj|placil|poravna|neporavnan|zapadl|prekrs|kazen|\\bglob[aoei]\\b|potekl)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "si-marketplace-payment",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "bolha",
+        "marketplace",
+        "kupec",
+        "kupca",
+        "oglas"
+      ],
+      "all": [
+        "(prejmi(te)? (placilo|denar|sredstv)|prejem (placila|denarja|sredstev)|vnesi(te)? ([a-z]+ ){0,2}(kartic|podatke kartic)|(kurir|dostavn[a-z]* sluzb)[a-z]* (bo )?(prevzel|prevzame|pride po)|varn[a-z]* (nakup|placil|dostav))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "si-pay-untraceable",
+      "category": "payment_method",
+      "language": "*",
+      "all": [
+        "(paysafe|darilne? kartic|darilni bon|gift ?card|(kartic[a-z]*|kod[a-z]*|bon[a-z]*|voucher) ([a-z]+ ){0,2}(google ?play|apple|itunes|steam|amazon|paysafe)|(google ?play|apple|itunes|steam) ([a-z]+ ){0,2}(kartic|kod|gift|card|voucher|bon)|bitcoin|\\bbtc\\b|\\busdt\\b|kriptovalut|kripto|crypto|western union|moneygram)",
+        "((placaj|placil|poravna|nakaz|kupi)[a-z]*[^.]{0,40}(paysafe|daril|gift|kartic|\\bbon|voucher|bitcoin|btc|usdt|kripto|crypto|western|moneygram)|(?<!ne )(poslji|posredu|sporoc|povej|fotografir|slikaj|postrga|podrgn)[a-z]*[^.]{0,40}(\\bkod|fotografij|slik|zadnj[a-z]* stran|bitcoin|btc|usdt|kripto|crypto|denarnic|wallet)|(nakaz|vplac|prenes|pretvor|polozi|vlozi)[a-z]*[^.]{0,40}(bitcoin|btc|usdt|kripto|crypto|denarnic|wallet|bankomat|atm)|(bankomat|\\batm)[a-z]* ([a-z]+ ){0,2}(bitcoin|kripto|crypto))"
+      ],
+      "weight": 3
+    }
+  ],
+  "brands": [
+    {
+      "name": "Pošta Slovenije",
+      "domains": [
+        "posta.si"
+      ],
+      "keywords": [
+        "posta slovenije",
+        "mojaposta",
+        "paketomat"
+      ],
+      "phone": "080 14 00",
+      "ibanCountries": [
+        "SI"
+      ]
+    },
+    {
+      "name": "GLS",
+      "domains": [
+        "gls-group.com",
+        "gls-group.eu"
+      ],
+      "keywords": [
+        "gls"
+      ],
+      "ibanCountries": [
+        "SI"
+      ]
+    },
+    {
+      "name": "DPD",
+      "domains": [
+        "dpd.si",
+        "dpd.com"
+      ],
+      "keywords": [
+        "dpd"
+      ],
+      "ibanCountries": [
+        "SI"
+      ]
+    },
+    {
+      "name": "NLB",
+      "domains": [
+        "nlb.si"
+      ],
+      "keywords": [
+        "nlb",
+        "nlb klik"
+      ],
+      "phone": "01 477 2000",
+      "ibanCountries": [
+        "SI"
+      ]
+    },
+    {
+      "name": "OTP banka",
+      "domains": [
+        "otpbanka.si"
+      ],
+      "keywords": [
+        "otp banka",
+        "otp"
+      ],
+      "phone": "080 17 70",
+      "ibanCountries": [
+        "SI"
+      ]
+    },
+    {
+      "name": "Intesa Sanpaolo Bank",
+      "domains": [
+        "intesasanpaolobank.si"
+      ],
+      "keywords": [
+        "intesa sanpaolo",
+        "intesa"
+      ],
+      "phone": "080 13 18",
+      "ibanCountries": [
+        "SI"
+      ]
+    },
+    {
+      "name": "Addiko Bank",
+      "domains": [
+        "addiko.si"
+      ],
+      "keywords": [
+        "addiko"
+      ],
+      "phone": "01 580 40 00",
+      "ibanCountries": [
+        "SI"
+      ]
+    },
+    {
+      "name": "Banka Sparkasse",
+      "domains": [
+        "sparkasse.si"
+      ],
+      "keywords": [
+        "sparkasse"
+      ],
+      "phone": "01 583 66 66",
+      "ibanCountries": [
+        "SI"
+      ]
+    },
+    {
+      "name": "Gorenjska banka",
+      "domains": [
+        "gbkr.si"
+      ],
+      "keywords": [
+        "gorenjska banka"
+      ],
+      "phone": "04 20 84 312",
+      "ibanCountries": [
+        "SI"
+      ]
+    },
+    {
+      "name": "Delavska hranilnica",
+      "domains": [
+        "dh.si"
+      ],
+      "keywords": [
+        "delavska hranilnica"
+      ],
+      "phone": "01 3000 200",
+      "ibanCountries": [
+        "SI"
+      ]
+    },
+    {
+      "name": "Deželna banka Slovenije",
+      "domains": [
+        "dbs.si"
+      ],
+      "keywords": [
+        "dezelna banka",
+        "dbs"
+      ],
+      "phone": "01 47 27 100",
+      "ibanCountries": [
+        "SI"
+      ]
+    },
+    {
+      "name": "UniCredit Banka Slovenija",
+      "domains": [
+        "unicreditbank.si"
+      ],
+      "keywords": [
+        "unicredit"
+      ],
+      "phone": "01 5876 600",
+      "ibanCountries": [
+        "SI"
+      ]
+    },
+    {
+      "name": "FURS",
+      "domains": [
+        "fu.gov.si",
+        "edavki.durs.si"
+      ],
+      "keywords": [
+        "furs",
+        "financna uprava",
+        "edavki",
+        "e-davki"
+      ],
+      "phone": "08 200 1001",
+      "ibanCountries": [
+        "SI"
+      ]
+    },
+    {
+      "name": "eUprava",
+      "domains": [
+        "gov.si",
+        "e-uprava.gov.si"
+      ],
+      "keywords": [
+        "e-uprava",
+        "euprava",
+        "gov.si"
+      ],
+      "phone": "080 2002",
+      "ibanCountries": [
+        "SI"
+      ]
+    },
+    {
+      "name": "ZZZS",
+      "domains": [
+        "zzzs.si"
+      ],
+      "keywords": [
+        "zzzs"
+      ],
+      "phone": "01 30 77 300",
+      "ibanCountries": [
+        "SI"
+      ]
+    },
+    {
+      "name": "ZPIZ",
+      "domains": [
+        "zpiz.si"
+      ],
+      "keywords": [
+        "zpiz"
+      ],
+      "ibanCountries": [
+        "SI"
+      ]
+    },
+    {
+      "name": "DARS",
+      "domains": [
+        "dars.si",
+        "evinjeta.dars.si",
+        "darsgo.si"
+      ],
+      "keywords": [
+        "dars",
+        "e-vinjeta",
+        "evinjeta",
+        "darsgo"
+      ],
+      "phone": "01 518 83 50",
+      "ibanCountries": [
+        "SI"
+      ]
+    },
+    {
+      "name": "Telekom Slovenije",
+      "domains": [
+        "telekom.si"
+      ],
+      "keywords": [
+        "telekom slovenije",
+        "telekom"
+      ],
+      "phone": "041 700 700",
+      "ibanCountries": [
+        "SI"
+      ]
+    },
+    {
+      "name": "A1 Slovenija",
+      "domains": [
+        "a1.si"
+      ],
+      "keywords": [
+        "a1"
+      ],
+      "phone": "040 40 40 40",
+      "ibanCountries": [
+        "SI"
+      ]
+    },
+    {
+      "name": "Telemach",
+      "domains": [
+        "telemach.si"
+      ],
+      "keywords": [
+        "telemach"
+      ],
+      "phone": "070 700 700",
+      "ibanCountries": [
+        "SI"
+      ]
+    },
+    {
+      "name": "T-2",
+      "domains": [
+        "t-2.net"
+      ],
+      "keywords": [
+        "t-2"
+      ],
+      "phone": "064 064 064",
+      "ibanCountries": [
+        "SI"
+      ]
+    },
+    {
+      "name": "GEN-I",
+      "domains": [
+        "gen-i.si"
+      ],
+      "keywords": [
+        "gen-i"
+      ],
+      "phone": "080 1558",
+      "ibanCountries": [
+        "SI"
+      ]
+    },
+    {
+      "name": "Elektro energija",
+      "domains": [
+        "elektro-energija.si"
+      ],
+      "keywords": [
+        "elektro energija"
+      ],
+      "phone": "080 28 08",
+      "ibanCountries": [
+        "SI"
+      ]
+    },
+    {
+      "name": "Petrol",
+      "domains": [
+        "petrol.si"
+      ],
+      "keywords": [
+        "petrol"
+      ],
+      "phone": "080 22 66",
+      "ibanCountries": [
+        "SI"
+      ]
+    },
+    {
+      "name": "ECE",
+      "domains": [
+        "ece.si"
+      ],
+      "keywords": [
+        "ece"
+      ],
+      "phone": "080 22 04",
+      "ibanCountries": [
+        "SI"
+      ]
+    },
+    {
+      "name": "Energija plus",
+      "domains": [
+        "energijaplus.si"
+      ],
+      "keywords": [
+        "energija plus"
+      ],
+      "phone": "080 21 15",
+      "ibanCountries": [
+        "SI"
+      ]
+    },
+    {
+      "name": "Bolha",
+      "domains": [
+        "bolha.com"
+      ],
+      "keywords": [
+        "bolha"
+      ]
+    }
+  ],
+  "bankApps": [
+    "co.infinum.nlb",
+    "co.infinum.nlb.pro",
+    "si.nlbpay.slovenija",
+    "si.nkbm.bnk.android",
+    "hr.asseco.android.intesa.isbd.isps",
+    "com.comtrade.banking.mhyposi",
+    "com.halcom.mobile.hybrid.ext2.kspksi22",
+    "com.abtechgroup.leonus.gbkr.retail.prod",
+    "com.abtechgroup.leonus.gbkr",
+    "com.hrc.eb.mobile.android.hibismobiledbs",
+    "com.hrc.eb.mobile.android.hibismobiledh",
+    "hr.asseco.android.jimba.mUCI.si",
+    "com.revolut.revolut"
+  ],
+  "contacts": {
+    "police": {
+      "name": {
+        "el": "Αστυνομία",
+        "en": "Police"
+      },
+      "phone": "113",
+      "url": "https://www.policija.si"
+    },
+    "cyberCrime": {
+      "name": {
+        "el": "SI-CERT (Εθνικό κέντρο κυβερνοασφάλειας)",
+        "en": "SI-CERT (national cyber security centre)"
+      },
+      "email": "cert@cert.si",
+      "url": "https://www.cert.si/prijava-incidenta/"
+    },
+    "consumer": {
+      "name": {
+        "el": "Επιθεώρηση Αγοράς της Σλοβενίας",
+        "en": "Market Inspectorate of Slovenia"
+      },
+      "phone": "01 280 87 00",
+      "url": "https://www.gov.si/drzavni-organi/organi-v-sestavi/trzni-inspektorat/"
+    },
+    "dataProtection": {
+      "name": {
+        "el": "Επίτροπος Πληροφοριών της Σλοβενίας",
+        "en": "Information Commissioner of Slovenia"
+      },
+      "phone": "01 230 97 30",
+      "url": "https://www.ip-rs.si"
+    }
+  },
+  "news": [],
+  "companies": [
+    "Telekom Slovenije",
+    "A1 Slovenija",
+    "Telemach",
+    "T-2",
+    "GEN-I",
+    "Elektro energija",
+    "Petrol",
+    "ECE",
+    "Energija plus",
+    "E 3",
+    "NLB",
+    "OTP banka",
+    "Intesa Sanpaolo Bank",
+    "Addiko Bank"
+  ]
+}

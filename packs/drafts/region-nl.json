@@ -1,0 +1,520 @@
+{
+  "schema": 1,
+  "type": "region",
+  "country": "NL",
+  "version": 2026121401,
+  "issuedAt": "2026-12-14",
+  "callingCode": "+31",
+  "languages": [
+    "nl"
+  ],
+  "premiumPrefixes": [
+    "+31900",
+    "+31906",
+    "+31909"
+  ],
+  "scamPatterns": [
+    {
+      "id": "nl-courier-fee",
+      "category": "courier",
+      "language": "*",
+      "any": [
+        "\\bpakket",
+        "\\bpakje",
+        "\\bzending",
+        "\\bbezorg",
+        "\\blevering",
+        "\\bpostnl\\b",
+        "\\bdhl\\b",
+        "\\bdpd\\b",
+        "\\bgls\\b",
+        "\\bdouane"
+      ],
+      "all": [
+        "(betaal|betaling|verzendkosten|bezorgkosten|douanekosten|invoerrechten|inklaring|bijbetal|bevestig (uw|je) (adres|gegevens)|(adres|gegevens) (bevestig|bijwerk|aanpass|controleer)|(onvolledig|onjuist|incorrect) adres|adres (is )?(onvolledig|onjuist|incorrect))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "nl-bank-lock",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "\\brekening",
+        "bankpas",
+        "betaalpas",
+        "creditcard",
+        "\\bpas\\b",
+        "\\bbank",
+        "internetbankieren",
+        "bankieren",
+        "toegang",
+        "account"
+      ],
+      "all": [
+        "(geblokkeerd|blokkade|opgeschort|gedeactiveerd|beperkt|afgesloten|verloopt|verlopen|vervalt|ongebruikelijke|verdachte (activiteit|transactie|betaling|inlog)|verifieer|verificatie|bevestig (uw|je) (identiteit|gegevens)|(uw|je) (gegevens|identiteit) (bevestig|verifie|bijwerk|controleer)|nieuwe (bank|betaal)?pas|(bank|betaal)?pas (vervangen|vernieuwen|omruilen|opsturen|inleveren)|(oude|vorige) (bank|betaal)?pas|veiligheidsupdate|beveiligingsupdate)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "nl-safe-account",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(veilige|beveiligde|tijdelijke|kluis|reserve)[ -]?rekening",
+        "(geld|spaargeld|saldo) (in )?(veilig|in veiligheid) (stellen|zetten|brengen)",
+        "(koerier|medewerker|bankmedewerker|collega)[^.]{0,40}(ophalen|komt halen|haalt|langs)[^.]{0,30}(pas|kaart)",
+        "(koerier|medewerker|bankmedewerker|collega)[^.]{0,40}(pas|kaart)[^.]{0,20}(ophalen|op te halen|komt halen)"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "nl-code-request",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(?<!nooit )(?<!niet )(stuur|geef|deel|noem|vertel|lees)[a-z]* [^.]{0,30}(code|pincode|inlogcode|wachtwoord|verificatiecode|bevestigingscode)(?![^.]{0,25}(nooit|niet|met niemand))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "nl-cent-check",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(0[,.]01|\\b1 cent\\b|een cent|€ ?0[,.]01)"
+      ],
+      "all": [
+        "(verifi|bevestig|controle|tikkie|betaalverzoek|qr[- ]?code|marktplaats)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "nl-tax-refund",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "belastingdienst",
+        "belasting",
+        "toeslag",
+        "\\bduo\\b",
+        "\\buwv\\b",
+        "\\bsvb\\b",
+        "digid",
+        "mijnoverheid",
+        "berichtenbox",
+        "zorgverzekering",
+        "zorgverzekeraar"
+      ],
+      "all": [
+        "(teruggave|terugbetaling|restitutie|terugstorting|tegoed|achterstand|openstaand|aanmaning|naheffing|verhoging|verloopt|verlopen|vervalt|deactiv|geblokkeerd|bijwerken|bevestig|verifieer|incasso|deurwaarder|nog niet ontvangen)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "nl-fine",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "\\bcjib\\b",
+        "\\bboete",
+        "verkeersboete",
+        "beschikking",
+        "parkeer",
+        "snelheidsovertreding",
+        "tolheffing",
+        "\\btol\\b",
+        "\\bparket\\b"
+      ],
+      "all": [
+        "(betaal|betaling|openstaand|verhoging|verhoogd|incasso|deurwaarder|binnen \\d+ ?(dagen|uur)|uiterlijk)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "nl-utility-cut",
+      "category": "utility",
+      "language": "*",
+      "any": [
+        "\\benergie",
+        "\\bstroom",
+        "\\bgas\\b",
+        "eneco",
+        "vattenfall",
+        "essent",
+        "greenchoice",
+        "budget energie",
+        "\\bkpn\\b",
+        "odido",
+        "vodafone",
+        "ziggo",
+        "factuur",
+        "abonnement",
+        "energietoeslag"
+      ],
+      "all": [
+        "(afsluit|afgesloten|stopzetting|achterstand|openstaand|onbetaald|niet betaald|mislukt|storno|terugbetaling|teruggave|tegoed|compensatie|incasso (mislukt|geweigerd|gestorneerd))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "nl-family-new-number",
+      "category": "family_new_number",
+      "language": "*",
+      "any": [
+        "\\bmam\\b",
+        "\\bmama\\b",
+        "\\bmamma\\b",
+        "\\bpap\\b",
+        "\\bpapa\\b",
+        "\\boma\\b",
+        "\\bopa\\b"
+      ],
+      "all": [
+        "(nieuw (nummer|nr|telefoonnummer|mobiel nummer)|nieuwe (telefoon|mobiel)|(telefoon|mobiel) (is )?(kapot|stuk|gevallen|kwijt|gestolen|in het water)|ander nummer|dit is mijn (nieuwe )?nummer|sla (dit|mijn) (nieuwe )?nummer op)"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "nl-prize",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "gewonnen",
+        "winnaar",
+        "\\bprijs\\b",
+        "winactie",
+        "loterij",
+        "verloting",
+        "\\bcadeau"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "nl-prize-strong",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "gefeliciteerd",
+        "(je|u) (hebt|heeft) [^.]{0,25}gewonnen",
+        "(je|u) bent (de )?(gelukkige )?winnaar",
+        "(je|u) (bent|is) (uitgeloot|geselecteerd)"
+      ],
+      "all": [
+        "(prijs|cadeau|€|euro\\b|cadeaukaart|cadeaubon|iphone|winactie|loterij|gewonnen)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "nl-investment",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "crypto",
+        "bitcoin",
+        "beleggen",
+        "belegging",
+        "investering",
+        "investeren",
+        "rendement",
+        "trading"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "nl-investment-strong",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "gegarandeerde? (rendement|winst)",
+        "(rendement|winst) gegarandeerd",
+        "\\d+ ?% (per|elke|iedere) (maand|week|dag)",
+        "(geld|inleg|vermogen) verdubbel",
+        "zonder risico",
+        "risicoloos"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "nl-urgency",
+      "category": "urgency",
+      "language": "*",
+      "any": [
+        "\\bdringend",
+        "direct actie",
+        "onmiddellijk",
+        "binnen 24 ?uur",
+        "binnen 48 ?uur",
+        "vandaag nog",
+        "laatste (herinnering|waarschuwing|kans|aanmaning)",
+        "voor middernacht",
+        "uiterlijk vandaag"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "nl-account-link",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(klik hier|klik op|log (in|u in|je in)|meld (u|je) aan|via onderstaande link|via de link)"
+      ],
+      "all": [
+        "(rekening|bankpas|betaalpas|\\bbank|toegang|account|digid)"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "nl-pay-untraceable",
+      "category": "payment_method",
+      "language": "*",
+      "all": [
+        "(paysafe|cadeaukaart|tegoedbon|gift ?card|(kaart|code|tegoedbon|bon)s? ([a-z]+ ){0,2}(google ?play|apple|itunes|steam|amazon|bol)|(google ?play|apple|itunes|steam) ([a-z]+ ){0,2}(kaart|code|gift|card|tegoed)|bitcoin|\\bbtc\\b|\\busdt\\b|cryptomunt|crypto|western union|moneygram)",
+        "((betaal|betaling|koop|kopen|haal)[a-z]*[^.]{0,40}(paysafe|cadeaukaart|tegoed|gift|kaart|bitcoin|btc|usdt|crypto|western|moneygram)|(?<!niet )(?<!nooit )(stuur|geef|deel|fotografeer|maak een foto|kras|scan)[a-z]*[^.]{0,40}(code|foto|achterkant|bitcoin|btc|usdt|crypto|wallet|portemonnee)|(stort|zet|wissel|maak)[a-z]*[^.]{0,40}(bitcoin|btc|usdt|crypto|wallet|portemonnee|automaat))"
+      ],
+      "weight": 3
+    }
+  ],
+  "brands": [
+    {
+      "name": "PostNL",
+      "domains": ["postnl.nl"],
+      "keywords": ["postnl"],
+      "ibanCountries": ["NL"]
+    },
+    {
+      "name": "DHL",
+      "domains": ["dhl.nl", "dhl.com"],
+      "keywords": ["dhl"],
+      "ibanCountries": ["NL"]
+    },
+    {
+      "name": "DPD",
+      "domains": ["dpd.nl"],
+      "keywords": ["dpd"],
+      "ibanCountries": ["NL"]
+    },
+    {
+      "name": "ING",
+      "domains": ["ing.nl"],
+      "keywords": ["ing"],
+      "ibanCountries": ["NL"]
+    },
+    {
+      "name": "Rabobank",
+      "domains": ["rabobank.nl", "rabobank.com"],
+      "keywords": ["rabobank", "rabo"],
+      "ibanCountries": ["NL"]
+    },
+    {
+      "name": "ABN AMRO",
+      "domains": ["abnamro.nl", "abnamro.com"],
+      "keywords": ["abn amro", "abnamro"],
+      "ibanCountries": ["NL"]
+    },
+    {
+      "name": "ASN Bank (SNS, RegioBank)",
+      "domains": ["asnbank.nl", "snsbank.nl", "regiobank.nl"],
+      "keywords": ["asn bank", "asn", "sns bank", "sns", "regiobank"],
+      "ibanCountries": ["NL"]
+    },
+    {
+      "name": "Triodos Bank",
+      "domains": ["triodos.nl"],
+      "keywords": ["triodos"],
+      "ibanCountries": ["NL"]
+    },
+    {
+      "name": "Knab",
+      "domains": ["knab.nl"],
+      "keywords": ["knab"],
+      "ibanCountries": ["NL"]
+    },
+    {
+      "name": "bunq",
+      "domains": ["bunq.com"],
+      "keywords": ["bunq"],
+      "ibanCountries": ["NL"]
+    },
+    {
+      "name": "Tikkie",
+      "domains": ["tikkie.me"],
+      "keywords": ["tikkie"],
+      "ibanCountries": ["NL"]
+    },
+    {
+      "name": "Belastingdienst",
+      "domains": ["belastingdienst.nl"],
+      "keywords": ["belastingdienst", "toeslagen"],
+      "ibanCountries": ["NL"]
+    },
+    {
+      "name": "DigiD",
+      "domains": ["digid.nl"],
+      "keywords": ["digid"],
+      "phone": "088 123 6555",
+      "ibanCountries": ["NL"]
+    },
+    {
+      "name": "MijnOverheid",
+      "domains": ["mijnoverheid.nl", "rijksoverheid.nl", "overheid.nl"],
+      "keywords": ["mijnoverheid", "berichtenbox", "rijksoverheid"],
+      "ibanCountries": ["NL"]
+    },
+    {
+      "name": "CJIB",
+      "domains": ["cjib.nl"],
+      "keywords": ["cjib"],
+      "ibanCountries": ["NL"]
+    },
+    {
+      "name": "UWV",
+      "domains": ["uwv.nl"],
+      "keywords": ["uwv"],
+      "ibanCountries": ["NL"]
+    },
+    {
+      "name": "DUO",
+      "domains": ["duo.nl"],
+      "keywords": ["duo"],
+      "ibanCountries": ["NL"]
+    },
+    {
+      "name": "SVB",
+      "domains": ["svb.nl"],
+      "keywords": ["svb"],
+      "ibanCountries": ["NL"]
+    },
+    {
+      "name": "KPN",
+      "domains": ["kpn.com"],
+      "keywords": ["kpn"],
+      "ibanCountries": ["NL"]
+    },
+    {
+      "name": "Odido",
+      "domains": ["odido.nl"],
+      "keywords": ["odido", "t-mobile"],
+      "ibanCountries": ["NL"]
+    },
+    {
+      "name": "Vodafone",
+      "domains": ["vodafone.nl"],
+      "keywords": ["vodafone"],
+      "ibanCountries": ["NL"]
+    },
+    {
+      "name": "Ziggo",
+      "domains": ["ziggo.nl"],
+      "keywords": ["ziggo"],
+      "phone": "0900 1884",
+      "ibanCountries": ["NL"]
+    },
+    {
+      "name": "Eneco",
+      "domains": ["eneco.nl"],
+      "keywords": ["eneco"],
+      "phone": "088 895 5955",
+      "ibanCountries": ["NL"]
+    },
+    {
+      "name": "Vattenfall",
+      "domains": ["vattenfall.nl"],
+      "keywords": ["vattenfall"],
+      "phone": "0900 0808",
+      "ibanCountries": ["NL"]
+    },
+    {
+      "name": "Essent",
+      "domains": ["essent.nl"],
+      "keywords": ["essent"],
+      "ibanCountries": ["NL"]
+    },
+    {
+      "name": "Marktplaats",
+      "domains": ["marktplaats.nl"],
+      "keywords": ["marktplaats"],
+      "ibanCountries": ["NL"]
+    }
+  ],
+  "bankApps": [
+    "com.ing.mobile",
+    "nl.rabomobiel",
+    "com.abnamro.nl.mobile.payments",
+    "nl.devolksbank.asn.bankieren",
+    "com.triodos.bankingnl",
+    "com.bunq.android",
+    "com.abnamro.nl.tikkie",
+    "com.revolut.revolut"
+  ],
+  "contacts": {
+    "police": {
+      "name": {
+        "el": "Αστυνομία (έκτακτη ανάγκη)",
+        "en": "Police (emergency)"
+      },
+      "phone": "112",
+      "url": "https://www.politie.nl"
+    },
+    "cyberCrime": {
+      "name": {
+        "el": "Fraudehelpdesk (γραμμή βοήθειας για απάτες)",
+        "en": "Fraudehelpdesk (fraud helpline)"
+      },
+      "phone": "088 786 7372",
+      "url": "https://www.fraudehelpdesk.nl/fraude-melden/"
+    },
+    "consumer": {
+      "name": {
+        "el": "ACM ConsuWijzer (Αρχή Καταναλωτών)",
+        "en": "ACM ConsuWijzer (consumer authority)"
+      },
+      "phone": "088 070 70 70",
+      "url": "https://consument.acm.nl/doe-uw-melding-bij-acm-consuwijzer"
+    },
+    "dataProtection": {
+      "name": {
+        "el": "Autoriteit Persoonsgegevens (Αρχή Προστασίας Δεδομένων)",
+        "en": "Dutch Data Protection Authority (Autoriteit Persoonsgegevens)"
+      },
+      "phone": "088 180 52 50",
+      "url": "https://autoriteitpersoonsgegevens.nl/nl"
+    }
+  },
+  "noCallRegister": {
+    "name": {
+      "el": "Δεν χρειάζεται μητρώο (κανόνας συγκατάθεσης)",
+      "en": "No register needed (consent rule)"
+    },
+    "steps": {
+      "el": [
+        "Από την 1η Ιουλίου 2021, οι εταιρείες μπορούν να σας καλούν μόνο αν συμφωνήσατε ή αν ήσασταν πελάτης τα τελευταία 3 χρόνια.",
+        "Το μητρώο Bel-me-niet έκλεισε. Μην χρησιμοποιείτε ιστότοπους με αυτό το όνομα.",
+        "Πείτε στην κλήση ότι δεν θέλετε να σας ξανακαλέσουν.",
+        "Αναφέρετε τις ανεπιθύμητες κλήσεις στο ACM ConsuWijzer."
+      ],
+      "en": [
+        "Since 1 July 2021, companies may call you only if you agreed, or if you were a customer in the last 3 years.",
+        "The Bel-me-niet register has closed. Do not use websites that still use its name.",
+        "Say during the call that you do not want to be called again.",
+        "Report unwanted calls to ACM ConsuWijzer."
+      ]
+    },
+    "url": "https://www.rijksoverheid.nl/onderwerpen/bescherming-van-consumenten/vraag-en-antwoord/ongewenste-telefoontjes-van-bedrijven-en-goede-doelen"
+  },
+  "news": [],
+  "companies": [
+    "KPN",
+    "Odido",
+    "Vodafone",
+    "Ziggo",
+    "Eneco",
+    "Vattenfall",
+    "Essent",
+    "Greenchoice",
+    "Budget Energie",
+    "ING",
+    "Rabobank",
+    "ABN AMRO"
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "country": "GB",
+  "brands": {
+    "Royal Mail": {
+      "phone": "https://www.royalmail.com/services-near-you/postbox/hyde-way-al7-3bu/0000AL7194"
+    },
+    "Evri": {
+      "phone": "https://www.evri.com/contact-us"
+    },
+    "HMRC": {
+      "phone": "https://www.gov.uk/government/organisations/hm-revenue-customs/contact/income-tax-enquiries-for-individuals-pensioners-and-employees"
+    },
+    "DVLA": {
+      "phone": "https://www.gov.uk/contact-the-dvla/y/vehicle-tax-and-sorn"
+    },
+    "Barclays": {
+      "phone": "https://www.barclays.co.uk/ways-to-bank/telephone-banking/"
+    },
+    "HSBC UK": {
+      "phone": "https://www.hsbc.co.uk/contact/"
+    },
+    "Lloyds Bank": {
+      "phone": "https://www.lloydsbank.com/contact-us.html"
+    },
+    "Halifax": {
+      "phone": "https://www.halifax.co.uk/helpcentre/call-us.html"
+    },
+    "NatWest": {
+      "phone": "https://www.natwest.com/support-centre/contact-us.html"
+    },
+    "Santander UK": {
+      "phone": "https://www.santander.co.uk/personal/support/ways-to-bank/on-the-telephone"
+    },
+    "Nationwide": {
+      "phone": "https://www.nationwide.co.uk/contact-us/"
+    },
+    "TSB": {
+      "phone": "https://www.tsb.co.uk/help-and-support/contact-us.html"
+    },
+    "Monzo": {
+      "phone": "https://monzo.com/fraud"
+    },
+    "Starling Bank": {
+      "phone": "https://www.starlingbank.com/contact/"
+    },
+    "Octopus Energy": {
+      "phone": "https://octopus.energy/contact-us/"
+    },
+    "OVO": {
+      "phone": "https://www.ovoenergy.com/help/contact-us"
+    },
+    "E.ON Next": {
+      "phone": "https://www.eonnext.com/contact"
+    },
+    "BT": {
+      "phone": "https://www.bt.com/help/here-for-you/managing-your-account/protected-services-scheme"
+    },
+    "EE": {
+      "phone": "https://business.ee.co.uk/help/contact-us/get-in-touch/"
+    },
+    "Vodafone UK": {
+      "phone": "https://www.vodafone.co.uk/contact-us"
+    },
+    "O2": {
+      "phone": "https://www.o2.co.uk/contactus"
+    },
+    "Virgin Media": {
+      "phone": "https://www.virginmedia.com/the-edit/tech-and-connectivity/genuine-call-virgin-media"
+    },
+    "Three UK": {
+      "phone": "https://www.three.co.uk/support/contact-us"
+    }
+  },
+  "bankApps": {
+    "com.barclays.android.barclaysmobilebanking": "https://play.google.com/store/apps/details?id=com.barclays.android.barclaysmobilebanking",
+    "com.grppl.android.shell.CMBlloydsTSB73": "https://play.google.com/store/apps/details?id=com.grppl.android.shell.CMBlloydsTSB73",
+    "com.grppl.android.shell.halifax": "https://play.google.com/store/apps/details?id=com.grppl.android.shell.halifax",
+    "com.rbs.mobile.android.natwest": "https://play.google.com/store/apps/details?id=com.rbs.mobile.android.natwest",
+    "uk.co.hsbc.hsbcukmobilebanking": "https://play.google.com/store/apps/details?id=uk.co.hsbc.hsbcukmobilebanking",
+    "uk.co.santander.santanderUK": "https://play.google.com/store/apps/details?id=uk.co.santander.santanderUK",
+    "co.uk.Nationwide.Mobile": "https://play.google.com/store/apps/details?id=co.uk.Nationwide.Mobile",
+    "uk.co.tsb.newmobilebank": "https://play.google.com/store/apps/details?id=uk.co.tsb.newmobilebank",
+    "co.uk.getmondo": "https://play.google.com/store/apps/details?id=co.uk.getmondo",
+    "com.starlingbank.android": "https://play.google.com/store/apps/details?id=com.starlingbank.android",
+    "com.rbs.mobile.android.rbs": "https://play.google.com/store/apps/details?id=com.rbs.mobile.android.rbs",
+    "com.firstdirect.bankingonthego": "https://play.google.com/store/apps/details?id=com.firstdirect.bankingonthego",
+    "uk.co.metrobankonline.mobile.android.production": "https://play.google.com/store/apps/details?id=uk.co.metrobankonline.mobile.android.production"
+  },
+  "contacts": {
+    "police": "https://www.gov.uk/contact-police",
+    "cyberCrime": "https://www.gov.uk/report-suspicious-emails-websites-phishing",
+    "consumer": "https://www.citizensadvice.org.uk/consumer/get-more-help/if-you-need-more-help-about-a-consumer-issue/",
+    "dataProtection": "https://ico.org.uk/global/contact-us/contact-us-public/public-advice/"
+  },
+  "premiumPrefixes": "https://www.gov.uk/call-charges",
+  "noCallRegister": "https://www.tpsonline.org.uk/pages/what_is_tps",
+  "notes": [
+    "Facts checked 2026-12-14 on https pages of each organisation's own site (or gov.uk); every bank app Play page opened (title + developer). Ofcom, police.uk, tvlicensing.co.uk and takefive pages returned 403 to our tools and could not be read.",
+    "Premium rate: gov.uk/call-charges lists 09 as 'Premium rate numbers regulated by Ofcom' and 118 as directory enquiries (up to £3.65 per 90 seconds), so +449 and +44118 are included. 0870-0873 (Ofcom-regulated business rate) and 070 personal numbers (often misused by scammers) are NOT included: reviewer decision.",
+    "Royal Mail 03457 740 740 was read on a royalmail.com page (postbox finder, 'General enquiries - Personal customers') while large parts of royalmail.com showed 'temporarily unavailable'; the help hub help.royalmail.com shows no number. Reviewer: confirm on a stable royalmail.com page.",
+    "Parcelforce phone left out: our helper saw 03457 740 740 (the Royal Mail number) on parcelforce.com/contact-us, which conflicts with the long-known Parcelforce line; not confirmed.",
+    "No phone in the pack: DPD UK (no phone on its site), TV Licensing (site 403), British Gas (number only seen on a sub-page, medium confidence: 0333 202 9885 on https://www.britishgas.co.uk/help-and-support/my-account/cool-off-information), EDF (only a complaints line 0333 006 9950 found on https://www.edfenergy.com/help-support/making-complaint).",
+    "Monzo 0800 802 1281 is on monzo.com/fraud; no separate general number was found. Halifax card fraud line: 0800 015 1515 (same page). Halifax page says the Halifax brand is moving to Lloyds.",
+    "EE 07953 966 250 was read on business.ee.co.uk (EE's own domain, business help); consumer page not checked.",
+    "HMRC and DVLA share the gov.uk domain. HMRC 0300 200 3300 is the Income Tax line (Self Assessment 0300 200 3310); DVLA 0300 790 6802 is vehicle tax (driving licences 0300 790 6801).",
+    "Keywords 'bt', 'ee', 'o2', 'ovo', 'edf' are short: the reviewer should check how the app matches brand keywords (whole word?) before keeping them.",
+    "cyberCrime: Report Fraud (reportfraud.police.uk, 0300 123 2040) has replaced Action Fraud for England, Wales and Northern Ireland; in Scotland people call Police Scotland on 101. gov.uk also says: forward scam texts free to 7726. Stop Scams UK '159' reaches your bank safely: https://stopscamsuk.org.uk/our-programmes/159-phone-number/ (not a field in the pack).",
+    "TPS: register at tpsonline.org.uk or text 'TPS' and your email to 85095 (free); legal effect after 28 days; no renewal needed (https://www.tpsonline.org.uk/pages/what_is_tps and https://www.tpsonline.org.uk/register).",
+    "Scam patterns are based on: Royal Mail scam examples https://www.royalmail.com/help/scam-examples ; HMRC https://www.gov.uk/guidance/check-if-a-text-message-youve-received-from-hmrc-is-genuine ; DVLA https://www.gov.uk/government/news/dvlas-top-tips-for-avoiding-scams ; DVSA fake parking fine / PCN texts https://www.gov.uk/government/news/dvsa-issues-warning-about-parking-fine-scam-text-messages ; DPD https://www.dpd.co.uk/content/about_dpd/phishing.jsp ; bank impersonation and 159 https://stopscamsuk.org.uk/our-programmes/159-phone-number/ .",
+    "Not backed by a page we could read (from general knowledge of UK scam reporting; reviewer please check): gb-tv-licence, gb-rebate (energy / council tax rebate), gb-nhs, gb-safe-account, gb-courier-fraud, gb-family-new-number ('Hi Mum'), gb-investment-celebrity (Martin Lewis fake ads), gb-prize.",
+    "Global pack already has general English patterns (en-*); the gb-* patterns focus on UK brands and UK-only scams."
+  ]
+}

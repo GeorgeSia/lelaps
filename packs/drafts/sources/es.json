@@ -1,0 +1,80 @@
+{
+  "country": "ES",
+  "brands": {
+    "Correos": {
+      "phone": "https://www.correos.es/es/es/atencion-al-cliente/tu-consulta-tu-reclamacion/tratamiento-consultas-reclamaciones"
+    },
+    "Agencia Tributaria": {
+      "phone": "https://sede.agenciatributaria.gob.es/Sede/contacta-nosotros/telefonos-interes.html"
+    },
+    "Seguridad Social": {
+      "phone": "https://revista.seg-social.es/-/canales-de-atencion"
+    },
+    "Banco Santander": {
+      "phone": "https://www.bancosantander.es/en/particulares/atencion-cliente/"
+    },
+    "CaixaBank": {
+      "phone": "https://www.caixabank.es/particular/seguridad/popup-telefonos-oficiales_en.html"
+    },
+    "Bankinter": {
+      "phone": "https://www.bankinter.com/banca/atencion-cliente"
+    },
+    "Unicaja": {
+      "phone": "https://www.unicajabanco.es/es/particulares"
+    },
+    "Openbank": {
+      "phone": "https://www.openbank.es/contacto"
+    },
+    "Endesa": {
+      "phone": "https://www.endesa.com/es/te-ayudamos/contactanos/hogares"
+    },
+    "Repsol": {
+      "phone": "https://www.repsol.es/particulares/atencion-cliente/"
+    },
+    "Movistar": {
+      "phone": "https://atencionalcliente.movistar.es/"
+    }
+  },
+  "bankApps": {
+    "com.bbva.bbvacontigo": "https://play.google.com/store/apps/details?id=com.bbva.bbvacontigo",
+    "es.bancosantander.apps": "https://play.google.com/store/apps/details?id=es.bancosantander.apps",
+    "es.lacaixa.mobile.android.newwapicon": "https://play.google.com/store/apps/details?id=es.lacaixa.mobile.android.newwapicon",
+    "net.inverline.bancosabadell.officelocator.android": "https://play.google.com/store/apps/details?id=net.inverline.bancosabadell.officelocator.android",
+    "com.bankinter.launcher": "https://play.google.com/store/apps/details?id=com.bankinter.launcher",
+    "www.ingdirect.nativeframe": "https://play.google.com/store/apps/details?id=www.ingdirect.nativeframe",
+    "es.unicajabanco.app": "https://play.google.com/store/apps/details?id=es.unicajabanco.app",
+    "com.kutxabank.android": "https://play.google.com/store/apps/details?id=com.kutxabank.android",
+    "com.abanca.bancamovil.particulares": "https://play.google.com/store/apps/details?id=com.abanca.bancamovil.particulares",
+    "es.ibercaja.ibercajaapp": "https://play.google.com/store/apps/details?id=es.ibercaja.ibercajaapp",
+    "com.grupocajamar.wefferent": "https://play.google.com/store/apps/details?id=com.grupocajamar.wefferent",
+    "es.openbank.mobile": "https://play.google.com/store/apps/details?id=es.openbank.mobile",
+    "com.rsi.nba": "https://play.google.com/store/apps/details?id=com.rsi.nba",
+    "com.imaginbank.app": "https://play.google.com/store/apps/details?id=com.imaginbank.app",
+    "es.evobanco.bancamovil": "https://play.google.com/store/apps/details?id=es.evobanco.bancamovil",
+    "com.revolut.revolut": "https://play.google.com/store/apps/details?id=com.revolut.revolut"
+  },
+  "contacts": {
+    "police": "https://web.guardiacivil.es/es/colaboracion/atencionciudadano_1/",
+    "cyberCrime": "https://www.incibe.es/linea-de-ayuda-en-ciberseguridad",
+    "consumer": "https://www.dsca.gob.es/es/consumo/como-reclamar-conflicto-consumo",
+    "dataProtection": "https://www.aepd.es/la-agencia/donde-encontrarnos"
+  },
+  "noCallRegister": "https://www.listarobinson.es/",
+  "notes": [
+    "Police: 062 (Guardia Civil, 24h emergencies) is from the Guardia Civil citizen page. 091 (Policía Nacional) and 112 are the more usual numbers in cities, but policia.es shows only a cookie wall to automated readers and accepting it was not allowed, so 091 is not sourced. Reviewer: consider phone 091 or 112 instead of / beside 062.",
+    "cyberCrime: INCIBE 017 is a free helpline (8:00-23:00 every day), not a police unit. Online fraud can be reported to Guardia Civil at https://web.guardiacivil.es/es/tramites/denuncias/denuncia-electronica/ (needs electronic signature).",
+    "consumer: no national consumer phone exists; complaints go to the local OMIC or the regional consumer office. The ministry moved from consumo.gob.es to dsca.gob.es (Ministerio de Derechos Sociales, Consumo y Agenda 2030).",
+    "premiumPrefixes left EMPTY: no regulator page could be read. usuariosteleco.gob.es (Ministry users' office) returned an EXPIRED TLS certificate, so it was skipped per instructions; avancedigital pages did not resolve; the CNMC numbering page had no readable list. Expected values to confirm: +34803, +34806, +34807 (tarificación adicional) and +34905 (mass calling).",
+    "Phones checked on the brand's own site. Weaker sources the reviewer should re-check: Bankinter 91 657 88 00 is from the schema.org ContactPoint (customer service) in the page code, not visible text; Unicaja 952 60 67 67 is in the help box of the personal-banking page ('También puedes contactar con el Banco llamando al ...'); Repsol 900 118 866 is the customer-service line of Repsol electricity and gas; Movistar 1004 is from the schema.org ContactPoint on atencionalcliente.movistar.es; CaixaBank also lists 93 887 25 25 on the same page; Correos also lists 900 400 004.",
+    "Seguridad Social 91 542 11 76 is the INSS pensions and benefits line (also 901 16 65 65). The TGSS (contributions) line is 91 541 02 91 / 901 50 20 50 per search results only, not opened.",
+    "DGT phone 060 (citizen line, https://sede.dgt.gob.es/es/contenido/contactar/) is left out because the checker needs at least 4 digits. Reviewer: add if the app allows short numbers.",
+    "No phone (not found or site blocked automated reading): BBVA (403; search results said 900 102 801, not confirmed on page), Sabadell (403), ING, ABANCA, Kutxabank (901 33 55 66 shown only on its 'page not found' page), SEUR, MRW, GLS, Bizum, Iberdrola (403), Naturgy, Vodafone (only sales line 900 927 840 seen), Orange (schema.org lists +34 900 815 761 as customer service; visible 1470 not confirmed).",
+    "Brand keywords: 'orange' can appear in English text and 'bizum' is used in everyday peer payments ('te hago un bizum'), so these keywords may give brand false hits; ING uses 'ing direct' because 'ing' alone matches too much. Bizum is kept as a brand because it is often impersonated, but 'bizum' alone is never a scam sign.",
+    "bankApps: all opened on Google Play (title + developer matched the bank). Bizum Pay (es.bizum.wallet, BIZUM S.L.) was left out: it is a wallet for paying in shops, not a banking app.",
+    "Lista Robinson: run by Adigital, free, covers calls, SMS/MMS, email and post; up to two months to take full effect (listarobinson.es home page).",
+    "Scam patterns are based on common Spanish warnings: INCIBE/OSI alerts on smishing impersonating Correos, DGT fines, Agencia Tributaria refunds, Seguridad Social/health card, banks (bloqueo de cuenta, cargo no reconocido), 'Hola mamá, nuevo número' WhatsApp fraud, reverse Bizum requests, investment fraud and payment by Paysafecard/crypto; banks (Santander, CaixaBank) also publish 'we never ask for your codes' warnings. The search budget ran out before each warning page could be opened, so the reviewer should spot-check with incibe.es/ciudadania/avisos.",
+    "Patterns were tested in Python on 16 scam and 12 normal Spanish messages (after lower case + accent removal). Known weak spots: es-prize (weight 1) matches 'regalo' in normal messages; es-courier-fee could match a friend's message saying a parcel is 'retenido' in customs. 'bizum' alone is never scored; es-bizum-reverse needs a request to accept in order to 'receive' money.",
+    "languages: es and en only. Catalan, Basque and Galician were not added.",
+    "Only https pages were used and no certificate warning was bypassed; usuariosteleco.gob.es was skipped because its certificate had expired."
+  ]
+}

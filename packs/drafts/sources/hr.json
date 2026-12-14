@@ -1,0 +1,61 @@
+{
+  "country": "HR",
+  "brands": {
+    "Hrvatska pošta": {"phone": "https://www.posta.hr/kontakt-centar"},
+    "GLS": {"phone": "https://gls-group.com/HR/hr/kontakt/"},
+    "BOX NOW": {"phone": "https://boxnow.hr/"},
+    "Zagrebačka banka": {"phone": "https://www.zaba.hr/home/kontakt"},
+    "PBZ": {"phone": "https://www.pbz.hr/kontakt.html"},
+    "Erste banka": {"phone": "https://www.erstebank.hr/hr/pomoc/kontakt"},
+    "OTP banka": {"phone": "https://www.otpbanka.hr/en/node/79"},
+    "Raiffeisenbank (RBA)": {"phone": "https://www.rba.hr/hr/kontakt.html"},
+    "Addiko Bank": {"phone": "https://www.addiko.hr/kontakt/"},
+    "HPB": {"phone": "https://www.hpb.hr/hr/kontakt/19"},
+    "Aircash": {"phone": "https://aircash.eu/hr-HR"},
+    "Porezna uprava": {"phone": "https://porezna-uprava.gov.hr/hr/pozivni-centar-porezne-uprave/4023"},
+    "HZZO": {"phone": "https://www.hzzo.hr/kontakt"},
+    "HZMO": {"phone": "https://www.mirovinsko.hr/"},
+    "FINA": {"phone": "https://www.fina.hr/"},
+    "HEP": {"phone": "https://www.hep.hr/elektra/kontakt-1531/1531"},
+    "HAC (ENC)": {"phone": "https://www.hac.hr/hr"}
+  },
+  "bankApps": {
+    "hr.asseco.android.zaba.new": "https://play.google.com/store/apps/details?id=hr.asseco.android.zaba.new",
+    "hr.asseco.android.intesa.isbd.pbz": "https://play.google.com/store/apps/details?id=hr.asseco.android.intesa.isbd.pbz",
+    "hr.pbz.digi4biz": "https://play.google.com/store/apps/details?id=hr.pbz.digi4biz",
+    "hr.erstebank.george": "https://play.google.com/store/apps/details?id=hr.erstebank.george",
+    "com.infinum.erste": "https://play.google.com/store/apps/details?id=com.infinum.erste",
+    "agency.sevenofnine.erstewallet.production": "https://play.google.com/store/apps/details?id=agency.sevenofnine.erstewallet.production",
+    "co.infinum.rba.eva": "https://play.google.com/store/apps/details?id=co.infinum.rba.eva",
+    "hr.rba.mojarbabiz": "https://play.google.com/store/apps/details?id=hr.rba.mojarbabiz",
+    "hr.asseco.android.ae.otp": "https://play.google.com/store/apps/details?id=hr.asseco.android.ae.otp",
+    "hr.asseco.android.jimba.otphrcorp": "https://play.google.com/store/apps/details?id=hr.asseco.android.jimba.otphrcorp",
+    "com.comtrade.HYPOnetmBankarstvo": "https://play.google.com/store/apps/details?id=com.comtrade.HYPOnetmBankarstvo",
+    "co.infinum.hpb": "https://play.google.com/store/apps/details?id=co.infinum.hpb",
+    "hr.kentbank.mkent": "https://play.google.com/store/apps/details?id=hr.kentbank.mkent",
+    "com.aircash.aircash": "https://play.google.com/store/apps/details?id=com.aircash.aircash",
+    "com.revolut.revolut": "https://play.google.com/store/apps/details?id=com.revolut.revolut"
+  },
+  "contacts": {
+    "police": "https://civilna-zastita.gov.hr/",
+    "cyberCrime": "https://cert.hr/",
+    "consumer": "https://dirh.gov.hr/podnosenje-prijava/83",
+    "dataProtection": "https://azop.hr/kontakt/"
+  },
+  "premiumPrefixes": "https://narodne-novine.nn.hr/clanci/sluzbeni/2023_04_45_783.html",
+  "noCallRegister": "https://www.hakom.hr/hr/registar-ne-zovi-12107/12107",
+  "notes": [
+    "SECURITY: policija.hr served an expired TLS certificate during research (WebFetch refused it). Per instruction it was skipped, not bypassed. Police number 192 is therefore sourced from civilna-zastita.gov.hr ('192 - policija', under 'Pozivi za zurnu pomoc'); 112 is the general emergency number. No police cybercrime report page or police scam warnings could be cited; please re-check policija.hr once its certificate is fixed.",
+    "Web search quota ran out mid-research, so several facts could not be looked up. Everything in the pack was read on the official page cited above (via curl or WebFetch).",
+    "Bank apps: each package was opened on play.google.com (hl=en, gl=HR) and the listed developer matched: Zagrebacka banka d.d. (m-zaba), Privredna banka Zagreb d.d. (PBZ mobile banking; PBZ mobile banking for BE), Erste banka d.d. (George Croatia; Erste mBanking; KEKS Pay), Raiffeisenbank Hrvatska (mojaRBA; mojaRBA BIZ), OTP banka d.d. (OTPgo - retail app that replaced OTP m-banking per otpbanka.hr; OTP m-business HR), Addiko Bank (Addiko Mobile Hrvatska), Hrvatska postanska banka d.d. (mHPB), KentBank d.d. (KentPro). Aircash and Revolut verified by title only (developer shown as numeric id). Reviewer: decide whether KEKS Pay and Aircash (e-money wallets, not banks) belong in bankApps; Erste mBanking (com.infinum.erste) may be a legacy app. Not found/confirmed: mToken apps (hr.asseco.android.mtoken.zabaPS, hr.asee.android.pbz.mtoken listed on developer pages but not opened), Istarska kreditna banka (only corporate and mToken links seen), Agram banka, Hrvatska postanska banka business app.",
+    "Phones: only numbers printed on the company's own site. HEP phone 0800 300 303 is the HEP Elektra (distribution / tariff billing) call centre; HEP Opskrba (market supplier) has 0800 5255 on https://www.hep.hr/opskrba/ - reviewer choose. HZMO page lists two info lines (+385 1 45 95 011 and +385 1 45 95 022); first used. Aircash site writes its support line as '+385 800 22 66' (copied as written). GLS number +385 1 2042 672 is the customer service line on the GLS Croatia contact page. Erste also lists 072 555 555 (paid) and a WhatsApp line.",
+    "No phone found on the official site (left out): Overseas Express, DPD Croatia, KEKS Pay, e-Gradani, Carinska uprava, Hrvatski Telekom (site redirects to a login service), A1 Hrvatska (contact page JS-only; callback number not shown), Telemach (only an organisation number +385 1 6328 301 in page metadata, not clearly the customer line - left out), Njuskalo.",
+    "Domains: GLS Croatia uses gls-group.com/HR (older gls-croatia.com not verified, left out). DPD uses dpd.com/hr. porezna-uprava.hr redirects to porezna-uprava.gov.hr; porezna.gov.hr is the fiscalisation site of the Tax Administration. News sites (linksOnly) are well-known Croatian outlets; domains not separately sourced.",
+    "Short/ambiguous brand keywords to review: 'a1', 'hac', 'enc', 'hep', 'rba', 'fina', 'erste', 'dpd', 'gls'. 'otp' alone was deliberately not used (it also means one-time password).",
+    "Premium prefixes from the HAKOM numbering plan (Plan numeriranja, NN 45/2023, linked from https://www.hakom.hr/hr/adresni-i-brojevni-prostor/166), table 1 'Nezemljopisni broj - posebna tarifa': 60 general content (609 humanitarian donations is inside 60), 61 voting, 64 adult content, 65 prize games, 69 services for children. 62, 63, 66-68 reserved (not added). Premium SMS short codes (61, 66, 85, 809) are short codes, not E.164 prefixes - not added.",
+    "Do-not-call: HAKOM runs the Registar 'NE ZOVI' (Consumer Protection Act). The person fills in a request form and gives it to their operator; free; entered within 7 days; complaints about calls go to Drzavni inspektorat. At research time the HAKOM page said the e-Registar was temporarily not accessible for technical reasons. Form PDF: https://www.hakom.hr/UserDocsImages/2024/dokumenti/Obrazac%20za%20prijavu%20u%20Registar%20ne%20zovi.pdf",
+    "Contacts: cyberCrime = national CERT (CARNET), cert.hr lists incident@cert.hr and +385 1 6661 650; Porezna uprava's own fake-message page tells people to forward phishing to incident@cert.hr and report losses to police (policija@mup.hr or the MUP 'Sigurnost i povjerenje' app). consumer = Drzavni inspektorat online complaint form (no consumer phone on that page; switchboard 01 2375 100 on dirh.gov.hr not used). dataProtection = AZOP, phone/email from azop.hr/kontakt.",
+    "Scam pattern sources: Porezna uprava 'Lazne poruke' page (https://porezna-uprava.gov.hr/hr/lazne-poruke-8084/8084): fake tax refund e-mails/social posts ('povrat poreza'), SMS demanding payment of tax debt ('porezni dug'), QR codes. mup.gov.hr links CERT 'iffy' fake-shop checker. OTP banka warns it never asks for PIN/OTP/MAC by e-mail (otpbanka.hr). Other patterns (parcel 'doplata'/customs fee, bank lock, fake bank employee + 'safe account' + AnyDesk, 'Bok mama, ovo je moj novi broj', Njuskalo fake buyer 'primite novac', HAC/ENC unpaid toll, prize, investment, Paysafecard/gift card/crypto) follow the same scam families seen across the EU and the Greek pack; Croatian wording was written by hand and could NOT be matched to a cited Croatian police/CERT/HNB bulletin because policija.hr was unreachable securely and web search quota was exhausted. Reviewer: please confirm wording with a native speaker and recent policija.hr / cert.hr / hnb.hr warnings.",
+    "Patterns were tested (Python, same normalisation) against 21 scam texts (all hit) and 18 normal messages (only 'Odmah dolazim.' hit, urgency weight 1). Known weak spots: hr-code-request also matches 'posalji mi kod za wifi' (weight 2); hr-utility-cut uses the general word 'racun' (bill/account) with 'opomena'/'dospjelo', so a genuine HEP reminder also matches. Patterns use [a-z] / [a-zđ] instead of \\p{L} so Python re (checker) and Java agree."
+  ]
+}

@@ -1,0 +1,672 @@
+{
+  "schema": 1,
+  "type": "region",
+  "country": "LT",
+  "version": 2026121401,
+  "issuedAt": "2026-12-14",
+  "callingCode": "+370",
+  "languages": [
+    "lt",
+    "en"
+  ],
+  "premiumPrefixes": [
+    "+370900",
+    "+370902",
+    "+370903",
+    "+370909",
+    "+370910"
+  ],
+  "scamPatterns": [
+    {
+      "id": "lt-courier-fee",
+      "category": "courier",
+      "language": "*",
+      "any": [
+        "siunt",
+        "pristatym",
+        "muit",
+        "kurjer",
+        "lietuvos past",
+        "\\blp ?express",
+        "\\bdpd\\b",
+        "omniva",
+        "venipak",
+        "посылк",
+        "доставк"
+      ],
+      "all": [
+        "((?<!ne)(sumoke|apmoke)|mokest|muit|atnaujin|patvirtin|sulaikyt|nepavyko pristatyt|negalejome pristatyt|(neissam|neteising|netiksl|klaiding|nepiln)[a-z]* (\\w+ )?adres|adres[a-z]* (yra )?(neissam|neteising|netiksl|klaiding|nepiln)|оплат|подтверд|обнов|таможен|задержан)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "lt-bank-lock",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "saskait",
+        "kortel",
+        "\\bbank",
+        "smart-?id",
+        "prisijung",
+        "mokejim",
+        "счет",
+        "карт",
+        "банк"
+      ],
+      "all": [
+        "(uzblokuot|blokuot|sustabdyt|apribot|isjungt|deaktyvuot|itartin[a-z]* (operacij|mokejim|prisijung|veikl)|neiprast|patvirtin(kite|ti) (savo )?(tapatyb|duomen|saskait)|patikrin(kite|ti) (savo )?(tapatyb|duomen)|заблок|приостанов|подозрит)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "lt-safe-account",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "perves",
+        "perkel",
+        "pervedim",
+        "isgryn",
+        "перевед",
+        "перевест",
+        "перевод"
+      ],
+      "all": [
+        "(saug[a-z]* saskait|saskait[a-z]* (yra |bus )?saug|безопасн[а-я]* сче|защищенн[а-я]* сче)"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "lt-code-request",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(?<!ne)(atsiusk|pasakyk|padiktuok|parasyk|nurodyk)[a-z]*[^.]{0,30}(kod|pin|smart-?id|slaptazod)",
+        "(скажите|сообщите|продиктуите|пришлите|назовите)[^.]{0,30}(код|пин|пароль)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "lt-tax-refund",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "\\bvmi\\b",
+        "mokesciu inspekcij",
+        "\\bsodr",
+        "deklaracij",
+        "valdzios vart",
+        "epaslaugos"
+      ],
+      "all": [
+        "(grazin|permok|priklauso|kompensacij|skol|nepriemok|isiskolin)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "lt-utility-cut",
+      "category": "utility",
+      "language": "*",
+      "any": [
+        "ignitis",
+        "\\beso\\b",
+        "elektr",
+        "\\bduj",
+        "vanden",
+        "silum",
+        "\\btelia\\b",
+        "\\btele2\\b",
+        "\\bbite\\b"
+      ],
+      "all": [
+        "(atjung|nutrauk|sustabd)",
+        "(isiskolin|nesumoket|neapmoket|pradelst|skol|(?<!ne)(sumoke|apmoke))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "lt-family-new-number",
+      "category": "family_new_number",
+      "language": "*",
+      "any": [
+        "\\bmam(a|yte|ute|ule|ut)\\b",
+        "\\btet(e|i|uk|uti)\\b",
+        "\\bmociut",
+        "\\bsenel",
+        "мам(а|очк|уля)",
+        "пап(а|очк)"
+      ],
+      "all": [
+        "(nauj[a-z]* (numer|telefon)|sudauz[a-z]* (\\w+ )?telefon|sugedo (\\w+ )?telefon|(pa)?keic[a-z]* numer|pasikeic[a-z]* numer|нов[а-я]* номер|сломал[а-я]* телефон|разбил[а-я]* телефон)"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "lt-prize-strong",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "laimejot",
+        "laimejai",
+        "laimetoj",
+        "buvote isrinkt",
+        "вы выиграли",
+        "победител"
+      ],
+      "all": [
+        "(dovan|priz|loterij|€|\\beur\\b|iphone|piniginis|подар|приз)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "lt-investment",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "kriptovaliut",
+        "bitcoin",
+        "investic",
+        "investuok",
+        "garantuot[a-z]* graz",
+        "pasyvi[a-z]* pajam",
+        "\\bpeln(as|o|a)\\b"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "lt-investment-strong",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "garantuot[a-z]*\\s*(graz|peln)",
+        "\\d+\\s*%\\s*(per|kas)\\s*(men|savait|dien)",
+        "padvigubin",
+        "uzdirbk[a-z]* (nuo |iki )?\\d",
+        "гарантирован[а-я]* (доход|прибыл)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "lt-urgency",
+      "category": "urgency",
+      "language": "*",
+      "any": [
+        "\\bskubiai",
+        "nedelsiant",
+        "per 24 ?(val|h)",
+        "per 48 ?(val|h)",
+        "paskutin[a-z]* (priminim|ispejim)",
+        "tik siandien",
+        "срочно",
+        "в течение 24"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "lt-police-fine",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "policij",
+        "pareigun",
+        "regitr",
+        "prokurat",
+        "полици"
+      ],
+      "all": [
+        "(baud|pazeidim|nusizengim|штраф)",
+        "((?<!ne)(sumok|apmok)|nesumoket|neapmoket|perves|оплат|заплат)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "lt-pay-untraceable",
+      "category": "payment_method",
+      "language": "*",
+      "all": [
+        "(paysafe|dovanu kortel|dovanu cek|gift ?card|(kortel[a-z]*|kod[a-z]*|voucher) ([a-z]+ ){0,2}(google ?play|apple|itunes|steam|amazon|paysafe)|(google ?play|apple|itunes|steam) ([a-z]+ ){0,2}(kortel|kod|gift|card|voucher)|bitcoin|\\bbtc\\b|\\busdt\\b|kriptovaliut|crypto|western union|moneygram|криптовалют|биткоин)",
+        "((?<!ne)(sumok|apmok)[a-z]*[^.]{0,40}(paysafe|dovanu|gift|kortel|voucher|bitcoin|btc|usdt|kripto|crypto|western|moneygram)|(?<!ne)(atsiusk|nusiusk|pasakyk|padiktuok|parasyk|nufotografuok|nuskusk|nutrink)[a-z]*[^.]{0,40}(kod|nuotrauk|bitcoin|btc|usdt|kripto|crypto|pinigin|wallet)|(?<!ne)(isigyk|nusipirk|pirk)[a-z]*[^.]{0,30}(dovanu kortel|paysafe|gift|bitcoin|kripto|crypto)|(?<!ne)(perves|ines|idek|idet)[a-z]*[^.]{0,40}(bitcoin|btc|usdt|kripto|crypto|wallet|pinigin|bankomat)|(bankomat|atm)[a-z]* ([a-z]+ ){0,2}(bitcoin|kripto|crypto)|(купит|оплат|перевед)[а-я]*[^.]{0,40}(криптовалют|биткоин|подарочн))"
+      ],
+      "weight": 3
+    }
+  ],
+  "brands": [
+    {
+      "name": "Swedbank",
+      "domains": [
+        "swedbank.lt",
+        "swedbank.com"
+      ],
+      "keywords": [
+        "swedbank"
+      ],
+      "phone": "+370 5 268 4444",
+      "ibanCountries": [
+        "LT"
+      ]
+    },
+    {
+      "name": "SEB",
+      "domains": [
+        "seb.lt"
+      ],
+      "keywords": [
+        "seb"
+      ],
+      "phone": "+370 5 268 2800",
+      "ibanCountries": [
+        "LT"
+      ]
+    },
+    {
+      "name": "Luminor",
+      "domains": [
+        "luminor.lt"
+      ],
+      "keywords": [
+        "luminor"
+      ],
+      "ibanCountries": [
+        "LT"
+      ]
+    },
+    {
+      "name": "Artea (Šiaulių bankas)",
+      "domains": [
+        "artea.lt",
+        "sb.lt"
+      ],
+      "keywords": [
+        "artea",
+        "siauliu bank"
+      ],
+      "ibanCountries": [
+        "LT"
+      ]
+    },
+    {
+      "name": "Citadele",
+      "domains": [
+        "citadele.lt"
+      ],
+      "keywords": [
+        "citadele"
+      ],
+      "phone": "+370 5 221 9091",
+      "ibanCountries": [
+        "LT"
+      ]
+    },
+    {
+      "name": "Revolut",
+      "domains": [
+        "revolut.com"
+      ],
+      "keywords": [
+        "revolut"
+      ],
+      "ibanCountries": [
+        "LT"
+      ]
+    },
+    {
+      "name": "Paysera",
+      "domains": [
+        "paysera.lt",
+        "paysera.com"
+      ],
+      "keywords": [
+        "paysera"
+      ],
+      "ibanCountries": [
+        "LT"
+      ]
+    },
+    {
+      "name": "Lietuvos bankas",
+      "domains": [
+        "lb.lt"
+      ],
+      "keywords": [
+        "lietuvos bankas",
+        "lietuvos banko"
+      ],
+      "ibanCountries": [
+        "LT"
+      ]
+    },
+    {
+      "name": "Lietuvos paštas",
+      "domains": [
+        "post.lt"
+      ],
+      "keywords": [
+        "lietuvos pastas",
+        "lietuvos pasto"
+      ],
+      "phone": "1842",
+      "ibanCountries": [
+        "LT"
+      ]
+    },
+    {
+      "name": "LP Express",
+      "domains": [
+        "lpexpress.lt"
+      ],
+      "keywords": [
+        "lp express",
+        "lpexpress"
+      ],
+      "ibanCountries": [
+        "LT"
+      ]
+    },
+    {
+      "name": "DPD",
+      "domains": [
+        "dpd.lt",
+        "dpd.com"
+      ],
+      "keywords": [
+        "dpd"
+      ],
+      "phone": "+370 5 210 6777",
+      "ibanCountries": [
+        "LT"
+      ]
+    },
+    {
+      "name": "Omniva",
+      "domains": [
+        "omniva.lt"
+      ],
+      "keywords": [
+        "omniva"
+      ],
+      "phone": "+370 700 55077",
+      "ibanCountries": [
+        "LT"
+      ]
+    },
+    {
+      "name": "Venipak",
+      "domains": [
+        "venipak.lt",
+        "venipak.com"
+      ],
+      "keywords": [
+        "venipak"
+      ],
+      "ibanCountries": [
+        "LT"
+      ]
+    },
+    {
+      "name": "VMI",
+      "domains": [
+        "vmi.lt"
+      ],
+      "keywords": [
+        "vmi",
+        "mokesciu inspekcija",
+        "mokesciu inspekcijos"
+      ],
+      "phone": "+370 5 260 5060",
+      "ibanCountries": [
+        "LT"
+      ]
+    },
+    {
+      "name": "Sodra",
+      "domains": [
+        "sodra.lt"
+      ],
+      "keywords": [
+        "sodra",
+        "sodros"
+      ],
+      "ibanCountries": [
+        "LT"
+      ]
+    },
+    {
+      "name": "Elektroniniai valdžios vartai",
+      "domains": [
+        "epaslaugos.lt"
+      ],
+      "keywords": [
+        "valdzios vartai",
+        "epaslaugos"
+      ],
+      "ibanCountries": [
+        "LT"
+      ]
+    },
+    {
+      "name": "Lietuvos policija",
+      "domains": [
+        "policija.lt",
+        "policija.lrv.lt",
+        "epolicija.lt"
+      ],
+      "keywords": [
+        "policija",
+        "policijos",
+        "epolicija"
+      ],
+      "ibanCountries": [
+        "LT"
+      ]
+    },
+    {
+      "name": "Regitra",
+      "domains": [
+        "regitra.lt"
+      ],
+      "keywords": [
+        "regitra"
+      ],
+      "ibanCountries": [
+        "LT"
+      ]
+    },
+    {
+      "name": "Smart-ID",
+      "domains": [
+        "smart-id.com"
+      ],
+      "keywords": [
+        "smart-id",
+        "smart id"
+      ],
+      "ibanCountries": []
+    },
+    {
+      "name": "Telia",
+      "domains": [
+        "telia.lt"
+      ],
+      "keywords": [
+        "telia"
+      ],
+      "ibanCountries": [
+        "LT"
+      ]
+    },
+    {
+      "name": "Bitė",
+      "domains": [
+        "bite.lt"
+      ],
+      "keywords": [
+        "bite lietuva",
+        "bite"
+      ],
+      "phone": "+370 699 23230",
+      "ibanCountries": [
+        "LT"
+      ]
+    },
+    {
+      "name": "Tele2",
+      "domains": [
+        "tele2.lt"
+      ],
+      "keywords": [
+        "tele2"
+      ],
+      "phone": "+370 684 00117",
+      "ibanCountries": [
+        "LT"
+      ]
+    },
+    {
+      "name": "Ignitis",
+      "domains": [
+        "ignitis.lt"
+      ],
+      "keywords": [
+        "ignitis"
+      ],
+      "phone": "+370 611 21802",
+      "ibanCountries": [
+        "LT"
+      ]
+    },
+    {
+      "name": "ESO",
+      "domains": [
+        "eso.lt"
+      ],
+      "keywords": [
+        "eso"
+      ],
+      "phone": "+370 660 01852",
+      "ibanCountries": [
+        "LT"
+      ]
+    },
+    {
+      "name": "Vilniaus vandenys",
+      "domains": [
+        "vv.lt"
+      ],
+      "keywords": [
+        "vilniaus vandenys",
+        "vilniaus vandenu"
+      ],
+      "phone": "+370 800 19118",
+      "ibanCountries": [
+        "LT"
+      ]
+    },
+    {
+      "name": "LRT",
+      "domains": [
+        "lrt.lt"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Delfi",
+      "domains": [
+        "delfi.lt"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "15min",
+      "domains": [
+        "15min.lt"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Lrytas",
+      "domains": [
+        "lrytas.lt"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "TV3",
+      "domains": [
+        "tv3.lt"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Verslo žinios",
+      "domains": [
+        "vz.lt"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "LNK",
+      "domains": [
+        "lnk.lt"
+      ],
+      "linksOnly": true
+    }
+  ],
+  "bankApps": [
+    "lt.swedbank.mobile",
+    "se.seb.lithuania",
+    "lt.apps.luminor",
+    "lt.sb.mobileapp",
+    "lv.citadele.mobile",
+    "com.revolut.revolut",
+    "com.smart_id"
+  ],
+  "contacts": {
+    "police": {
+      "name": {
+        "el": "Αστυνομία (αριθμός έκτακτης ανάγκης)",
+        "en": "Police (emergency number)"
+      },
+      "phone": "112"
+    },
+    "cyberCrime": {
+      "name": {
+        "el": "Εθνικό Κέντρο Κυβερνοασφάλειας (CERT-LT)",
+        "en": "National Cyber Security Centre (CERT-LT)"
+      },
+      "url": "https://www.nksc.lt/pranesti.html",
+      "email": "cert@nksc.lt"
+    },
+    "consumer": {
+      "name": {
+        "el": "Κρατική Υπηρεσία Προστασίας Δικαιωμάτων Καταναλωτών",
+        "en": "State Consumer Rights Protection Authority"
+      },
+      "url": "https://vvtat.lrv.lt"
+    },
+    "dataProtection": {
+      "name": {
+        "el": "Κρατική Επιθεώρηση Προστασίας Δεδομένων",
+        "en": "State Data Protection Inspectorate"
+      },
+      "url": "https://vdai.lrv.lt"
+    }
+  },
+  "news": [],
+  "companies": [
+    "Telia",
+    "Bitė",
+    "Tele2",
+    "Ignitis",
+    "ESO",
+    "Elektrum",
+    "Enefit",
+    "Swedbank",
+    "SEB",
+    "Luminor",
+    "Artea",
+    "Citadele",
+    "Revolut",
+    "Paysera"
+  ]
+}

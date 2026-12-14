@@ -1,0 +1,627 @@
+{
+  "schema": 1,
+  "type": "region",
+  "country": "BG",
+  "version": 2026121401,
+  "issuedAt": "2026-12-14",
+  "callingCode": "+359",
+  "languages": [
+    "bg"
+  ],
+  "premiumPrefixes": [
+    "+35990"
+  ],
+  "scamPatterns": [
+    {
+      "id": "bg-courier-fee",
+      "category": "courier",
+      "language": "*",
+      "any": [
+        "пратк",
+        "колет",
+        "доставк",
+        "куриер",
+        "еконт",
+        "спиди",
+        "български пощи",
+        "econt",
+        "speedy",
+        "bgpost",
+        "pratk",
+        "dostavk",
+        "kurier"
+      ],
+      "all": [
+        "(доплат|заплат|(?<![а-я])плат(ете|и|ите)(?![а-я])|(допълнителн|митническ|складов|малк)[а-я]* такс|(?<![а-я])мит(о|а|ническ)|адрес[а-я]* (е )?(непълен|грешен|невалиден|некоректен)|потвърд|актуализир|обновете|platete|doplat|taksa|\\bmito\\b|potvurd|potvard|aktualiz)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "bg-bank-lock",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "сметк(?!а за )",
+        "(?<![а-я])карт",
+        "(?<![а-я])банк",
+        "онлаин банк",
+        "smetk(?!a za )",
+        "\\bkarta",
+        "\\bbank"
+      ],
+      "all": [
+        "(блокир|спрян|ограничен|деактивир|замразен|потвърдете (самоличност|данни)|верифицир|подозрителн|неоторизиран|blokir|spryan|potvurdete|potvardete|podozritel)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "bg-tax-nap",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "(?<![а-я])нап(?![а-я])",
+        "\\bnap\\b",
+        "\\bnra\\b",
+        "приход",
+        "(?<![а-я])дан(ък|ъч|ъц)",
+        "\\bdan(uk|ak|uch|ach)",
+        "e-uslugi",
+        "egov"
+      ],
+      "all": [
+        "(възстанов|надвзет|задълж|(?<![а-я])дълж(ите|им|и)(?![а-я])|неплатен|глоба|запор|принудител|vazstanov|vuzstanov|zadalj|zadulj|globa)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "bg-utility-cut",
+      "category": "utility",
+      "language": "*",
+      "any": [
+        "(?<![а-я])ток(а|ът)?(?![а-я])",
+        "електроенерги",
+        "електрозахранван",
+        "(?<![а-я])вод(а|ата)(?![а-я])",
+        "(?<![а-я])парно",
+        "топлофикац",
+        "\\bevn\\b",
+        "електрохолд",
+        "енерго-?про",
+        "фактур",
+        "\\btoka?\\b",
+        "elektro",
+        "\\bvoda",
+        "\\bparno",
+        "toplofikac"
+      ],
+      "all": [
+        "(неплатен|просрочен|задълж|(?<![а-я])дълж(ите|им)(?![а-я])|спиране на (тока|захранването|водата|подаването)|ще бъде (спрян|изключен)|neplaten|prosrochen|zadalj|zadulj|spirane)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "bg-family-new-number",
+      "category": "family_new_number",
+      "language": "*",
+      "any": [
+        "(?<![а-я])мам(о|а|че)(?![а-я])",
+        "(?<![а-я])тат(е|ко)(?![а-я])",
+        "(?<![а-я])бабо(?![а-я])",
+        "\\bmam(o|a|che)\\b",
+        "\\btat(e|ko)\\b",
+        "\\bbabo\\b"
+      ],
+      "all": [
+        "(нов(ия)? (ми )?номер|новия ми телефон|смених (си )?номера|сменил(а)? (съм )?номера|телефонът ми (се )?(счупи|развали|падна)|счупих (си )?телефона|запиши (си )?(този|новия|моя) номер|nov(iya)? (mi )?nomer|smenih (si )?nomera|schupih|zapishi (si )?(tozi|noviya) nomer)"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "bg-prize",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "спечел",
+        "награ",
+        "томбол",
+        "подарък",
+        "печелив",
+        "spechel",
+        "nagrad"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "bg-prize-strong",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "поздравления",
+        "спечелихте",
+        "спечели",
+        "късметли",
+        "печеливш",
+        "pozdravleniya",
+        "spechelihte",
+        "spechelil"
+      ],
+      "all": [
+        "(награ|подарък|ваучер|(?<![а-я])лв(?![а-я])|(?<![а-я])лева(?![а-я])|евро|€|iphone|томбол|nagrad|podarak|podaruk|vaucher|\\bevro\\b)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "bg-investment",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "крипто",
+        "биткоин",
+        "bitcoin",
+        "инвестиц",
+        "инвестира",
+        "доходност",
+        "печалб",
+        "kripto",
+        "investic"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "bg-investment-strong",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "гарантиран[а-я]* (доходност|печалб|доход)",
+        "сигурн[а-я]* (печалб|доход)",
+        "\\d+\\s*%\\s*(на месец|месечно|на седмица|седмично|на ден|дневно)",
+        "удвои",
+        "без (никакъв )?риск",
+        "пасивен доход",
+        "garantiran[a-z]* (dohod|pechalb)",
+        "pasiven dohod"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "bg-urgency",
+      "category": "urgency",
+      "language": "*",
+      "any": [
+        "спешно",
+        "незабавно",
+        "в рамките на 24",
+        "до 24 часа",
+        "последно (предупреждение|напомняне|известие)",
+        "изтича (днес|утре|след)",
+        "spesh",
+        "nezabavno"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "bg-code-request",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(изпрати|изпратете|кажи|кажете|даи|напиши|напишете|продиктува)[^.]{0,30}((?<![а-я])код|(?<![а-я])пин(?![а-я])|\\bpin\\b|\\botp\\b|парола)",
+        "(izprati|izpratete|kaji|kajete|kazhi|kazhete|napishi|napishete)[^.]{0,30}(\\bkod|\\bpin\\b|\\botp\\b|parola)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "bg-police-fine",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "(?<![а-я])мвр(?![а-я])",
+        "(?<![а-я])кат(?![а-я])",
+        "полиция",
+        "пътна полиция",
+        "(?<![а-я])фиш(?![а-я])",
+        "винетк",
+        "\\bmvr\\b",
+        "\\bkat\\b",
+        "vinetk"
+      ],
+      "all": [
+        "(глоб|(?<![а-я])плат|задълж|нарушени|неплатен|globa|\\bplat|narushen|neplaten)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "bg-safe-account",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(сигурна|защитена|безопасна|резервна|специална) сметка",
+        "(sigurna|zashtitena|rezervna) smetka"
+      ],
+      "all": [
+        "(преведе|прехвърл|изтегл|внесе|превод|prevedete|prehvurl|prehvarl|izteglete)"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "bg-pay-untraceable",
+      "category": "payment_method",
+      "language": "*",
+      "all": [
+        "(paysafe|пеисеиф|gift ?card|подаръчн[а-я]* карт|ваучер[а-я]* (за )?(google ?play|apple|itunes|steam|amazon|paysafe)|(google ?play|apple|itunes|steam) (карт|код|ваучер|gift|card)|bitcoin|биткоин|\\bbtc\\b|\\busdt\\b|крипто|crypto|kripto|western union|уестърн юнион|moneygram)",
+        "((плат|заплат|купи|купете|изпрат|внес|преведе|превод|зареди|обърн|plat|kupi|izprat|vnes|preved)[а-яa-z]*[^.]{0,40}(paysafe|пеисеиф|gift|карт|код|ваучер|bitcoin|биткоин|btc|usdt|крипто|crypto|kripto|портфеил|wallet|western|уестърн|moneygram|банкомат|\\batm\\b|\\bkod\\b|karta)|(банкомат|\\batm\\b)[а-яa-z]* ([а-яa-z]+ ){0,2}(bitcoin|биткоин|крипто|crypto))"
+      ],
+      "weight": 3
+    }
+  ],
+  "brands": [
+    {
+      "name": "Български пощи",
+      "domains": [
+        "bgpost.bg"
+      ],
+      "keywords": [
+        "български пощи",
+        "bulgarski poshti",
+        "bgpost"
+      ],
+      "phone": "02 962 50 50",
+      "ibanCountries": [
+        "BG"
+      ]
+    },
+    {
+      "name": "Еконт",
+      "domains": [
+        "econt.com"
+      ],
+      "keywords": [
+        "еконт",
+        "econt"
+      ],
+      "phone": "0700 17 300",
+      "ibanCountries": [
+        "BG"
+      ]
+    },
+    {
+      "name": "Спиди",
+      "domains": [
+        "speedy.bg"
+      ],
+      "keywords": [
+        "спиди",
+        "speedy"
+      ],
+      "ibanCountries": [
+        "BG"
+      ]
+    },
+    {
+      "name": "Банка ДСК",
+      "domains": [
+        "dskbank.bg"
+      ],
+      "keywords": [
+        "банка дск",
+        "дск",
+        "dsk bank",
+        "dskbank"
+      ],
+      "ibanCountries": [
+        "BG"
+      ]
+    },
+    {
+      "name": "УниКредит Булбанк",
+      "domains": [
+        "unicreditbulbank.bg"
+      ],
+      "keywords": [
+        "булбанк",
+        "уникредит",
+        "bulbank",
+        "unicredit"
+      ],
+      "phone": "0700 1 84 84",
+      "ibanCountries": [
+        "BG"
+      ]
+    },
+    {
+      "name": "ОББ",
+      "domains": [
+        "ubb.bg"
+      ],
+      "keywords": [
+        "обб",
+        "обединена българска банка",
+        "ubb"
+      ],
+      "phone": "0700 1 17 17",
+      "ibanCountries": [
+        "BG"
+      ]
+    },
+    {
+      "name": "Пощенска банка",
+      "domains": [
+        "postbank.bg"
+      ],
+      "keywords": [
+        "пощенска банка",
+        "postbank",
+        "poshtenska banka"
+      ],
+      "phone": "0700 18 555",
+      "ibanCountries": [
+        "BG"
+      ]
+    },
+    {
+      "name": "Fibank",
+      "domains": [
+        "fibank.bg"
+      ],
+      "keywords": [
+        "fibank",
+        "файбанк",
+        "първа инвестиционна банка",
+        "parva investicionna banka"
+      ],
+      "phone": "+359 2 818 0007",
+      "ibanCountries": [
+        "BG"
+      ]
+    },
+    {
+      "name": "ЦКБ",
+      "domains": [
+        "ccbank.bg"
+      ],
+      "keywords": [
+        "цкб",
+        "централна кооперативна банка",
+        "ccbank"
+      ],
+      "phone": "02 9266 666",
+      "ibanCountries": [
+        "BG"
+      ]
+    },
+    {
+      "name": "Алианц Банк България",
+      "domains": [
+        "bank.allianz.bg"
+      ],
+      "keywords": [
+        "алианц банк",
+        "allianz bank"
+      ],
+      "ibanCountries": [
+        "BG"
+      ]
+    },
+    {
+      "name": "НАП",
+      "domains": [
+        "nap.bg",
+        "nra.bg"
+      ],
+      "keywords": [
+        "нап",
+        "национална агенция за приходите",
+        "nap",
+        "nra"
+      ],
+      "phone": "0700 18 700",
+      "ibanCountries": [
+        "BG"
+      ]
+    },
+    {
+      "name": "НОИ",
+      "domains": [
+        "noi.bg"
+      ],
+      "keywords": [
+        "нои",
+        "национален осигурителен институт",
+        "noi"
+      ],
+      "phone": "0700 14 802",
+      "ibanCountries": [
+        "BG"
+      ]
+    },
+    {
+      "name": "МВР",
+      "domains": [
+        "mvr.bg"
+      ],
+      "keywords": [
+        "мвр",
+        "mvr"
+      ],
+      "phone": "02 982 5000",
+      "ibanCountries": [
+        "BG"
+      ]
+    },
+    {
+      "name": "A1",
+      "domains": [
+        "a1.bg"
+      ],
+      "keywords": [
+        "a1 българия",
+        "a1 bulgaria",
+        "a1.bg"
+      ],
+      "phone": "+359 88 123",
+      "ibanCountries": [
+        "BG"
+      ]
+    },
+    {
+      "name": "Yettel",
+      "domains": [
+        "yettel.bg"
+      ],
+      "keywords": [
+        "yettel",
+        "иетел"
+      ],
+      "phone": "089 123",
+      "ibanCountries": [
+        "BG"
+      ]
+    },
+    {
+      "name": "Vivacom",
+      "domains": [
+        "vivacom.bg"
+      ],
+      "keywords": [
+        "vivacom",
+        "виваком"
+      ],
+      "ibanCountries": [
+        "BG"
+      ]
+    },
+    {
+      "name": "EVN",
+      "domains": [
+        "evn.bg"
+      ],
+      "keywords": [
+        "evn",
+        "евн"
+      ],
+      "phone": "0700 1 7777",
+      "ibanCountries": [
+        "BG"
+      ]
+    },
+    {
+      "name": "Електрохолд",
+      "domains": [
+        "electrohold.bg"
+      ],
+      "keywords": [
+        "електрохолд",
+        "electrohold"
+      ],
+      "phone": "0700 10 010",
+      "ibanCountries": [
+        "BG"
+      ]
+    },
+    {
+      "name": "Енерго-Про",
+      "domains": [
+        "energo-pro.bg"
+      ],
+      "keywords": [
+        "енерго-про",
+        "енерго про",
+        "energo-pro",
+        "energo pro"
+      ],
+      "ibanCountries": [
+        "BG"
+      ]
+    },
+    {
+      "name": "Софийска вода",
+      "domains": [
+        "sofiyskavoda.bg"
+      ],
+      "keywords": [
+        "софииска вода",
+        "sofiyska voda",
+        "sofiyskavoda"
+      ],
+      "phone": "0800 1 21 21",
+      "ibanCountries": [
+        "BG"
+      ]
+    },
+    {
+      "name": "Топлофикация София",
+      "domains": [
+        "toplo.bg"
+      ],
+      "keywords": [
+        "топлофикация",
+        "toplofikacia",
+        "toplofikatsia"
+      ],
+      "phone": "0700 111 11",
+      "ibanCountries": [
+        "BG"
+      ]
+    },
+    {
+      "name": "Revolut",
+      "domains": [
+        "revolut.com"
+      ],
+      "keywords": [
+        "revolut"
+      ]
+    }
+  ],
+  "bankApps": [
+    "bg.dskbank.DSKmobile",
+    "bg.dskbank.dskmtoken.android",
+    "hr.asseco.android.jimba.mUCI.bg",
+    "bg.ubb.mobile",
+    "bg.postbank.mobile.android.release",
+    "com.bfs.fibank",
+    "bg.ccbmobile.app",
+    "bg.allianz.banking",
+    "com.revolut.revolut"
+  ],
+  "contacts": {
+    "police": {
+      "name": {
+        "en": "Emergency number (Police)",
+        "el": "Αριθμός έκτακτης ανάγκης (Αστυνομία)"
+      },
+      "phone": "112",
+      "url": "https://www.mvr.bg"
+    },
+    "cyberCrime": {
+      "name": {
+        "en": "Cybercrime Unit, GDBOP (Ministry of Interior)",
+        "el": "Τμήμα Κυβερνοεγκλήματος GDBOP (Υπουργείο Εσωτερικών)"
+      },
+      "url": "https://report.cybercrime.bg"
+    },
+    "consumer": {
+      "name": {
+        "en": "Commission for Consumer Protection (KZP)",
+        "el": "Επιτροπή Προστασίας Καταναλωτή (KZP)"
+      },
+      "phone": "0700 111 22",
+      "url": "https://kzp.bg"
+    }
+  },
+  "news": [],
+  "companies": [
+    "A1",
+    "Yettel",
+    "Vivacom",
+    "EVN",
+    "Електрохолд",
+    "Енерго-Про",
+    "Топлофикация София",
+    "Софийска вода",
+    "Банка ДСК",
+    "УниКредит Булбанк",
+    "ОББ",
+    "Пощенска банка",
+    "Fibank"
+  ]
+}

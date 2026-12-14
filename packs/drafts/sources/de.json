@@ -1,0 +1,73 @@
+{
+  "country": "DE",
+  "brands": {
+    "DHL": {
+      "phone": "https://www.dhl.de/schaden"
+    },
+    "Deutsche Bank": {
+      "phone": "https://www.deutsche-bank.de/pk/service-und-kontakt/kontakt.html"
+    },
+    "Commerzbank": {
+      "phone": "https://www.commerzbank.de/hilfe/persoenliche-daten-einstellungen/termin-vereinbaren/"
+    },
+    "ING Deutschland": {
+      "phone": "https://www.ing.de/hilfe/zahlungsverkehr/ueberweisen/telebanking/"
+    },
+    "Deutsche Rentenversicherung": {
+      "phone": "https://www.deutsche-rentenversicherung.de/DRV/DE/Beratung-und-Kontakt/Kontakt/Servicetelefon"
+    },
+    "Bundesagentur für Arbeit": {
+      "phone": "https://www.arbeitsagentur.de/service-bereich/so-erreichen-sie-uns"
+    },
+    "ARD ZDF Deutschlandradio Beitragsservice": {
+      "phone": "https://www.rundfunkbeitrag.de/kontakt/index_ger.html"
+    },
+    "Vodafone": {
+      "phone": "https://www.vodafone.de/hilfe/hotline.html"
+    },
+    "O2": {
+      "phone": "https://www.o2online.de/kontakt/"
+    },
+    "EnBW": {
+      "phone": "https://www.enbw.com/service/kontakt"
+    },
+    "DKB": {
+      "domains": "https://www.dkb.de/"
+    },
+    "Volksbanken Raiffeisenbanken": {
+      "domains": "https://www.vr.de/privatkunden.html"
+    }
+  },
+  "bankApps": {
+    "com.starfinanz.smob.android.sfinanzstatus": "https://play.google.com/store/apps/details?id=com.starfinanz.smob.android.sfinanzstatus",
+    "com.starfinanz.mobile.android.pushtan": "https://play.google.com/store/apps/details?id=com.starfinanz.mobile.android.pushtan",
+    "de.fiduciagad.banking.vr": "https://play.google.com/store/apps/details?id=de.fiduciagad.banking.vr",
+    "com.db.pwcc.dbmobile": "https://play.google.com/store/apps/details?id=com.db.pwcc.dbmobile",
+    "com.db.pbc.phototan.db": "https://play.google.com/store/apps/details?id=com.db.pbc.phototan.db",
+    "de.commerzbanking.mobil": "https://play.google.com/store/apps/details?id=de.commerzbanking.mobil",
+    "de.postbank.banking": "https://play.google.com/store/apps/details?id=de.postbank.banking",
+    "de.ingdiba.bankingapp": "https://play.google.com/store/apps/details?id=de.ingdiba.bankingapp",
+    "com.dkbcodefactory.banking": "https://play.google.com/store/apps/details?id=com.dkbcodefactory.banking",
+    "de.comdirect.app": "https://play.google.com/store/apps/details?id=de.comdirect.app",
+    "de.number26.android": "https://play.google.com/store/apps/details?id=de.number26.android",
+    "com.revolut.revolut": "https://play.google.com/store/apps/details?id=com.revolut.revolut"
+  },
+  "contacts": {
+    "police": "https://www.bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Nummerierung/Notruf/start.html",
+    "consumer": "https://www.verbraucherzentrale.de/wissen/digitale-welt/phishingradar/phishingradar-aktuelle-warnungen-6059",
+    "dataProtection": "https://www.bfdi.bund.de/DE/Service/Kontakt/kontakt_node.html"
+  },
+  "premiumPrefixes": "https://www.bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Nummerierung/start.html",
+  "notes": [
+    "Security: every page used is https and opened without any certificate warning; no TLS check was bypassed (no curl -k). No fact here comes from a plain-http or insecure page.",
+    "Draft made 2026-12-14. Web search budget ran out during research; every phone and app below was still opened on the official site / Google Play, but some brands have no phone because the official contact page could not be read (JavaScript, login wall or bot block).",
+    "Phones confirmed on the company's own page: DHL 0228 4333112 (dhl.de/schaden: 'Hotline 0228-4333112' for damaged parcels; third-party sites call it the general DHL Paket line), Deutsche Bank 069 910-10000 (24/7, card block + online banking), Commerzbank 069 5 8000 8000 (private customers), ING 069 / 34 22 24 (telebanking page: 'rufen uns wie gewohnt an'), DRV 0800 1000 4800, Bundesagentur 0800 4 555500 (private persons), Beitragsservice 01806 999 555 10 (20 ct per call), Vodafone 0800 172 1212, O2 089 78 79 79 400, EnBW 0721 72586-001 (Strom, Gas & Wärme).",
+    "No phone (could not confirm on the official site): Telekom (hotline page needs login redirect; telekom.com pages only link to telekom.de/kontakt), Postbank (contact pages 404 / timeout; 0228 5500 5500 is widely quoted but only seen on third-party sites and a Postbank PDF for business customers), comdirect (site returns 401 to automated fetch; 04106 708 25 00 only seen in search snippets), Hermes (official contact page says contact form only), Vattenfall and E.ON (no number on the readable pages), Sparkasse and Volksbank (each local bank has its own number), DKB and N26 (no phone service listed).",
+    "Card blocking: the central German 'Sperr-Notruf' 116 116 is not put on any bank brand on purpose; reviewer may add it as a general tip.",
+    "Contacts: police 110 from the Bundesnetzagentur emergency-number page. cyberCrime left out: Germany has no single national cybercrime unit; online reports go to the state police 'Onlinewache' (polizei.de Onlinewache page returned 403 to the fetch). Reviewer: consider adding https://www.polizei.de/Polizei/DE/Einrichtungen/Onlinewache/onlinewache_node.html after opening it in a browser. Consumer contact points to the Verbraucherzentrale Phishing-Radar page (current warnings list). BfDI: phone +49 228 997799-0, poststelle@bfdi.bund.de from the BfDI contact page; note complaints about private companies normally go to the data protection authority of the federal state, BfDI covers federal bodies and telecom/postal companies.",
+    "No do-not-call register: in Germany marketing calls to consumers need prior express consent (UWG §7; polizei-beratung.de 'Unerlaubte Werbeanrufe': 'Sie bedürfen der ausdrücklichen Zustimmung des Angerufenen'). The DDV 'Robinsonliste' is private and for mail/e-mail, not a legal call register. Complaints about illegal calls go to the Bundesnetzagentur. So noCallRegister is omitted.",
+    "Premium prefixes: +49900 (Premium-Dienste, up to 2.99 EUR/min since 1 Dec 2024) and +49137 (Massenverkehrsdienste / televoting). Left out on purpose: 0180 (Service-Dienste, capped, used by real company hotlines such as the Beitragsservice 01806), 118xy directory enquiries (short codes, not E.164), 0700 personal numbers, 012 innovative services.",
+    "Scam patterns based on: polizei-beratung.de Messenger-Betrug ('Hallo Mama, hallo Papa, das ist meine neue Handynummer', 1,000-3,000 EUR transfers), polizei-beratung.de Phishing ('Ihr Konto wird/wurde gesperrt!', 'Sofort handeln!', small 'Zollgebühr' for a parcel, 'Kontostand bestätigen'), polizei-beratung.de Betrug list (falsche Polizisten, Gewinnversprechen, Kredit- und Anlagebetrug, Cybertrading), Verbraucherzentrale Phishing-Radar (Dec 2026: fake DRV 'Rentenneuberechnung', ELSTER 'Steuernachzahlung', N26 'Handlungsbedarf', Targobank 'ungewöhnliche Kontoaktivitäten'), Rundfunkbeitrag contact page (Beitragsservice never asks for bank data by SMS/WhatsApp). pushTAN/photoTAN 'Verfahren läuft ab' pattern from widely reported Sparkasse/VR phishing; reviewer may want a source from a bank security page.",
+    "Pattern risks to review: de-bank-lock (konto + 'verifizier'/'aktualisieren Sie' may hit real bank notices), de-tax-refund ('steuer' + 'erstattung' can match a tax adviser), de-police-fine ('inkasso' + 'zahlung' matches real debt collectors), de-urgency ('sofort' is common; weight 1 only). Revolut is listed in bankApps like in the Greek pack; it is not a German bank."
+  ]
+}

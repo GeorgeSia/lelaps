@@ -1,0 +1,681 @@
+{
+  "schema": 1,
+  "type": "region",
+  "country": "IT",
+  "version": 2026121401,
+  "issuedAt": "2026-12-14",
+  "callingCode": "+39",
+  "languages": [
+    "it",
+    "en"
+  ],
+  "premiumPrefixes": [
+    "+39892",
+    "+39893",
+    "+39894",
+    "+39895",
+    "+39899"
+  ],
+  "scamPatterns": [
+    {
+      "id": "it-courier-fee",
+      "category": "courier",
+      "language": "*",
+      "any": [
+        "\\bpacc(o|hi)\\b",
+        "spedizion",
+        "\\bconsegn",
+        "giacenz",
+        "corrier",
+        "\\bposte\\b",
+        "\\bbrt\\b",
+        "\\bgls\\b",
+        "\\bsda\\b",
+        "dogan"
+      ],
+      "all": [
+        "(pag(a|are|ate|amento)\\b|tass[ae] (doganal|di (consegna|spedizion|giacenz|sdoganament))|dazi|spese (di )?(spedizion|consegna|giacenz|sdoganament|riconsegn)|conferm(a|are|ate) (il |l'|i |la )?(indirizzo|dati|pagamento|consegna)|aggiorn(a|are|ate) (l'|il |i |la )?(indirizzo|dati|recapito)|indirizzo (incomplet|errat|non valid|mancant|non corrett)|riprogramm|in sospeso|non (e stato|e) (possibile|stato consegnat))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "it-bank-lock",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "\\bcont(o|i)\\b",
+        "\\bcart[ae]\\b",
+        "\\bbanc[ah]",
+        "home ?banking",
+        "postepay",
+        "bancoposta",
+        "\\baccesso\\b",
+        "\\bspid\\b"
+      ],
+      "all": [
+        "(bloccat|sospes[oa]\\b|limitat[oa]\\b|disattivat|congelat|accesso (anomal|sospett|non autorizzat)|attivita (sospett|anomal|insolit)|operazion[ei] (sospett|anomal|non autorizzat|insolit)|tentativ[oi] di accesso|verific(a|are|ate) (la tua |la sua )?(identita|subito|ora)|riattiv)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "it-tax-refund",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "agenzia (delle )?entrate",
+        "\\bfisco\\b",
+        "\\birpef\\b",
+        "\\briscossione\\b",
+        "cartell[ae] esattorial",
+        "\\bpagopa\\b"
+      ],
+      "all": [
+        "(rimbors|credito d'imposta|cartell[ae]|debit[oi]\\b|import[oi] (da|non) (pagare|versare|versat|pagat)|sanzion|accertament|pendenz|irregolarit)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "it-inps",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "\\binps\\b"
+      ],
+      "all": [
+        "(rimbors|\\bbonus\\b|indennit|aggiorn(a|are|ate) (i (tuoi |suoi )?dati|la (tua |sua )?posizione|l'iban)|ricalcol|arretrat|sospes|accredit|domanda (respinta|in sospeso|sospesa)|\\biban\\b|pratica (sospesa|in sospeso|bloccata))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "it-utility-cut",
+      "category": "utility",
+      "language": "*",
+      "any": [
+        "\\benel\\b",
+        "bollett",
+        "\\bluce\\b",
+        "\\bgas\\b",
+        "plenitude",
+        "fornitur",
+        "\\benergia\\b"
+      ],
+      "all": [
+        "(distacc|sospensione (della |del )?(fornitur|servizio|contatore)|interruzione (della )?fornitur|morosit|insolut|non pagat|rimbors|sollecit)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "it-family-new-number",
+      "category": "family_new_number",
+      "language": "*",
+      "any": [
+        "\\bmamma\\b",
+        "\\bmami\\b",
+        "\\bmamy\\b",
+        "\\bpapa\\b",
+        "\\bnonna\\b",
+        "\\bnonno\\b"
+      ],
+      "all": [
+        "(nuovo numero|numero nuovo|cambiato (il )?(numero|cellulare|telefono)|(telefono|cellulare) (e )?(rotto|caduto|si e rotto)|mi e caduto (il )?(telefono|cellulare)|salva (questo|il mio|il nuovo) numero|questo e il mio (nuovo )?numero)"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "it-prize",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "hai vinto",
+        "vincitor[ei]",
+        "\\bpremio\\b",
+        "in omaggio",
+        "buono regalo",
+        "estrazione"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "it-prize-strong",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "congratulazioni",
+        "sei (stato|stata) (selezionat|estratt|scelt)",
+        "sei (il|la|tra i) fortunat",
+        "hai vinto"
+      ],
+      "all": [
+        "(premio|iphone|buono|regalo|€|euro|omaggio|ritira|riscuot)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "it-investment",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "criptovalut",
+        "bitcoin",
+        "investiment",
+        "\\btrading\\b",
+        "guadagn[oi] (facil|sicur|garantit|da casa)"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "it-investment-strong",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "rendiment[oi] garantit",
+        "guadagn[oi] (sicur|garantit)",
+        "\\d+ ?% (al|a|ogni) (mese|settimana|giorno)",
+        "raddoppi(a|are|ate) (il tuo |i tuoi |il suo )?(capitale|investiment|soldi)",
+        "senza (alcun )?rischio"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "it-urgency",
+      "category": "urgency",
+      "language": "*",
+      "any": [
+        "entro 24 ?ore",
+        "entro (la giornata di )?oggi",
+        "\\burgente\\b",
+        "immediatamente",
+        "ultimo avviso",
+        "entro e non oltre",
+        "ultima notifica"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "it-code-request",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(?<!non )(?<!mai )\\b(inviami|invia(re)?|mandami|manda(re)?|comunica(mi|re)?|dimmi|dammi|detta(mi)?|leggimi|girami|inoltra(mi)?|riferisci(mi)?|detti|mi (dica|legga|comunichi|invii|mandi|giri|detti))\\b[^.]{0,30}(codic|\\bpin\\b|\\botp\\b|password)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "it-police-fine",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "\\bmult[ae]\\b",
+        "contravvenzion",
+        "\\bverbale\\b",
+        "polizia (municipale|locale|stradale)",
+        "autovelox",
+        "pedaggi"
+      ],
+      "all": [
+        "(pag(a|are|ate|amento)\\b|scadut|insolut|sanzion|maggiorazion|ridott|non pagat|in sospeso)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "it-spid-expired",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "\\bspid\\b",
+        "\\bcie\\b",
+        "fascicolo sanitario",
+        "tessera sanitaria"
+      ],
+      "all": [
+        "(scad|sospes|disattiv|bloccat|revocat|aggiorn(a|are|ate) (i (tuoi |suoi )?dati|il (tuo |suo )?profilo)|rinnov)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "it-pay-postepay-recharge",
+      "category": "payment_method",
+      "language": "*",
+      "any": [
+        "ricaric(a|are|ami|ate) (la |una |sulla |su |sulla mia |la mia )?(carta )?postepay"
+      ],
+      "all": [
+        "(codice|numero (della|di) carta|sblocc|svincol|pacco|spedizion|deposito|caparra|anticipo|vinto|premio|cauzione)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "it-pay-untraceable",
+      "category": "payment_method",
+      "language": "*",
+      "all": [
+        "(paysafe|gift ?card|carta regalo|(carte?|codic[ei]|voucher|buon[oi]) ([a-z]+ ){0,2}(google ?play|apple|itunes|steam|amazon|paysafe)|(google ?play|apple|itunes|steam) ([a-z]+ ){0,2}(card|carte?|codic|voucher)|bitcoin|\\bbtc\\b|\\busdt\\b|criptovalut|crypto|western union|moneygram)",
+        "((pag|salda|versa|acquist|compra)[a-z]*[^.]{0,40}(paysafe|gift|carta regalo|voucher|bitcoin|btc|usdt|cripto|crypto|western|moneygram)|(?<!non )(?<!mai )\\b(invia|inviami|manda|mandami|dammi|dimmi|comunica|fotografa|scrivi|gratta)[a-z]*[^.]{0,40}(codic|foto|retro|bitcoin|btc|usdt|cripto|crypto|wallet|portafogl)|(deposit|trasferi|convert|versa)[a-z]*[^.]{0,40}(bitcoin|btc|usdt|cripto|crypto|wallet|portafogl|atm)|(atm|sportello) ([a-z]+ ){0,2}(bitcoin|cripto|crypto))"
+      ],
+      "weight": 3
+    }
+  ],
+  "brands": [
+    {
+      "name": "Poste Italiane",
+      "domains": [
+        "poste.it",
+        "posteitaliane.it"
+      ],
+      "keywords": [
+        "poste italiane",
+        "poste",
+        "postepay",
+        "bancoposta",
+        "posteid"
+      ],
+      "phone": "800 003 322",
+      "ibanCountries": [
+        "IT"
+      ]
+    },
+    {
+      "name": "SDA",
+      "domains": [
+        "sda.it"
+      ],
+      "keywords": [
+        "sda express",
+        "sda"
+      ],
+      "ibanCountries": [
+        "IT"
+      ]
+    },
+    {
+      "name": "BRT",
+      "domains": [
+        "brt.it"
+      ],
+      "keywords": [
+        "brt",
+        "bartolini"
+      ],
+      "ibanCountries": [
+        "IT"
+      ]
+    },
+    {
+      "name": "GLS Italy",
+      "domains": [
+        "gls-italy.com",
+        "gls-group.com"
+      ],
+      "keywords": [
+        "gls"
+      ],
+      "ibanCountries": [
+        "IT"
+      ]
+    },
+    {
+      "name": "Agenzia delle Entrate",
+      "domains": [
+        "agenziaentrate.gov.it"
+      ],
+      "keywords": [
+        "agenzia delle entrate",
+        "agenzia entrate"
+      ],
+      "phone": "800 90 96 96",
+      "ibanCountries": [
+        "IT"
+      ]
+    },
+    {
+      "name": "Agenzia delle Entrate-Riscossione",
+      "domains": [
+        "agenziaentrateriscossione.gov.it"
+      ],
+      "keywords": [
+        "agenzia entrate riscossione",
+        "riscossione",
+        "cartella esattoriale"
+      ],
+      "ibanCountries": [
+        "IT"
+      ]
+    },
+    {
+      "name": "INPS",
+      "domains": [
+        "inps.it"
+      ],
+      "keywords": [
+        "inps"
+      ],
+      "phone": "803 164",
+      "ibanCountries": [
+        "IT"
+      ]
+    },
+    {
+      "name": "pagoPA",
+      "domains": [
+        "pagopa.gov.it",
+        "pagopa.it",
+        "io.italia.it"
+      ],
+      "keywords": [
+        "pagopa",
+        "app io"
+      ],
+      "ibanCountries": [
+        "IT"
+      ]
+    },
+    {
+      "name": "Intesa Sanpaolo",
+      "domains": [
+        "intesasanpaolo.com"
+      ],
+      "keywords": [
+        "intesa sanpaolo",
+        "intesa"
+      ],
+      "phone": "800 303 303",
+      "ibanCountries": [
+        "IT"
+      ]
+    },
+    {
+      "name": "UniCredit",
+      "domains": [
+        "unicredit.it"
+      ],
+      "keywords": [
+        "unicredit"
+      ],
+      "phone": "800 57 57 57",
+      "ibanCountries": [
+        "IT"
+      ]
+    },
+    {
+      "name": "BPER Banca",
+      "domains": [
+        "bper.it"
+      ],
+      "keywords": [
+        "bper"
+      ],
+      "ibanCountries": [
+        "IT"
+      ]
+    },
+    {
+      "name": "Banco BPM",
+      "domains": [
+        "bancobpm.it"
+      ],
+      "keywords": [
+        "banco bpm",
+        "youweb"
+      ],
+      "ibanCountries": [
+        "IT"
+      ]
+    },
+    {
+      "name": "Monte dei Paschi di Siena",
+      "domains": [
+        "mps.it"
+      ],
+      "keywords": [
+        "monte dei paschi",
+        "banca mps",
+        "mps"
+      ],
+      "ibanCountries": [
+        "IT"
+      ]
+    },
+    {
+      "name": "Fineco",
+      "domains": [
+        "finecobank.com",
+        "fineco.it"
+      ],
+      "keywords": [
+        "fineco"
+      ],
+      "ibanCountries": [
+        "IT"
+      ]
+    },
+    {
+      "name": "BNL",
+      "domains": [
+        "bnl.it"
+      ],
+      "keywords": [
+        "bnl"
+      ],
+      "ibanCountries": [
+        "IT"
+      ]
+    },
+    {
+      "name": "Crédit Agricole Italia",
+      "domains": [
+        "credit-agricole.it"
+      ],
+      "keywords": [
+        "credit agricole"
+      ],
+      "ibanCountries": [
+        "IT"
+      ]
+    },
+    {
+      "name": "ING Italia",
+      "domains": [
+        "ing.it"
+      ],
+      "keywords": [
+        "ing"
+      ],
+      "ibanCountries": [
+        "IT"
+      ]
+    },
+    {
+      "name": "Nexi",
+      "domains": [
+        "nexi.it"
+      ],
+      "keywords": [
+        "nexi"
+      ],
+      "ibanCountries": [
+        "IT"
+      ]
+    },
+    {
+      "name": "Enel Energia",
+      "domains": [
+        "enel.it",
+        "enel.com"
+      ],
+      "keywords": [
+        "enel",
+        "enel energia"
+      ],
+      "phone": "800 900 860",
+      "ibanCountries": [
+        "IT"
+      ]
+    },
+    {
+      "name": "Plenitude",
+      "domains": [
+        "eniplenitude.com"
+      ],
+      "keywords": [
+        "plenitude",
+        "eni plenitude"
+      ],
+      "phone": "800 900 700",
+      "ibanCountries": [
+        "IT"
+      ]
+    },
+    {
+      "name": "TIM",
+      "domains": [
+        "tim.it"
+      ],
+      "keywords": [
+        "tim"
+      ],
+      "ibanCountries": [
+        "IT"
+      ]
+    },
+    {
+      "name": "Vodafone",
+      "domains": [
+        "vodafone.it"
+      ],
+      "keywords": [
+        "vodafone"
+      ],
+      "phone": "800 100 195",
+      "ibanCountries": [
+        "IT"
+      ]
+    },
+    {
+      "name": "WindTre",
+      "domains": [
+        "windtre.it"
+      ],
+      "keywords": [
+        "windtre",
+        "wind tre"
+      ],
+      "ibanCountries": [
+        "IT"
+      ]
+    },
+    {
+      "name": "Iliad",
+      "domains": [
+        "iliad.it"
+      ],
+      "keywords": [
+        "iliad"
+      ],
+      "ibanCountries": [
+        "IT"
+      ]
+    },
+    {
+      "name": "Fastweb",
+      "domains": [
+        "fastweb.it"
+      ],
+      "keywords": [
+        "fastweb"
+      ],
+      "phone": "192 193",
+      "ibanCountries": [
+        "IT"
+      ]
+    }
+  ],
+  "bankApps": [
+    "com.latuabancaperandroid",
+    "com.unicredit",
+    "com.posteitaliane.spim",
+    "posteitaliane.posteapp.appposteid",
+    "it.gruppobper.ams.android.bper",
+    "com.lynxspa.bancopopolare",
+    "it.copergmps.rt.pf.android.sp.bmps",
+    "com.fineco.it",
+    "com.CredemMobile",
+    "it.ing.banking",
+    "com.mediolanum.android.fullbanca",
+    "it.bnl.apps.banking",
+    "it.caitalia.apphub",
+    "it.hype.app",
+    "it.widiba.bol",
+    "it.relaxbanking",
+    "com.vipera.chebanca",
+    "com.revolut.revolut"
+  ],
+  "contacts": {
+    "police": {
+      "name": {
+        "el": "Αριθμός έκτακτης ανάγκης (αστυνομία)",
+        "en": "Emergency number (police)"
+      },
+      "phone": "112"
+    },
+    "cyberCrime": {
+      "name": {
+        "el": "Ταχυδρομική και Τηλεπικοινωνιακή Αστυνομία (Polizia Postale)",
+        "en": "Postal and Communications Police (Polizia Postale)"
+      },
+      "url": "https://www.commissariatodips.it"
+    },
+    "consumer": {
+      "name": {
+        "el": "Αρχή Ανταγωνισμού και Αγοράς (AGCM) – γραμμή καταναλωτή",
+        "en": "Competition and Market Authority (AGCM) consumer helpline"
+      },
+      "phone": "800 166 661",
+      "url": "https://www.agcm.it"
+    },
+    "dataProtection": {
+      "name": {
+        "el": "Ιταλική Αρχή Προστασίας Δεδομένων (Garante Privacy)",
+        "en": "Italian Data Protection Authority (Garante Privacy)"
+      },
+      "url": "https://www.garanteprivacy.it"
+    }
+  },
+  "noCallRegister": {
+    "name": {
+      "el": "Δημόσιο Μητρώο Αντιρρήσεων (Registro Pubblico delle Opposizioni)",
+      "en": "Public Opt-out Register (Registro Pubblico delle Opposizioni)"
+    },
+    "steps": {
+      "el": [
+        "Ανοίξτε το registrodelleopposizioni.it και επιλέξτε την ενότητα για πολίτες.",
+        "Συμπληρώστε τη φόρμα με τον αριθμό σταθερού ή κινητού σας.",
+        "Μπορείτε να εγγραφείτε και τηλεφωνικά ή με email. Ο ιστότοπος δείχνει πώς.",
+        "Η εγγραφή είναι δωρεάν και ακυρώνει τις συναινέσεις που δώσατε πριν σε εταιρείες για διαφήμιση."
+      ],
+      "en": [
+        "Open registrodelleopposizioni.it and choose the section for citizens.",
+        "Fill in the form with your landline or mobile number.",
+        "You can also sign up by phone or email. The site shows how.",
+        "It is free and cancels the consents you gave before to companies for marketing."
+      ]
+    },
+    "url": "https://www.registrodelleopposizioni.it/cittadino/"
+  },
+  "news": [],
+  "companies": [
+    "TIM",
+    "Vodafone",
+    "WindTre",
+    "Iliad",
+    "Fastweb",
+    "Enel Energia",
+    "Plenitude",
+    "Edison",
+    "A2A",
+    "Hera",
+    "Sorgenia",
+    "Intesa Sanpaolo",
+    "UniCredit",
+    "Poste Italiane"
+  ]
+}

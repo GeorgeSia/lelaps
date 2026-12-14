@@ -1,0 +1,126 @@
+{
+  "country": "LV",
+  "brands": {
+    "Swedbank": {
+      "phone": "https://www.swedbank.lv/about/contacts",
+      "domains": "https://www.swedbank.lv/about/contacts"
+    },
+    "SEB": {
+      "phone": "https://www.seb.lv/en/contacts",
+      "domains": "https://www.seb.lv/en/contacts"
+    },
+    "Citadele": {
+      "phone": "https://www.citadele.lv/en/contacts/",
+      "domains": "https://www.citadele.lv/en/contacts/"
+    },
+    "Luminor": {
+      "domains": "https://www.luminor.lv/"
+    },
+    "BluOr Bank": {
+      "domains": "https://bluorbank.lv/"
+    },
+    "Rietumu": {
+      "domains": "https://www.rietumu.com/lv/"
+    },
+    "Latvijas Banka": {
+      "phone": "https://www.bank.lv/",
+      "domains": "https://www.bank.lv/"
+    },
+    "Latvijas Pasts": {
+      "phone": "https://pasts.lv/mes/kontakti",
+      "domains": "https://pasts.lv/mes/kontakti"
+    },
+    "DPD Latvija": {
+      "phone": "https://www.dpd.com/lv/en/contacts/",
+      "domains": "https://www.dpd.com/lv/en/contacts/"
+    },
+    "Omniva": {
+      "phone": "https://www.omniva.lv/kontakti-privatajiem-klientiem/",
+      "domains": "https://www.omniva.lv/kontakti-privatajiem-klientiem/"
+    },
+    "VID": {
+      "phone": "https://www.vid.gov.lv/lv/kontakti",
+      "domains": "https://www.vid.gov.lv/lv/kontakti"
+    },
+    "VSAA": {
+      "phone": "https://www.vsaa.gov.lv/lv/iestades-kontakti",
+      "domains": "https://www.vsaa.gov.lv/lv/iestades-kontakti"
+    },
+    "Valsts policija": {
+      "phone": "https://www.vp.gov.lv/lv/kontakti",
+      "domains": "https://www.vp.gov.lv/lv/kontakti"
+    },
+    "Latvija.gov.lv": {
+      "domains": "https://latvija.gov.lv/"
+    },
+    "Smart-ID": {
+      "domains": "https://www.smart-id.com/"
+    },
+    "eParaksts (LVRTC)": {
+      "phone": "https://www.lvrtc.lv/kontakti/",
+      "domains": "https://www.lvrtc.lv/kontakti/"
+    },
+    "LMT": {
+      "phone": "https://www.lmt.lv/",
+      "domains": "https://www.lmt.lv/"
+    },
+    "Tele2": {
+      "domains": "https://www.tele2.lv/kontakti"
+    },
+    "Bite": {
+      "phone": "https://www.bite.lv/lv/kontakti",
+      "domains": "https://www.bite.lv/lv/kontakti"
+    },
+    "Tet": {
+      "phone": "https://www.tet.lv/par-mums/kontakti",
+      "domains": "https://www.tet.lv/par-mums/kontakti"
+    },
+    "Elektrum (Latvenergo)": {
+      "domains": "https://elektrumgroup.com/lv"
+    },
+    "Rīgas ūdens": {
+      "phone": "https://www.rigasudens.lv/par-mums/kontakti/",
+      "domains": "https://www.rigasudens.lv/par-mums/kontakti/"
+    },
+    "Lidl": {
+      "domains": "https://www.lidl.lv/"
+    }
+  },
+  "bankApps": {
+    "lv.swedbank.mobile": "https://play.google.com/store/apps/details?id=lv.swedbank.mobile",
+    "se.seb.latvia": "https://play.google.com/store/apps/details?id=se.seb.latvia",
+    "lv.citadele.mobile": "https://play.google.com/store/apps/details?id=lv.citadele.mobile",
+    "lv.apps.luminor": "https://play.google.com/store/apps/details?id=lv.apps.luminor",
+    "ru.appkode.blueorange": "https://play.google.com/store/apps/details?id=ru.appkode.blueorange",
+    "com.rietumu.ibank": "https://play.google.com/store/apps/details?id=com.rietumu.ibank",
+    "com.signetbank.ib.app": "https://play.google.com/store/apps/details?id=com.signetbank.ib.app",
+    "com.smart_id": "https://play.google.com/store/apps/details?id=com.smart_id",
+    "lv.eparaksts.mobile": "https://play.google.com/store/apps/details?id=lv.eparaksts.mobile",
+    "com.revolut.revolut": "https://play.google.com/store/apps/details?id=com.revolut.revolut"
+  },
+  "contacts": {
+    "police": "https://www.vp.gov.lv/lv/ka-zinot-policijai",
+    "cyberCrime": "https://cert.lv/lv/kontakti",
+    "consumer": "https://www.ptac.gov.lv/lv/iestades-kontakti",
+    "dataProtection": "https://www.dvi.gov.lv/lv/iestades-kontakti"
+  },
+  "premiumPrefixes": "https://likumi.lv/ta/id/335981-nacionalais-numeracijas-plans",
+  "notes": [
+    "All pages fetched over https only; no certificate warnings were met or bypassed. Web search budget ran out midway, so some items were confirmed only on pages already known (see below).",
+    "Phones are written in domestic format. Source page text: Swedbank +371 67 444 444; SEB +371 26668777 (also +371 67779988); Citadele 6701 0000; Latvijas Banka +371 6702 2300 (page footer); Latvijas Pasts 'informatīvais tālrunis' +371 27008001 (also 67008001 per older Latvijas Pasts news pages); DPD Latvija customer service +371 67387284; Omniva +371 270 42424; VID +371 67120000; VSAA +371 64507020; Valsts policija information line +371 67075333; LVRTC/eParaksts customer service +371 67108787; LMT 'Klientu atbalsts' +371 80768076 (also +371 28076076); Bite 1601 (short number for Bite customers; +371 25851601 from other networks); Tet private customers +371 67 000 177; Rīgas ūdens single number 80002122.",
+    "Bite phone: 1601 only works from the Bite network; reviewer may prefer 2585 1601 for everyone.",
+    "No phone (not found on the official site or site blocked automated access): Luminor (luminor.lv returns HTTP 403 to automated requests), Tele2 (number not in static page HTML), Elektrum/Latvenergo (elektrum.lv returned HTTP 451), Latvijas Gāze (lg.lv HTTP 403), BluOr Bank, Rietumu, latvija.gov.lv, Smart-ID (support goes through banks), Lidl. Domains for Luminor and Latvijas Gāze are known but the sites could not be opened.",
+    "Latvenergo now redirects latvenergo.lv to elektrumgroup.com; elektrum.lv is the retail brand domain.",
+    "Police: the Valsts policija page 'Kā ziņot policijai' lists 112 (single emergency number, also +371 67014002 from abroad) and does not list 110, so 112 is used. Reviewer: confirm that 110 is no longer advertised.",
+    "CERT.LV: incident line +371 67085888 (24x7) and WhatsApp +371 23230444 for forwarding scam SMS and phone numbers (calls not handled). The e-mail on the page is assembled by JavaScript from 'cert' + domain; cert@cert.lv is the reconstructed address, please confirm in a browser. CERT.LV is the national CERT; Latvia has no separate public cybercrime reporting portal found (police reports go via vp.gov.lv / latvija.gov.lv).",
+    "Premium prefixes: National numbering plan (SPRK decision 1/33, in force 01.10.2022, on likumi.lv, linked from https://www.sprk.gov.lv/lv/numeracija) lists '90XXXXXX Papildu samaksas pakalpojumiem' -> +37190. It also lists '78XXXXXX Cita veida maksas pakalpojumiem' (other paid services) and '81XXXXXX' (shared cost); these were left out because they are not clearly premium rate. Reviewer: decide on +37178.",
+    "No-call register: none found for Latvia (no Robinson-type list on SPRK, PTAC or DVI pages seen). Omitted. Not fully confirmed because web search ran out.",
+    "Bank apps: each confirmed on Google Play (title and developer): Swedbank Latvia (Swedbank), SEB Latvia (Skandinaviska Enskilda Banken AB), Citadele Bank (Citadele; one app for LV/LT/EE), Luminor Latvija (Luminor Bank AS), BluOr Bank (BluOr Bank AS; package name ru.appkode.blueorange is the developer's, not a typo), iRietumu (Rietumu banka), Signet Bank (Signet bank AS), Revolut (widely used in LV; also in the Greek pack). com.smart_id (SK ID Solutions AS) and lv.eparaksts.mobile (LVRTC) are login/signing apps, not banking apps: scammers ask victims to confirm Smart-ID / eParaksts requests, so they are listed; reviewer may drop them if bankApps must be banks only.",
+    "Not added: Luminor Bloom (com.luminorgroup.bbma) and Pasts Pay (com.latvianpost.whitelabel) — not main banking apps.",
+    "Scam patterns: based on CERT.LV 'Kiberlaikapstākļi 2026. gada novembris' fraud section (https://cert.lv/lv/2026/12/kiberlaikapstakli-2026-novembris): fake ads, scam SMS and calls, investment fraud, bank phishing (Luminor '2FA within two days', SEB 'confirm identity within 24 hours', BluOr 'confirm purpose of incoming transfer with Smart-ID'), fake shops and fake parcel notices (Latvijas Pasts), fake VSAA refund SMS. Police/bank/'safe account' phone fraud, Smart-ID code requests and 'Hi mum, new number' scams are long-running Valsts policija / bank warnings in Latvia, but no specific official page was fetched for them in this run (search budget exhausted): reviewer should attach a Valsts policija or Finance Latvia source.",
+    "Russian variants: added to courier, bank lock, code request, safe account, tax/VSAA, police, utility, family new number, prize, investment, urgency and payment patterns. Russian 'й' becomes 'и' after normalization, so patterns use 'новыи'.",
+    "lv-police also matches 'Latvijas Banka' + account/transfer words, because callers posing as Latvijas Banka (and formerly FKTK) are common.",
+    "Brands linksOnly: big Latvian news sites (LSM, Delfi, TVNET, Apollo, Jauns.lv, TV3, Neatkarīgā, Latvijas Avīze) added like the Greek pack, because fake 'celebrity investment' ads copy news sites. Domains are the well-known ones and were not opened one by one.",
+    "Lidl is listed because CERT.LV (Nov 2026) names it in fake shop / prize messages; no ibanCountries because payments are not normally to a LV account in these scams."
+  ]
+}

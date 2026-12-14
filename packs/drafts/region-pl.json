@@ -1,0 +1,665 @@
+{
+  "schema": 1,
+  "type": "region",
+  "country": "PL",
+  "version": 2026121401,
+  "issuedAt": "2026-12-14",
+  "callingCode": "+48",
+  "languages": [
+    "pl"
+  ],
+  "premiumPrefixes": [
+    "+48700",
+    "+48701",
+    "+48703",
+    "+48704",
+    "+48708"
+  ],
+  "scamPatterns": [
+    {
+      "id": "pl-courier-fee",
+      "category": "courier",
+      "language": "*",
+      "any": [
+        "paczk",
+        "przesy[lł]k",
+        "inpost",
+        "paczkomat",
+        "poczta polska",
+        "pocztex",
+        "\\bdpd\\b",
+        "\\bdhl\\b",
+        "kurier",
+        "dostaw"
+      ],
+      "all": [
+        "(dop[lł]at|op[lł]a[cć]|op[lł]at[aey] (celn|dodatk|za (dostaw|przechow|magazyn))|zap[lł]a[cć]|uiscic|uiszcz|\\bcl[ao]\\b|celn|uzupe[lł]nij|zaktualizuj|popraw (adres|dane)|potwierdz (adres|dane)|(niepe[lł]n|nieprawid[lł]ow|b[lł]edn|niekomplet)[a-zł]* (adres|dane)|adres[a-zł]* (jest )?(niepe[lł]n|nieprawid[lł]ow|b[lł]edn|niekomplet)|wstrzyman|zatrzyman[a-zł]* (w|na) (magazyn|sortowni))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "pl-bank-lock",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "kont[aoy]?\\b",
+        "kart[aey]",
+        "bank",
+        "rachun",
+        "blik",
+        "logowan",
+        "dostep"
+      ],
+      "all": [
+        "(zablokow|zawieszon|wstrzyman|blokad|dezaktywow|nietypow|podejrzan[a-zł]* (transakc|logowan|operacj|aktywnos)|zweryfikuj|weryfikacj[a-zł]* (konta|danych|tozsamos)|potwierdz (tozsamosc|dane))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "pl-code-request",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(?<!nie )(?<!nikomu )(podaj|prze[sś]lij|wy[sś]lij|napisz|podyktuj|przeka[zż]|przepisz|daj)[a-zł]*[^.]{0,30}(kod[a-zł]* (blik|sms|weryfik|autoryz|potwierdz|jednoraz)|blik|\\bpin\\b|has[lł][oa]|\\botp\\b)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "pl-tax-refund",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "urzad skarbow",
+        "urzedu skarbow",
+        "e-?urzad",
+        "administracj[a-zł]* skarbow",
+        "podat(ek|k)",
+        "\\bpit\\b",
+        "\\bzus\\b",
+        "\\bnfz\\b",
+        "gov\\.pl",
+        "mobywatel"
+      ],
+      "all": [
+        "(zwrot|nadp[lł]at|niedop[lł]at|zaleg[lł]|zalegl|odsetk|grzywn|do odebrania|przys[lł]uguje|naleznos|zad[lł]uzen)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "pl-utility-cut",
+      "category": "utility",
+      "language": "*",
+      "any": [
+        "\\bpge\\b",
+        "tauron",
+        "\\benea\\b",
+        "energa",
+        "pgnig",
+        "myorlen",
+        "pradu",
+        "\\bprad\\b",
+        "energi",
+        "\\bgazu\\b",
+        "\\bwody\\b",
+        "faktur",
+        "rachun"
+      ],
+      "all": [
+        "(od[lł]acz|odci[eę]|wstrzyma[a-zł]* (dostaw|sprzedaz)|wy[lł]acz[a-zł]* (prad|gaz|licznik|dostaw)|zaleg[lł]|zalegl|nieop[lł]acon|niezap[lł]acon|wezwani[a-zł]* do zap[lł]aty|zad[lł]uzen)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "pl-family-new-number",
+      "category": "family_new_number",
+      "language": "*",
+      "any": [
+        "\\bmam(o|a|us)",
+        "\\btat(o|a|us)",
+        "\\bbabci",
+        "\\bdziadk",
+        "\\bcorka",
+        "\\bsynek"
+      ],
+      "all": [
+        "(nowy numer|nowym numerem|nowego numeru|zmieni[lł][a-zł]* numer|zepsu[lł][a-zł]* (mi )?(sie )?telefon|zgubi[lł][a-zł]* telefon|rozbi[lł][a-zł]* telefon|telefon (mi )?(sie )?zepsu[lł]|to moj nowy|zapisz (sobie )?(ten |moj |nowy )?numer|stary (numer|telefon) (nie dzia[lł]a|juz nie))"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "pl-prize",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "wygra[lł]",
+        "wygran",
+        "nagrod",
+        "losowani",
+        "loteri"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "pl-prize-strong",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "gratulacj",
+        "gratulujemy",
+        "wygra[lł][a-zł]*s\\b",
+        "zosta[lł][a-zł]* wylosowan",
+        "szczesliw[a-zł]* (zwyciezc|zdobywc|wygran)"
+      ],
+      "all": [
+        "(nagrod|prezent|\\bbon\\b|voucher|z[lł]\\b|\\bpln\\b|iphone|samsung|karta podarunkow|odbierz)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "pl-investment",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "kryptowalut",
+        "bitcoin",
+        "inwestyc",
+        "inwestuj",
+        "gie[lł]d",
+        "forex",
+        "zysk"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "pl-investment-strong",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "gwarantowan[a-zł]* (zysk|zwrot|dochod)",
+        "pewn[a-zł]* zysk",
+        "\\d+\\s*%\\s*(miesiecznie|dziennie|tygodniowo|w (miesiac|tydzien|dzien))",
+        "podwoi[a-zł]* (pieniadz|kapita[lł]|inwestycj|srodki)",
+        "bez (zadnego )?ryzyka",
+        "pasywn[a-zł]* dochod"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "pl-urgency",
+      "category": "urgency",
+      "language": "*",
+      "any": [
+        "pilne",
+        "pilnie",
+        "natychmiast",
+        "w ciagu (12|24|48) (godz|h)",
+        "w ciagu (2|3|24) (godz|h)",
+        "ostatnie (wezwanie|ostrzezenie|przypomnienie)",
+        "tylko dzis",
+        "do konca dnia",
+        "nieprzekraczaln"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "pl-marketplace-buyer",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "\\bolx\\b",
+        "vinted",
+        "allegro lokalnie",
+        "\\ballegro\\b",
+        "kup z olx",
+        "przesy[lł]k[a-zł]* olx"
+      ],
+      "all": [
+        "(odbierz (srodki|pieniadze|p[lł]atnos|wp[lł]at)|otrzyma[cć] (srodki|pieniadze|p[lł]atnos)|srodki (czekaj|zosta[lł]y|s[aą] zarezerw|do odebrania)|link (do|w celu) (odbioru|otrzymania|p[lł]atnos)|wprowadz dane karty|dane (twojej )?karty|potwierdz (sprzedaz|transakcj|p[lł]atnos|otrzymanie)|op[lł]aci[lł][a-zł]* (juz )?(przesy[lł]k|zamowien|kurier)|kurier odbierze)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "pl-pay-untraceable",
+      "category": "payment_method",
+      "language": "*",
+      "all": [
+        "(paysafe|kart[a-zł]* podarunkow|kod[a-zł]* podarunkow|gift ?card|(kart[a-zł]*|kod[a-zł]*|voucher) ([a-zł0-9]+ ){0,2}(google ?play|apple|itunes|steam|amazon|paysafe)|(google ?play|apple|itunes|steam) ([a-zł0-9]+ ){0,2}(kart|kod|gift|card|voucher)|bitcoin|\\bbtc\\b|\\busdt\\b|kryptowalut|crypto|bitomat|western union|moneygram)",
+        "((zap[lł]a[cć]|op[lł]a[cć]|wp[lł]a[cć]|p[lł]atnos|p[lł]at)[a-zł]*[^.]{0,40}(paysafe|podarunk|gift|kart|voucher|bitcoin|btc|usdt|krypto|crypto|bitomat|western|moneygram)|(?<!nie )(?<!nikomu )(?<!nigdy nie )(wy[sś]lij|prze[sś]lij|podaj|przepisz|zdrap|zeskanuj|zrob zdjeci|sfotografuj)[a-zł]*[^.]{0,40}(kod|zdjeci|bitcoin|btc|usdt|krypto|crypto|portfel|wallet)|(wp[lł]a[cć]|wp[lł]at|przelej|przela[cć]|wymien|zamien)[a-zł]*[^.]{0,40}(bitcoin|btc|usdt|krypto|crypto|portfel|wallet|bitomat)|(bitomat|bankomat)[a-zł]* ([a-zł0-9]+ ){0,2}(bitcoin|krypto|crypto))"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "pl-police-fine",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "policj",
+        "mandat",
+        "e-?toll",
+        "fotoradar",
+        "canard",
+        "straz[a-zł]* miejsk",
+        "\\bsad(u|owe|owy)?\\b",
+        "komornik"
+      ],
+      "all": [
+        "(zap[lł]a[cć]|op[lł]a[cć]|uregul|zaleg[lł]|zalegl|nieop[lł]acon|grzywn|\\bkar[aeyę]\\b|naleznos|do zap[lł]aty|wezwani)"
+      ],
+      "weight": 2
+    }
+  ],
+  "brands": [
+    {
+      "name": "PKO Bank Polski",
+      "domains": [
+        "pkobp.pl",
+        "ipko.pl"
+      ],
+      "keywords": [
+        "pko bp",
+        "pko bank",
+        "ipko"
+      ],
+      "phone": "800 302 302",
+      "ibanCountries": [
+        "PL"
+      ]
+    },
+    {
+      "name": "Bank Pekao",
+      "domains": [
+        "pekao.com.pl"
+      ],
+      "keywords": [
+        "pekao",
+        "peopay"
+      ],
+      "phone": "519 222 222",
+      "ibanCountries": [
+        "PL"
+      ]
+    },
+    {
+      "name": "mBank",
+      "domains": [
+        "mbank.pl"
+      ],
+      "keywords": [
+        "mbank"
+      ],
+      "phone": "+48 42 6 300 800",
+      "ibanCountries": [
+        "PL"
+      ]
+    },
+    {
+      "name": "Erste Bank Polska",
+      "domains": [
+        "erste.pl",
+        "santander.pl"
+      ],
+      "keywords": [
+        "erste",
+        "santander"
+      ],
+      "phone": "1 9999",
+      "ibanCountries": [
+        "PL"
+      ]
+    },
+    {
+      "name": "ING Bank Śląski",
+      "domains": [
+        "ing.pl"
+      ],
+      "keywords": [
+        "ing bank",
+        "moje ing"
+      ],
+      "phone": "32 357 00 69",
+      "ibanCountries": [
+        "PL"
+      ]
+    },
+    {
+      "name": "Bank Millennium",
+      "domains": [
+        "bankmillennium.pl"
+      ],
+      "keywords": [
+        "millennium"
+      ],
+      "phone": "801 331 331",
+      "ibanCountries": [
+        "PL"
+      ]
+    },
+    {
+      "name": "Alior Bank",
+      "domains": [
+        "aliorbank.pl"
+      ],
+      "keywords": [
+        "alior"
+      ],
+      "phone": "12 370 70 00",
+      "ibanCountries": [
+        "PL"
+      ]
+    },
+    {
+      "name": "Credit Agricole",
+      "domains": [
+        "credit-agricole.pl"
+      ],
+      "keywords": [
+        "credit agricole",
+        "ca24"
+      ],
+      "phone": "19 019",
+      "ibanCountries": [
+        "PL"
+      ]
+    },
+    {
+      "name": "BLIK",
+      "domains": [
+        "blik.com"
+      ],
+      "keywords": [
+        "blik"
+      ],
+      "ibanCountries": [
+        "PL"
+      ]
+    },
+    {
+      "name": "InPost",
+      "domains": [
+        "inpost.pl"
+      ],
+      "keywords": [
+        "inpost",
+        "paczkomat"
+      ],
+      "phone": "722 444 000",
+      "ibanCountries": [
+        "PL"
+      ]
+    },
+    {
+      "name": "Poczta Polska",
+      "domains": [
+        "poczta-polska.pl",
+        "pocztapolska.pl"
+      ],
+      "keywords": [
+        "poczta polska",
+        "pocztex"
+      ],
+      "phone": "438 420 600",
+      "ibanCountries": [
+        "PL"
+      ]
+    },
+    {
+      "name": "DPD Polska",
+      "domains": [
+        "dpd.com.pl",
+        "dpd.com"
+      ],
+      "keywords": [
+        "dpd"
+      ],
+      "phone": "801 400 373",
+      "ibanCountries": [
+        "PL"
+      ]
+    },
+    {
+      "name": "Allegro",
+      "domains": [
+        "allegro.pl"
+      ],
+      "keywords": [
+        "allegro"
+      ],
+      "ibanCountries": [
+        "PL"
+      ]
+    },
+    {
+      "name": "OLX",
+      "domains": [
+        "olx.pl"
+      ],
+      "keywords": [
+        "olx"
+      ],
+      "ibanCountries": [
+        "PL"
+      ]
+    },
+    {
+      "name": "Krajowa Administracja Skarbowa",
+      "domains": [
+        "podatki.gov.pl"
+      ],
+      "keywords": [
+        "urzad skarbowy",
+        "e-urzad skarbowy",
+        "krajowa administracja skarbowa",
+        "krajowa informacja skarbowa"
+      ],
+      "phone": "22 330 03 30",
+      "ibanCountries": [
+        "PL"
+      ]
+    },
+    {
+      "name": "ZUS",
+      "domains": [
+        "zus.pl"
+      ],
+      "keywords": [
+        "zus",
+        "ezus",
+        "zaklad ubezpieczen spolecznych"
+      ],
+      "phone": "22 560 16 00",
+      "ibanCountries": [
+        "PL"
+      ]
+    },
+    {
+      "name": "NFZ",
+      "domains": [
+        "nfz.gov.pl"
+      ],
+      "keywords": [
+        "nfz",
+        "narodowy fundusz zdrowia"
+      ],
+      "phone": "800 190 590",
+      "ibanCountries": [
+        "PL"
+      ]
+    },
+    {
+      "name": "gov.pl",
+      "domains": [
+        "gov.pl"
+      ],
+      "keywords": [
+        "gov.pl",
+        "mobywatel",
+        "epuap",
+        "profil zaufany"
+      ],
+      "ibanCountries": [
+        "PL"
+      ]
+    },
+    {
+      "name": "e-TOLL",
+      "domains": [
+        "etoll.gov.pl"
+      ],
+      "keywords": [
+        "e-toll",
+        "etoll"
+      ],
+      "phone": "+48 22 460 59 77",
+      "ibanCountries": [
+        "PL"
+      ]
+    },
+    {
+      "name": "Orange",
+      "domains": [
+        "orange.pl"
+      ],
+      "keywords": [
+        "orange"
+      ],
+      "phone": "510 100 100",
+      "ibanCountries": [
+        "PL"
+      ]
+    },
+    {
+      "name": "Play",
+      "domains": [
+        "play.pl"
+      ],
+      "keywords": [
+        "play24",
+        "siec play"
+      ],
+      "phone": "790 500 500",
+      "ibanCountries": [
+        "PL"
+      ]
+    },
+    {
+      "name": "Plus",
+      "domains": [
+        "plus.pl"
+      ],
+      "keywords": [
+        "plus gsm",
+        "siec plus"
+      ],
+      "phone": "601 102 601",
+      "ibanCountries": [
+        "PL"
+      ]
+    },
+    {
+      "name": "T-Mobile",
+      "domains": [
+        "t-mobile.pl"
+      ],
+      "keywords": [
+        "t-mobile",
+        "tmobile"
+      ],
+      "phone": "602 900 000",
+      "ibanCountries": [
+        "PL"
+      ]
+    },
+    {
+      "name": "PGE",
+      "domains": [
+        "gkpge.pl"
+      ],
+      "keywords": [
+        "pge",
+        "pge obrot"
+      ],
+      "phone": "422 222 222",
+      "ibanCountries": [
+        "PL"
+      ]
+    },
+    {
+      "name": "Tauron",
+      "domains": [
+        "tauron.pl"
+      ],
+      "keywords": [
+        "tauron"
+      ],
+      "phone": "32 606 06 06",
+      "ibanCountries": [
+        "PL"
+      ]
+    }
+  ],
+  "bankApps": [
+    "pl.pkobp.iko",
+    "softax.pekao.powerpay",
+    "com.comarch.wrapper.peobiz",
+    "pl.mbank",
+    "pl.bzwbk.bzwbk24",
+    "pl.ing.mojeing",
+    "wit.android.bcpBankingApp.millenniumPL",
+    "pl.aliorbank.aib",
+    "pl.creditagricole.nmobi",
+    "com.finanteq.finance.bgz",
+    "com.getingroup.mobilebanking",
+    "com.revolut.revolut"
+  ],
+  "contacts": {
+    "police": {
+      "name": {
+        "en": "Emergency number (Police)",
+        "el": "Αριθμός έκτακτης ανάγκης (Αστυνομία)"
+      },
+      "phone": "112",
+      "url": "https://www.policja.pl"
+    },
+    "cyberCrime": {
+      "name": {
+        "en": "CERT Polska (report an incident)",
+        "el": "CERT Polska (αναφορά περιστατικού)"
+      },
+      "url": "https://incydent.cert.pl"
+    },
+    "consumer": {
+      "name": {
+        "en": "Consumer advice line (UOKiK)",
+        "el": "Γραμμή συμβουλών καταναλωτή (UOKiK)"
+      },
+      "phone": "801 440 220",
+      "url": "https://prawakonsumenta.uokik.gov.pl"
+    },
+    "dataProtection": {
+      "name": {
+        "en": "Personal Data Protection Office (UODO)",
+        "el": "Αρχή Προστασίας Προσωπικών Δεδομένων (UODO)"
+      },
+      "phone": "606 950 000",
+      "url": "https://uodo.gov.pl"
+    }
+  },
+  "news": [],
+  "companies": [
+    "Orange",
+    "Play",
+    "Plus",
+    "T-Mobile",
+    "PGE",
+    "Tauron",
+    "Enea",
+    "Energa",
+    "PGNiG / myORLEN",
+    "PKO Bank Polski",
+    "Bank Pekao",
+    "mBank",
+    "Erste Bank Polska",
+    "ING Bank Śląski",
+    "Bank Millennium"
+  ]
+}

@@ -1,0 +1,655 @@
+{
+  "schema": 1,
+  "type": "region",
+  "version": 2026121401,
+  "issuedAt": "2026-12-14",
+  "country": "DE",
+  "callingCode": "+49",
+  "languages": [
+    "de"
+  ],
+  "premiumPrefixes": [
+    "+49900",
+    "+49137"
+  ],
+  "scamPatterns": [
+    {
+      "id": "de-courier-fee",
+      "category": "courier",
+      "language": "*",
+      "any": [
+        "paket",
+        "sendung",
+        "zustell",
+        "lieferung",
+        "\\bzoll",
+        "dhl",
+        "hermes",
+        "\\bdpd\\b",
+        "\\bgls\\b",
+        "deutsche post"
+      ],
+      "all": [
+        "(gebuhr|nachporto|(be)?zahlen sie|zahlung (von|uber|erforderlich|ausstehend)|begleichen|bestatigen sie|aktualisieren sie|adresse ([a-zß]+ ){0,2}(unvollstandig|falsch|fehlerhaft|ungultig|bestatigen|aktualisieren)|unvollstandige adresse|zustellung ([a-zß]+ ){0,3}(fehlgeschlagen|nicht moglich|ausgesetzt|gestoppt)|konnte nicht zugestellt)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "de-bank-lock",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "konto",
+        "karte",
+        "bank",
+        "online-?banking",
+        "zugang",
+        "sparkasse",
+        "volksbank",
+        "raiffeisenbank",
+        "\\btan\\b",
+        "pushtan",
+        "phototan"
+      ],
+      "all": [
+        "(gesperrt|sperrung|eingeschrankt|deaktiviert|blockiert|verifizier|bestatigen sie|reaktivier|ungewohnlich|verdachtig|aktualisieren sie|handlungsbedarf)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "de-tan-update",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(pushtan|phototan|chiptan|smstan|cardtan|s-?id-?check|tan-?verfahren|sicherheitsverfahren|securego|bestsign|freigabe-?app)[^.]{0,60}(lauft ab|ablauf|abgelaufen|aktualisier|erneuer|umstell|freischalt|reaktivier|verlier)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "de-tax-refund",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "finanzamt",
+        "elster",
+        "bundeszentralamt",
+        "\\bbzst\\b",
+        "steuer",
+        "rentenversicherung"
+      ],
+      "all": [
+        "(ruckerstattung|erstattung|ruckzahlung|guthaben|nachzahlung|saumnis|mahnung|pfandung|vollstreckung|neuberechnung|handlungsbedarf)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "de-broadcast-fee",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "rundfunkbeitrag",
+        "beitragsservice",
+        "\\bgez\\b",
+        "ard,? zdf"
+      ],
+      "all": [
+        "(ruckstand|ruckstandig|mahnung|vollstreckung|ruckerstattung|erstattung|bezahl|zahlung|bankdaten|lastschrift|sepa)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "de-police-fine",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "polizei",
+        "\\bbka\\b",
+        "bundeskriminalamt",
+        "staatsanwalt",
+        "gericht",
+        "inkasso"
+      ],
+      "all": [
+        "(strafe|bußgeld|bussgeld|haftbefehl|verfahren gegen|kaution|zahlung|uberweis|pfandung)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "de-utility-cut",
+      "category": "utility",
+      "language": "*",
+      "any": [
+        "strom",
+        "\\bgas\\b",
+        "energie",
+        "stadtwerke",
+        "abschlag",
+        "zahlerstand"
+      ],
+      "all": [
+        "(sperr|abschalt|abstell|unterbrech|einstellung der (versorgung|lieferung)|ruckstand|unbezahlt|offen(e|er|en)? (betrag|rechnung|forderung)|mahnung|ruckerstattung|guthaben)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "de-family-new-number",
+      "category": "family_new_number",
+      "language": "*",
+      "any": [
+        "\\b(mama|papa|mami|papi|mutti|vati|mama und papa|oma|opa)\\b"
+      ],
+      "all": [
+        "(neue (handy|telefon)?nummer|neues handy|handy (ist )?(kaputt|ins wasser|ins klo|verloren|gestohlen|weg)|nummer (ist )?geandert|alte nummer ([a-zß]+ ){0,3}(loschen|nicht mehr))"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "de-prize",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "gewonnen",
+        "gewinnspiel",
+        "gewinner",
+        "verlosung",
+        "hauptgewinn"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "de-prize-strong",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "herzlichen gluckwunsch",
+        "sie haben gewonnen",
+        "du hast gewonnen",
+        "sie wurden ausgewahlt",
+        "du wurdest ausgewahlt",
+        "glucklich(e|er|en) gewinner"
+      ],
+      "all": [
+        "(€|euro|gutschein|iphone|preis|gewinn|bargeld)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "de-investment",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "krypto",
+        "bitcoin",
+        "trading",
+        "investier",
+        "rendite"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "de-investment-strong",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "garantiert(e|en)? (rendite|gewinn|ertrag)",
+        "sicher(e|en)? (rendite|gewinn)",
+        "\\d+\\s*%\\s*(rendite|gewinn)",
+        "\\d+\\s*%\\s*(pro|im|je|in der) (monat|woche|tag)",
+        "passives einkommen",
+        "geld (zu |in [a-zß]+ )?verdoppeln"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "de-urgency",
+      "category": "urgency",
+      "language": "*",
+      "any": [
+        "sofort",
+        "dringend",
+        "umgehend",
+        "unverzuglich",
+        "innerhalb von 24",
+        "binnen 24",
+        "innerhalb (der nachsten )?48",
+        "letzte (mahnung|warnung|erinnerung|aufforderung)",
+        "nur noch heute",
+        "heute noch"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "de-code-request",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(sende|senden|schick|nenn|gib|geben sie|teil|sag|leite|leiten)[a-zß]*[^.]{0,30}(\\bcode\\b|\\bpin\\b|\\btan\\b|passwort|kennwort|bestatigungscode|sms-code)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "de-account-link",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(klicken sie|tippen sie|melden sie sich|loggen sie sich|hier einloggen|uber den (folgenden |unten stehenden )?link|unter folgendem link|folgen sie dem link)"
+      ],
+      "all": [
+        "(konto|karte|online-?banking|bank|zugang|kundendaten|sicherheitsverfahren)"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "de-pay-untraceable",
+      "category": "payment_method",
+      "language": "*",
+      "all": [
+        "(paysafe|gutscheinkarte|guthabenkarte|geschenkkarte|gift ?card|(karte[a-zß]*|code[a-zß]*|gutschein[a-zß]*|voucher) ([a-zß]+ ){0,2}(google ?play|apple|itunes|steam|amazon|paysafe)|(google ?play|apple|itunes|steam) ?([a-zß]+ ){0,2}(karte|code|gutschein|gift|card|voucher)|bitcoin|\\bbtc\\b|\\busdt\\b|krypto|crypto|western union|moneygram|ria money)",
+        "((bezahl|zahl|begleich|kauf|besorg|hol)[a-zß]*[^.]{0,40}(paysafe|gutschein|gift|karte|voucher|bitcoin|btc|usdt|krypto|crypto|western|moneygram)|(schick|send|nenn|gib |geben sie|teil|fotografier|rubbel|kratz)[a-zß]*+(?! (sie |du |ihr |uns )?(niemals|nie|keine?n?|nicht))[^.]{0,40}(code|foto|ruckseite|bitcoin|btc|usdt|krypto|crypto|wallet)|(einzahl|uberweis|tausch|wechsel)[a-zß]*[^.]{0,40}(bitcoin|btc|usdt|krypto|crypto|wallet|automat))"
+      ],
+      "weight": 3
+    }
+  ],
+  "brands": [
+    {
+      "name": "DHL",
+      "domains": [
+        "dhl.de",
+        "dhl.com"
+      ],
+      "keywords": [
+        "dhl"
+      ],
+      "phone": "0228 4333112",
+      "ibanCountries": [
+        "DE"
+      ]
+    },
+    {
+      "name": "Deutsche Post",
+      "domains": [
+        "deutschepost.de"
+      ],
+      "keywords": [
+        "deutsche post"
+      ],
+      "ibanCountries": [
+        "DE"
+      ]
+    },
+    {
+      "name": "Hermes",
+      "domains": [
+        "myhermes.de",
+        "hermesworld.com"
+      ],
+      "keywords": [
+        "hermes"
+      ],
+      "ibanCountries": [
+        "DE"
+      ]
+    },
+    {
+      "name": "DPD",
+      "domains": [
+        "dpd.de",
+        "dpd.com"
+      ],
+      "keywords": [
+        "dpd"
+      ],
+      "ibanCountries": [
+        "DE"
+      ]
+    },
+    {
+      "name": "GLS",
+      "domains": [
+        "gls-pakete.de",
+        "gls-group.eu",
+        "gls-group.com"
+      ],
+      "keywords": [
+        "gls"
+      ],
+      "ibanCountries": [
+        "DE"
+      ]
+    },
+    {
+      "name": "Sparkasse",
+      "domains": [
+        "sparkasse.de"
+      ],
+      "keywords": [
+        "sparkasse",
+        "s-pushtan"
+      ],
+      "ibanCountries": [
+        "DE"
+      ]
+    },
+    {
+      "name": "Volksbanken Raiffeisenbanken",
+      "domains": [
+        "vr.de"
+      ],
+      "keywords": [
+        "volksbank",
+        "raiffeisenbank",
+        "vr banking",
+        "vr-banking"
+      ],
+      "ibanCountries": [
+        "DE"
+      ]
+    },
+    {
+      "name": "Deutsche Bank",
+      "domains": [
+        "deutsche-bank.de",
+        "db.com"
+      ],
+      "keywords": [
+        "deutsche bank"
+      ],
+      "phone": "069 910 10000",
+      "ibanCountries": [
+        "DE"
+      ]
+    },
+    {
+      "name": "Commerzbank",
+      "domains": [
+        "commerzbank.de"
+      ],
+      "keywords": [
+        "commerzbank"
+      ],
+      "phone": "069 5 8000 8000",
+      "ibanCountries": [
+        "DE"
+      ]
+    },
+    {
+      "name": "Postbank",
+      "domains": [
+        "postbank.de"
+      ],
+      "keywords": [
+        "postbank"
+      ],
+      "ibanCountries": [
+        "DE"
+      ]
+    },
+    {
+      "name": "ING Deutschland",
+      "domains": [
+        "ing.de"
+      ],
+      "keywords": [
+        "ing-diba",
+        "ing deutschland"
+      ],
+      "phone": "069 34 22 24",
+      "ibanCountries": [
+        "DE"
+      ]
+    },
+    {
+      "name": "DKB",
+      "domains": [
+        "dkb.de"
+      ],
+      "keywords": [
+        "dkb"
+      ],
+      "ibanCountries": [
+        "DE"
+      ]
+    },
+    {
+      "name": "comdirect",
+      "domains": [
+        "comdirect.de"
+      ],
+      "keywords": [
+        "comdirect"
+      ],
+      "ibanCountries": [
+        "DE"
+      ]
+    },
+    {
+      "name": "N26",
+      "domains": [
+        "n26.com"
+      ],
+      "keywords": [
+        "n26"
+      ],
+      "ibanCountries": [
+        "DE"
+      ]
+    },
+    {
+      "name": "ELSTER / Finanzamt",
+      "domains": [
+        "elster.de"
+      ],
+      "keywords": [
+        "elster",
+        "finanzamt"
+      ],
+      "ibanCountries": [
+        "DE"
+      ]
+    },
+    {
+      "name": "Bundeszentralamt für Steuern",
+      "domains": [
+        "bzst.de"
+      ],
+      "keywords": [
+        "bundeszentralamt fur steuern",
+        "bzst"
+      ],
+      "ibanCountries": [
+        "DE"
+      ]
+    },
+    {
+      "name": "Deutsche Rentenversicherung",
+      "domains": [
+        "deutsche-rentenversicherung.de"
+      ],
+      "keywords": [
+        "rentenversicherung",
+        "drv"
+      ],
+      "phone": "0800 1000 4800",
+      "ibanCountries": [
+        "DE"
+      ]
+    },
+    {
+      "name": "Bundesagentur für Arbeit",
+      "domains": [
+        "arbeitsagentur.de"
+      ],
+      "keywords": [
+        "arbeitsagentur",
+        "agentur fur arbeit",
+        "familienkasse"
+      ],
+      "phone": "0800 4 555500",
+      "ibanCountries": [
+        "DE"
+      ]
+    },
+    {
+      "name": "ARD ZDF Deutschlandradio Beitragsservice",
+      "domains": [
+        "rundfunkbeitrag.de"
+      ],
+      "keywords": [
+        "rundfunkbeitrag",
+        "beitragsservice",
+        "gez"
+      ],
+      "phone": "01806 999 555 10",
+      "ibanCountries": [
+        "DE"
+      ]
+    },
+    {
+      "name": "Telekom",
+      "domains": [
+        "telekom.de",
+        "telekom.com"
+      ],
+      "keywords": [
+        "telekom"
+      ],
+      "ibanCountries": [
+        "DE"
+      ]
+    },
+    {
+      "name": "Vodafone",
+      "domains": [
+        "vodafone.de"
+      ],
+      "keywords": [
+        "vodafone"
+      ],
+      "phone": "0800 172 1212",
+      "ibanCountries": [
+        "DE"
+      ]
+    },
+    {
+      "name": "O2",
+      "domains": [
+        "o2online.de"
+      ],
+      "keywords": [
+        "o2",
+        "telefonica"
+      ],
+      "phone": "089 78 79 79 400",
+      "ibanCountries": [
+        "DE"
+      ]
+    },
+    {
+      "name": "1&1",
+      "domains": [
+        "1und1.de"
+      ],
+      "keywords": [
+        "1&1",
+        "1und1"
+      ],
+      "ibanCountries": [
+        "DE"
+      ]
+    },
+    {
+      "name": "E.ON",
+      "domains": [
+        "eon.de"
+      ],
+      "keywords": [
+        "e.on",
+        "eon"
+      ],
+      "ibanCountries": [
+        "DE"
+      ]
+    },
+    {
+      "name": "Vattenfall",
+      "domains": [
+        "vattenfall.de"
+      ],
+      "keywords": [
+        "vattenfall"
+      ],
+      "ibanCountries": [
+        "DE"
+      ]
+    },
+    {
+      "name": "EnBW",
+      "domains": [
+        "enbw.com"
+      ],
+      "keywords": [
+        "enbw"
+      ],
+      "phone": "0721 72586001",
+      "ibanCountries": [
+        "DE"
+      ]
+    }
+  ],
+  "bankApps": [
+    "com.starfinanz.smob.android.sfinanzstatus",
+    "com.starfinanz.mobile.android.pushtan",
+    "de.fiduciagad.banking.vr",
+    "com.db.pwcc.dbmobile",
+    "com.db.pbc.phototan.db",
+    "de.commerzbanking.mobil",
+    "de.postbank.banking",
+    "de.ingdiba.bankingapp",
+    "com.dkbcodefactory.banking",
+    "de.comdirect.app",
+    "de.number26.android",
+    "com.revolut.revolut"
+  ],
+  "contacts": {
+    "police": {
+      "name": {
+        "el": "Αστυνομία",
+        "en": "Police"
+      },
+      "phone": "110"
+    },
+    "consumer": {
+      "name": {
+        "el": "Κέντρα Προστασίας Καταναλωτή (Verbraucherzentrale)",
+        "en": "Consumer advice centres (Verbraucherzentrale)"
+      },
+      "url": "https://www.verbraucherzentrale.de/wissen/digitale-welt/phishingradar/phishingradar-aktuelle-warnungen-6059"
+    },
+    "dataProtection": {
+      "name": {
+        "el": "Ομοσπονδιακός Επίτροπος Προστασίας Δεδομένων (BfDI)",
+        "en": "Federal Commissioner for Data Protection (BfDI)"
+      },
+      "phone": "0228 997799 0",
+      "url": "https://www.bfdi.bund.de",
+      "email": "poststelle@bfdi.bund.de"
+    }
+  },
+  "news": [],
+  "companies": [
+    "Telekom",
+    "Vodafone",
+    "O2",
+    "1&1",
+    "E.ON",
+    "Vattenfall",
+    "EnBW",
+    "Sparkasse",
+    "Volksbank",
+    "Deutsche Bank",
+    "Commerzbank",
+    "Postbank",
+    "ING",
+    "DKB"
+  ]
+}

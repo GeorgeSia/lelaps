@@ -1,0 +1,662 @@
+{
+  "schema": 1,
+  "type": "region",
+  "country": "SK",
+  "version": 2026121401,
+  "issuedAt": "2026-12-14",
+  "callingCode": "+421",
+  "languages": [
+    "sk"
+  ],
+  "premiumPrefixes": [],
+  "scamPatterns": [
+    {
+      "id": "sk-courier-fee",
+      "category": "courier",
+      "language": "*",
+      "any": [
+        "zasielk",
+        "balik",
+        "\\bposta\\b",
+        "packeta",
+        "\\bdpd\\b",
+        "\\bgls\\b",
+        "\\bsps\\b",
+        "dorucen",
+        "colnic"
+      ],
+      "all": [
+        "(doplat|uhrad(te|it)|zaplat(te|it)|poplat|\\bclo\\b|coln\\w* (poplat|konan)|potvrd(te|it) (adres|doruc|udaj)|aktualiz|(nespravn|neuplnn|chybn|nedostatocn)\\w* adres|over(te|it) adres|preplanuj|presmeruj|dopln(te|it) (adres|udaj))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "sk-bank-lock",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "\\bucet",
+        "\\buct",
+        "kart",
+        "bank",
+        "internet ?banking",
+        "prihlas",
+        "george"
+      ],
+      "all": [
+        "(zablokovan|zablokuje|blokovan|pozastaven|obmedzen\\w* (pristup|ucet|uct)|deaktivova|over(te|it) (svoj|svoju|vas|vasu|udaj|totoznost|ucet|kart)|potvrd(te|it) (svoj|svoju|vas|vasu|udaj|totoznost)|neobvykl|podozriv\\w* (transakc|platb|prihlas|aktivit)|neopravnen\\w* (pristup|transakc|prihlas))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "sk-safe-account",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(bezpecn|ochrann|rezervn|docasn|zabezpecen)\\w* (bankov\\w* )?(ucet|uct)"
+      ],
+      "all": [
+        "(preve|prevod|presun|vyber|vybrat|vloz|vklad|uloz|posl)"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "sk-tax-refund",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "financn\\w* sprav",
+        "danov\\w* urad",
+        "financne riaditelstvo",
+        "slovensko\\.sk",
+        "socialn\\w* poistov",
+        "zdravotn\\w* poistov",
+        "\\bvszp\\b"
+      ],
+      "all": [
+        "(preplat|vratenie|vratit|vratime|nedoplat|pokut|dlh|nezaplaten|vymahan|exekuc|(cak|nevybaven)\\w* platb)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "sk-utility-cut",
+      "category": "utility",
+      "language": "*",
+      "any": [
+        "elektrin",
+        "\\bplyn",
+        "\\bzse\\b",
+        "\\bspp\\b",
+        "\\bsse\\b",
+        "\\bvse\\b",
+        "energi",
+        "faktur",
+        "vodarn"
+      ],
+      "all": [
+        "(odpojen|odpojim|prerusen|preruse|vypnut|nedoplat|nezaplaten|po splatnost|upomienk)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "sk-family-new-number",
+      "category": "family_new_number",
+      "language": "*",
+      "any": [
+        "\\bmami\\b",
+        "\\bmamk",
+        "\\bmamick",
+        "\\bmama\\b",
+        "\\boci\\b",
+        "\\bocko\\b",
+        "\\btato\\b",
+        "\\bbabk",
+        "\\bbabi\\b",
+        "\\bdedk",
+        "\\bdedo\\b"
+      ],
+      "all": [
+        "(nov\\w* (cisl|telefon|mobil)|toto je moje (nove )?cisl|uloz(te)? si (toto|moje|nove) cisl|(rozbil|pokazil|stratil|ukradli)\\w* (sa )?(mi )?(som )?(telefon|mobil)|(telefon|mobil) (sa )?(mi )?(rozbil|pokazil|spadol))"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "sk-prize",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "vyhral",
+        "\\bvyhr[auy]\\b",
+        "odmen",
+        "zrebovan",
+        "losovan",
+        "sutaz"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "sk-prize-strong",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "gratulujem",
+        "blahozelam",
+        "vyhrali ste",
+        "vyhral(a)? si",
+        "stastn\\w* vyherc",
+        "boli ste vybran"
+      ],
+      "all": [
+        "(\\bcen[auy]\\b|odmen|darcek|€|\\beur|poukaz|iphone|vyhr)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "sk-investment",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "kryptomen",
+        "bitcoin",
+        "investic",
+        "investova",
+        "garantovan\\w* (vynos|zisk)",
+        "pasivn\\w* prij"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "sk-investment-strong",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "garantovan\\w* (vynos|zisk|zhodnoten)",
+        "ist\\w* zisk",
+        "\\d+\\s*%\\s*(mesacne|za mesiac|denne|tyzdenne|za tyzden)",
+        "zdvojnas",
+        "bez rizika"
+      ],
+      "all": [
+        "(invest|vynos|zisk|zhodnot|obchodov|krypto|bitcoin|trading|platform)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "sk-urgency",
+      "category": "urgency",
+      "language": "*",
+      "any": [
+        "\\bihned",
+        "okamzite",
+        "urgentn",
+        "do 24 ?(hod|h\\b)",
+        "este dnes",
+        "posledn\\w* (upozornen|vyzv|sanc|moznost)",
+        "dnes do polnoci",
+        "bezodkladne"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "sk-code-request",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "\\b(posli|poslite|povedz|povedzte|nadiktuj|nadiktujte|napis|napiste|prepis|prepiste|preposli|preposlite)\\b[^.]{0,30}(kod|\\bpin\\b|heslo|\\botp\\b|\\bsms\\b)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "sk-vote-code",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "hlasuj",
+        "hlasovan",
+        "zahlasuj",
+        "daj (jej|mu|nam) hlas"
+      ],
+      "all": [
+        "(\\bkod|\\bsms\\b|overovac|\\botp\\b)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "sk-police-fine",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "polici",
+        "policajn",
+        "dopravn\\w* (priestup|prestup|inspektorat)",
+        "\\bradar",
+        "rychlost",
+        "myt[oa]\\b",
+        "dialnicn\\w* (znamk|poplat)",
+        "e-?znamk"
+      ],
+      "all": [
+        "(pokut|zaplat|uhrad|nezaplaten|priestup|nedoplat|neplatn)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "sk-marketplace-buyer",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "bazos",
+        "inzerat",
+        "\\bsbazar",
+        "marketplace",
+        "vinted"
+      ],
+      "all": [
+        "(prijat\\w* (platb|peniaz)|prevzat\\w* (platb|peniaz)|zaplatil(a)? som|platb\\w* (bola |je )?(odoslan|pripraven|cak)|kurier\\w* (vyzdvihne|si vyzdvihne|pride)|bezpecn\\w* (platb|nakup|predaj)|zadaj(te)? (udaje|cislo) (o |z )?kart)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "sk-pay-untraceable",
+      "category": "payment_method",
+      "language": "*",
+      "all": [
+        "(paysafe|darcekov\\w* (kart|poukaz)|gift ?card|(kart\\w*|kod\\w*|voucher\\w*|poukaz\\w*) (\\w+ ){0,2}(google ?play|apple|itunes|steam|amazon|paysafe)|(google ?play|apple|itunes|steam) (\\w+ ){0,2}(kart|kod|gift|card|voucher|poukaz)|bitcoin|\\bbtc\\b|\\busdt\\b|kryptomen|crypto|western union|moneygram)",
+        "((zaplat|uhrad|platb|plat(te|it))\\w*[^.]{0,40}(paysafe|darcek|gift|kart|voucher|poukaz|bitcoin|btc|usdt|krypto|crypto|western|moneygram)|\\b(posli|poslite|nadiktuj|nadiktujte|napis|napiste|odfot|vyfot|zoskrab|zotri)\\w*[^.]{0,40}(kod|fotk|fotograf|zadn|bitcoin|btc|usdt|krypto|crypto|penazenk|wallet)|\\b(vloz|vlozte|previest|prevedte|prevod|zamen|kup|kupte)\\w*[^.]{0,40}(bitcoin|btc|usdt|krypto|crypto|wallet|penazenk|bitcoinomat|atm)|(atm|bitcoinomat|automat)\\w* (\\w+ ){0,2}(bitcoin|krypto|crypto))"
+      ],
+      "weight": 3
+    }
+  ],
+  "brands": [
+    {
+      "name": "Slovenská pošta",
+      "domains": [
+        "posta.sk"
+      ],
+      "keywords": [
+        "slovenska posta",
+        "posta.sk"
+      ],
+      "phone": "0850 122 413",
+      "ibanCountries": [
+        "SK"
+      ]
+    },
+    {
+      "name": "Packeta",
+      "domains": [
+        "packeta.sk",
+        "packeta.com"
+      ],
+      "keywords": [
+        "packeta",
+        "zasielkovna"
+      ],
+      "phone": "+421 221 201 135",
+      "ibanCountries": [
+        "SK"
+      ]
+    },
+    {
+      "name": "DPD",
+      "domains": [
+        "dpd.sk",
+        "dpd.com"
+      ],
+      "keywords": [
+        "dpd"
+      ],
+      "ibanCountries": [
+        "SK"
+      ]
+    },
+    {
+      "name": "GLS",
+      "domains": [
+        "gls-group.com",
+        "gls-group.eu"
+      ],
+      "keywords": [
+        "gls"
+      ],
+      "phone": "+421 45 52 42 500",
+      "ibanCountries": [
+        "SK"
+      ]
+    },
+    {
+      "name": "SPS (Slovak Parcel Service)",
+      "domains": [
+        "sps-sro.sk"
+      ],
+      "keywords": [
+        "slovak parcel service",
+        "sps"
+      ],
+      "ibanCountries": [
+        "SK"
+      ]
+    },
+    {
+      "name": "Slovenská sporiteľňa",
+      "domains": [
+        "slsp.sk"
+      ],
+      "keywords": [
+        "slovenska sporitelna",
+        "sporitelna",
+        "slsp",
+        "george"
+      ],
+      "phone": "0850 111 888",
+      "ibanCountries": [
+        "SK"
+      ]
+    },
+    {
+      "name": "VÚB banka",
+      "domains": [
+        "vub.sk"
+      ],
+      "keywords": [
+        "vub banka",
+        "vub"
+      ],
+      "phone": "0850 123 000",
+      "ibanCountries": [
+        "SK"
+      ]
+    },
+    {
+      "name": "Tatra banka",
+      "domains": [
+        "tatrabanka.sk"
+      ],
+      "keywords": [
+        "tatra banka",
+        "tatrabanka"
+      ],
+      "phone": "0800 00 1100",
+      "ibanCountries": [
+        "SK"
+      ]
+    },
+    {
+      "name": "ČSOB",
+      "domains": [
+        "csob.sk"
+      ],
+      "keywords": [
+        "csob"
+      ],
+      "phone": "02 5966 8844",
+      "ibanCountries": [
+        "SK"
+      ]
+    },
+    {
+      "name": "365.bank",
+      "domains": [
+        "365.bank"
+      ],
+      "keywords": [
+        "365.bank",
+        "365 bank",
+        "postova banka"
+      ],
+      "ibanCountries": [
+        "SK"
+      ]
+    },
+    {
+      "name": "Prima banka",
+      "domains": [
+        "primabanka.sk"
+      ],
+      "keywords": [
+        "prima banka",
+        "primabanka"
+      ],
+      "phone": "0850 700 007",
+      "ibanCountries": [
+        "SK"
+      ]
+    },
+    {
+      "name": "UniCredit Bank",
+      "domains": [
+        "unicreditbank.sk"
+      ],
+      "keywords": [
+        "unicredit"
+      ],
+      "phone": "+421 2 6920 2090",
+      "ibanCountries": [
+        "SK"
+      ]
+    },
+    {
+      "name": "mBank",
+      "domains": [
+        "mbank.sk"
+      ],
+      "keywords": [
+        "mbank"
+      ],
+      "phone": "0850 60 60 50",
+      "ibanCountries": [
+        "SK"
+      ]
+    },
+    {
+      "name": "Finančná správa",
+      "domains": [
+        "financnasprava.sk"
+      ],
+      "keywords": [
+        "financna sprava",
+        "financne riaditelstvo",
+        "danovy urad"
+      ],
+      "phone": "048 4317 222",
+      "ibanCountries": [
+        "SK"
+      ]
+    },
+    {
+      "name": "Sociálna poisťovňa",
+      "domains": [
+        "socpoist.sk"
+      ],
+      "keywords": [
+        "socialna poistovna",
+        "socpoist"
+      ],
+      "ibanCountries": [
+        "SK"
+      ]
+    },
+    {
+      "name": "VšZP",
+      "domains": [
+        "vszp.sk"
+      ],
+      "keywords": [
+        "vszp",
+        "vseobecna zdravotna poistovna"
+      ],
+      "phone": "0850 003 003",
+      "ibanCountries": [
+        "SK"
+      ]
+    },
+    {
+      "name": "slovensko.sk",
+      "domains": [
+        "slovensko.sk"
+      ],
+      "keywords": [
+        "slovensko.sk"
+      ],
+      "phone": "+421 2 35 803 083",
+      "ibanCountries": [
+        "SK"
+      ]
+    },
+    {
+      "name": "Slovak Telekom",
+      "domains": [
+        "telekom.sk"
+      ],
+      "keywords": [
+        "telekom",
+        "slovak telekom"
+      ],
+      "phone": "0800 123 456",
+      "ibanCountries": [
+        "SK"
+      ]
+    },
+    {
+      "name": "Orange",
+      "domains": [
+        "orange.sk"
+      ],
+      "keywords": [
+        "orange"
+      ],
+      "phone": "+421 905 905 905",
+      "ibanCountries": [
+        "SK"
+      ]
+    },
+    {
+      "name": "O2",
+      "domains": [
+        "o2.sk"
+      ],
+      "keywords": [
+        "o2"
+      ],
+      "ibanCountries": [
+        "SK"
+      ]
+    },
+    {
+      "name": "4ka",
+      "domains": [
+        "4ka.sk"
+      ],
+      "keywords": [
+        "4ka"
+      ],
+      "phone": "0950 950 950",
+      "ibanCountries": [
+        "SK"
+      ]
+    },
+    {
+      "name": "ZSE",
+      "domains": [
+        "zse.sk"
+      ],
+      "keywords": [
+        "zse",
+        "zapadoslovenska energetika"
+      ],
+      "ibanCountries": [
+        "SK"
+      ]
+    },
+    {
+      "name": "SPP",
+      "domains": [
+        "spp.sk"
+      ],
+      "keywords": [
+        "spp",
+        "slovensky plynarensky priemysel"
+      ],
+      "phone": "0850 111 363",
+      "ibanCountries": [
+        "SK"
+      ]
+    },
+    {
+      "name": "Bazoš",
+      "domains": [
+        "bazos.sk"
+      ],
+      "keywords": [
+        "bazos"
+      ]
+    }
+  ],
+  "bankApps": [
+    "sk.slsp.georgego",
+    "com.slsp.mtoken",
+    "sk.vub.mobile",
+    "sk.vub.banking",
+    "sk.tb.ib.tatraandroid",
+    "sk.tb.businessbanking",
+    "sk.raiffeisen.ib.androidwrapper",
+    "com.zentity.sbank.csobsk",
+    "sk.csob.smarttoken",
+    "bank.sk365.app",
+    "com.zentity.pabk",
+    "sk.primabanka.penazenka",
+    "hr.asseco.android.jimba.mUCI.sk",
+    "hr.asseco.android.jimba.mUCI.sme.sk",
+    "sk.mbank",
+    "sk.fio.sb2",
+    "com.revolut.revolut"
+  ],
+  "contacts": {
+    "police": {
+      "name": {
+        "en": "Police",
+        "el": "Αστυνομία"
+      },
+      "phone": "158"
+    },
+    "cyberCrime": {
+      "name": {
+        "en": "SK-CERT (National Cyber Security Centre)",
+        "el": "SK-CERT (Εθνικό Κέντρο Κυβερνοασφάλειας)"
+      },
+      "url": "https://www.sk-cert.sk/sk/rady-a-navody/nahlasit-incident/index.html",
+      "email": "incident@nbu.gov.sk"
+    },
+    "consumer": {
+      "name": {
+        "en": "Slovak Trade Inspection (SOI)",
+        "el": "Σλοβακική Επιθεώρηση Εμπορίου (SOI)"
+      },
+      "url": "https://www.soi.sk"
+    },
+    "dataProtection": {
+      "name": {
+        "en": "Office for Personal Data Protection of the Slovak Republic",
+        "el": "Γραφείο Προστασίας Προσωπικών Δεδομένων της Σλοβακίας"
+      },
+      "url": "https://dataprotection.gov.sk"
+    }
+  },
+  "news": [],
+  "companies": [
+    "Slovak Telekom",
+    "Orange",
+    "O2",
+    "4ka",
+    "ZSE",
+    "SPP",
+    "SSE",
+    "VSE",
+    "Slovenská sporiteľňa",
+    "VÚB banka",
+    "Tatra banka",
+    "ČSOB",
+    "Prima banka",
+    "mBank"
+  ]
+}

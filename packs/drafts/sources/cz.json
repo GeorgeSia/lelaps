@@ -1,0 +1,59 @@
+{
+  "country": "CZ",
+  "brands": {
+    "Zásilkovna": {"phone": "https://www.zasilkovna.cz/kontakty"},
+    "DPD": {"phone": "https://www.dpd.com/cz/cs/kontakt/"},
+    "Česká spořitelna": {"phone": "https://www.csas.cz/cs/kontakty"},
+    "ČSOB": {"phone": "https://www.csob.cz/portal/kontakty"},
+    "Komerční banka": {"phone": "https://www.kb.cz/cs/o-bance/kontakty"},
+    "Raiffeisenbank": {"phone": "https://www.rb.cz/en/podpora/kontakty"},
+    "Air Bank": {"phone": "https://www.airbank.cz/kontakty/"},
+    "Fio banka": {"phone": "https://www.fio.cz/kontakty"},
+    "mBank": {"phone": "https://www.mbank.cz/kontakt/"},
+    "Finanční správa": {"domains": "https://financnisprava.gov.cz/cs/financni-sprava/kontakty"},
+    "ČSSZ": {"phone": "https://www.cssz.gov.cz/kontakty"},
+    "VZP": {"phone": "https://www.vzp.cz/kontakty"},
+    "ČEZ": {"phone": "https://www.cez.cz/cs/kontakty"},
+    "E.ON": {"phone": "https://www.eon.cz/kontakty"},
+    "PRE": {"phone": "https://www.pre.cz/cs/kontakty/"},
+    "O2": {"phone": "https://www.o2.cz/osobni/kontakty"},
+    "T-Mobile": {"phone": "https://www.t-mobile.cz/kontakty"},
+    "Vodafone": {"phone": "https://www.vodafone.cz/kontakty/"}
+  },
+  "bankApps": {
+    "cz.csas.georgego": "https://play.google.com/store/apps/details?id=cz.csas.georgego",
+    "cz.csob.smart": "https://play.google.com/store/apps/details?id=cz.csob.smart",
+    "cz.csob.smartklic": "https://play.google.com/store/apps/details?id=cz.csob.smartklic",
+    "cz.kb.ndb": "https://play.google.com/store/apps/details?id=cz.kb.ndb",
+    "cz.kb.paatproduction": "https://play.google.com/store/apps/details?id=cz.kb.paatproduction",
+    "eu.inmite.prj.kb.mobilbank": "https://play.google.com/store/apps/details?id=eu.inmite.prj.kb.mobilbank",
+    "cz.rb.app.smartphonebanking": "https://play.google.com/store/apps/details?id=cz.rb.app.smartphonebanking",
+    "cz.moneta.smartbanka": "https://play.google.com/store/apps/details?id=cz.moneta.smartbanka",
+    "cz.airbank.android": "https://play.google.com/store/apps/details?id=cz.airbank.android",
+    "cz.fio.sb2": "https://play.google.com/store/apps/details?id=cz.fio.sb2",
+    "hr.asseco.android.jimba.mUCI.cz": "https://play.google.com/store/apps/details?id=hr.asseco.android.jimba.mUCI.cz",
+    "cz.mbank": "https://play.google.com/store/apps/details?id=cz.mbank",
+    "com.revolut.revolut": "https://play.google.com/store/apps/details?id=com.revolut.revolut"
+  },
+  "contacts": {
+    "police": "https://ctu.gov.cz/sites/default/files/obsah/soubory-ke-stazeni/barevne_linky.pdf",
+    "cyberCrime": "https://csirt.cz/cs/hlaseni-incidentu/",
+    "consumer": "https://coi.gov.cz/kontakty/",
+    "dataProtection": "https://uoou.gov.cz/kontakt"
+  },
+  "premiumPrefixes": "https://ctu.gov.cz/sites/default/files/obsah/soubory-ke-stazeni/barevne_linky.pdf",
+  "notes": [
+    "Phones: every brand phone was read on the company's own contact page (2026-12-14). Bank apps: each Play page was opened; title and developer match the bank (George Česko / Česká spořitelna; ČSOB Smart and ČSOB Smart Key / ČSOB; KB+, KB Klíč, Mobilní banka / Komerční banka; Raiffeisen bankovnictví / Raiffeisenbank; Smart Banka / MONETA Money Bank; My Air / Air Bank; Fio Smartbanking CZ / Fio banka; Smart Banking / UniCredit Bank Czech Republic and Slovakia; mBank CZ / mBank S.A.; Revolut / Revolut Ltd). The UniCredit and mBank package names were taken from the Play links on the banks' own homepages.",
+    "Phone left out, could not confirm on the official site: Česká pošta (ceskaposta.cz shows a CAPTCHA to automated readers; a third-party copy shows +420 954 292 103, NOT verified), MONETA (moneta.cz returns 403; 224 443 636 appears only in contract PDFs and directories), UniCredit Bank (unicreditbank.cz returns 403; a search snippet of its contact page shows +420 221 210 031), PPL (no phone on ppl.cz; chatbot and form only), Finanční správa (contact index has no single info line). Reviewer: please confirm these by hand and add if correct.",
+    "ČSOB phone is the Infolinka 495 300 300; the 24/7 security line for fraud and card blocking is +420 495 800 111. Komerční banka: 955 551 505 is the number on the Czech contact page; the English page and directories show 800 521 521 (domestic) / +420 955 559 550 (abroad), so the KB number should be double-checked. Air Bank 24/7 blocking line: +420 547 134 134. Raiffeisenbank 24/7 blocking: +420 412 446 402. Fio misuse line: +420 224 346 392.",
+    "Domains: ceskaposta.cz, balikovna.cz, packeta.com, bazos.cz, financnisprava.cz (redirects to financnisprava.gov.cz), cssz.cz (redirects to cssz.gov.cz), eon.cz, pre.cz, zasilkovna.cz, unicreditbank.cz checked live. cpost.cz (used in Česká pošta email info@cpost.cz), dpd.cz and vinted.cz did not answer an automated check; dpd.com/cz is DPD's live Czech site. Please confirm these three.",
+    "Police: 158 = Policie ČR (ČTÚ leaflet on emergency numbers, updated 1.6.2022). policie.gov.cz returned 503 during research, so the police source is the ČTÚ leaflet; police warnings were read through search results only.",
+    "cyberCrime: CSIRT.CZ (national CERT, run by CZ.NIC) has an online report form and no phone for the public. NÚKIB (nukib.gov.cz) takes incident reports only via portal.nukib.gov.cz since 1.11.2025 and mainly for regulated entities; for money already lost, victims should call the police on 158. Reviewer may prefer the police cybercrime page instead.",
+    "consumer: ČOI advice line +420 222 703 404 is open only Monday and Wednesday 8-16. dataProtection: 234 665 800 is the ÚOOÚ GDPR consultation line (Tue and Thu 13:00-15:30); the switchboard +420 234 665 111 gives no advice.",
+    "premiumPrefixes: ČTÚ leaflet 'Barevné, informační a tísňové linky' (decree 117/2007 Sb.): 900 and 906 business/competition services, 908 one-off price (voting), 909 adult services; price set by the 4th and 5th digits. The 2026 numbering plan text itself could not be opened (old URL 404).",
+    "noCallRegister: none. Since 1.1.2022 (enforced from July 2022) Czechia uses opt-in: firms may make marketing calls only to people who agreed in the public subscriber directory (through their operator). There is no list to join; complaints go to ČTÚ (https://ctu.gov.cz/nevyzadane-marketingove-hovory-navod). The app could show this as advice instead of a register.",
+    "Scam patterns are based on: Česká pošta and Balíkovna fake parcel SMS warnings (ČT24, Policie ČR smishing page policie.gov.cz/kyberkriminalita/podvodne-sms-zpravy); Finanční správa warnings about fake tax refund emails and SMS (financnisprava.gov.cz news 2025-2026, e.g. 'podvodnici-opet-slibuji-vraceni-dani', asking for a 250 Kč 'fee' and reply within 24 hours); Policie ČR 'Falešný bankéř a policista' and 'Zastav. Zavěs. Zkontroluj.' warnings (safe account, bitcoin ATM / vkladomat); KB security news on fake tax refund and fake calls; Bazoš/Vinted fake buyer 'receive payment' scams reported by banks and police. 'Ahoj mami' new-number scam is widely reported by Czech police. Patterns were tested against 17 scam and 18 normal Czech messages; only false hit is the weak (weight 1) investment pattern on a normal fund statement.",
+    "Search budget ran out during research, so some checks above (KB number conflict, Česká pošta phone) are left to the reviewer.",
+    "Companies list: Bohemia Energy (bankrupt 2021) and innogy (now E.ON) were left out on purpose."
+  ]
+}

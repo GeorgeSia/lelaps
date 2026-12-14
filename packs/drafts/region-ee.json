@@ -1,0 +1,640 @@
+{
+  "schema": 1,
+  "type": "region",
+  "country": "EE",
+  "version": 2026121401,
+  "issuedAt": "2026-12-14",
+  "callingCode": "+372",
+  "languages": [
+    "et",
+    "ru",
+    "en"
+  ],
+  "premiumPrefixes": [
+    "+372900"
+  ],
+  "scamPatterns": [
+    {
+      "id": "ee-courier-fee",
+      "category": "courier",
+      "language": "*",
+      "any": [
+        "\\bpak(k|i)(?!um)",
+        "saadetis",
+        "omniva",
+        "smartpost",
+        "\\bdpd\\b",
+        "\\btolli",
+        "kuller",
+        "посылк",
+        "отправлени",
+        "таможн"
+      ],
+      "all": [
+        "(maks(a|ke|ta|ma)\\b|tasu(ge|da|mata)\\b|lisatasu|tollimaks|kinnita(ge|da)\\b|uuenda(ge|da)\\b|tapsusta|aadress[a-z]* (on )?(vale|puudulik|ebatais)|(vale|puudulik|ebatais)[a-z]* aadress|оплат|пошлин|подтверд|обнов[а-я]* (адрес|данн)|(неверн|неполн)[а-я]* адрес|адрес[а-я]* (неполн|неверн))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "ee-bank-lock",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "konto",
+        "pangakaart",
+        "\\bkaart",
+        "internetipank",
+        "\\bpank",
+        "smart-?id",
+        "mobiil-?id",
+        "сч[её]т",
+        "карт",
+        "банк"
+      ],
+      "all": [
+        "(blokeeri|lukust|peatat|suletakse|sulgeme|kahtlane (tehing|sisselog|tegevus|makse)|kinnita(ge|da|mine)? (oma )?(isik|andme|konto)|uuenda(ge|da)? (oma )?(andme|konto)|заблокир|блокир|приостановл|подозрительн|подтверд[а-я]* (личност|данн)|обнов[а-я]* данн)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "ee-code-request",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(?<!ara )(?<!arge )(saat(a|ke)|utle|utel|oelge|kirjuta|dikteeri)[a-z]*[^.]{0,30}(\\bpin|(?<!soodus)(?<!kinke)kood|parool)",
+        "(sisesta|kinnita)[a-z]*[^.]{0,40}(smart-?id|smart id|mobiil-?id)[^.]{0,30}(\\bpin|kood)",
+        "(?<!не )(сообщ|назов|скаж|продикту|отправ|пришл|напиш)[а-я]*[^.]{0,30}(пин|код|пароль)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "ee-tax-refund",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "maksu- ?ja tolliamet",
+        "maksuamet",
+        "\\be?mta\\b",
+        "eesti\\.ee",
+        "sotsiaalkindlustusamet",
+        "налогов[а-я]* (департамент|управлени|служб)",
+        "департамент[а-я]* (налог|социальн)"
+      ],
+      "all": [
+        "(tagastus|tagasimaks|enammakst|volgnevus|\\bvolg|trahv|maksmata|huvitis|toetus|возврат|задолженн|долг|штраф|переплат|компенсац|пособи)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "ee-police-safe-account",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "politsei",
+        "\\bppa\\b",
+        "uurija",
+        "полици",
+        "следовател"
+      ],
+      "all": [
+        "(turvalis[a-z]* kontole|ohutu[a-z]* kontole|kanna[a-z]* (raha )?ule|sularaha|kriminaal|kahtlusalune|pakiautomaati|kaart[a-z]* (kullerile|ule anda)|безопасн[а-я]* сч[её]т|переве(д|ст)|наличн|уголовн|подозрева|почтомат|пакоавтомат)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "ee-utility-cut",
+      "category": "utility",
+      "language": "*",
+      "any": [
+        "elektr",
+        "enefit",
+        "eesti energia",
+        "elektrilevi",
+        "tallinna vesi",
+        "\\bvesi",
+        "\\barve",
+        "электр",
+        "водоснабжен",
+        "водоканал",
+        "сч[её]т за"
+      ],
+      "all": [
+        "(maksmata|tasumata|volgnevus|\\bvolg|viivis|задолженн|неоплачен|просроч|долг)",
+        "(katkest|valja ?lulit|peata|sulge|отключ|приостанов)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "ee-family-new-number",
+      "category": "family_new_number",
+      "language": "*",
+      "any": [
+        "\\bema\\b",
+        "\\bemme\\b",
+        "\\bemps\\b",
+        "\\bisa\\b",
+        "\\bissi\\b",
+        "vanaema",
+        "мама",
+        "мам\\b",
+        "папа",
+        "бабушк"
+      ],
+      "all": [
+        "(uus (number|telefon|\\bnr)|uue[a-z]* (numbri|telefoni)|telefon[a-z]* (on |lak?ks |laks )?(katki|vett)|vahetasin (numbri|telefoni)|see on (mu|minu) uus|новы(и|и) номер|нов(ыи|ои) телефон|номер (поменял|сменил)|(поменял|сменил)[а-я]* номер|телефон (сломал|разбил|утонул)|(сломал|разбил|утопил)[а-я]* телефон)"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "ee-prize",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "voit(sid|nud|ja)",
+        "auhind",
+        "\\bloosi",
+        "выигр",
+        "приз",
+        "розыгрыш"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "ee-prize-strong",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "onnitleme",
+        "olete voitnud",
+        "oled voitnud",
+        "te voitsite",
+        "sa voitsid",
+        "вы выиграли",
+        "вы стали победител",
+        "поздравляем[,!]? вы"
+      ],
+      "all": [
+        "(auhind|kingitus|\\bloos|€|\\beur|kinkekaart|приз|подар|розыгрыш|евро)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "ee-investment",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "krupto",
+        "bitcoin",
+        "investeeri",
+        "garanteeritud tootlus",
+        "криптовалют",
+        "инвестиц",
+        "биткоин"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "ee-investment-strong",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "garanteeritud[a-z]* (tootlus|kasum|tulu)",
+        "kindl[a-z]* (tootlus|kasum)\\b",
+        "riskivaba",
+        "\\d+ ?% (kuus|paevas|nadalas)",
+        "kahekordista",
+        "гарантированн[а-я]* (доход|прибыл)",
+        "без риска",
+        "\\d+ ?% в (месяц|день|неделю)",
+        "удвои"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "ee-urgency",
+      "category": "urgency",
+      "language": "*",
+      "any": [
+        "koheselt",
+        "viivitamatult",
+        "24 tunni jooksul",
+        "tana(se)? paeva jooksul",
+        "hiljemalt tana",
+        "viimane (hoiatus|meeldetuletus|teade)",
+        "срочно",
+        "немедленно",
+        "в течение 24",
+        "последнее (предупреждение|напоминание)"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "ee-pay-untraceable",
+      "category": "payment_method",
+      "language": "*",
+      "all": [
+        "(paysafe|kinkekaar|gift ?card|(kaart[a-z]*|kood[a-z]*|voucher) ([a-z]+ ){0,2}(google ?play|apple|itunes|steam|amazon|paysafe)|(google ?play|apple|itunes|steam) ([a-z]+ ){0,2}(kaart|kood|gift|card|voucher)|bitcoin|\\bbtc\\b|\\busdt\\b|kruptoraha|kruptovara|crypto|western union|moneygram|подарочн[а-я]* карт|криптовалют|биткоин)",
+        "((maks|tasu|osta)[a-z]*[^.]{0,40}(paysafe|kinkekaar|gift|kaart|voucher|bitcoin|btc|usdt|krupto|crypto|western|moneygram)|(?<!ara )(?<!arge )(saat|utle|utel|oelge|kirjuta|pildista|kraabi)[a-z]*[^.]{0,40}(kood|pilt|foto|bitcoin|btc|usdt|krupto|crypto|rahakot|wallet)|(kanna|vaheta|pane|sisesta)[a-z]*[^.]{0,40}(bitcoin|btc|usdt|krupto|crypto|rahakot|wallet|automaat)|(оплат|купи|куп)[а-я]*[^.]{0,40}(карт|крипт|биткоин|usdt|btc)|(?<!не )(отправ|пришл|сфотограф|сотр|скаж|назов)[а-я]*[^.]{0,40}(код|фото|снимок|кошел)|(перевед|переве[сд]т|внес|положи)[а-я]*[^.]{0,40}(крипт|биткоин|usdt|btc|кошел|банкомат))"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "ee-account-link",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(vajuta|kliki|logi sisse|sisene|uuenda (oma )?andmed|нажмите|перейдите по ссылке|войдите)"
+      ],
+      "all": [
+        "(konto|pangakaart|internetipank|\\bpank|smart-?id|mobiil-?id|сч[её]т|карт|банк)"
+      ],
+      "weight": 1
+    }
+  ],
+  "brands": [
+    {
+      "name": "Swedbank",
+      "domains": [
+        "swedbank.ee",
+        "swedbank.com"
+      ],
+      "keywords": [
+        "swedbank"
+      ],
+      "phone": "6 310 310",
+      "ibanCountries": [
+        "EE"
+      ]
+    },
+    {
+      "name": "SEB",
+      "domains": [
+        "seb.ee"
+      ],
+      "keywords": [
+        "seb pank",
+        "seb"
+      ],
+      "phone": "665 5100",
+      "ibanCountries": [
+        "EE"
+      ]
+    },
+    {
+      "name": "LHV",
+      "domains": [
+        "lhv.ee"
+      ],
+      "keywords": [
+        "lhv"
+      ],
+      "phone": "6 800 400",
+      "ibanCountries": [
+        "EE"
+      ]
+    },
+    {
+      "name": "Luminor",
+      "domains": [
+        "luminor.ee"
+      ],
+      "keywords": [
+        "luminor"
+      ],
+      "ibanCountries": [
+        "EE"
+      ]
+    },
+    {
+      "name": "Coop Pank",
+      "domains": [
+        "cooppank.ee"
+      ],
+      "keywords": [
+        "coop pank",
+        "cooppank"
+      ],
+      "phone": "669 0966",
+      "ibanCountries": [
+        "EE"
+      ]
+    },
+    {
+      "name": "Citadele",
+      "domains": [
+        "citadele.ee"
+      ],
+      "keywords": [
+        "citadele"
+      ],
+      "ibanCountries": [
+        "EE"
+      ]
+    },
+    {
+      "name": "Bigbank",
+      "domains": [
+        "bigbank.ee"
+      ],
+      "keywords": [
+        "bigbank"
+      ],
+      "ibanCountries": [
+        "EE"
+      ]
+    },
+    {
+      "name": "Omniva",
+      "domains": [
+        "omniva.ee"
+      ],
+      "keywords": [
+        "omniva",
+        "eesti post",
+        "омнива"
+      ],
+      "phone": "661 6616",
+      "ibanCountries": [
+        "EE"
+      ]
+    },
+    {
+      "name": "DPD",
+      "domains": [
+        "dpd.ee",
+        "dpd.com"
+      ],
+      "keywords": [
+        "dpd"
+      ],
+      "phone": "613 0012",
+      "ibanCountries": [
+        "EE"
+      ]
+    },
+    {
+      "name": "SmartPosti",
+      "domains": [
+        "smartposti.ee",
+        "smartpost.ee"
+      ],
+      "keywords": [
+        "smartposti",
+        "smartpost",
+        "itella"
+      ],
+      "phone": "60 11 000",
+      "ibanCountries": [
+        "EE"
+      ]
+    },
+    {
+      "name": "Maksu- ja Tolliamet",
+      "domains": [
+        "emta.ee"
+      ],
+      "keywords": [
+        "maksu- ja tolliamet",
+        "maksuamet",
+        "tolliamet",
+        "emta"
+      ],
+      "phone": "880 0811",
+      "ibanCountries": [
+        "EE"
+      ]
+    },
+    {
+      "name": "Politsei- ja Piirivalveamet",
+      "domains": [
+        "politsei.ee"
+      ],
+      "keywords": [
+        "politsei- ja piirivalveamet",
+        "politsei"
+      ],
+      "ibanCountries": [
+        "EE"
+      ]
+    },
+    {
+      "name": "Smart-ID",
+      "domains": [
+        "smart-id.com",
+        "skidsolutions.eu"
+      ],
+      "keywords": [
+        "smart-id",
+        "smart id",
+        "sk id solutions"
+      ],
+      "phone": "715 1606",
+      "ibanCountries": [
+        "EE"
+      ]
+    },
+    {
+      "name": "eesti.ee",
+      "domains": [
+        "eesti.ee"
+      ],
+      "keywords": [
+        "eesti.ee",
+        "riigiportaal"
+      ],
+      "ibanCountries": [
+        "EE"
+      ]
+    },
+    {
+      "name": "Sotsiaalkindlustusamet",
+      "domains": [
+        "sotsiaalkindlustusamet.ee"
+      ],
+      "keywords": [
+        "sotsiaalkindlustusamet"
+      ],
+      "phone": "612 1360",
+      "ibanCountries": [
+        "EE"
+      ]
+    },
+    {
+      "name": "Telia",
+      "domains": [
+        "telia.ee"
+      ],
+      "keywords": [
+        "telia"
+      ],
+      "ibanCountries": [
+        "EE"
+      ]
+    },
+    {
+      "name": "Elisa",
+      "domains": [
+        "elisa.ee"
+      ],
+      "keywords": [
+        "elisa"
+      ],
+      "phone": "6 600 600",
+      "ibanCountries": [
+        "EE"
+      ]
+    },
+    {
+      "name": "Tele2",
+      "domains": [
+        "tele2.ee"
+      ],
+      "keywords": [
+        "tele2"
+      ],
+      "phone": "6866 866",
+      "ibanCountries": [
+        "EE"
+      ]
+    },
+    {
+      "name": "Enefit (Eesti Energia)",
+      "domains": [
+        "enefit.ee",
+        "energia.ee"
+      ],
+      "keywords": [
+        "enefit",
+        "eesti energia"
+      ],
+      "phone": "777 4040",
+      "ibanCountries": [
+        "EE"
+      ]
+    },
+    {
+      "name": "Elektrilevi",
+      "domains": [
+        "elektrilevi.ee"
+      ],
+      "keywords": [
+        "elektrilevi"
+      ],
+      "phone": "777 1545",
+      "ibanCountries": [
+        "EE"
+      ]
+    },
+    {
+      "name": "Tallinna Vesi",
+      "domains": [
+        "tallinnavesi.ee",
+        "tvesi.ee"
+      ],
+      "keywords": [
+        "tallinna vesi"
+      ],
+      "phone": "626 2200",
+      "ibanCountries": [
+        "EE"
+      ]
+    },
+    {
+      "name": "ERR",
+      "domains": [
+        "err.ee"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Postimees",
+      "domains": [
+        "postimees.ee"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Delfi",
+      "domains": [
+        "delfi.ee"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Õhtuleht",
+      "domains": [
+        "ohtuleht.ee"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Äripäev",
+      "domains": [
+        "aripaev.ee"
+      ],
+      "linksOnly": true
+    }
+  ],
+  "bankApps": [
+    "com.swedbank",
+    "se.seb.estonia",
+    "ee.lhv.lhv",
+    "com.luminorgroup.luminor",
+    "ee.cooppank.mbankapp",
+    "lv.citadele.mobile",
+    "com.smart_id"
+  ],
+  "contacts": {
+    "police": {
+      "name": {
+        "en": "Police and Border Guard Board (emergency number)",
+        "el": "Αστυνομία και Συνοριοφυλακή (αριθμός έκτακτης ανάγκης)"
+      },
+      "phone": "112",
+      "url": "https://www.politsei.ee"
+    },
+    "cyberCrime": {
+      "name": {
+        "en": "CERT-EE (Information System Authority)",
+        "el": "CERT-EE (Αρχή Πληροφοριακών Συστημάτων της Εσθονίας)"
+      },
+      "email": "cert@cert.ee",
+      "url": "https://www.ria.ee/kuberturvalisus/kuberintsidentide-kasitlemine-cert-ee/kuberintsidendist-teavitamine"
+    },
+    "consumer": {
+      "name": {
+        "en": "Consumer Protection and Technical Regulatory Authority (TTJA)",
+        "el": "Αρχή Προστασίας Καταναλωτή και Τεχνικής Εποπτείας (TTJA)"
+      },
+      "phone": "620 1707",
+      "url": "https://ttja.ee",
+      "email": "info@ttja.ee"
+    },
+    "dataProtection": {
+      "name": {
+        "en": "Data Protection Inspectorate",
+        "el": "Επιθεώρηση Προστασίας Δεδομένων της Εσθονίας"
+      },
+      "phone": "5620 2341",
+      "url": "https://www.aki.ee",
+      "email": "info@aki.ee"
+    }
+  },
+  "news": [],
+  "companies": [
+    "Telia",
+    "Elisa",
+    "Tele2",
+    "Enefit (Eesti Energia)",
+    "Elektrilevi",
+    "Alexela",
+    "Elenger",
+    "220 Energia",
+    "Swedbank",
+    "SEB",
+    "LHV",
+    "Luminor",
+    "Coop Pank",
+    "Bigbank"
+  ]
+}

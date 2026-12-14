@@ -1,0 +1,60 @@
+{
+  "country": "AT",
+  "brands": {
+    "Österreichische Post": {
+      "phone": "https://www.post.at/k/c/kontakt"
+    },
+    "DPD Austria": {
+      "phone": "https://www.dpd.com/at/de/support/kontakt/"
+    },
+    "Erste Bank und Sparkassen": {
+      "phone": "https://www.sparkasse.at/sicherheitscenter/hilfe-im-notfall"
+    },
+    "BAWAG": {
+      "phone": "https://www.bawag.at/bawag/kontakte"
+    },
+    "ORF-Beitrag (OBS)": {
+      "phone": "https://www.obs.at/kontakt"
+    },
+    "A1": {
+      "phone": "https://www.a1.net/kontakt"
+    },
+    "Magenta": {
+      "phone": "https://www.magenta.at/hilfe-service/service"
+    },
+    "EVN": {
+      "phone": "https://www.evn.at/home/kontakt-zur-evn"
+    },
+    "ÖGK": {
+      "domains": "https://www.gesundheitskasse.at/ (redirects to www.oegk.at)"
+    },
+    "Wiener Netze": {
+      "domains": "https://www.wienenergie.at/privat/hilfe-und-kontakt/kontakt-servicezentren/"
+    }
+  },
+  "bankApps": {
+    "at.erstebank.george": "https://play.google.com/store/apps/details?id=at.erstebank.george",
+    "at.rsg.pfp": "https://play.google.com/store/apps/details?id=at.rsg.pfp",
+    "com.bankaustria.android.olb": "https://play.google.com/store/apps/details?id=com.bankaustria.android.olb",
+    "at.volksbank.volksbankmobile": "https://play.google.com/store/apps/details?id=at.volksbank.volksbankmobile",
+    "com.revolut.revolut": "https://play.google.com/store/apps/details?id=com.revolut.revolut"
+  },
+  "contacts": {
+    "police": "https://www.bmi.gv.at/202/start.html",
+    "cyberCrime": "https://bundeskriminalamt.at/602/start.aspx",
+    "consumer": "https://vki.at/",
+    "dataProtection": "https://www.dsb.gv.at/kontakt"
+  },
+  "premiumPrefixes": "https://www.rtr.at/TKP/was_wir_tun/telekommunikation/nummerierung/nationaleRufnummern/nationaleRufnummern.de.html",
+  "notes": [
+    "Security: every page used is https and opened without any certificate warning; no TLS check was bypassed (no curl -k). No fact here comes from a plain-http or insecure page.",
+    "Draft made 2026-12-14. Web search budget ran out during research; phones were taken only from pages fetched directly from the company's own site.",
+    "Phones: Post 0800 010 100 (post.at contact: 'Hotline: +43 800 010 100'), DPD 05 03 73 420 ('Serviceline für Privatkunden'), Erste Bank und Sparkassen 05 0100 53333 (sparkasse.at Sicherheitscenter: 'Bei Betrug und Datendiebstahl: 05 0100-53333' - this is the group fraud/helpdesk line, not the general branch line; reviewer please confirm it is valid for every Sparkasse), BAWAG +43 (0)5 99 05-995, OBS (ORF-Beitrag) 050 200 800, A1 0800 664 100 (A1 also lists 0800 664 500 'Sicherheits-Serviceline' for cyber threats), Magenta 0676 2000 (Serviceline: bills, contracts), EVN 0800 800 100.",
+    "No phone: Raiffeisen (each Raiffeisenbank has own number; contact page is JavaScript), Bank Austria (403 to fetch), easybank, Volksbank, Drei, Wien Energie (page lists only fault lines: Wiener Netze 0800 500 600 power cuts, heat 0800 500 751), BMF/FinanzOnline, ÖGK, ID Austria.",
+    "Bank apps: George (at.erstebank.george), Mein ELBA (at.rsg.pfp, linked from raiffeisen.at), Bank Austria MobileBanking, Volksbank hausbanking all confirmed on Google Play. BAWAG and easybank packages not found (guessed ids 404) - reviewer may add them. Revolut kept as in the Greek pack.",
+    "Contacts: police 133 (bmi.gv.at: 'Polizei: 133 ... Euro-Notruf: 112'). Cybercrime: Cybercrime-Meldestelle of the Bundeskriminalamt, against-cybercrime@bmi.gv.at; the page says formal criminal complaints cannot yet be filed there - victims go to any police station. Consumer: VKI (vki.at, phone not found on the page; Watchlist Internet (watchlist-internet.at) returned 403 but is the main Austrian scam-warning site - reviewer may prefer it). DSB phone +43 1 52 152-0 written in national form 01 52 152 0.",
+    "noCallRegister omitted: the Austrian 'Robinsonliste' (§ 151 GewO, kept by the WKO) only covers addressed advertising mail from address publishers / direct marketing firms, not phone calls (WKO page could not be fetched, so this is from general knowledge - please check). Marketing calls to consumers without prior consent are already illegal (§ 174 TKG 2021); complaints go to the Fernmeldebüro. The RTR 'ECG-Liste' is for e-mail.",
+    "Premium prefixes: RTR lists (0)900, (0)901, (0)930, (0)931, (0)939 as 'frei kalkulierbare Mehrwertdienste'. 0939 is the adult range. Tariff-capped ranges 0810/0820/0821 left out (used by real hotlines).",
+    "Scam patterns: same German core as DE plus Austrian names (FinanzOnline, ID Austria/Handy-Signatur, ÖGK/e-card, ORF-Beitrag/GIS, Klimabonus, George/ELBA/pushTAN/cardTAN). Sources: sparkasse.at Sicherheitscenter (fake calls/messages, fraud line), volksbank.at news 'Achtung vor Betrugsversuchen' (Dec 2025 phishing warning), BK Cybercrime-Meldestelle page; Watchlist Internet could not be read (403), so Austrian-specific wording is from widely known campaigns and should be checked against watchlist-internet.at. 'ogk' is the normalised form of 'ÖGK'."
+  ]
+}

@@ -1,0 +1,730 @@
+{
+  "schema": 1,
+  "type": "region",
+  "country": "SE",
+  "version": 2026121401,
+  "issuedAt": "2026-12-14",
+  "callingCode": "+46",
+  "languages": [
+    "sv",
+    "en"
+  ],
+  "premiumPrefixes": [
+    "+46900",
+    "+46939",
+    "+46944",
+    "+4699"
+  ],
+  "scamPatterns": [
+    {
+      "id": "se-courier-fee",
+      "category": "courier",
+      "language": "*",
+      "any": [
+        "paket",
+        "forsandelse",
+        "leverans",
+        "\\btull",
+        "postnord",
+        "instabox",
+        "budbee",
+        "\\bdhl\\b",
+        "parcel",
+        "package",
+        "delivery",
+        "shipment"
+      ],
+      "all": [
+        "(betala|obetald|avgift|tullavgift|fraktavgift|slutfor (betalningen|leveransen)|uppdatera (din |dina )?(adress|leveransuppgifter|uppgifter)|bekrafta (din |dina )?(adress|leveransuppgifter|uppgifter)|(ofullstandig|felaktig|ogiltig|saknad) (adress|postnummer)|omleverans|boka (om|ny) leverans|\\bpay\\b|payment required|\\bfee\\b|customs|update (your )?(address|details)|confirm (your )?(address|details)|incomplete address|reschedule)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "se-bank-lock",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "konto",
+        "\\bkort",
+        "bankid",
+        "\\bbank",
+        "inloggning",
+        "swish",
+        "account",
+        "\\bcard\\b"
+      ],
+      "all": [
+        "(sparr(at|ats|as|ad|ade|des)\\b|blockera(t|ts|d|de)\\b|(kontot|kortet|bankid) (har |ar )?(blivit |tillfalligt )?(last|lasts|avstangt|inaktiverat|stangt|stangts)|inaktiver|verifiera|bekrafta (din |dina |ditt )?(identitet|uppgifter|konto)|ovanlig (aktivitet|inloggning)|misstankt (aktivitet|transaktion|inloggning|kop)|(bankid|certifikat)[^.]{0,30}(gar ut|har gatt ut|upphor|maste fornyas)|forny[a-z]* (ditt )?bankid|suspended|blocked|\\blocked\\b|verify (your )?(account|identity)|unusual activity)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "se-gov-tax",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "skatteverket",
+        "kronofogden",
+        "forsakringskassan",
+        "pensionsmyndigheten",
+        "transportstyrelsen",
+        "trangselskatt",
+        "infrastrukturavgift",
+        "polisen",
+        "\\bcsn\\b",
+        "parkeringsbot",
+        "felparkering",
+        "\\btax\\b"
+      ],
+      "all": [
+        "(aterbaring|aterbetalning|\\brefund|\\bskuld|obetald|betalningsforelaggande|forfallen|restskatt|indrivning|utmatning|\\bbot(en|er|erna)?\\b|sanktionsavgift|\\bfine\\b|penalty|ersattning (vantar|att hamta)|du har ratt till)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "se-utility-cut",
+      "category": "utility",
+      "language": "*",
+      "any": [
+        "vattenfall",
+        "e\\.?on\\b",
+        "fortum",
+        "ellevio",
+        "elrakning",
+        "elavtal",
+        "elrakningen",
+        "\\bstrom",
+        "fjarrvarme",
+        "electricity"
+      ],
+      "all": [
+        "(avstang|stangs av|stanger av|kommer att (stangas|brytas)|bryts|stromavbrott (pa grund av|pga)|disconnect|cut off|shut off)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "se-family-new-number",
+      "category": "family_new_number",
+      "language": "*",
+      "any": [
+        "\\b(mamma|pappa|mamsen|morsan|farsan|mormor|farmor|morfar|farfar|mum|mom|dad)\\b"
+      ],
+      "all": [
+        "(nytt (nummer|mobilnummer|telefonnummer)|nya (nummer|mobilnummer|telefonnummer)|bytt (nummer|telefonnummer|mobilnummer)|tappat (min |mitt )?(telefon|mobil)|tappade (min |mitt )?(telefon|mobil)|(telefon|mobil)(en)? (gick|har gatt) sonder|(telefonen|mobilen) (ar trasig|ar sonder|ar borta)|new (number|phone)|lost my phone|broke my phone)"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "se-prize",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "vunnit",
+        "vinnare",
+        "\\bvinst",
+        "lotteri",
+        "utlottning",
+        "utvald",
+        "you have won",
+        "winner"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "se-prize-strong",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "du har vunnit",
+        "du ar (en av )?(var|vara|dagens|veckans) (lyckliga )?vinnare",
+        "grattis[^.]{0,30}(vunnit|vinnare|utvald)",
+        "congratulations[^.]{0,30}(won|winner|selected)",
+        "you have won"
+      ],
+      "all": [
+        "(pris|\\bvinst|presentkort|iphone|\\bkr\\b|kronor|\\bsek\\b|\\$|€|gift ?card|reward|beloning)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "se-investment",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "krypto",
+        "bitcoin",
+        "investera",
+        "investering",
+        "avkastning",
+        "passiv inkomst",
+        "trading",
+        "crypto"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "se-investment-strong",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "garanterad (avkastning|vinst|inkomst)",
+        "riskfri (investering|avkastning|vinst)",
+        "\\d+ ?% (per|i|varje|om) (manad|manaden|vecka|veckan|dag|dagen)",
+        "dubbla (dina pengar|din insats)",
+        "guaranteed (return|profit)",
+        "\\d+ ?% (per|a|every) (month|week|day)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "se-urgency",
+      "category": "urgency",
+      "language": "*",
+      "any": [
+        "omedelbart",
+        "snarast",
+        "inom 24 (timmar|h)",
+        "inom 48 (timmar|h)",
+        "senast (idag|i dag|ikvall)",
+        "sista (paminnelsen?|varningen?|chansen)",
+        "bradskande",
+        "agera nu",
+        "\\burgent",
+        "within 24 hours",
+        "final notice"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "se-code-request",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(skicka|\\bge\\b|uppge|las upp|beratta|\\bsag\\b|lamna ut)[^.]{0,30}(\\bkod|koden|\\bpin|\\botp|engangskod|sakerhetskod|kontrollkod)",
+        "(send|give|tell|read)[^.]{0,30}(\\bcode|\\bpin\\b|\\botp\\b)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "se-account-link",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(klicka (har|pa lanken|pa lank)|logga in (har|via lanken|pa lanken)|folj lanken|uppdatera (dina uppgifter|din information)|click here|log in here)"
+      ],
+      "all": [
+        "(konto|\\bkort|bankid|\\bbank|inloggning|account|\\bcard\\b)"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "se-safe-account",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(sakert|skyddat|tillfalligt|sakerhets|reserv) ?konto",
+        "safe account",
+        "secure account"
+      ],
+      "all": [
+        "(flytta|overfor|overfora|satt over|satta over|skicka|swisha|transfer|move)"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "se-pay-untraceable",
+      "category": "payment_method",
+      "language": "*",
+      "all": [
+        "(paysafe|presentkort|gift ?card|(kort|kod|koder|voucher) ([a-z]+ ){0,2}(google ?play|apple|itunes|steam|amazon|paysafe)|(google ?play|apple|itunes|steam) ([a-z]+ ){0,2}(kort|kod|gift|card|voucher)|bitcoin|\\bbtc\\b|\\busdt\\b|kryptovaluta|krypto|crypto|western union|moneygram)",
+        "((betala|betalning|betalar|\\bpay)[a-z]*[^.]{0,40}(paysafe|gift ?card|voucher|bitcoin|btc|usdt|krypto|crypto|western|moneygram)|(skicka|\\bge\\b|uppge|las upp|fotografera|ta (en )?bild|skrapa|send|scratch)[a-z]*[^.]{0,40}(\\bkod|koden|koderna|bild|foto|bitcoin|btc|usdt|krypto|crypto|planbok|wallet|code)|(satt in|satta in|overfor|flytta|vaxla|konvertera|deposit|transfer)[a-z]*[^.]{0,40}(bitcoin|btc|usdt|krypto|crypto|planbok|wallet|automat|atm)|bitcoinautomat|kryptoautomat|bitcoin ?atm)"
+      ],
+      "weight": 3
+    }
+  ],
+  "brands": [
+    {
+      "name": "PostNord",
+      "domains": [
+        "postnord.se",
+        "postnord.com"
+      ],
+      "keywords": [
+        "postnord",
+        "post nord"
+      ],
+      "phone": "0771 33 33 10",
+      "ibanCountries": [
+        "SE"
+      ]
+    },
+    {
+      "name": "Budbee",
+      "domains": [
+        "budbee.com"
+      ],
+      "keywords": [
+        "budbee"
+      ],
+      "phone": "010 147 77 00",
+      "ibanCountries": [
+        "SE"
+      ]
+    },
+    {
+      "name": "Instabox",
+      "domains": [
+        "instabox.com",
+        "instabox.io",
+        "instabox.se"
+      ],
+      "keywords": [
+        "instabox"
+      ],
+      "ibanCountries": [
+        "SE"
+      ]
+    },
+    {
+      "name": "Skatteverket",
+      "domains": [
+        "skatteverket.se"
+      ],
+      "keywords": [
+        "skatteverket",
+        "skatteupplysningen"
+      ],
+      "phone": "0771 567 567",
+      "ibanCountries": [
+        "SE"
+      ]
+    },
+    {
+      "name": "Kronofogden",
+      "domains": [
+        "kronofogden.se"
+      ],
+      "keywords": [
+        "kronofogden"
+      ],
+      "phone": "0771 73 73 00",
+      "ibanCountries": [
+        "SE"
+      ]
+    },
+    {
+      "name": "Försäkringskassan",
+      "domains": [
+        "forsakringskassan.se"
+      ],
+      "keywords": [
+        "forsakringskassan"
+      ],
+      "phone": "0771 524 524",
+      "ibanCountries": [
+        "SE"
+      ]
+    },
+    {
+      "name": "Pensionsmyndigheten",
+      "domains": [
+        "pensionsmyndigheten.se"
+      ],
+      "keywords": [
+        "pensionsmyndigheten"
+      ],
+      "phone": "0771 776 776",
+      "ibanCountries": [
+        "SE"
+      ]
+    },
+    {
+      "name": "Polisen",
+      "domains": [
+        "polisen.se"
+      ],
+      "keywords": [
+        "polisen"
+      ],
+      "phone": "114 14",
+      "ibanCountries": [
+        "SE"
+      ]
+    },
+    {
+      "name": "Transportstyrelsen",
+      "domains": [
+        "transportstyrelsen.se"
+      ],
+      "keywords": [
+        "transportstyrelsen",
+        "trangselskatt"
+      ],
+      "ibanCountries": [
+        "SE"
+      ]
+    },
+    {
+      "name": "BankID",
+      "domains": [
+        "bankid.com"
+      ],
+      "keywords": [
+        "bankid",
+        "bank-id",
+        "mobilt bankid"
+      ],
+      "ibanCountries": [
+        "SE"
+      ]
+    },
+    {
+      "name": "Swish",
+      "domains": [
+        "swish.nu"
+      ],
+      "keywords": [
+        "swish"
+      ],
+      "ibanCountries": [
+        "SE"
+      ]
+    },
+    {
+      "name": "Swedbank",
+      "domains": [
+        "swedbank.se",
+        "swedbank.com"
+      ],
+      "keywords": [
+        "swedbank",
+        "sparbanken"
+      ],
+      "phone": "0771 22 11 22",
+      "ibanCountries": [
+        "SE"
+      ]
+    },
+    {
+      "name": "Handelsbanken",
+      "domains": [
+        "handelsbanken.se",
+        "handelsbanken.com"
+      ],
+      "keywords": [
+        "handelsbanken"
+      ],
+      "phone": "0771 77 88 99",
+      "ibanCountries": [
+        "SE"
+      ]
+    },
+    {
+      "name": "SEB",
+      "domains": [
+        "seb.se",
+        "sebgroup.com"
+      ],
+      "keywords": [
+        "seb"
+      ],
+      "phone": "0771 365 365",
+      "ibanCountries": [
+        "SE"
+      ]
+    },
+    {
+      "name": "Nordea",
+      "domains": [
+        "nordea.se",
+        "nordea.com"
+      ],
+      "keywords": [
+        "nordea"
+      ],
+      "phone": "0771 22 44 88",
+      "ibanCountries": [
+        "SE"
+      ]
+    },
+    {
+      "name": "Danske Bank",
+      "domains": [
+        "danskebank.se"
+      ],
+      "keywords": [
+        "danske bank",
+        "danskebank"
+      ],
+      "phone": "0771 570 570",
+      "ibanCountries": [
+        "SE"
+      ]
+    },
+    {
+      "name": "Länsförsäkringar",
+      "domains": [
+        "lansforsakringar.se",
+        "lf.se"
+      ],
+      "keywords": [
+        "lansforsakringar"
+      ],
+      "phone": "0771 666 555",
+      "ibanCountries": [
+        "SE"
+      ]
+    },
+    {
+      "name": "ICA Banken",
+      "domains": [
+        "icabanken.se"
+      ],
+      "keywords": [
+        "ica banken",
+        "icabanken"
+      ],
+      "ibanCountries": [
+        "SE"
+      ]
+    },
+    {
+      "name": "Klarna",
+      "domains": [
+        "klarna.com",
+        "klarna.se"
+      ],
+      "keywords": [
+        "klarna"
+      ],
+      "phone": "08 120 120 10",
+      "ibanCountries": [
+        "SE"
+      ]
+    },
+    {
+      "name": "Telia",
+      "domains": [
+        "telia.se"
+      ],
+      "keywords": [
+        "telia"
+      ],
+      "phone": "90 200",
+      "ibanCountries": [
+        "SE"
+      ]
+    },
+    {
+      "name": "Tele2",
+      "domains": [
+        "tele2.se"
+      ],
+      "keywords": [
+        "tele2"
+      ],
+      "phone": "90 222",
+      "ibanCountries": [
+        "SE"
+      ]
+    },
+    {
+      "name": "Telenor",
+      "domains": [
+        "telenor.se"
+      ],
+      "keywords": [
+        "telenor"
+      ],
+      "phone": "020 222 222",
+      "ibanCountries": [
+        "SE"
+      ]
+    },
+    {
+      "name": "Tre",
+      "domains": [
+        "tre.se"
+      ],
+      "keywords": [
+        "tre.se"
+      ],
+      "phone": "0735 300 400",
+      "ibanCountries": [
+        "SE"
+      ]
+    },
+    {
+      "name": "Vattenfall",
+      "domains": [
+        "vattenfall.se"
+      ],
+      "keywords": [
+        "vattenfall"
+      ],
+      "phone": "020 82 00 00",
+      "ibanCountries": [
+        "SE"
+      ]
+    },
+    {
+      "name": "E.ON",
+      "domains": [
+        "eon.se"
+      ],
+      "keywords": [
+        "e.on",
+        "eon"
+      ],
+      "ibanCountries": [
+        "SE"
+      ]
+    },
+    {
+      "name": "SVT",
+      "domains": [
+        "svt.se"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Sveriges Radio",
+      "domains": [
+        "sverigesradio.se"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Aftonbladet",
+      "domains": [
+        "aftonbladet.se"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Expressen",
+      "domains": [
+        "expressen.se"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Dagens Nyheter",
+      "domains": [
+        "dn.se"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Svenska Dagbladet",
+      "domains": [
+        "svd.se"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Dagens industri",
+      "domains": [
+        "di.se"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "TV4",
+      "domains": [
+        "tv4.se"
+      ],
+      "linksOnly": true
+    }
+  ],
+  "bankApps": [
+    "se.swedbank.mobil",
+    "com.handelsbanken.mobile.android",
+    "se.seb.privatkund",
+    "se.nordea.mobilebank",
+    "com.danskebank.mobilebank3.se",
+    "se.lf.mobile.android",
+    "se.icabanken",
+    "se.avanzabank.androidapplikation",
+    "com.myklarnamobile",
+    "com.bankid.bus",
+    "se.bankgirot.swish"
+  ],
+  "contacts": {
+    "police": {
+      "name": {
+        "el": "Αστυνομία",
+        "en": "Police"
+      },
+      "phone": "114 14",
+      "url": "https://polisen.se"
+    },
+    "cyberCrime": {
+      "name": {
+        "el": "Αστυνομία – καταγγελία απάτης και ηλεκτρονικού ψαρέματος",
+        "en": "Police – report fraud and phishing"
+      },
+      "phone": "114 14",
+      "url": "https://polisen.se/utsatt-for-brott/polisanmalan/"
+    },
+    "consumer": {
+      "name": {
+        "el": "Σουηδική Υπηρεσία Καταναλωτών (Hallå konsument)",
+        "en": "Swedish Consumer Agency (Hallå konsument)"
+      },
+      "phone": "0771 525 525",
+      "url": "https://www.konsumentverket.se"
+    },
+    "dataProtection": {
+      "name": {
+        "el": "Σουηδική Αρχή Προστασίας της Ιδιωτικότητας (IMY)",
+        "en": "Swedish Authority for Privacy Protection (IMY)"
+      },
+      "phone": "08 657 61 00",
+      "email": "imy@imy.se",
+      "url": "https://www.imy.se"
+    }
+  },
+  "noCallRegister": {
+    "name": {
+      "el": "NIX-Telefon (μητρώο κατά των τηλεφωνικών πωλήσεων)",
+      "en": "NIX-Telefon (block sales calls)"
+    },
+    "steps": {
+      "el": [
+        "Καλέστε το NIX-Telefon στο 077-228 00 00 και ακολουθήστε τις οδηγίες.",
+        "Για κινητό, μπορείτε να εγγραφείτε και στο nixtelefon.org.",
+        "Μόνο ιδιωτικοί σουηδικοί αριθμοί μπορούν να εγγραφούν.",
+        "Η εγγραφή κοστίζει μόνο την κλήση.",
+        "Μπορεί να χρειαστούν έως δύο μήνες μέχρι να σταματήσουν όλες οι εταιρείες.",
+        "Εταιρείες των οποίων είστε ήδη πελάτης μπορούν ακόμα να σας καλούν."
+      ],
+      "en": [
+        "Call NIX-Telefon on 077-228 00 00 and follow the instructions.",
+        "For a mobile number, you can also register at nixtelefon.org.",
+        "Only private Swedish numbers can be registered.",
+        "It costs only the price of the call.",
+        "It can take up to two months before all companies stop calling.",
+        "Companies you are already a customer of may still call you."
+      ]
+    },
+    "url": "https://www.nixtelefon.org"
+  },
+  "news": [],
+  "companies": [
+    "Telia",
+    "Tele2",
+    "Telenor",
+    "Tre",
+    "Comviq",
+    "Vattenfall",
+    "E.ON",
+    "Fortum",
+    "Ellevio",
+    "Swedbank",
+    "Handelsbanken",
+    "SEB",
+    "Nordea",
+    "Klarna"
+  ]
+}

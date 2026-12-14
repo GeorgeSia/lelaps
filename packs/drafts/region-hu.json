@@ -1,0 +1,713 @@
+{
+  "schema": 1,
+  "type": "region",
+  "country": "HU",
+  "version": 2026121401,
+  "issuedAt": "2026-12-14",
+  "callingCode": "+36",
+  "languages": [
+    "hu"
+  ],
+  "premiumPrefixes": [],
+  "scamPatterns": [
+    {
+      "id": "hu-courier-fee",
+      "category": "courier",
+      "language": "*",
+      "any": [
+        "\\bcsomag",
+        "kuldemeny",
+        "kezbesit",
+        "kiszallit",
+        "futar",
+        "posta",
+        "foxpost",
+        "\\bgls\\b",
+        "\\bmpl\\b",
+        "\\bdpd\\b",
+        "packeta"
+      ],
+      "all": [
+        "(fizess|vamkezel|vamdij|vamillet|vam ?dij|kezelesi dij|potdij|szallitasi dij|tarolasi dij|ujrakezbesit|ujrakuld|(cim[a-z]* (hianyos|hibas|helytelen|pontatlan|ervenytelen|nem megfelelo))|((hianyos|hibas|helytelen|pontatlan|ervenytelen) (szallitasi |kezbesitesi )?cim)|frissitse|frissitsd|erositse meg|erositsd meg|adja meg (a )?(cim|adat)|egeszitse ki)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "hu-bank-lock",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "szamla",
+        "bankkartya",
+        "kartya",
+        "netbank",
+        "\\bbank",
+        "tranzakci",
+        "hozzaferes",
+        "felhasznaloi fiok"
+      ],
+      "all": [
+        "(zarol|letilt|felfuggeszt|blokkol|korlatoz|szokatlan|jogosulatlan|erositse meg|azonositsa magat|hitelesitse|hitelesites szukseges)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "hu-bank-fake-employee",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(biztonsagi|vedett|technikai|atmeneti|biztonsagos|megvedett) (bank)?szamla",
+        "anydesk",
+        "teamviewer",
+        "rustdesk",
+        "quick ?support"
+      ],
+      "all": [
+        "(utal|athelyez|atvezet|ment(se|ed|sd|juk)|penz|telepits|toltse le|toltsd le|letolt|bank|szamla)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "hu-code-request",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(?<!ne )(?<!soha ne )(?<!senkinek ne )(kuldje|kuldd|adja meg|add meg|mondja meg|mondd meg|mondja be|diktalja|diktald|irja meg|irja vissza|ird meg|ird vissza)[^.]{0,30}(kod|pin|jelszo|otp)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "hu-tax-refund",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "\\bnav\\b",
+        "adohatosag",
+        "ado- es vamhivatal",
+        "adovisszaterit",
+        "allamkincstar",
+        "\\bneak\\b"
+      ],
+      "all": [
+        "(visszaterit|visszajar|tartozas|hatralek|birsag|jovairas|kifizetetlen|elmaradt|tulfizet)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "hu-gov-login",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "ugyfelkapu",
+        "\\bkreta\\b",
+        "e-kreta",
+        "\\bdap\\b",
+        "kormanyablak",
+        "magyarorszag\\.hu"
+      ],
+      "all": [
+        "(lejar|megujit|frissits|ervenytelen|felfuggeszt|torol|jelszav|hitelesits|erositse meg|zarol|letilt)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "hu-utility-cut",
+      "category": "utility",
+      "language": "*",
+      "any": [
+        "\\bmvm",
+        "\\baram",
+        "\\bgaz",
+        "villany",
+        "\\bviz(mu|szolg|dij)?\\b",
+        "\\be\\.?on\\b",
+        "dijnet",
+        "kozmu"
+      ],
+      "all": [
+        "(kikapcsol|lekapcsol|felfuggeszt|tartozas|hatralek|kifizetetlen|elmaradt (dij|szamla|befizet)|tulfizet|visszaterit)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "hu-family-new-number",
+      "category": "family_new_number",
+      "language": "*",
+      "any": [
+        "\\b(anya|anyu|anyuci|apa|apu|apuci|mama|mami|nagyi|papa)[a-z]{0,4}\\b"
+      ],
+      "all": [
+        "(uj (telefon)?szam|uj telefonom|elromlott a telefon|leejtettem a telefon|eltort a telefon|elveszett a telefon|tonkrement a telefon|ezen a szamon (ersz|erj|irj)|ments(d|e) el (ezt|az uj)|ez az uj)"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "hu-prize",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "nyert",
+        "nyeremeny",
+        "ajandek(?!kartya| ?kartya)",
+        "sorsol",
+        "jutalom"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "hu-prize-strong",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "gratulal",
+        "on nyert",
+        "nyertese",
+        "kisorsolt",
+        "szerencses"
+      ],
+      "all": [
+        "(ajandek|nyeremeny|\\bft\\b|forint|€|utalvany|iphone|nyert|jutalom)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "hu-investment-strong",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "garantalt (hozam|nyereseg|profit|bevetel)",
+        "biztos (nyereseg|profit|hozam)",
+        "\\d+ ?% ?(havonta|naponta|hetente|egy honap alatt)",
+        "megduplaz",
+        "passziv jovedelem",
+        "kriptobefektet",
+        "bitcoin befektet"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "hu-urgency",
+      "category": "urgency",
+      "language": "*",
+      "any": [
+        "azonnal",
+        "surgos",
+        "24 oran belul",
+        "48 oran belul",
+        "ma ejfelig",
+        "utolso figyelmeztetes",
+        "utolso ertesites",
+        "haladektalanul",
+        "legkesobb ma",
+        "meg ma"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "hu-pay-untraceable",
+      "category": "payment_method",
+      "language": "*",
+      "all": [
+        "(paysafe|ajandekkartya|ajandek ?kartya|gift ?card|(google ?play|apple|itunes|steam|amazon) ?(kartya|kod|gift|card|utalvany|voucher)|bitcoin|\\bbtc\\b|\\busdt\\b|kriptovalut|kripto|crypto|western union|moneygram)",
+        "((?<!ne )(?<!soha ne )(?<!senkinek ne )(fizess|fizet|befizet|utal|vasarol|vegyen|vegyel|kuldj|kuldd|kuldje|kuldjon|adja meg|add meg|diktal|fotoz|kaparj|kaparja|helyezze|tegye be|valts|valtsa|vigye)[a-z]*[^.]{0,40}(paysafe|ajandek|gift|kartya|kod|voucher|utalvany|bitcoin|btc|usdt|kripto|crypto|tarca|wallet|western|moneygram|automat)|(paysafe|ajandek ?kartya|gift ?card|bitcoin|kripto)[a-z]* ?(automat|kartya|kod)[a-z]*[^.]{0,40}(fizess|fizet|kuldj|kuldd|kuldje|adja meg|diktal|fotoz))"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "hu-police-fine",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "rendorseg",
+        "\\bpolice\\b",
+        "birsag",
+        "gyorshajt",
+        "e-?matrica",
+        "\\butdij",
+        "hu-go",
+        "autopalya",
+        "nemzeti utdij",
+        "traffipax",
+        "szabalysert"
+      ],
+      "all": [
+        "(fizess|befizet|rendezze|tartozas|hatralek|elmaradt|kifizetetlen|potdij|eljaras indul|vegrehajt)"
+      ],
+      "weight": 2
+    }
+  ],
+  "brands": [
+    {
+      "name": "Magyar Posta",
+      "domains": [
+        "posta.hu",
+        "mpl.hu"
+      ],
+      "keywords": [
+        "magyar posta",
+        "mpl"
+      ],
+      "phone": "+36 1 767 8282",
+      "ibanCountries": [
+        "HU"
+      ]
+    },
+    {
+      "name": "GLS",
+      "domains": [
+        "gls-group.com",
+        "gls-group.eu"
+      ],
+      "keywords": [
+        "gls"
+      ],
+      "phone": "+36 29 886 700",
+      "ibanCountries": [
+        "HU"
+      ]
+    },
+    {
+      "name": "Foxpost",
+      "domains": [
+        "foxpost.hu"
+      ],
+      "keywords": [
+        "foxpost"
+      ],
+      "phone": "+36 1 999 0369",
+      "ibanCountries": [
+        "HU"
+      ]
+    },
+    {
+      "name": "DPD",
+      "domains": [
+        "dpd.com",
+        "dpd.hu"
+      ],
+      "keywords": [
+        "dpd"
+      ],
+      "phone": "+36 1 501 6200",
+      "ibanCountries": [
+        "HU"
+      ]
+    },
+    {
+      "name": "OTP Bank",
+      "domains": [
+        "otpbank.hu"
+      ],
+      "keywords": [
+        "otp bank",
+        "otpbank",
+        "otpdirekt"
+      ],
+      "phone": "+36 1 366 6666",
+      "ibanCountries": [
+        "HU"
+      ]
+    },
+    {
+      "name": "K&H Bank",
+      "domains": [
+        "kh.hu"
+      ],
+      "keywords": [
+        "k&h",
+        "kh bank"
+      ],
+      "ibanCountries": [
+        "HU"
+      ]
+    },
+    {
+      "name": "Erste Bank",
+      "domains": [
+        "erstebank.hu"
+      ],
+      "keywords": [
+        "erste bank",
+        "erste"
+      ],
+      "phone": "+36 1 298 0222",
+      "ibanCountries": [
+        "HU"
+      ]
+    },
+    {
+      "name": "MBH Bank",
+      "domains": [
+        "mbhbank.hu"
+      ],
+      "keywords": [
+        "mbh bank",
+        "mbh"
+      ],
+      "phone": "+36 80 350 350",
+      "ibanCountries": [
+        "HU"
+      ]
+    },
+    {
+      "name": "Raiffeisen Bank",
+      "domains": [
+        "raiffeisen.hu"
+      ],
+      "keywords": [
+        "raiffeisen"
+      ],
+      "phone": "+36 80 488 588",
+      "ibanCountries": [
+        "HU"
+      ]
+    },
+    {
+      "name": "CIB Bank",
+      "domains": [
+        "cib.hu"
+      ],
+      "keywords": [
+        "cib bank",
+        "cib"
+      ],
+      "phone": "+36 1 424 2242",
+      "ibanCountries": [
+        "HU"
+      ]
+    },
+    {
+      "name": "UniCredit Bank",
+      "domains": [
+        "unicreditbank.hu"
+      ],
+      "keywords": [
+        "unicredit"
+      ],
+      "phone": "+36 1 325 3200",
+      "ibanCountries": [
+        "HU"
+      ]
+    },
+    {
+      "name": "Gránit Bank",
+      "domains": [
+        "granitbank.hu"
+      ],
+      "keywords": [
+        "granit bank",
+        "granitbank"
+      ],
+      "phone": "+36 1 510 0527",
+      "ibanCountries": [
+        "HU"
+      ]
+    },
+    {
+      "name": "MagNet Bank",
+      "domains": [
+        "magnetbank.hu"
+      ],
+      "keywords": [
+        "magnet bank",
+        "magnetbank"
+      ],
+      "ibanCountries": [
+        "HU"
+      ]
+    },
+    {
+      "name": "NAV",
+      "domains": [
+        "nav.gov.hu"
+      ],
+      "keywords": [
+        "nav",
+        "adohatosag",
+        "ado- es vamhivatal"
+      ],
+      "phone": "1819",
+      "ibanCountries": [
+        "HU"
+      ]
+    },
+    {
+      "name": "Kormányablak / Ügyfélkapu+",
+      "domains": [
+        "magyarorszag.hu",
+        "kormanyhivatalok.hu",
+        "kormanyablak.hu"
+      ],
+      "keywords": [
+        "ugyfelkapu",
+        "kormanyablak",
+        "magyarorszag.hu",
+        "kormanyhivatal"
+      ],
+      "phone": "1818",
+      "ibanCountries": [
+        "HU"
+      ]
+    },
+    {
+      "name": "NEAK",
+      "domains": [
+        "neak.gov.hu"
+      ],
+      "keywords": [
+        "neak",
+        "egeszsegbiztosit"
+      ],
+      "ibanCountries": [
+        "HU"
+      ]
+    },
+    {
+      "name": "Magyar Államkincstár",
+      "domains": [
+        "allamkincstar.gov.hu"
+      ],
+      "keywords": [
+        "allamkincstar",
+        "nyugdijfolyosito"
+      ],
+      "ibanCountries": [
+        "HU"
+      ]
+    },
+    {
+      "name": "Nemzeti Útdíjfizető Szolgáltató",
+      "domains": [
+        "nemzetiutdij.hu",
+        "hu-go.hu"
+      ],
+      "keywords": [
+        "nemzeti utdij",
+        "e-matrica",
+        "ematrica",
+        "hu-go"
+      ],
+      "ibanCountries": [
+        "HU"
+      ]
+    },
+    {
+      "name": "KRÉTA",
+      "domains": [
+        "e-kreta.hu"
+      ],
+      "keywords": [
+        "kreta",
+        "e-kreta"
+      ],
+      "ibanCountries": [
+        "HU"
+      ]
+    },
+    {
+      "name": "MVM Next",
+      "domains": [
+        "mvmnext.hu",
+        "mvm.hu"
+      ],
+      "keywords": [
+        "mvm"
+      ],
+      "phone": "+36 1 474 9999",
+      "ibanCountries": [
+        "HU"
+      ]
+    },
+    {
+      "name": "Magyar Telekom",
+      "domains": [
+        "telekom.hu"
+      ],
+      "keywords": [
+        "telekom"
+      ],
+      "ibanCountries": [
+        "HU"
+      ]
+    },
+    {
+      "name": "Yettel",
+      "domains": [
+        "yettel.hu"
+      ],
+      "keywords": [
+        "yettel"
+      ],
+      "phone": "1220",
+      "ibanCountries": [
+        "HU"
+      ]
+    },
+    {
+      "name": "One",
+      "domains": [
+        "one.hu"
+      ],
+      "keywords": [
+        "one magyarorszag",
+        "one.hu"
+      ],
+      "phone": "1270",
+      "ibanCountries": [
+        "HU"
+      ]
+    },
+    {
+      "name": "DIGI",
+      "domains": [
+        "digi.hu"
+      ],
+      "keywords": [
+        "digi"
+      ],
+      "ibanCountries": [
+        "HU"
+      ]
+    },
+    {
+      "name": "Index",
+      "domains": [
+        "index.hu"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Telex",
+      "domains": [
+        "telex.hu"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "444",
+      "domains": [
+        "444.hu"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "HVG",
+      "domains": [
+        "hvg.hu"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "24.hu",
+      "domains": [
+        "24.hu"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Origo",
+      "domains": [
+        "origo.hu"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Portfolio",
+      "domains": [
+        "portfolio.hu"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Blikk",
+      "domains": [
+        "blikk.hu"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "Magyar Nemzet",
+      "domains": [
+        "magyarnemzet.hu"
+      ],
+      "linksOnly": true
+    },
+    {
+      "name": "RTL",
+      "domains": [
+        "rtl.hu"
+      ],
+      "linksOnly": true
+    }
+  ],
+  "bankApps": [
+    "hu.otpbank.mobile",
+    "hu.otpbank.corporatemobile",
+    "hu.khb",
+    "hu.cardinal.khb.electra24",
+    "pegasus.project.ebh.mobile.android.bundle.mobilebank",
+    "hu.cardinal.erste.mobilapp",
+    "hu.bb.mobilapp",
+    "hu.cardinal.mkb.mobilapp",
+    "hr.asseco.android.intesa.isbd.cib",
+    "hu.cardinal.cib.mobilapp",
+    "com.rbinternational.retail.mobileapp",
+    "hr.asseco.android.jimba.mUCI.hu",
+    "hu.granitbank.granitbankapp",
+    "hu.netbank.netbankdroid",
+    "com.revolut.revolut"
+  ],
+  "contacts": {
+    "police": {
+      "name": {
+        "el": "Αστυνομία (αριθμός έκτακτης ανάγκης)",
+        "en": "Police (emergency number)"
+      },
+      "phone": "112",
+      "url": "https://www.police.hu"
+    },
+    "cyberCrime": {
+      "name": {
+        "el": "Εθνικό Ινστιτούτο Κυβερνοασφάλειας (NBSZ NKI)",
+        "en": "National Cyber Security Institute (NBSZ NKI)"
+      },
+      "phone": "+36 1 336 4833",
+      "url": "https://incidens.nki.gov.hu",
+      "email": "csirt@nki.gov.hu"
+    },
+    "consumer": {
+      "name": {
+        "el": "Υπηρεσία Ανταγωνισμού Ουγγαρίας (GVH) – παράπονα καταναλωτών",
+        "en": "Hungarian Competition Authority (GVH) – consumer complaints"
+      },
+      "phone": "+36 1 472 8851",
+      "url": "https://www.gvh.hu",
+      "email": "ugyfelszolgalat@gvh.hu"
+    },
+    "dataProtection": {
+      "name": {
+        "el": "Εθνική Αρχή Προστασίας Δεδομένων και Ελευθερίας της Πληροφόρησης (NAIH)",
+        "en": "National Authority for Data Protection and Freedom of Information (NAIH)"
+      },
+      "phone": "+36 1 391 1400",
+      "url": "https://naih.hu",
+      "email": "ugyfelszolgalat@naih.hu"
+    }
+  },
+  "news": [],
+  "companies": [
+    "Magyar Telekom",
+    "Yettel",
+    "One",
+    "DIGI",
+    "MVM Next",
+    "OTP Bank",
+    "K&H Bank",
+    "Erste Bank",
+    "MBH Bank",
+    "Raiffeisen Bank",
+    "CIB Bank",
+    "UniCredit Bank",
+    "Gránit Bank"
+  ]
+}

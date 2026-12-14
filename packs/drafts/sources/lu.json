@@ -1,0 +1,58 @@
+{
+  "country": "LU",
+  "brands": {
+    "POST Luxembourg": {
+      "phone": "https://www.post.lu/fr/particuliers/infos-aide/contactez-nous"
+    },
+    "BIL": {
+      "phone": "https://www.bil.com/fr/aide-et-contact.html"
+    },
+    "LuxTrust": {
+      "phone": "https://www.luxtrust.com/fr/nous-contacter",
+      "domains": "https://www.luxtrust.com/fr/nous-contacter (questions@luxtrust.lu)"
+    },
+    "CCSS": {
+      "phone": "https://ccss.public.lu/fr/support/contact.html"
+    },
+    "CNS": {
+      "phone": "https://cns.public.lu/fr/assure/support/contact.html"
+    },
+    "Orange Luxembourg": {
+      "phone": "https://www.orange.lu/fr/nous-contacter/",
+      "domains": "https://www.orange.lu/fr/nous-contacter/ (clients@orangeluxembourg.lu)"
+    },
+    "Enovos": {
+      "phone": "https://www.enovos.lu/fr/support-et-contact/contact/"
+    },
+    "Payconiq / Wero": {
+      "domains": "https://payconiq.lu/fr/ (links to wero-wallet.eu/lu-fr/aide)"
+    }
+  },
+  "bankApps": {
+    "lu.bcee.snetmobile": "https://play.google.com/store/apps/details?id=lu.bcee.snetmobile",
+    "lu.bgl.spm.retail": "https://play.google.com/store/apps/details?id=lu.bgl.spm.retail",
+    "com.bil.android": "https://play.google.com/store/apps/details?id=com.bil.android",
+    "com.LuxTrustMobile": "https://play.google.com/store/apps/details?id=com.LuxTrustMobile",
+    "com.revolut.revolut": "https://play.google.com/store/apps/details?id=com.revolut.revolut"
+  },
+  "contacts": {
+    "police": "https://police.public.lu/fr/support/contact.html",
+    "cyberCrime": "https://police.public.lu/fr/commissariat-virtuel/plainte-en-ligne.html",
+    "consumer": "https://www.ulc.lu/",
+    "dataProtection": "https://cnpd.public.lu/fr/support/contact.html"
+  },
+  "premiumPrefixes": "https://www.ilr.lu/wp-content/uploads/ilr-telecom-E.164-Number-Ranges-in-use-in-Luxembourg_new.pdf",
+  "notes": [
+    "Security: every page used is https and opened without any certificate warning; no TLS check was bypassed (no curl -k). No fact here comes from a plain-http or insecure page.",
+    "Draft made 2026-12-14. Web search budget ran out during research; phones were taken only from pages fetched directly from the official sites.",
+    "Phones: POST 8002 8004 (Courrier et Colis, from abroad +352 2424 8004), BIL (+352) 4590 5000 (Client Care Center, also the line to call 'en cas de phishing'; evenings/weekends and lost cards: (+352) 49 10 10 partner line), LuxTrust +352 24 550 550 (Support & Helpdesk; page says LuxTrust never asks for codes and to call this number if in doubt), CCSS (+352) 40141-1, CNS (+352) 27 57-1, Orange 800 61 606, Enovos 8006 6000 (Leo customer service 8006 4848; Enovos has a page on fraudulent messages).",
+    "No phone: Spuerkeess (contact page shows only a form), BGL BNP Paribas and Banque Raiffeisen (contact pages are JavaScript; numbers not readable), ING Luxembourg, Tango (contact goes to a support-ticket site, 403), Payconiq/Wero, Guichet.lu, ACD, Police (113 is in contacts; the police 'Ligne bleue' is (+352) 244 244 244).",
+    "Bank apps: S-Net Mobile (Spuerkeess), BGL 'Web Banking' (lu.bgl.spm.retail), BILnet, LuxTrust Mobile (authenticator used by most LU banks, like gr.nbg.iauth in the Greek pack) confirmed on Google Play. Raiffeisen LU, ING LU and Payconiq/Wero packages not confirmed - reviewer may add them. Revolut kept as in the Greek pack.",
+    "Payconiq is being replaced by Wero: police.public.lu has a current warning 'Warnung vor Phishing-Betrügen in Zusammenhang mit dem Wechsel von Payconiq zu WERO'. Brand domain wero-wallet.eu taken from the payconiq.lu help link; please confirm.",
+    "Contacts: police 113 and online complaint page (E-Commissariat 'Dépôt d'une plainte en ligne') from police.public.lu. Luxembourg has no separate public cybercrime reporting unit for citizens; BEE SECURE Stopline is for illegal content only, so not used. Consumer: ULC (Union luxembourgeoise des consommateurs) 49 60 22-1, info@ulc.lu; alternative: Centre Européen des Consommateurs +352 26 84 64-1 (cross-border disputes). CNPD phone (+352) 26 10 60-1 (lines 9:00-11:30); no general e-mail on the page (contact form).",
+    "Premium prefixes: the ILR list 'E.164 Number Ranges in use in Luxembourg' (May 2026) groups 118, 12, 13, 800, 801, 900, 901, 905 as 'value added services'. Only 900/901/905 (8 digits) are taken as premium-rate; 800 is free and 801 shared-cost. The PDF does not state tariffs, so please confirm 90x are all premium-rate.",
+    "noCallRegister omitted: no national do-not-call register was found for Luxembourg (no source could be opened to confirm the legal opt-in/opt-out rule for marketing calls).",
+    "Scam patterns cover French and German (normalised, no accents) plus Luxembourgish family words (Mamm, Papp, Bomi, Bopi, 'nei Nummer'). Based on: police.public.lu news (phishing around Payconiq->Wero switch, scams targeting older people), LuxTrust contact page warning (never give codes), BIL fraud-prevention page, Enovos 'messages frauduleux' page (fake Enovos/Leo contacts), CNS/CCSS refund phishing and fake POST parcel SMS (well-known LU campaigns, but no official page with wording was opened - reviewer please confirm). French gift-card names Neosurf/Transcash/PCS added because they are used in francophone scams.",
+    "Pattern risks to review: lu-tax-refund (CNS + 'remboursement' also matches real CNS mails; kept weight 2), lu-utility-cut ('facture' + 'arriéré' can match real reminders), lu-prize ('gagne' is a common verb; weight 1), 'lu-bank-lock' ('carte' + 'confirmez')."
+  ]
+}

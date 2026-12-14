@@ -1,0 +1,689 @@
+{
+  "schema": 1,
+  "type": "region",
+  "country": "PT",
+  "version": 2026121401,
+  "issuedAt": "2026-12-14",
+  "callingCode": "+351",
+  "languages": [
+    "pt",
+    "en"
+  ],
+  "premiumPrefixes": [
+    "+351601",
+    "+351607",
+    "+351608",
+    "+351646",
+    "+351648",
+    "+351760",
+    "+351761",
+    "+351762"
+  ],
+  "scamPatterns": [
+    {
+      "id": "pt-courier-fee",
+      "category": "courier",
+      "language": "*",
+      "any": [
+        "encomenda",
+        "pacote",
+        "envio",
+        "entrega",
+        "\\bctt\\b",
+        "correios",
+        "alfandeg",
+        "\\bdpd\\b",
+        "\\bgls\\b"
+      ],
+      "all": [
+        "(pag(ue|ar|amento)|\\btaxa|portes|custos? (de )?(envio|entrega|alfandeg|armazen|reenvio)|direitos aduaneiros|alfandegari|confirm(e|ar) (a |o |os )?(sua |seu |seus )?(morada|endereco|dados|pagamento)|atualiz(e|ar) (a |o |os )?(sua |seu |seus )?(morada|endereco|dados)|(morada|endereco) (incomplet|incorret|errad|invalid)|reagend|retid)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "pt-bank-lock",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "\\bconta\\b",
+        "cartao",
+        "\\bbanco\\b",
+        "homebanking",
+        "acesso",
+        "credenciais",
+        "transac",
+        "movimento"
+      ],
+      "all": [
+        "(bloque|suspens|desativad|inativad|restringid|restrit|valid(e|ar) (os )?(seus )?(dados|acesso|conta|identidade)|confirm(e|ar) (os )?(seus )?(dados|acesso|identidade)|acesso (nao autorizado|indevido)|atividade (suspeita|invulgar|incomum)|movimentos? (suspeito|invulgar|incomum)|tentativa de acesso)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "pt-tax-refund",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "financas",
+        "autoridade tributaria",
+        "\\bat\\b(?= ?[-:])",
+        "\\birs\\b",
+        "\\biva\\b",
+        "\\bimi\\b",
+        "\\biuc\\b"
+      ],
+      "all": [
+        "(reembols|divida|em atraso|coima|penhora|execucao fiscal|regulariz|pendente|devolucao|valor a receber)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "pt-social-security",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "seguranca social",
+        "seg-social",
+        "\\bniss\\b"
+      ],
+      "all": [
+        "(reembols|divida|em atraso|regulariz|pendente|valor a receber|atualiz(e|ar) (os )?(seus )?dados|confirm(e|ar) (os )?(seus )?dados|penhora)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "pt-toll",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "portage",
+        "via verde",
+        "ex-?scut",
+        "\\bscut\\b",
+        "auto-?estrada"
+      ],
+      "all": [
+        "(em atraso|em divida|divida|regulariz|coima|multa|pendente|sobretaxa|acrescid|penaliz|por pagar|nao pag)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "pt-police-fine",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "\\bpsp\\b",
+        "\\bgnr\\b",
+        "policia",
+        "\\bansr\\b",
+        "contraordenac",
+        "infrac"
+      ],
+      "all": [
+        "(coima|multa|pag(ue|ar|amento)|pendente|em atraso|regulariz)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "pt-utility-cut",
+      "category": "utility",
+      "language": "*",
+      "any": [
+        "\\bedp\\b",
+        "e-redes",
+        "eletricidade",
+        "electricidade",
+        "\\bluz\\b",
+        "\\bagua\\b",
+        "\\bgas\\b",
+        "fatura",
+        "factura",
+        "endesa",
+        "galp"
+      ],
+      "all": [
+        "(\\bcorte|suspens|em atraso|divida|nao paga|por pagar|regulariz)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "pt-family-new-number",
+      "category": "family_new_number",
+      "language": "*",
+      "any": [
+        "\\bmae\\b",
+        "\\bpai\\b",
+        "\\bmamae\\b",
+        "\\bmama\\b",
+        "\\bpapa\\b",
+        "\\bavo\\b",
+        "\\bfilh[oa]\\b"
+      ],
+      "all": [
+        "(novo (numero|telemovel|telefone|contacto)|numero novo|este e o meu (numero|contacto)|mudei de (numero|telemovel)|troquei de (numero|telemovel)|(perdi|parti|avariou|estragou|caiu|roubaram)[a-z]* (-me )?(o )?(meu )?(telemovel|telefone)|telemovel (avariou|partiu|estragou|caiu|ficou sem))"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "pt-prize",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "sorteio",
+        "vencedor",
+        "contemplad",
+        "premiad"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "pt-prize-strong",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "(ganhou|foi (o |a )?(selecionad|escolhid|sortead|premiad)|contemplad|vencedor)"
+      ],
+      "all": [
+        "(premio|sorteio|brinde|€|euros|vale|iphone|reclam)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "pt-investment",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "cripto",
+        "bitcoin",
+        "investiment",
+        "rendimento garantido",
+        "lucros?\\b",
+        "trading"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "pt-investment-strong",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "(rendimento|retorno|lucro|ganho)s? garantid",
+        "(ganh|lucr)[a-z]* (ate )?\\d+ ?(€|euros) (por|ao|todos os) (dia|semana|mes)",
+        "\\d+ ?% (ao|por) (mes|dia|semana)",
+        "duplic(a|ar|ou|e) o (seu|teu) (dinheiro|investimento)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "pt-urgency",
+      "category": "urgency",
+      "language": "*",
+      "any": [
+        "urgente",
+        "imediatamente",
+        "nas proximas (24|48) ?h",
+        "no prazo de (24|48) ?h",
+        "ultimo aviso",
+        "ultima notificacao",
+        "hoje mesmo",
+        "ainda hoje",
+        "sob pena de"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "pt-code-request",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(?<!nunca )(?<!nao )(?<!jamais )\\b(envie|envia|diga|diz|indique|indica|partilhe|partilha|forneca|fornece|mande|manda|dite|dita)[^.]{0,30}(codigo|\\bpin\\b|\\botp\\b|senha|password|coordenadas|matriz)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "pt-mbway-atm",
+      "category": "payment_method",
+      "language": "*",
+      "all": [
+        "mb ?way",
+        "(multibanco|\\batm\\b|caixa automatica)",
+        "(receber|recebe|para (lhe |te )?pagar|transferir-?(lhe|te)|enviar-?(lhe|te)|o (meu|seguinte) (numero|telemovel)|este numero|codigo)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "pt-pay-untraceable",
+      "category": "payment_method",
+      "language": "*",
+      "all": [
+        "(paysafe|cartao (oferta|presente|pre-?pago)|vale (de )?(oferta|compras)|gift ?card|(cartao|codigo|voucher) ([a-z]+ ){0,2}(google ?play|apple|itunes|steam|amazon|paysafe)|(google ?play|apple|itunes|steam) ([a-z]+ ){0,2}(cartao|codigo|gift|card|voucher)|bitcoin|\\bbtc\\b|\\busdt\\b|cripto|crypto|western union|moneygram)",
+        "((pag(ue|ar|amento)|liquid|transfir|deposit)[a-z]*[^.]{0,40}(paysafe|cartao|gift|vale|voucher|bitcoin|btc|usdt|cripto|crypto|western|moneygram)|(?<!nunca )(?<!nao )(?<!jamais )\\b(envi|mand|dig|dit|fotograf|rasp)[a-z]*[^.]{0,40}(codigo|foto|verso|bitcoin|btc|usdt|cripto|crypto|carteira|wallet)|(deposit|transfir|convert|compr)[a-z]*[^.]{0,40}(bitcoin|btc|usdt|cripto|crypto|carteira|wallet|\\batm\\b))"
+      ],
+      "weight": 3
+    }
+  ],
+  "brands": [
+    {
+      "name": "CTT",
+      "domains": [
+        "ctt.pt"
+      ],
+      "keywords": [
+        "ctt",
+        "correios",
+        "ctt correios"
+      ],
+      "phone": "21 047 16 16",
+      "ibanCountries": [
+        "PT"
+      ]
+    },
+    {
+      "name": "DPD Portugal",
+      "domains": [
+        "dpd.pt",
+        "dpd.com"
+      ],
+      "keywords": [
+        "dpd"
+      ],
+      "ibanCountries": [
+        "PT"
+      ]
+    },
+    {
+      "name": "GLS Portugal",
+      "domains": [
+        "gls-portugal.pt",
+        "gls-group.com"
+      ],
+      "keywords": [
+        "gls"
+      ],
+      "ibanCountries": [
+        "PT"
+      ]
+    },
+    {
+      "name": "Autoridade Tributária (Finanças)",
+      "domains": [
+        "portaldasfinancas.gov.pt"
+      ],
+      "keywords": [
+        "financas",
+        "portal das financas",
+        "autoridade tributaria"
+      ],
+      "phone": "217 206 707",
+      "ibanCountries": [
+        "PT"
+      ]
+    },
+    {
+      "name": "Segurança Social",
+      "domains": [
+        "seg-social.pt"
+      ],
+      "keywords": [
+        "seguranca social",
+        "seg-social",
+        "seguranca social direta"
+      ],
+      "ibanCountries": [
+        "PT"
+      ]
+    },
+    {
+      "name": "gov.pt",
+      "domains": [
+        "gov.pt"
+      ],
+      "keywords": [
+        "gov.pt"
+      ],
+      "ibanCountries": [
+        "PT"
+      ]
+    },
+    {
+      "name": "Via Verde",
+      "domains": [
+        "viaverde.pt"
+      ],
+      "keywords": [
+        "via verde",
+        "viaverde"
+      ],
+      "phone": "210 730 300",
+      "ibanCountries": [
+        "PT"
+      ]
+    },
+    {
+      "name": "Caixa Geral de Depósitos",
+      "domains": [
+        "cgd.pt"
+      ],
+      "keywords": [
+        "caixa geral de depositos",
+        "cgd",
+        "caixadirecta"
+      ],
+      "phone": "217 900 790",
+      "ibanCountries": [
+        "PT"
+      ]
+    },
+    {
+      "name": "Millennium bcp",
+      "domains": [
+        "millenniumbcp.pt"
+      ],
+      "keywords": [
+        "millennium",
+        "millennium bcp",
+        "bcp"
+      ],
+      "phone": "21 005 24 24",
+      "ibanCountries": [
+        "PT"
+      ]
+    },
+    {
+      "name": "novobanco",
+      "domains": [
+        "novobanco.pt"
+      ],
+      "keywords": [
+        "novobanco",
+        "novo banco"
+      ],
+      "phone": "218 837 700",
+      "ibanCountries": [
+        "PT"
+      ]
+    },
+    {
+      "name": "Santander",
+      "domains": [
+        "santander.pt"
+      ],
+      "keywords": [
+        "santander",
+        "santander totta"
+      ],
+      "phone": "217 807 364",
+      "ibanCountries": [
+        "PT"
+      ]
+    },
+    {
+      "name": "BPI",
+      "domains": [
+        "bancobpi.pt"
+      ],
+      "keywords": [
+        "bpi",
+        "banco bpi"
+      ],
+      "phone": "21 720 77 07",
+      "ibanCountries": [
+        "PT"
+      ]
+    },
+    {
+      "name": "Crédito Agrícola",
+      "domains": [
+        "creditoagricola.pt"
+      ],
+      "keywords": [
+        "credito agricola"
+      ],
+      "phone": "213 80 56 60",
+      "ibanCountries": [
+        "PT"
+      ]
+    },
+    {
+      "name": "ActivoBank",
+      "domains": [
+        "activobank.pt"
+      ],
+      "keywords": [
+        "activobank"
+      ],
+      "phone": "210 030 700",
+      "ibanCountries": [
+        "PT"
+      ]
+    },
+    {
+      "name": "Banco Montepio",
+      "domains": [
+        "bancomontepio.pt"
+      ],
+      "keywords": [
+        "montepio",
+        "banco montepio"
+      ],
+      "phone": "21 724 16 24",
+      "ibanCountries": [
+        "PT"
+      ]
+    },
+    {
+      "name": "Banco CTT",
+      "domains": [
+        "bancoctt.pt"
+      ],
+      "keywords": [
+        "banco ctt"
+      ],
+      "phone": "212 697 144",
+      "ibanCountries": [
+        "PT"
+      ]
+    },
+    {
+      "name": "MB WAY",
+      "domains": [
+        "mbway.pt"
+      ],
+      "keywords": [
+        "mb way",
+        "mbway"
+      ],
+      "phone": "217 918 725",
+      "ibanCountries": [
+        "PT"
+      ]
+    },
+    {
+      "name": "Multibanco (SIBS)",
+      "domains": [
+        "multibanco.pt",
+        "sibs.com"
+      ],
+      "keywords": [
+        "multibanco",
+        "sibs"
+      ],
+      "ibanCountries": [
+        "PT"
+      ]
+    },
+    {
+      "name": "EDP",
+      "domains": [
+        "edp.pt"
+      ],
+      "keywords": [
+        "edp",
+        "edp comercial"
+      ],
+      "phone": "213 53 53 53",
+      "ibanCountries": [
+        "PT"
+      ]
+    },
+    {
+      "name": "E-REDES",
+      "domains": [
+        "e-redes.pt"
+      ],
+      "keywords": [
+        "e-redes",
+        "eredes"
+      ],
+      "phone": "218 100 100",
+      "ibanCountries": [
+        "PT"
+      ]
+    },
+    {
+      "name": "Endesa",
+      "domains": [
+        "endesa.pt"
+      ],
+      "keywords": [
+        "endesa"
+      ],
+      "phone": "800 10 10 33",
+      "ibanCountries": [
+        "PT"
+      ]
+    },
+    {
+      "name": "Galp",
+      "domains": [
+        "galp.com",
+        "galp.pt"
+      ],
+      "keywords": [
+        "galp"
+      ],
+      "ibanCountries": [
+        "PT"
+      ]
+    },
+    {
+      "name": "MEO",
+      "domains": [
+        "meo.pt"
+      ],
+      "keywords": [
+        "meo"
+      ],
+      "phone": "16200",
+      "ibanCountries": [
+        "PT"
+      ]
+    },
+    {
+      "name": "NOS",
+      "domains": [
+        "nos.pt"
+      ],
+      "keywords": [
+        "nos comunicacoes"
+      ],
+      "phone": "16990",
+      "ibanCountries": [
+        "PT"
+      ]
+    },
+    {
+      "name": "Vodafone",
+      "domains": [
+        "vodafone.pt"
+      ],
+      "keywords": [
+        "vodafone"
+      ],
+      "phone": "16912",
+      "ibanCountries": [
+        "PT"
+      ]
+    },
+    {
+      "name": "DIGI",
+      "domains": [
+        "digi.pt"
+      ],
+      "keywords": [
+        "digi",
+        "digi portugal"
+      ],
+      "phone": "923 30 90 30",
+      "ibanCountries": [
+        "PT"
+      ]
+    }
+  ],
+  "bankApps": [
+    "cgd.pt.caixadirectaparticulares",
+    "wit.android.bcpBankingApp.millennium",
+    "pt.novobanco.nbsmarter",
+    "pt.santander.oneappparticulares",
+    "pt.bancobpi.mobile.fiabilizacao",
+    "pt.bancobpi.AppParticulares",
+    "ca.mobile.explorer",
+    "wit.android.bcpBankingApp.activoBank",
+    "pt.cemg.BancoMontepio",
+    "caixaeconomica.androidmobile",
+    "pt.bctt.appbctt",
+    "pt.moey.app",
+    "pt.sibs.android.mbway",
+    "com.revolut.revolut"
+  ],
+  "contacts": {
+    "police": {
+      "name": {
+        "el": "Αριθμός έκτακτης ανάγκης (αστυνομία)",
+        "en": "Emergency number (police)"
+      },
+      "phone": "112"
+    },
+    "cyberCrime": {
+      "name": {
+        "el": "Δικαστική Αστυνομία – Μονάδα Δίωξης Ηλεκτρονικού Εγκλήματος (UNC3T)",
+        "en": "Judiciary Police – Cybercrime Unit (UNC3T)"
+      },
+      "phone": "211 967 000",
+      "url": "https://www.policiajudiciaria.pt/queixa-eletronica/"
+    },
+    "consumer": {
+      "name": {
+        "el": "Γενική Διεύθυνση Καταναλωτή (DGC)",
+        "en": "Directorate-General for Consumers (DGC)"
+      },
+      "url": "https://www.consumidor.gov.pt"
+    },
+    "dataProtection": {
+      "name": {
+        "el": "Εθνική Επιτροπή Προστασίας Δεδομένων (CNPD)",
+        "en": "National Data Protection Commission (CNPD)"
+      },
+      "phone": "213 928 400",
+      "email": "geral@cnpd.pt",
+      "url": "https://www.cnpd.pt/cidadaos/participacoes/"
+    }
+  },
+  "news": [],
+  "companies": [
+    "MEO",
+    "NOS",
+    "Vodafone",
+    "DIGI",
+    "EDP",
+    "Endesa",
+    "Galp",
+    "Iberdrola",
+    "Goldenergy",
+    "Caixa Geral de Depósitos",
+    "Millennium bcp",
+    "Santander",
+    "novobanco",
+    "BPI"
+  ]
+}

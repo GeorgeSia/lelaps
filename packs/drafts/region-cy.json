@@ -1,0 +1,583 @@
+{
+  "schema": 1,
+  "type": "region",
+  "country": "CY",
+  "version": 2026121401,
+  "issuedAt": "2026-12-14",
+  "callingCode": "+357",
+  "languages": [
+    "el",
+    "tr",
+    "en"
+  ],
+  "premiumPrefixes": [
+    "+357900",
+    "+357909"
+  ],
+  "scamPatterns": [
+    {
+      "id": "cy-courier-fee",
+      "category": "courier",
+      "language": "*",
+      "any": [
+        "δεμα",
+        "αποστολ",
+        "παραδοσ",
+        "τελωνει",
+        "κουριερ",
+        "ταχυδρομει",
+        "cyprus ?post",
+        "\\bacs\\b",
+        "akis",
+        "parcel"
+      ],
+      "all": [
+        "(πληρωσ(τε|ε)|πληρωθ(ει|ουν)|δασμ|καταβαλ(ετε|ε)|εξοφλησ(τε|ε)|τελη (τελωνει|επαναποστολ|αποθηκευσ|μεταφορ|παραδοσ|αποστολ)|τελωνειακ|απαιτειται (η )?(πληρωμη|καταβολη)|επιβεβαιωσ(τε|ε)|ενημερωσ(τε|ε)|συμπληρωσ(τε|ε)|επικαιροποιησ(τε|ε)|διορθωσ(τε|ε)|ανακατευθυν|(ελλιπ|λαθ|λανθασμεν|ημιτελ|ανεπαρκ)[α-ω]* (η )?διευθυνσ|ταχυδρομικ[α-ω]* κωδικ|customs (fee|charge)|re-?deliver|\\bpay\\b)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "cy-bank-lock",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "λογαριασμ",
+        "καρτα",
+        "κωδικ",
+        "τραπεζ",
+        "συναλλαγ",
+        "e-?banking",
+        "1bank",
+        "προσβασ"
+      ],
+      "all": [
+        "((αναστολ|ανεστ|απενεργοποι)[α-ω]*+(?! (των |τησ |του )?(υπηρεσι|συνδεσ|παροχ|γραμμ))|κλειδω|μπλοκ|επαληθευσ(τε|ε)|επιβεβαιωσ(τε|ε)|ασυνηθιστ|ακυρωθ|αποκλεισ)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "cy-tax-refund",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "τμημα φορολογιασ",
+        "φορολογ",
+        "tax ?for ?(all|you)",
+        "tax department",
+        "εφορι",
+        "επιδοτησ",
+        "κοινωνικ[α-ω]* ασφαλισ",
+        "gov\\.cy"
+      ],
+      "all": [
+        "(επιστροφ|οφειλ|προστιμ|δικαιουσ|εκκρεμ|refund|penalt)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "cy-gesy-update",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "γεσυ",
+        "\\bgesy\\b"
+      ],
+      "all": [
+        "(ενημερωσ(τε|ετε|ε)|επικαιροποιησ|επιβεβαιωσ(τε|ετε|ε)|αναστολ|απενεργοποι|ληγ[α-ω]* (η )?(καρτ|εγγραφ|κατοχυρωσ)|update|verify)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "cy-points-expire",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "ποντο",
+        "ανταμοιβ",
+        "antamivi"
+      ],
+      "all": [
+        "(ληγ|λη[ξγ]ουν)",
+        "(εξαργυρ|πατηστε|συνδεθειτε)"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "cy-utility-cut",
+      "category": "utility",
+      "language": "*",
+      "any": [
+        "αηκ",
+        "\\beac\\b",
+        "ρευμα",
+        "ηλεκτρισμ",
+        "νερο",
+        "υδατοπρομηθει",
+        "λογαριασμ"
+      ],
+      "all": [
+        "(διακοπ|ληξιπροθεσμ|απληρωτ|οφειλ|επιστροφ[α-ω]* (χρηματ|ποσου)|διπλ[α-ω]* πληρωμ)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "cy-family-new-number",
+      "category": "family_new_number",
+      "language": "*",
+      "any": [
+        "μαμα",
+        "μαμμα",
+        "μπαμπα",
+        "παπα\\b",
+        "μανουλα",
+        "γιαγια"
+      ],
+      "all": [
+        "(νεο (νουμερο|κινητο)|νεοσ αριθμοσ|καινουρ?γιο (νουμερο|κινητο)|χαλασε το κινητο|αλλαξα (νουμερο|κινητο)|εχασα το κινητο|επεσε το κινητο)"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "cy-prize",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "κερδισ",
+        "δωρο",
+        "βραβει",
+        "κληρωσ"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "cy-prize-strong",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "συγχαρητηρια",
+        "κερδισατε",
+        "εχετε κερδισει",
+        "τυχερ"
+      ],
+      "all": [
+        "(δωρο|βραβει|κληρωσ|€|ευρω|δωροκαρτ)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "cy-investment",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "κρυπτο",
+        "bitcoin",
+        "επενδυσ",
+        "εγγυημεν[ηο] αποδοσ",
+        "κερδη"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "cy-investment-strong",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "εγγυημεν[ηο]?\\s*αποδοσ",
+        "σιγουρ[αοη]?\\s*κερδ",
+        "\\d+\\s*%\\s*(τον|το|ανα)\\s*μην",
+        "διπλασιασ"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "cy-urgency",
+      "category": "urgency",
+      "language": "*",
+      "any": [
+        "αμεσα",
+        "επειγον",
+        "εντοσ 24",
+        "εντοσ σημερα",
+        "τελευταια ειδοποιησ",
+        "σημερα μονο"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "cy-code-request",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(?<!μην )(?<!μη )(?<!ποτε )\\b(στειλτε|στειλε|πειτε|πεσ|δωστε|δωσε|γραψτε|γραψε)[^.]{0,30}(κωδικ|pin|otp)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "cy-police-fine",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "αστυνομι",
+        "τροχαια",
+        "κλησ[ηε]",
+        "καμερ[α-ω]* (τροχαι|ταχυτητ)",
+        "εξωδικ"
+      ],
+      "all": [
+        "(προστιμ|πληρω|εκκρεμ|παραβασ|εξωδικ)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "cy-account-link",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(πατηστε|πατηστε εδω|συνδεθειτε|ενημερωστε τα στοιχεια)"
+      ],
+      "all": [
+        "(λογαριασμ|καρτα|e-?banking|τραπεζ|προσβασ)"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "cy-pay-untraceable",
+      "category": "payment_method",
+      "language": "*",
+      "all": [
+        "(paysafe|δωροκαρτ|δωροεπιταγ|gift ?card|(καρτ[α-ω]*|κωδικ[α-ω]*|voucher) ([α-ω]+ ){0,2}(google ?play|apple|itunes|steam|amazon|paysafe)|(google ?play|apple|itunes|steam) ([α-ω]+ ){0,2}(καρτ|κωδικ|gift|card|voucher)|bitcoin|\\bbtc\\b|\\busdt\\b|κρυπτονομισμ|crypto|western union|moneygram)",
+        "((πληρωσ|εξοφλ|καταβαλ|πληρωμ)[α-ω]*[^.]{0,40}(paysafe|δωροκαρτ|gift|καρτ|voucher|bitcoin|btc|usdt|κρυπτο|crypto|western|moneygram)|(?<!μην )(?<!μην τον )(?<!μην το )(?<!μην τουσ )(στειλ|δωσ(τε|ε) |πεσ(τε|ε)? |πειτε|γραψ|φωτογραφισ|ξυσ)[α-ω]*[^.]{0,40}(κωδικ|φωτογραφ|πισω|bitcoin|btc|usdt|κρυπτο|crypto|wallet|πορτοφολ)|(καταθεσ|μεταφερ|μετατρεψ|βαλ(τε|ε) )[α-ω]*[^.]{0,40}(bitcoin|btc|usdt|κρυπτο|crypto|wallet|πορτοφολ|atm)|(atm|μηχανημα|ταμειακ)[α-ω]* ([α-ω]+ ){0,2}(bitcoin|κρυπτο|crypto))"
+      ],
+      "weight": 3
+    }
+  ],
+  "brands": [
+    {
+      "name": "Κυπριακά Ταχυδρομεία",
+      "domains": [
+        "cypruspost.post"
+      ],
+      "keywords": [
+        "κυπριακα ταχυδρομεια",
+        "cyprus post",
+        "cypruspost"
+      ],
+      "phone": "8000 2000",
+      "ibanCountries": [
+        "CY"
+      ]
+    },
+    {
+      "name": "ACS Κύπρου",
+      "domains": [
+        "acscourier.net",
+        "acscyprus.com"
+      ],
+      "keywords": [
+        "acs"
+      ],
+      "phone": "7777 7373",
+      "ibanCountries": [
+        "CY"
+      ]
+    },
+    {
+      "name": "Akis Express",
+      "domains": [
+        "gapakisexpress.com"
+      ],
+      "keywords": [
+        "akis express",
+        "akis"
+      ],
+      "phone": "7777 1777",
+      "ibanCountries": [
+        "CY"
+      ]
+    },
+    {
+      "name": "Τράπεζα Κύπρου",
+      "domains": [
+        "bankofcyprus.com"
+      ],
+      "keywords": [
+        "τραπεζα κυπρου",
+        "bank of cyprus",
+        "1bank"
+      ],
+      "phone": "800 00 800",
+      "ibanCountries": [
+        "CY"
+      ]
+    },
+    {
+      "name": "Eurobank Κύπρου (πρώην Ελληνική Τράπεζα)",
+      "domains": [
+        "eurobank.cy",
+        "hellenicbank.com",
+        "eurobank.com.cy"
+      ],
+      "keywords": [
+        "eurobank",
+        "ελληνικη τραπεζα",
+        "hellenic bank"
+      ],
+      "phone": "8000 9999",
+      "ibanCountries": [
+        "CY"
+      ]
+    },
+    {
+      "name": "Alpha Bank Κύπρου",
+      "domains": [
+        "alphabank.com.cy",
+        "astrobank.com"
+      ],
+      "keywords": [
+        "alpha bank",
+        "astrobank"
+      ],
+      "phone": "8000 3333",
+      "ibanCountries": [
+        "CY"
+      ]
+    },
+    {
+      "name": "Ancoria Bank",
+      "domains": [
+        "ancoriabank.com"
+      ],
+      "keywords": [
+        "ancoria"
+      ],
+      "phone": "8000 0050",
+      "ibanCountries": [
+        "CY"
+      ]
+    },
+    {
+      "name": "Οργανισμός Χρηματοδοτήσεως Στέγης",
+      "domains": [
+        "hfc.com.cy"
+      ],
+      "keywords": [
+        "χρηματοδοτησεωσ στεγησ",
+        "housing finance"
+      ],
+      "phone": "2250 3333",
+      "ibanCountries": [
+        "CY"
+      ]
+    },
+    {
+      "name": "JCC",
+      "domains": [
+        "jcc.com.cy",
+        "jccsmart.com"
+      ],
+      "keywords": [
+        "jcc"
+      ],
+      "phone": "+357 22868000",
+      "ibanCountries": [
+        "CY"
+      ]
+    },
+    {
+      "name": "Τμήμα Φορολογίας",
+      "domains": [
+        "mof.gov.cy",
+        "gov.cy"
+      ],
+      "keywords": [
+        "τμημα φορολογιασ",
+        "tax for all",
+        "taxforall",
+        "tax department"
+      ],
+      "phone": "17700",
+      "ibanCountries": [
+        "CY"
+      ]
+    },
+    {
+      "name": "Υπηρεσίες Κοινωνικών Ασφαλίσεων",
+      "domains": [
+        "mlsi.gov.cy",
+        "gov.cy"
+      ],
+      "keywords": [
+        "κοινωνικεσ ασφαλισεισ",
+        "κοινωνικων ασφαλισεων",
+        "social insurance"
+      ],
+      "phone": "2240 1600",
+      "ibanCountries": [
+        "CY"
+      ]
+    },
+    {
+      "name": "gov.cy",
+      "domains": [
+        "gov.cy"
+      ],
+      "keywords": [
+        "gov.cy"
+      ],
+      "ibanCountries": [
+        "CY"
+      ]
+    },
+    {
+      "name": "ΓεΣΥ",
+      "domains": [
+        "gesy.org.cy"
+      ],
+      "keywords": [
+        "γεσυ",
+        "gesy"
+      ],
+      "ibanCountries": [
+        "CY"
+      ]
+    },
+    {
+      "name": "ΑΗΚ",
+      "domains": [
+        "eac.com.cy"
+      ],
+      "keywords": [
+        "αηκ",
+        "eac"
+      ],
+      "phone": "1818",
+      "ibanCountries": [
+        "CY"
+      ]
+    },
+    {
+      "name": "ΕΟΑ Λάρνακας (νερό)",
+      "domains": [
+        "eoal.org.cy",
+        "lwb.org.cy"
+      ],
+      "keywords": [
+        "εοα λαρνακασ",
+        "συμβουλιο υδατοπρομηθειασ λαρνακασ"
+      ],
+      "phone": "2450 1000",
+      "ibanCountries": [
+        "CY"
+      ]
+    },
+    {
+      "name": "Cyta",
+      "domains": [
+        "cyta.com.cy"
+      ],
+      "keywords": [
+        "cyta",
+        "συτα"
+      ],
+      "phone": "+357 22 880 132",
+      "ibanCountries": [
+        "CY"
+      ]
+    },
+    {
+      "name": "Epic",
+      "domains": [
+        "epic.com.cy"
+      ],
+      "keywords": [
+        "epic.com.cy",
+        "epic cyprus"
+      ],
+      "ibanCountries": [
+        "CY"
+      ]
+    },
+    {
+      "name": "Cablenet",
+      "domains": [
+        "cablenet.com.cy"
+      ],
+      "keywords": [
+        "cablenet"
+      ],
+      "phone": "+357 22255130",
+      "ibanCountries": [
+        "CY"
+      ]
+    },
+    {
+      "name": "PrimeTel",
+      "domains": [
+        "primetel.com.cy"
+      ],
+      "keywords": [
+        "primetel"
+      ],
+      "phone": "+357 22102210",
+      "ibanCountries": [
+        "CY"
+      ]
+    }
+  ],
+  "bankApps": [
+    "cy.com.netinfo.netteller.boc",
+    "com.bankofcyprus.junior.prod",
+    "com.HellenicMobileBank",
+    "com.hellenicbankmobile.business",
+    "com.eurobank.android",
+    "eu.netinfo.alphabank",
+    "com.ancoriabank.pfm.prod"
+  ],
+  "contacts": {
+    "police": {
+      "name": {
+        "en": "Cyprus Police (emergency)",
+        "el": "Αστυνομία Κύπρου (έκτακτη ανάγκη)"
+      },
+      "phone": "112"
+    },
+    "cyberCrime": {
+      "name": {
+        "en": "Cyber Crime Unit, Cyprus Police",
+        "el": "Γραφείο Καταπολέμησης Ηλεκτρονικού Εγκλήματος"
+      },
+      "phone": "2280 8200",
+      "email": "cybercrime@police.gov.cy",
+      "url": "https://cyberalert.cy"
+    },
+    "consumer": {
+      "name": {
+        "en": "Consumer Protection Service",
+        "el": "Υπηρεσία Προστασίας Καταναλωτή"
+      },
+      "phone": "1429",
+      "email": "ccps@meci.gov.cy"
+    },
+    "dataProtection": {
+      "name": {
+        "en": "Commissioner for Personal Data Protection",
+        "el": "Επίτροπος Προστασίας Δεδομένων Προσωπικού Χαρακτήρα"
+      },
+      "phone": "2281 8456",
+      "email": "commissioner@dataprotection.gov.cy",
+      "url": "https://www.gov.cy/dataprotection/"
+    }
+  },
+  "news": [],
+  "companies": [
+    "Cyta",
+    "Epic",
+    "Cablenet",
+    "PrimeTel",
+    "ΑΗΚ",
+    "Τράπεζα Κύπρου",
+    "Eurobank Κύπρου",
+    "Alpha Bank Κύπρου",
+    "Ancoria Bank"
+  ]
+}

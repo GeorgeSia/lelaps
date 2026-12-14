@@ -1,0 +1,627 @@
+{
+  "schema": 1,
+  "type": "region",
+  "country": "RO",
+  "version": 2026121401,
+  "issuedAt": "2026-12-14",
+  "callingCode": "+40",
+  "languages": [
+    "ro"
+  ],
+  "premiumPrefixes": [
+    "+40900",
+    "+40903",
+    "+40906"
+  ],
+  "scamPatterns": [
+    {
+      "id": "ro-courier-fee",
+      "category": "courier",
+      "language": "*",
+      "any": [
+        "colet",
+        "livrar",
+        "expedier",
+        "\\bawb\\b",
+        "curier",
+        "posta romana",
+        "fan ?courier",
+        "sameday",
+        "cargus",
+        "\\bdpd\\b",
+        "easybox"
+      ],
+      "all": [
+        "(\\bplat(a|i|iti|este|esti)\\b|achit(a|ati|i)\\b|tax(a|ei|e) (de )?(vamal|livrar|depozitar|reexpedier|redirectionar|procesar|transport)|tax(a|e) vamal|\\bvama\\b|adres(a|ei) (este )?(incomplet|incorect|gresit|invalid)|actualiz(a|eaza|ati) (adresa|datele)|confirm(a|ati) (adresa|datele|plata)|reprogram)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "ro-bank-lock",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "\\bcont(ul)?\\b",
+        "\\bcard(ul)?\\b",
+        "\\bbanc(a|ii)\\b",
+        "bancar",
+        "internet banking",
+        "aplicati(a|e) (de )?banking"
+      ],
+      "all": [
+        "(blocat|suspendat|restrictionat|dezactivat|verific(a|ati) (identitatea|datele|contul)|confirm(a|ati) (identitatea|datele)|activitate (suspect|neobisnuit)|tranzacti(e|a|i) (suspect|neautorizat))"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "ro-tax-anaf",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "\\banaf\\b",
+        "\\bfisc",
+        "\\bspv\\b",
+        "spatiul privat virtual",
+        "ghiseul",
+        "impozit"
+      ],
+      "all": [
+        "(rambursar|restituir|datori|restant|poprir|amend|penalitat|executare silit)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "ro-utility-cut",
+      "category": "utility",
+      "language": "*",
+      "any": [
+        "factur",
+        "energie",
+        "\\bgaz",
+        "\\bapa\\b",
+        "\\bppc\\b",
+        "\\benel\\b",
+        "e\\.?on\\b",
+        "engie",
+        "electrica",
+        "hidroelectrica"
+      ],
+      "all": [
+        "(debrans|deconect|sistar|restant|neachitat|neplatit)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "ro-family-new-number",
+      "category": "family_new_number",
+      "language": "*",
+      "any": [
+        "\\bmam(a|i|ico)\\b",
+        "\\btat(a|i|ico)\\b",
+        "\\bbunic(o|a|ule)\\b",
+        "\\bbuni\\b"
+      ],
+      "all": [
+        "(numar(ul)? nou|noul (meu )?numar|alt numar|mi s-a (stricat|spart|furat|pierdut) telefonul|telefonul (meu )?(s-a )?(stricat|spart|cazut)|am schimbat numarul|salveaza(-l)? (noul )?numar)"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "ro-prize",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "castig",
+        "\\bpremi(u|ul|ile|i)\\b",
+        "tombol",
+        "cadou",
+        "\\bvoucher"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "ro-prize-strong",
+      "category": "prize",
+      "language": "*",
+      "any": [
+        "felicitari",
+        "ai castigat",
+        "ati castigat",
+        "castigator",
+        "norocos"
+      ],
+      "all": [
+        "(\\bpremi|cadou|voucher|\\blei\\b|\\beuro\\b|€|iphone|tombol)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "ro-investment",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "cripto",
+        "crypto",
+        "bitcoin",
+        "investit",
+        "investiti",
+        "randament",
+        "trading"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "ro-investment-strong",
+      "category": "investment",
+      "language": "*",
+      "any": [
+        "profit(uri)? (garantat|sigur)",
+        "castig(uri)? (garantat|sigur)",
+        "randament (garantat|sigur)",
+        "\\d+\\s*%\\s*(pe luna|lunar|pe saptamana|saptamanal|pe zi|zilnic)",
+        "dubl(ezi|ati|eaza|eazati) (banii|investitia|suma)",
+        "venit pasiv",
+        "fara (niciun )?risc"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "ro-urgency",
+      "category": "urgency",
+      "language": "*",
+      "any": [
+        "\\burgent",
+        "\\bimediat\\b",
+        "in (urmatoarele )?24 (de )?ore",
+        "ultim(a|ul) (avertizare|notificare|somatie|sansa|zi)",
+        "in termen de \\d+ (ore|zile)",
+        "expira (azi|astazi|in)"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "ro-code-request",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "(trimite|trimiteti|spune|spuneti|da-mi|dati-mi|comunica|comunicati|scrie|scrieti|dicteaza|dictati)[^.]{0,30}(\\bcod|\\bpin\\b|\\botp\\b|parola)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "ro-police-fine",
+      "category": "gov_tax",
+      "language": "*",
+      "any": [
+        "\\bpoliti(a|ei|e)\\b",
+        "rovinieta",
+        "\\bcnair\\b",
+        "proces[- ]verbal",
+        "\\bradar\\b"
+      ],
+      "all": [
+        "(amend|achit|\\bplat(a|iti|este)\\b|restant|contraventi|expirat)"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "ro-safe-account",
+      "category": "bank",
+      "language": "*",
+      "any": [
+        "cont(ul)? (sigur|securizat|de siguranta|protejat|de rezerva)"
+      ],
+      "all": [
+        "(transfer|muta|mutati|vira|virati|depune|depuneti|retrage|retrageti)"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "ro-pay-untraceable",
+      "category": "payment_method",
+      "language": "*",
+      "all": [
+        "(paysafe|gift ?card|card(ul|uri)? cadou|voucher(e|ul)? (google ?play|apple|itunes|steam|amazon|paysafe)|(google ?play|apple|itunes|steam) (card|cod|voucher|gift)|bitcoin|\\bbtc\\b|\\busdt\\b|cripto|crypto|western union|moneygram)",
+        "((plat|achit|cumpar|trimit|trimite|depun|transfer|vira|converti|incarc)[a-z]*[^.]{0,40}(paysafe|gift|card|voucher|\\bcod|bitcoin|btc|usdt|cripto|crypto|wallet|portofel|western|moneygram|\\batm\\b)|(\\batm\\b|bancomat)[a-z]* ([a-z]+ ){0,2}(bitcoin|cripto|crypto))"
+      ],
+      "weight": 3
+    }
+  ],
+  "brands": [
+    {
+      "name": "Poșta Română",
+      "domains": [
+        "posta-romana.ro"
+      ],
+      "keywords": [
+        "posta romana",
+        "posta-romana"
+      ],
+      "phone": "021 9393",
+      "ibanCountries": [
+        "RO"
+      ]
+    },
+    {
+      "name": "FAN Courier",
+      "domains": [
+        "fancourier.ro"
+      ],
+      "keywords": [
+        "fan courier",
+        "fancourier"
+      ],
+      "phone": "021 9336",
+      "ibanCountries": [
+        "RO"
+      ]
+    },
+    {
+      "name": "Sameday",
+      "domains": [
+        "sameday.ro"
+      ],
+      "keywords": [
+        "sameday",
+        "easybox"
+      ],
+      "phone": "021 637 06 60",
+      "ibanCountries": [
+        "RO"
+      ]
+    },
+    {
+      "name": "Cargus",
+      "domains": [
+        "cargus.ro"
+      ],
+      "keywords": [
+        "cargus"
+      ],
+      "phone": "021 9330",
+      "ibanCountries": [
+        "RO"
+      ]
+    },
+    {
+      "name": "DPD România",
+      "domains": [
+        "dpd.com"
+      ],
+      "keywords": [
+        "dpd"
+      ],
+      "phone": "031 824 90 90"
+    },
+    {
+      "name": "Banca Transilvania",
+      "domains": [
+        "bancatransilvania.ro",
+        "btrl.ro"
+      ],
+      "keywords": [
+        "banca transilvania",
+        "bt pay",
+        "bt24"
+      ],
+      "phone": "0264 308 028",
+      "ibanCountries": [
+        "RO"
+      ]
+    },
+    {
+      "name": "BCR",
+      "domains": [
+        "bcr.ro"
+      ],
+      "keywords": [
+        "bcr",
+        "banca comerciala romana"
+      ],
+      "phone": "021 407 42 00",
+      "ibanCountries": [
+        "RO"
+      ]
+    },
+    {
+      "name": "BRD",
+      "domains": [
+        "brd.ro"
+      ],
+      "keywords": [
+        "brd",
+        "mybrd",
+        "you brd"
+      ],
+      "phone": "021 302 6161",
+      "ibanCountries": [
+        "RO"
+      ]
+    },
+    {
+      "name": "ING Bank",
+      "domains": [
+        "ing.ro"
+      ],
+      "keywords": [
+        "ing bank",
+        "homebank",
+        "home'bank"
+      ],
+      "phone": "031 406 2464",
+      "ibanCountries": [
+        "RO"
+      ]
+    },
+    {
+      "name": "Raiffeisen Bank",
+      "domains": [
+        "raiffeisen.ro"
+      ],
+      "keywords": [
+        "raiffeisen"
+      ],
+      "phone": "021 306 3002",
+      "ibanCountries": [
+        "RO"
+      ]
+    },
+    {
+      "name": "CEC Bank",
+      "domains": [
+        "cec.ro"
+      ],
+      "keywords": [
+        "cec bank",
+        "cec"
+      ],
+      "phone": "0800 800 848",
+      "ibanCountries": [
+        "RO"
+      ]
+    },
+    {
+      "name": "UniCredit Bank",
+      "domains": [
+        "unicredit.ro"
+      ],
+      "keywords": [
+        "unicredit"
+      ],
+      "phone": "021 200 2020",
+      "ibanCountries": [
+        "RO"
+      ]
+    },
+    {
+      "name": "ANAF",
+      "domains": [
+        "anaf.ro"
+      ],
+      "keywords": [
+        "anaf",
+        "spatiul privat virtual"
+      ],
+      "phone": "031 403 91 60",
+      "ibanCountries": [
+        "RO"
+      ]
+    },
+    {
+      "name": "Ghișeul.ro",
+      "domains": [
+        "ghiseul.ro"
+      ],
+      "keywords": [
+        "ghiseul"
+      ],
+      "ibanCountries": [
+        "RO"
+      ]
+    },
+    {
+      "name": "Casa Națională de Pensii Publice",
+      "domains": [
+        "cnpp.ro"
+      ],
+      "keywords": [
+        "casa de pensii",
+        "cnpp"
+      ],
+      "ibanCountries": [
+        "RO"
+      ]
+    },
+    {
+      "name": "Orange",
+      "domains": [
+        "orange.ro"
+      ],
+      "keywords": [
+        "orange"
+      ],
+      "ibanCountries": [
+        "RO"
+      ]
+    },
+    {
+      "name": "Vodafone",
+      "domains": [
+        "vodafone.ro"
+      ],
+      "keywords": [
+        "vodafone"
+      ],
+      "phone": "0372 02 2222",
+      "ibanCountries": [
+        "RO"
+      ]
+    },
+    {
+      "name": "Digi",
+      "domains": [
+        "digi.ro"
+      ],
+      "keywords": [
+        "digi",
+        "rcs rds",
+        "rcs-rds"
+      ],
+      "ibanCountries": [
+        "RO"
+      ]
+    },
+    {
+      "name": "Electrica Furnizare",
+      "domains": [
+        "electricafurnizare.ro"
+      ],
+      "keywords": [
+        "electrica"
+      ],
+      "phone": "0800 800 048",
+      "ibanCountries": [
+        "RO"
+      ]
+    },
+    {
+      "name": "PPC Energie",
+      "domains": [
+        "ppcenergy.ro"
+      ],
+      "keywords": [
+        "ppc energie",
+        "ppc"
+      ],
+      "phone": "021 9977",
+      "ibanCountries": [
+        "RO"
+      ]
+    },
+    {
+      "name": "E.ON",
+      "domains": [
+        "eon.ro"
+      ],
+      "keywords": [
+        "e.on",
+        "eon"
+      ],
+      "phone": "0265 200 366",
+      "ibanCountries": [
+        "RO"
+      ]
+    },
+    {
+      "name": "ENGIE",
+      "domains": [
+        "engie.ro"
+      ],
+      "keywords": [
+        "engie"
+      ],
+      "phone": "021 9366",
+      "ibanCountries": [
+        "RO"
+      ]
+    },
+    {
+      "name": "Hidroelectrica",
+      "domains": [
+        "hidroelectrica.ro"
+      ],
+      "keywords": [
+        "hidroelectrica"
+      ],
+      "ibanCountries": [
+        "RO"
+      ]
+    },
+    {
+      "name": "eMAG",
+      "domains": [
+        "emag.ro"
+      ],
+      "keywords": [
+        "emag"
+      ],
+      "ibanCountries": [
+        "RO"
+      ]
+    },
+    {
+      "name": "Revolut",
+      "domains": [
+        "revolut.com"
+      ],
+      "keywords": [
+        "revolut"
+      ]
+    }
+  ],
+  "bankApps": [
+    "ro.btrl.pay",
+    "ro.bcr.georgego",
+    "ro.brd.udp.prd",
+    "brd.bankingapp.android",
+    "ro.ing.mobile.banking.android.activity",
+    "ro.raiffeisen.smartmobile",
+    "hr.asseco.android.jimba.cecro",
+    "hr.asseco.android.jimba.mUCI.ro",
+    "libra.mobile.banking",
+    "com.garantibank.cepsubesiro",
+    "com.revolut.revolut"
+  ],
+  "contacts": {
+    "police": {
+      "name": {
+        "en": "Emergency number (Police)",
+        "el": "Αριθμός έκτακτης ανάγκης (Αστυνομία)"
+      },
+      "phone": "112",
+      "url": "https://www.politiaromana.ro"
+    },
+    "cyberCrime": {
+      "name": {
+        "en": "National Cyber Security Directorate (DNSC)",
+        "el": "Εθνική Διεύθυνση Κυβερνοασφάλειας (DNSC)"
+      },
+      "phone": "1911",
+      "url": "https://pnrisc.dnsc.ro"
+    },
+    "consumer": {
+      "name": {
+        "en": "National Authority for Consumer Protection (ANPC)",
+        "el": "Εθνική Αρχή Προστασίας Καταναλωτή (ANPC)"
+      },
+      "phone": "021 9551",
+      "url": "https://eservicii.anpc.ro"
+    },
+    "dataProtection": {
+      "name": {
+        "en": "Data Protection Authority (ANSPDCP)",
+        "el": "Αρχή Προστασίας Δεδομένων (ANSPDCP)"
+      },
+      "phone": "031 805 9211",
+      "url": "https://www.dataprotection.ro",
+      "email": "anspdcp@dataprotection.ro"
+    }
+  },
+  "news": [],
+  "companies": [
+    "Orange",
+    "Vodafone",
+    "Digi",
+    "Electrica Furnizare",
+    "PPC Energie",
+    "E.ON",
+    "ENGIE",
+    "Hidroelectrica",
+    "Banca Transilvania",
+    "BCR",
+    "BRD",
+    "ING Bank",
+    "Raiffeisen Bank",
+    "CEC Bank"
+  ]
+}

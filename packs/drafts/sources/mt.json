@@ -1,0 +1,78 @@
+{
+  "country": "MT",
+  "brands": {
+    "MaltaPost": {
+      "phone": "https://www.maltapost.com/contact-us"
+    },
+    "HSBC Malta": {
+      "phone": "https://www.hsbc.com.mt/contact/"
+    },
+    "APS Bank": {
+      "phone": "https://www.apsbank.com.mt/"
+    },
+    "BNF Bank": {
+      "phone": "https://www.bnf.bank/contact"
+    },
+    "Lombard Bank": {
+      "phone": "https://www.lombardmalta.com/en/offices"
+    },
+    "MeDirect": {
+      "phone": "https://www.medirect.com.mt/"
+    },
+    "Social Security (Servizz.gov)": {
+      "phone": "https://socialsecurity.gov.mt/en/contact-us/"
+    },
+    "Identità": {
+      "phone": "https://identita.gov.mt/contact-us/"
+    },
+    "Transport Malta": {
+      "phone": "https://www.transport.gov.mt/contact-61"
+    },
+    "LESA": {
+      "phone": "https://les.gov.mt/"
+    },
+    "ARMS": {
+      "phone": "https://arms.com.mt/en/help-support/contact-us/contact-us"
+    },
+    "Water Services Corporation": {
+      "phone": "https://www.wsc.com.mt/contact-us/"
+    },
+    "GO": {
+      "phone": "https://www.go.com.mt/contact-us/"
+    },
+    "Epic": {
+      "phone": "https://www.epic.com.mt/contact-us/"
+    },
+    "Melita": {
+      "phone": "https://www.melita.com/contact-us"
+    }
+  },
+  "bankApps": {
+    "bov.bankingapp.android": "https://play.google.com/store/apps/details?id=bov.bankingapp.android",
+    "mt.hsbc.hsbcmt": "https://play.google.com/store/apps/details?id=mt.hsbc.hsbcmt",
+    "eu.newfrontier.iBanking.mobile.APS": "https://play.google.com/store/apps/details?id=eu.newfrontier.iBanking.mobile.APS",
+    "com.bnf.prod": "https://play.google.com/store/apps/details?id=com.bnf.prod",
+    "com.medirect.MobileApp": "https://play.google.com/store/apps/details?id=com.medirect.MobileApp",
+    "com.lombardmobiletoken": "https://play.google.com/store/apps/details?id=com.lombardmobiletoken"
+  },
+  "contacts": {
+    "police": "https://pulizija.gov.mt/en/contact/",
+    "cyberCrime": "https://www.mca.org.mt/articles/dont-let-scammers-take-you-for-a-ride-en",
+    "consumer": "https://mccaa.org.mt/",
+    "dataProtection": "https://idpc.org.mt/contact/"
+  },
+  "premiumPrefixes": "https://www.mca.org.mt/articles/premium-rate-numbers-all-you-need-know",
+  "notes": [
+    "Facts checked 2026-12-14 on https pages of each organisation's own site; every bank app Play page opened. No certificate bypass.",
+    "Premium rate: MCA says numbers starting with 5 are premium rate (https://www.mca.org.mt/articles/premium-rate-numbers-all-you-need-know), but the December 2025 number allocation table (https://www.mca.org.mt/sites/default/files/2025-12/163%20-%20December%2025%20Number%20Allocations.pdf) puts government M-Government numbers (501X) and operator blocks inside 50XX. Voice premium rate is 5YT0 ZZXX with Y = 1, 2, 4. So only +35651, +35652 and +35654 are listed; +3565 and +35650 are deliberately NOT used, so government numbers are never flagged.",
+    "No phone in the pack: Bank of Valletta (bov.com blocked our tools; 2131 2020 seen only in search copies, not confirmed on bov.com), MTCA tax office (only the short code 153, which is too short for the phone field), Enemalta (listed as '153 ext 15'; 8007 2224 not confirmed).",
+    "Social Security number is shown on the page as +356 2125 5153 (from abroad); in Malta the freephone 153 also works. MaltaPost also has freephone 8007 2244; HSBC Malta card/fraud 2148 3809.",
+    "Malta Police cyber crime phone and email (2294 2231, computer.crime@gov.mt) come from an MCA article, not from a police page: reviewer, please confirm on pulizija.gov.mt.",
+    "No national do-not-call register found: the IDPC says to opt out with each caller and complain to the IDPC (https://idpc.org.mt/for-individuals/direct-marketing/). noCallRegister left out.",
+    "com.lombardmobiletoken is Lombard's token (login approval) app, not a full banking app.",
+    "Maltese text: ġ ċ ż lose their dot after normalisation, but ħ stays ħ, so Maltese patterns use [hħ]. Scam SMS are mostly in English; MaltaPost quotes a Maltese parcel SMS ('hlas tat-tbahhir mhux imhallas ... il-pakkett tieghek jigi rritornat'), used in mt-courier-fee.",
+    "Scam patterns are based on: MaltaPost scam pages https://www.maltapost.com/scamprotection and https://www.maltapost.com/scamexamples ; MCA spoofed calls https://www.mca.org.mt/articles/dont-let-scammers-take-you-for-a-ride-en ; MFSA 'bank account will be blocked' calls https://www.mfsa.mt/news-item/mfsa-warning-scam-calls/ ; NCC-MITA fake police fine calls https://ncc-mita.gov.mt/security-tips/think-twice-about-phone-calls/ .",
+    "Not backed by an official page we found (general knowledge; reviewer please check): mt-tax (tax refund), mt-fines for Transport Malta/LESA, mt-gov-benefit, mt-family-new-number (Maltese wording is our own guess), mt-investment-celebrity (politician names in fake ads), mt-prize.",
+    "Keyword 'arms' for ARMS Ltd and 'wsc' are short/common: reviewer should check brand keyword matching."
+  ]
+}

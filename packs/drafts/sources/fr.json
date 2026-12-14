@@ -1,0 +1,52 @@
+{
+  "country": "FR",
+  "brands": {
+    "La Poste / Colissimo": {"phone": "https://aide.laposte.fr/kb/fr/page/nous-contacter/l-envoi-ou-la-reception"},
+    "Chronopost": {"phone": "https://www.chronopost.fr/en/private/contact-us"},
+    "BNP Paribas": {"phone": "https://mabanque.bnpparibas/fr/nous-contacter/nous-contacter"},
+    "Société Générale": {"phone": "https://particuliers.sg.fr/aides-contact-public/contacter-conseiller"},
+    "LCL": {"phone": "https://www.lcl.fr/nous-contacter"},
+    "La Banque Postale": {"phone": "https://www.labanquepostale.fr/particulier/footer/alertes-et-fraudes.html"},
+    "impots.gouv.fr": {"phone": "https://www.impots.gouv.fr/contacts"},
+    "Assurance Maladie (ameli)": {"phone": "https://www.ameli.fr/assure/adresses-et-contacts/vos-paiements-vos-remboursements/consulter-vos-derniers-remboursements"},
+    "CAF": {"phone": "https://www.caf.fr/allocataires/caf-du-var/actualites-departementales/3230-le-numero-unique-pour-contacter-la-caf"},
+    "France Travail": {"phone": "https://www.francetravail.fr/faq/candidat/mes-echanges-avec-france-travail/contacter-france-travail/comment-contacter-france-travail.html"},
+    "Orange": {"phone": "https://assistance.orange.fr/article/service-client-orange-comment-nous-contacter_154608"}
+  },
+  "bankApps": {
+    "net.bnpparibas.mescomptes": "https://play.google.com/store/apps/details?id=net.bnpparibas.mescomptes",
+    "mobi.societegenerale.mobile.lappli": "https://play.google.com/store/apps/details?id=mobi.societegenerale.mobile.lappli",
+    "fr.creditagricole.androidapp": "https://play.google.com/store/apps/details?id=fr.creditagricole.androidapp",
+    "fr.lcl.android.customerarea": "https://play.google.com/store/apps/details?id=fr.lcl.android.customerarea",
+    "fr.banquepopulaire.cyberplus": "https://play.google.com/store/apps/details?id=fr.banquepopulaire.cyberplus",
+    "com.cm_prod.bad": "https://play.google.com/store/apps/details?id=com.cm_prod.bad",
+    "com.cic_prod.bad": "https://play.google.com/store/apps/details?id=com.cic_prod.bad",
+    "com.fullsix.android.labanquepostale.accountaccess": "https://play.google.com/store/apps/details?id=com.fullsix.android.labanquepostale.accountaccess",
+    "com.boursorama.android.clients": "https://play.google.com/store/apps/details?id=com.boursorama.android.clients",
+    "com.revolut.revolut": "https://play.google.com/store/apps/details?id=com.revolut.revolut"
+  },
+  "contacts": {
+    "police": "https://www.17cyber.gouv.fr/",
+    "cyberCrime": "https://www.justice.fr/je-suis-victime/atteintes-biens/arnaque-fraude-escroquerie",
+    "consumer": "https://www.service-public.gouv.fr/particuliers/actualites/A19003",
+    "dataProtection": "https://www.cnil.fr/fr/saisir-la-cnil/nous-contacter"
+  },
+  "premiumPrefixes": "https://www.arcep.fr/la-regulation/grands-dossiers-thematiques-transverses/la-numerotation.html",
+  "noCallRegister": "https://www.service-public.gouv.fr/particuliers/actualites/A19003",
+  "notes": [
+    "WEB SEARCH BUDGET RAN OUT halfway through. Brand phones were only kept when seen on the company's own site. Leave-outs (no phone): DPD, Mondial Relay, Crédit Agricole, Caisse d'Epargne, Banque Populaire, Crédit Mutuel, CIC (all regional banks: no single national number), BoursoBank (no general phone line: app/website only), CPF, ANTS, ANTAI, SFR (site blocks our fetcher), Bouygues, Free, EDF, Engie, TotalEnergies, leboncoin.",
+    "Phones read directly on the official page with the fetch tool: La Poste 3631, Société Générale 3933, LCL 09 69 36 30 30, La Banque Postale 3639 (fraud page), impots 0809 401 401, ameli 3646, CAF 3230, France Travail 3949, Orange 3900.",
+    "Phones seen ONLY in search results restricted to the official domain (the page itself returned 403/503 to the fetcher), reviewer please open the page: BNP Paribas 3477 (mabanque.bnpparibas, also stated on its security pages: 'hang up and call back 3477'), Chronopost 09 69 39 13 91 (chronopost.fr shows it as +33 (0)969 391 391).",
+    "La Banque Postale card blocking line is 0 892 705 705 (an 089 premium number, legit). Not used as brand phone, but it is inside +3389.",
+    "CNIL warns that scammers spoof its number 01 53 73 22 22; the CNIL never calls to ask for money. Consider showing url first.",
+    "Police: 17 (also 112; SMS 114 for people who cannot speak/hear), as listed on 17cyber.gouv.fr (run by Police nationale, Gendarmerie and cybermalveillance.gouv.fr).",
+    "Info Escroqueries 0 805 805 817 (free, Mon-Fri 9:00-18:30) from justice.fr (Ministry of Justice). Many users report the line is hard to reach. cybermalveillance.gouv.fr itself lists no phone, only the 17Cyber online assistance.",
+    "SignalConso (signal.conso.gouv.fr) was in maintenance when checked; it is named as the place to report unwanted canvassing calls on service-public.gouv.fr A19003.",
+    "noCallRegister: Bloctel CLOSED on 11 Aug 2026 (law 2025-594 of 30 June 2025: telemarketing is opt-in; consent max 1 year; calls only Mon-Fri 10-13 and 14-20). I kept a 'no register needed' guide because the screen is titled 'Stop marketing calls'. Reviewer may prefer null.",
+    "premiumPrefixes: only +3389 (089x, highest surcharge up to 0.667 EUR/min or 2.50 EUR/call excl. VAT per ARCEP). 081x and 082x are also 'tarification majorée' but low and used by many real customer services: left out on purpose. Short numbers 3BPQ can be surcharged too (not E.164 prefixes).",
+    "Bank apps: Play pages opened and title seen for BNP (Mes Comptes BNP Paribas), Crédit Agricole ('Ma Banque', developer not readable), LCL (Mes Comptes - LCL), Banque Populaire, Crédit Mutuel (Crédit Mutuel Banque Assurance), CIC (CIC Banque en ligne & Compte), BoursoBank, Revolut. For Société Générale and La Banque Postale the Play page exists (HTTP 200, not 404) but the fetcher could not read the title: reviewer must open those two. Caisse d'Epargne app not found (guessed package returned 404) - left out.",
+    "Scam patterns based on: cybermalveillance.gouv.fr fiches réflexes (hameçonnage; fraude au faux conseiller bancaire: https://www.cybermalveillance.gouv.fr/medias/2023/01/240208_FicheReflexe_FraudeFauxConseillerBancaire.pdf), DGCCRF sheet on fake state institutions (impots, ameli, CPF, ANTAI), La Banque Postale fraud page (never asks for SMS codes), BNP security alerts. Toll scams (péage impayé, Bip&Go/Ulys/Sanef) and Carte Vitale renewal scams come from widely reported 2024-2026 campaigns; I could not open a fresh official page for them (search budget), reviewer may confirm.",
+    "Patterns use [a-z] instead of \\p{L} so that check.py (Python re) can compile them; text is accent-free after normalisation so [a-z] is enough for French. Apostrophes are matched with '.' (straight or curly).",
+    "fr-safe-account (weight 3) targets the 'compte sécurisé' / courier-collects-your-card step of the fake bank adviser scam; real banks never ask this."
+  ]
+}
