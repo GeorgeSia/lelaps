@@ -12,6 +12,7 @@ dependencies {
     api(project(":core:community"))
     api(project(":core:text"))
     implementation(libs.okhttp)
+    implementation(libs.libphonenumber)
     implementation(libs.androidx.work.runtime.ktx)
     implementation(libs.androidx.hilt.work)
     ksp(libs.androidx.hilt.compiler)

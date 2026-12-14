@@ -45,7 +45,34 @@
     <string name="lang_en">English</string>
     <string name="settings_country">Χώρα</string>
     <string name="country_auto">Από την κάρτα SIM</string>
+    <string name="country_at">Αυστρία</string>
+    <string name="country_be">Βέλγιο</string>
+    <string name="country_bg">Βουλγαρία</string>
+    <string name="country_cy">Κύπρος</string>
+    <string name="country_cz">Τσεχία</string>
+    <string name="country_de">Γερμανία</string>
+    <string name="country_dk">Δανία</string>
+    <string name="country_ee">Εσθονία</string>
+    <string name="country_es">Ισπανία</string>
+    <string name="country_fi">Φινλανδία</string>
+    <string name="country_fr">Γαλλία</string>
+    <string name="country_gb">Ηνωμένο Βασίλειο</string>
     <string name="country_gr">Ελλάδα</string>
+    <string name="country_hr">Κροατία</string>
+    <string name="country_hu">Ουγγαρία</string>
+    <string name="country_ie">Ιρλανδία</string>
+    <string name="country_it">Ιταλία</string>
+    <string name="country_lt">Λιθουανία</string>
+    <string name="country_lu">Λουξεμβούργο</string>
+    <string name="country_lv">Λετονία</string>
+    <string name="country_mt">Μάλτα</string>
+    <string name="country_nl">Ολλανδία</string>
+    <string name="country_pl">Πολωνία</string>
+    <string name="country_pt">Πορτογαλία</string>
+    <string name="country_ro">Ρουμανία</string>
+    <string name="country_se">Σουηδία</string>
+    <string name="country_si">Σλοβενία</string>
+    <string name="country_sk">Σλοβακία</string>
 
     <!-- Βήματα -->
     <string name="step_notifications_title">Ειδοποιήσεις</string>

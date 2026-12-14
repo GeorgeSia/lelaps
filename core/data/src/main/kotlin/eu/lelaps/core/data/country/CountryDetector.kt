@@ -2,14 +2,55 @@ package eu.lelaps.core.data.country
 
 import android.content.Context
 import android.telephony.TelephonyManager
+import com.google.i18n.phonenumbers.PhoneNumberUtil
 import java.util.Locale
 
-/** Countries with a region pack. Order = rollout order. */
+/** Countries the user can pick (EU and UK). A country gets its local rules once its pack is published. */
 object SupportedCountries {
-    val all = listOf("GR")
-    const val DEFAULT = "GR"
+    val all =
+        listOf(
+            "AT",
+            "BE",
+            "BG",
+            "CY",
+            "CZ",
+            "DE",
+            "DK",
+            "EE",
+            "ES",
+            "FI",
+            "FR",
+            "GB",
+            "GR",
+            "HR",
+            "HU",
+            "IE",
+            "IT",
+            "LT",
+            "LU",
+            "LV",
+            "MT",
+            "NL",
+            "PL",
+            "PT",
+            "RO",
+            "SE",
+            "SI",
+            "SK",
+        )
 
-    fun isSupported(code: String?) = code != null && code.uppercase() in all
+    /** Used only when the phone gives no country at all (no SIM, no network, no region in its language). */
+    const val DEFAULT = "GR"
+}
+
+/** Country calling code of a country, e.g. "DE" -> "+49". Null if unknown. */
+object CallingCodes {
+    private val util: PhoneNumberUtil by lazy { PhoneNumberUtil.getInstance() }
+
+    fun of(country: String): String? =
+        util.getCountryCodeForRegion(country.uppercase()).takeIf {
+            it > 0
+        }?.let { "+$it" }
 }
 
 /** plan.md §7: country from SIM, user can override. */
@@ -24,11 +65,11 @@ class CountryDetector(
             .mapNotNull { it?.trim()?.uppercase()?.takeIf { c -> c.length == 2 } }
             .firstOrNull()
 
-    /** Like [detect], but falls back to a supported pack country. */
-    fun packCountry(override: String?): String {
-        val detected = detect(override)
-        return if (SupportedCountries.isSupported(detected)) detected!! else SupportedCountries.DEFAULT
-    }
+    /**
+     * The phone's country. Countries without a published pack keep their own code: numbers, bank accounts and
+     * shared lists then follow the real country, and only the worldwide rules apply.
+     */
+    fun country(override: String?): String = detect(override) ?: SupportedCountries.DEFAULT
 
     companion object {
         fun from(context: Context): CountryDetector {

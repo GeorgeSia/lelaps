@@ -32,11 +32,8 @@ fun SettingsScreen(
         Text(stringResource(R.string.settings_title), style = MaterialTheme.typography.headlineSmall)
         LanguageChoice(settings.language, viewModel::setLanguage)
         HorizontalDivider()
-        RadioGroup(
-            title = R.string.settings_country,
-            options =
-                listOf<Pair<String?, Int>>(null to R.string.country_auto) +
-                    viewModel.countries.map { it to countryName(it) },
+        CountryChoice(
+            countries = viewModel.countries.mapNotNull { c -> countryNames[c]?.let { c to it } },
             selected = settings.countryOverride,
             onSelect = { c -> viewModel.update { it.copy(countryOverride = c) } },
         )
@@ -51,8 +48,35 @@ fun SettingsScreen(
     }
 }
 
-private fun countryName(code: String): Int =
-    when (code) {
-        "GR" -> R.string.country_gr
-        else -> R.string.country_auto
-    }
+/** Country names as string resources (Greek and English). */
+internal val countryNames: Map<String, Int> =
+    mapOf(
+        "AT" to R.string.country_at,
+        "BE" to R.string.country_be,
+        "BG" to R.string.country_bg,
+        "CY" to R.string.country_cy,
+        "CZ" to R.string.country_cz,
+        "DE" to R.string.country_de,
+        "DK" to R.string.country_dk,
+        "EE" to R.string.country_ee,
+        "ES" to R.string.country_es,
+        "FI" to R.string.country_fi,
+        "FR" to R.string.country_fr,
+        "GB" to R.string.country_gb,
+        "GR" to R.string.country_gr,
+        "HR" to R.string.country_hr,
+        "HU" to R.string.country_hu,
+        "IE" to R.string.country_ie,
+        "IT" to R.string.country_it,
+        "LT" to R.string.country_lt,
+        "LU" to R.string.country_lu,
+        "LV" to R.string.country_lv,
+        "MT" to R.string.country_mt,
+        "NL" to R.string.country_nl,
+        "PL" to R.string.country_pl,
+        "PT" to R.string.country_pt,
+        "RO" to R.string.country_ro,
+        "SE" to R.string.country_se,
+        "SI" to R.string.country_si,
+        "SK" to R.string.country_sk,
+    )

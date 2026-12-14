@@ -39,6 +39,20 @@ class NumberRulesTest {
     }
 
     @Test
+    fun `phone without a pack uses its own calling code`() {
+        // Belarus has no pack: a Belarusian phone must not warn about calls from its own country.
+        val home = NumberRules.normalize("+375291234567", "BY")!!
+        assertEquals(RiskLevel.SAFE, NumberRules.check(home, null, global, false, ownCallingCode = "+375").level)
+        val abroad = NumberRules.normalize("+21620123456", "DE")!!
+        assertEquals(RiskLevel.CAUTION, NumberRules.check(abroad, null, global, false, ownCallingCode = "+49").level)
+    }
+
+    @Test
+    fun `german local number is read as german`() {
+        assertEquals("+4915123456789", NumberRules.normalize("0151 23456789", "DE")!!.e164)
+    }
+
+    @Test
     fun `premium rate is danger`() {
         val v = check("9011234567")
         assertEquals(RiskLevel.DANGER, v.level)

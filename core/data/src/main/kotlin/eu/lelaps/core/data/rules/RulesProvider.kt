@@ -5,6 +5,7 @@ import eu.lelaps.core.common.AppError
 import eu.lelaps.core.common.DispatcherProvider
 import eu.lelaps.core.common.Log
 import eu.lelaps.core.common.Outcome
+import eu.lelaps.core.data.country.CallingCodes
 import eu.lelaps.core.data.country.CountryDetector
 import eu.lelaps.core.data.settings.SettingsRepository
 import eu.lelaps.core.rules.BuiltInPacks
@@ -34,7 +35,10 @@ data class Rules(
     val country: String,
     val region: RegionPack?,
     val global: GlobalPack?,
-)
+) {
+    /** The phone's calling code, e.g. "+30". From the pack, else from the country (countries without a pack). */
+    val callingCode: String? get() = region?.callingCode ?: CallingCodes.of(country)
+}
 
 class AssetBuiltInPacks(
     private val context: Context,
@@ -97,7 +101,7 @@ class RulesProvider(
     /** Loads packs from cache or built-in files. Fast; call at app start. */
     suspend fun load(): Rules =
         withContext(dispatchers.io) {
-            val country = countryDetector.packCountry(settings.current().countryOverride)
+            val country = countryDetector.country(settings.current().countryOverride)
             val region = repository.region(country).onError("region")
             val global = repository.global().onError("global")
             Rules(country, region, global).also { state.value = it }
@@ -106,7 +110,7 @@ class RulesProvider(
     /** Downloads newer packs. Returns true if anything changed. */
     suspend fun refresh(): Boolean =
         withContext(dispatchers.io) {
-            val country = countryDetector.packCountry(settings.current().countryOverride)
+            val country = countryDetector.country(settings.current().countryOverride)
             val changed =
                 listOf(repository.updateRegion(country), repository.updateGlobal()).count {
                     it.getOrNull() is PackRepository.UpdateResult.Updated

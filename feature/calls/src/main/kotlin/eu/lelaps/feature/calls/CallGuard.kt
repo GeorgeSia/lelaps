@@ -99,7 +99,14 @@ class LelapsCallScreeningService : CallScreeningService() {
         val number = NumberRules.normalize(raw, r.country) ?: return null
         val listed = shared.find(number.e164)
         val verdict =
-            NumberRules.check(number, r.region, r.global, reported.find(number.e164)?.isScam == true, listed)
+            NumberRules.check(
+                number,
+                r.region,
+                r.global,
+                reported.find(number.e164)?.isScam == true,
+                listed,
+                ownCallingCode = r.callingCode,
+            )
         // Remember every screened call (local only) so the user can report it later.
         events.insert(
             ProtectionEvent(

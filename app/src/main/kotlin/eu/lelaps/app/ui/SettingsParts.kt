@@ -2,22 +2,32 @@ package eu.lelaps.app.ui
 
 import androidx.activity.compose.LocalActivity
 import androidx.annotation.StringRes
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -57,6 +67,63 @@ fun <T> RadioGroup(
                 Text(stringResource(label), Modifier.padding(start = 12.dp), style = MaterialTheme.typography.bodyLarge)
             }
         }
+    }
+}
+
+/** Country: "From my SIM card" or one of many countries, picked in a scrollable dialog (the list is long). */
+@Composable
+fun CountryChoice(
+    countries: List<Pair<String, Int>>,
+    selected: String?,
+    onSelect: (String?) -> Unit,
+) {
+    var open by rememberSaveable { mutableStateOf(false) }
+    val sorted = countries.map { (code, label) -> code to stringResource(label) }.sortedBy { it.second }
+    val options = listOf<Pair<String?, String>>(null to stringResource(R.string.country_auto)) + sorted
+    val current = options.firstOrNull { it.first == selected }?.second ?: options.first().second
+    Column {
+        Text(stringResource(R.string.settings_country), style = MaterialTheme.typography.titleMedium)
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .clickable(role = Role.Button) { open = true }
+                .padding(vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(current, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+            Icon(Icons.Filled.ArrowDropDown, contentDescription = null)
+        }
+    }
+    if (open) {
+        AlertDialog(
+            onDismissRequest = { open = false },
+            title = { Text(stringResource(R.string.settings_country)) },
+            text = {
+                LazyColumn(Modifier.selectableGroup()) {
+                    items(options, key = { it.first ?: "auto" }) { (value, label) ->
+                        Row(
+                            Modifier
+                                .fillMaxWidth()
+                                .selectable(
+                                    selected = value == selected,
+                                    onClick = {
+                                        onSelect(value)
+                                        open = false
+                                    },
+                                    role = Role.RadioButton,
+                                ).padding(vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            RadioButton(selected = value == selected, onClick = null)
+                            Text(label, Modifier.padding(start = 12.dp), style = MaterialTheme.typography.bodyLarge)
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { open = false }) { Text(stringResource(UiR.string.common_cancel)) }
+            },
+        )
     }
 }
 

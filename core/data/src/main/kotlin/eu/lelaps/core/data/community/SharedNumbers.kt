@@ -169,6 +169,6 @@ class SharedNumbersUpdater(
     override suspend fun update(): Boolean {
         if (!config.enabled) return true
         val r = rules.current()
-        return shared.update(SharedNumbers.names(r.region?.callingCode, r.country))
+        return shared.update(SharedNumbers.names(r.callingCode, r.country))
     }
 }

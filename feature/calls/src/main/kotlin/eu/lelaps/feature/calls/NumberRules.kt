@@ -61,6 +61,7 @@ object NumberRules {
         global: GlobalPack?,
         reported: Boolean,
         shared: ListEntry? = null,
+        ownCallingCode: String? = region?.callingCode,
     ): Verdict {
         if (reported) return Verdict(RiskLevel.DANGER, listOf(ReasonCode.CALL_USER_REPORTED), UserAction.HANG_UP)
         if (shared?.reason == Reason.SCAM) {
@@ -71,7 +72,7 @@ object NumberRules {
         if (shared != null) {
             return Verdict(RiskLevel.CAUTION, listOf(ReasonCode.CALL_SHARED_UNWANTED), UserAction.DO_NOT_CALL_BACK)
         }
-        val own = region?.callingCode
+        val own = ownCallingCode
         val wangiri =
             number.callingCode != own &&
                 global?.wangiriCallingCodes.orEmpty().any { code -> number.e164.startsWith(code) }

@@ -120,7 +120,7 @@ class SettingsViewModel
         val steps: List<SetupStep> = setupSteps.sortedBy { it.order }
         val countries: List<String> = SupportedCountries.all
 
-        fun detectedCountry(): String = countryDetector.packCountry(null)
+        fun detectedCountry(): String = countryDetector.country(null)
 
         fun updateResponses(transform: (ResponseSettings) -> ResponseSettings) =
             viewModelScope.launch { settings.update { it.copy(responses = transform(it.responses)) } }
