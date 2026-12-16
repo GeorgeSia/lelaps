@@ -85,6 +85,70 @@ class BuildListsTest {
         assertEquals(BuildListsCommand.sha256(model), entry.sha256)
     }
 
+    init {
+        BuildListsCommand.retryWaitMs = 0
+    }
+
+    @Test
+    fun `a source that fails for a moment is downloaded again`() {
+        // Daily data 2026-12-15: one short server outage stopped the whole build.
+        val server = MockWebServer()
+        server.start()
+        server.enqueue(MockResponse.Builder().code(503).build())
+        server.enqueue(MockResponse.Builder().code(429).build())
+        server.enqueue(MockResponse.Builder().body("evil.example\n").build())
+        val (config, keyFile) = oneSourceRepo(server.url("/a").toString())
+        val out = File(config.parentFile, "out")
+        withSigningKey(keyFile) { assertEquals(0, BuildListsCommand.run(listOf(config.path, out.path))) }
+        assertNotNull(HashSetFile.open(File(out, "threats.bin")).asDomainSet().match("evil.example"))
+        assertEquals(3, server.requestCount)
+        server.close()
+    }
+
+    @Test
+    fun `a source that keeps failing still stops the build`() {
+        val server = MockWebServer()
+        server.start()
+        repeat(BuildListsCommand.FETCH_TRIES) { server.enqueue(MockResponse.Builder().code(503).build()) }
+        val (config, keyFile) = oneSourceRepo(server.url("/a").toString())
+        val failure =
+            runCatching {
+                withSigningKey(keyFile) { BuildListsCommand.run(listOf(config.path, "${config.parent}/out")) }
+            }
+        assertTrue(failure.exceptionOrNull()?.message.orEmpty().contains("HTTP 503"))
+        assertEquals(BuildListsCommand.FETCH_TRIES, server.requestCount)
+        server.close()
+    }
+
+    @Test
+    fun `a missing source is not asked again`() {
+        val server = MockWebServer()
+        server.start()
+        server.enqueue(MockResponse.Builder().code(404).build())
+        val (config, keyFile) = oneSourceRepo(server.url("/a").toString())
+        val failure =
+            runCatching {
+                withSigningKey(keyFile) { BuildListsCommand.run(listOf(config.path, "${config.parent}/out")) }
+            }
+        assertTrue(failure.exceptionOrNull()?.message.orEmpty().contains("HTTP 404"))
+        assertEquals(1, server.requestCount)
+        server.close()
+    }
+
+    private fun oneSourceRepo(url: String): Pair<File, File> {
+        val root = tmp.newFolder()
+        File(root, "settings.gradle.kts").writeText("")
+        val config =
+            File(root, "lists.json").apply {
+                writeText("""{"outputs":[{"file":"threats.bin","kind":"THREATS","sources":["$url"]}]}""")
+            }
+        val keyFile =
+            File(root, "k").apply {
+                writeText(Base64.getEncoder().encodeToString(EnvelopeSigner.generateKeyPair().first))
+            }
+        return config to keyFile
+    }
+
     private fun withSigningKey(
         key: File,
         block: () -> Unit,

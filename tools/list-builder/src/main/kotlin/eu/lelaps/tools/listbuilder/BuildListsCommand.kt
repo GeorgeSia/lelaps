@@ -10,6 +10,7 @@ import kotlinx.serialization.json.Json
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.io.File
+import java.io.IOException
 import java.security.MessageDigest
 import java.time.ZoneOffset
 import java.time.ZonedDateTime
@@ -68,6 +69,12 @@ data class ManifestDiff(
  * Sources: http(s) URLs or "file:<path relative to repo root>".
  */
 object BuildListsCommand {
+    /** Tries per download. A short outage of a list server must not stop the daily build (2026-12-15). */
+    const val FETCH_TRIES = 3
+
+    /** Wait before the 2nd try; the 3rd waits twice as long. Tests set 0. */
+    internal var retryWaitMs = 15_000L
+
     private val json =
         Json {
             ignoreUnknownKeys = true
@@ -172,13 +179,41 @@ object BuildListsCommand {
         if (source.startsWith("file:")) {
             File(root, source.removePrefix("file:")).readText()
         } else {
-            client.newCall(
-                Request.Builder().url(source).header("User-Agent", "lelaps-list-builder").build(),
-            ).execute().use {
-                check(it.isSuccessful) { "HTTP ${it.code} for $source" }
-                it.body.string()
+            download(source)
+        }
+
+    /** Retries server errors (5xx), "too many requests" (429) and network errors; other answers fail at once. */
+    private fun download(source: String): String {
+        var last: Exception? = null
+        repeat(FETCH_TRIES) { attempt ->
+            if (attempt > 0) {
+                println("  try ${attempt + 1}/$FETCH_TRIES for $source after: ${last?.message}")
+                Thread.sleep(retryWaitMs * attempt)
+            }
+            try {
+                client
+                    .newCall(Request.Builder().url(source).header("User-Agent", "lelaps-list-builder").build())
+                    .execute()
+                    .use {
+                        if (it.isSuccessful) return it.body.string()
+                        val error = IllegalStateException("HTTP ${it.code} for $source")
+                        if (it.code != 429 && it.code < 500) throw error
+                        last = error
+                    }
+            } catch (e: IOException) {
+                last = e
             }
         }
+        val failure = last
+        throw if (failure is IllegalStateException) {
+            failure
+        } else {
+            IllegalStateException(
+                "download failed for $source",
+                failure,
+            )
+        }
+    }
 
     private fun repoRoot(start: File): File =
         generateSequence(start.absoluteFile.parentFile) { it.parentFile }

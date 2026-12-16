@@ -36,6 +36,17 @@ jobs:
             git --work-tree=previous checkout origin/gh-pages -- data/lists || true
           fi
 
+      # Gradle downloads its plugins here. A short outage of Maven Central or the Gradle plugin portal
+      # stopped the whole daily build on 2026-12-15, so it tries 3 times (wait 1, then 2 minutes).
+      - name: Build the list tool
+        run: |
+          for try in 1 2 3; do
+            ./gradlew -q :tools:list-builder:installDist && break
+            if [ "$try" = 3 ]; then exit 1; fi
+            echo "Gradle failed (try $try of 3), probably a download problem. Trying again."
+            sleep $((try * 60))
+          done
+
       - name: Build and sign
         env:
           LELAPS_SIGNING_KEY: ${{ secrets.LELAPS_SIGNING_KEY }}
@@ -43,9 +54,9 @@ jobs:
           JAVA_OPTS: -Xmx4g
         run: |
           umask 077
+          trap 'rm -f "$RUNNER_TEMP/signing.key"' EXIT
           echo "$LELAPS_SIGNING_KEY" > "$RUNNER_TEMP/signing.key"
           export LELAPS_SIGNING_KEY_FILE="$RUNNER_TEMP/signing.key"
-          ./gradlew -q :tools:list-builder:installDist
           BIN=tools/list-builder/build/install/list-builder/bin/list-builder
           mkdir -p site/data/lists site/data/packs
           "$BIN" build-lists packs/lists.json site/data/lists previous/data/lists
@@ -53,7 +64,6 @@ jobs:
           for f in packs/src/region-*.json; do
             "$BIN" sign-pack region "$f" "site/data/packs/$(basename "$f" .json).pack"
           done
-          rm -f "$RUNNER_TEMP/signing.key"
           echo "lelaps.eu" > site/CNAME
 
       - name: Publish
