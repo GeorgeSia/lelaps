@@ -36,16 +36,9 @@ jobs:
             git --work-tree=previous checkout origin/gh-pages -- data/lists || true
           fi
 
-      # Gradle downloads its plugins here. A short outage of Maven Central or the Gradle plugin portal
-      # stopped the whole daily build on 2026-12-15, so it tries 3 times (wait 1, then 2 minutes).
-      - name: Build the list tool
-        run: |
-          for try in 1 2 3; do
-            ./gradlew -q :tools:list-builder:installDist && break
-            if [ "$try" = 3 ]; then exit 1; fi
-            echo "Gradle failed (try $try of 3), probably a download problem. Trying again."
-            sleep $((try * 60))
-          done
+      # Gradle downloads its plugins here; a short download problem stopped the whole build on 2026-12-15.
+      - name: Build the list tool (3 tries)
+        run: .github/scripts/gradle-retry.sh -q :tools:list-builder:installDist
 
       - name: Build and sign
         env:
