@@ -23,11 +23,11 @@ jobs:
       - name: Download Gradle plugins (3 tries)
         run: .github/scripts/gradle-retry.sh -q help --console=plain
       - name: Lint, unit tests, debug build
-        run: ./gradlew ktlintCheck lintDebug test assembleDebug --console=plain --stacktrace
+        run: ./gradlew ${GRADLE_OFFLINE:-} ktlintCheck lintDebug test assembleDebug --console=plain --stacktrace
       - name: Message check quality (Phase 22, fails if worse than tools/msg-corpus/baseline.json)
         run: |
-          ./gradlew :tools:msg-corpus:buildCorpus --console=plain
-          ./gradlew :tools:msg-corpus:evaluateMessages -PmsgArgs=--check --console=plain
+          ./gradlew ${GRADLE_OFFLINE:-} :tools:msg-corpus:buildCorpus --console=plain
+          ./gradlew ${GRADLE_OFFLINE:-} :tools:msg-corpus:evaluateMessages -PmsgArgs=--check --console=plain
           cat build/msg-corpus/report.md >> "$GITHUB_STEP_SUMMARY"
       - name: Upload reports on failure
         if: failure()
@@ -58,7 +58,7 @@ jobs:
       # (2026-12-03): KSP once failed at random ("Context could not be resolved" in :feature:wifi), then outputs
       # restored from the check job's cache gave 13 Hilt "missing binding" errors. A clean build passes locally.
       - name: Build app and test APKs
-        run: ./gradlew :app:assembleDebug :app:assembleDebugAndroidTest --no-build-cache --max-workers=2 --console=plain --stacktrace
+        run: ./gradlew ${GRADLE_OFFLINE:-} :app:assembleDebug :app:assembleDebugAndroidTest --no-build-cache --max-workers=2 --console=plain --stacktrace
       - name: Emulator UI tests
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -68,7 +68,7 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: ./gradlew :app:connectedDebugAndroidTest --no-build-cache --max-workers=2 --console=plain
+          script: ./gradlew ${GRADLE_OFFLINE:-} :app:connectedDebugAndroidTest --no-build-cache --max-workers=2 --console=plain
       - name: Upload UI test reports on failure
         if: failure()
         uses: actions/upload-artifact@v4
