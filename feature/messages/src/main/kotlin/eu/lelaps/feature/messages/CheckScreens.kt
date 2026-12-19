@@ -27,11 +27,11 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -315,9 +315,6 @@ fun SuspiciousMessagesScreen(viewModel: SuspiciousViewModel = hiltViewModel()) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(m.level.icon(), contentDescription = null, tint = LelapsTheme.risk.main(m.level))
                         Text(" " + m.sender, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
-                        IconButton(onClick = { viewModel.delete(m.id) }) {
-                            Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.susp_delete))
-                        }
                     }
                     Text(
                         DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(m.receivedAt)),
@@ -328,6 +325,16 @@ fun SuspiciousMessagesScreen(viewModel: SuspiciousViewModel = hiltViewModel()) {
                         Text("• " + stringResource(it.textRes()), style = MaterialTheme.typography.bodySmall)
                     }
                     companies[m.id]?.let { c -> c.phone?.let { CallCompanyButton(c.name, it) } }
+                    // Lelaps cannot delete the real message (only the SMS app can): say what removing does.
+                    Text(
+                        stringResource(R.string.susp_still_there),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    TextButton(onClick = { viewModel.delete(m.id) }) {
+                        Icon(Icons.Filled.Delete, contentDescription = null)
+                        Text(" " + stringResource(R.string.susp_delete))
+                    }
                 }
             }
         }

@@ -27,7 +27,7 @@
     <string name="qr_open">Open link</string>
     <string name="qr_again">Scan again</string>
     <string name="susp_title">Suspicious messages</string>
-    <string name="susp_body">Messages that Lelaps found risky. They stay only on your phone.</string>
+    <string name="susp_body">Messages that Lelaps found risky, from the last 30 days. This list stays only on your phone.</string>
     <string name="susp_empty">No suspicious messages.</string>
     <string name="trial_title">Trial of the message check</string>
     <string name="trial_entry">Test version only. Checks messages without warnings and counts the results.</string>
@@ -35,7 +35,8 @@
     <string name="trial_switch">Trial on (no warnings)</string>
     <string name="trial_line">%1$s: %2$d checked · %3$d careful · %4$d danger</string>
     <string name="trial_clear">Clear results</string>
-    <string name="susp_delete">Delete</string>
+    <string name="susp_delete">Remove from this list</string>
+    <string name="susp_still_there">The message is still in your messaging app. Delete it there.</string>
     <string name="banner_title">Careful: dangerous message</string>
     <string name="banner_text">The message from %1$s looks like a scam. Do not tap its link, do not reply and do not give any details.</string>
     <string name="banner_ok">OK, I understand</string>

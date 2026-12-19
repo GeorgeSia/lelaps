@@ -27,7 +27,7 @@
     <string name="qr_open">Άνοιγμα συνδέσμου</string>
     <string name="qr_again">Νέα σάρωση</string>
     <string name="susp_title">Ύποπτα μηνύματα</string>
-    <string name="susp_body">Μηνύματα που το Lelaps βρήκε επικίνδυνα. Μένουν μόνο στο κινητό σας.</string>
+    <string name="susp_body">Μηνύματα που το Lelaps βρήκε επικίνδυνα, από τις τελευταίες 30 ημέρες. Η λίστα μένει μόνο στο κινητό σας.</string>
     <string name="susp_empty">Δεν υπάρχουν ύποπτα μηνύματα.</string>
     <string name="trial_title">Δοκιμή του ελέγχου μηνυμάτων</string>
     <string name="trial_entry">Μόνο στη δοκιμαστική έκδοση. Ελέγχει τα μηνύματα χωρίς προειδοποιήσεις και μετρά τα αποτελέσματα.</string>
@@ -35,7 +35,8 @@
     <string name="trial_switch">Δοκιμή ενεργή (χωρίς προειδοποιήσεις)</string>
     <string name="trial_line">%1$s: %2$d ελέγχθηκαν · %3$d προσοχή · %4$d κίνδυνος</string>
     <string name="trial_clear">Διαγραφή αποτελεσμάτων</string>
-    <string name="susp_delete">Διαγραφή</string>
+    <string name="susp_delete">Αφαίρεση από τη λίστα</string>
+    <string name="susp_still_there">Το μήνυμα υπάρχει ακόμα στην εφαρμογή μηνυμάτων σας. Διαγράψτε το εκεί.</string>
     <string name="banner_title">Προσοχή: επικίνδυνο μήνυμα</string>
     <string name="banner_text">Το μήνυμα από %1$s μοιάζει με απάτη. Μην πατήσετε τον σύνδεσμο, μην απαντήσετε και μη δώσετε κανένα στοιχείο.</string>
     <string name="banner_ok">Εντάξει, κατάλαβα</string>
