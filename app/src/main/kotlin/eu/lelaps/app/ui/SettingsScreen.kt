@@ -45,6 +45,7 @@ fun SettingsScreen(
         SetupStepList(viewModel.steps)
         HorizontalDivider()
         FeatureRoutes.SettingsEntries(nav)
+        VersionLine()
     }
 }
 

@@ -149,6 +149,7 @@ fun HomeScreen(
             item { SectionTitle(R.string.home_help_title) }
             item { ScammedCard { nav.navigate(HelpRoutes.SCAMMED) } }
             state.news?.let { news -> item { NewsCard(news) { nav.navigate(HelpRoutes.NEWS) } } }
+            item { VersionLine() }
         }
     }
 }
