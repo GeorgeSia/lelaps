@@ -154,7 +154,7 @@ class DnsEventRecorder
                         ),
                 ),
             )
-            Log.i(TAG, "held site stopped")
+            Log.w(TAG, "stopped a site from a dangerous message")
         }
 
         private fun packageOf(uid: Int?): String {

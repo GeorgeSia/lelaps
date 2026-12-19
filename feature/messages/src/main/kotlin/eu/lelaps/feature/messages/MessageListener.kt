@@ -262,6 +262,7 @@ class MessageListenerService : NotificationListenerService() {
             val held = DangerMemory.hold(s, sites, now, now + MessageLinks.BLOCK_DAYS * DAY_MS)
             DangerMemory.warn(held, OpenWarning(now, pkg, sender, now + DangerMemory.WARN_DAYS * DAY_MS), now)
         }
+        Log.w(TAG, "dangerous message: ${sites.size} site(s) stopped for ${MessageLinks.BLOCK_DAYS} days")
         try {
             cancelNotification(key)
         } catch (e: SecurityException) {

@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import dagger.hilt.android.AndroidEntryPoint
 import eu.lelaps.core.alerts.AlertNotifier
+import eu.lelaps.core.common.Log
 import eu.lelaps.core.data.settings.DangerMemory
 import eu.lelaps.core.data.settings.SettingsRepository
 import kotlinx.coroutines.CoroutineScope
@@ -29,6 +30,8 @@ class HeldLinkReceiver : BroadcastReceiver() {
         CoroutineScope(Dispatchers.IO).launch {
             try {
                 settings.update { DangerMemory.release(it, domain) }
+                // Warning level so it shows in release builds too (no site name: user data).
+                Log.w(TAG, "a stopped site was released with Open anyway")
                 notifier.cancel(NOTICE_KEY)
             } finally {
                 pending.finish()
@@ -38,6 +41,7 @@ class HeldLinkReceiver : BroadcastReceiver() {
 
     companion object {
         const val NOTICE_KEY = "held-link"
+        private const val TAG = "HeldLink"
         private const val EXTRA_DOMAIN = "domain"
         private const val ACTION = "eu.lelaps.dns.OPEN_ANYWAY"
 
