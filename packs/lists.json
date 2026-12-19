@@ -51,7 +51,8 @@
       "falsePositiveRate": 0.01,
       "minEntries": 100000,
       "sources": [
-        "https://cdn.jsdelivr.net/gh/hagezi/nrd@latest/domains/nrd7.txt"
+        "https://cdn.jsdelivr.net/gh/hagezi/nrd@latest/domains/nrd7.txt",
+        "https://cdn.jsdelivr.net/gh/hagezi/nrd@latest/domains/nrd14-8.txt"
       ]
     },
     {

@@ -7,7 +7,7 @@
 
     <!-- Reasons: short, plain, no technical words -->
     <string name="reason_link_blocklist">This website is known for scams or harmful software.</string>
-    <string name="reason_link_new">This website was created only a few days ago.</string>
+    <string name="reason_link_new">This website was created in the last two weeks.</string>
     <string name="reason_link_lookalike">This website looks like a real company\'s website, but it is not.</string>
     <string name="reason_link_mixed_script">The address uses letters that look the same but are different.</string>
     <string name="reason_link_ip">The link has no normal website name.</string>

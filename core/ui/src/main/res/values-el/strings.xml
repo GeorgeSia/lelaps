@@ -7,7 +7,7 @@
 
     <!-- Αιτίες -->
     <string name="reason_link_blocklist">Αυτή η ιστοσελίδα είναι γνωστή για απάτες ή επικίνδυνο λογισμικό.</string>
-    <string name="reason_link_new">Αυτή η ιστοσελίδα δημιουργήθηκε μόλις πριν από λίγες μέρες.</string>
+    <string name="reason_link_new">Αυτή η ιστοσελίδα δημιουργήθηκε τις τελευταίες δύο εβδομάδες.</string>
     <string name="reason_link_lookalike">Η ιστοσελίδα μοιάζει με σελίδα γνωστής εταιρείας, αλλά δεν είναι.</string>
     <string name="reason_link_mixed_script">Η διεύθυνση έχει γράμματα που μοιάζουν ίδια αλλά είναι διαφορετικά.</string>
     <string name="reason_link_ip">Ο σύνδεσμος δεν έχει κανονικό όνομα ιστοσελίδας.</string>
