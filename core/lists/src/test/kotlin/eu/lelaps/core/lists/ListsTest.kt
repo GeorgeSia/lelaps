@@ -125,4 +125,17 @@ class ListsTest {
             DomainMatcher(trackers = DomainSet.of(setOf("t.com")), blockTrackers = false).match("t.com") != null,
         )
     }
+
+    @Test
+    fun `sites from dangerous messages are held, the allow list still wins`() {
+        val matcher =
+            DomainMatcher(
+                threats = DomainSet.of(setOf("evil.com")),
+                held = DomainSet.of(setOf("evil.com", "prize.info", "ok.info")),
+                ownAllowed = DomainSet.of(setOf("ok.info")),
+            )
+        assertEquals(BlockCategory.HELD, matcher.match("www.prize.info")?.category)
+        assertEquals(BlockCategory.THREAT, matcher.match("evil.com")?.category)
+        assertNull(matcher.match("ok.info"))
+    }
 }

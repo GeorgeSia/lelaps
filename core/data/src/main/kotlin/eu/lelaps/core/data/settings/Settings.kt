@@ -122,4 +122,59 @@ data class AppSettings(
     /** Apps the user trusts. Known malware still alerts. */
     val trustedApps: List<TrustedApp> = emptyList(),
     val repeatCalls: RepeatCallSettings = RepeatCallSettings(),
+    /** Phase 30: sites of dangerous messages' links, stopped until a time ("Open anyway" removes one). */
+    val heldLinks: List<HeldLink> = emptyList(),
+    /** Phase 30: red banner when the app that got a dangerous message opens, until "OK" or a time. */
+    val openWarnings: List<OpenWarning> = emptyList(),
+) {
+    fun heldNow(now: Long): Set<String> = heldLinks.filter { it.until > now }.mapTo(mutableSetOf()) { it.domain }
+}
+
+@Serializable
+data class HeldLink(
+    val domain: String,
+    val until: Long,
 )
+
+@Serializable
+data class OpenWarning(
+    /** Time the message came (millis); also tells warnings apart. */
+    val id: Long,
+    val pkg: String,
+    val sender: String,
+    val until: Long,
+)
+
+/** Phase 30: keeps lists small: drops ended entries, adds new ones, longest-lived last. */
+object DangerMemory {
+    const val MAX_HELD = 200
+    const val MAX_WARNINGS = 10
+    const val WARN_DAYS = 3
+
+    fun hold(
+        s: AppSettings,
+        domains: List<String>,
+        now: Long,
+        until: Long,
+    ): AppSettings {
+        if (domains.isEmpty()) return s
+        val kept = s.heldLinks.filter { it.until > now && it.domain !in domains }
+        return s.copy(heldLinks = (kept + domains.map { HeldLink(it, until) }).takeLast(MAX_HELD))
+    }
+
+    fun release(
+        s: AppSettings,
+        domain: String,
+    ): AppSettings = s.copy(heldLinks = s.heldLinks.filterNot { it.domain == domain })
+
+    fun warn(
+        s: AppSettings,
+        w: OpenWarning,
+        now: Long,
+    ): AppSettings = s.copy(openWarnings = (s.openWarnings.filter { it.until > now } + w).takeLast(MAX_WARNINGS))
+
+    fun seen(
+        s: AppSettings,
+        ids: Collection<Long>,
+    ): AppSettings = s.copy(openWarnings = s.openWarnings.filterNot { it.id in ids })
+}

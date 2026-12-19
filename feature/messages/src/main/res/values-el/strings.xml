@@ -36,4 +36,7 @@
     <string name="trial_line">%1$s: %2$d ελέγχθηκαν · %3$d προσοχή · %4$d κίνδυνος</string>
     <string name="trial_clear">Διαγραφή αποτελεσμάτων</string>
     <string name="susp_delete">Διαγραφή</string>
+    <string name="banner_title">Προσοχή: επικίνδυνο μήνυμα</string>
+    <string name="banner_text">Το μήνυμα από %1$s μοιάζει με απάτη. Μην πατήσετε τον σύνδεσμο, μην απαντήσετε και μη δώσετε κανένα στοιχείο.</string>
+    <string name="banner_ok">Εντάξει, κατάλαβα</string>
 </resources>

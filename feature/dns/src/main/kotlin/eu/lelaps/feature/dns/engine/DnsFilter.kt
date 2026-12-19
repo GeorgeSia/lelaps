@@ -95,7 +95,8 @@ class DnsFilter(
                 if (uid != null && uid in rules.trackersAllowedUids) Decision.FORWARDED else Decision.BLOCKED
             BlockCategory.THREAT, BlockCategory.CUSTOM ->
                 if (mode.blockThreats) Decision.BLOCKED else Decision.WARNED
-            BlockCategory.OWN_BLOCK -> Decision.BLOCKED
+            // Stopped even in warn mode: the user can tap "Open anyway" on the notice (Phase 30).
+            BlockCategory.OWN_BLOCK, BlockCategory.HELD -> Decision.BLOCKED
         }
 
     private suspend fun forward(

@@ -86,7 +86,10 @@ class ListStore(
     val snapshot: StateFlow<ListSnapshot> = state.asStateFlow()
 
     /** Builds the matcher for the current lists and settings. */
-    fun matcher(s: AppSettings): DomainMatcher {
+    fun matcher(
+        s: AppSettings,
+        now: Long = System.currentTimeMillis(),
+    ): DomainMatcher {
         val snap = state.value
         return DomainMatcher(
             threats = snap.threats,
@@ -94,6 +97,7 @@ class ListStore(
             custom = snap.custom,
             ownBlocked = DomainSet.of(s.ownBlockedDomains),
             ownAllowed = DomainSet.of(s.ownAllowedDomains),
+            held = DomainSet.of(s.heldNow(now)),
             blockTrackers = s.blockTrackers,
         )
     }

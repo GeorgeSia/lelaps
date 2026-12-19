@@ -43,6 +43,9 @@
         </service>
 
         <receiver
+            android:name=".service.HeldLinkReceiver"
+            android:exported="false" />
+        <receiver
             android:name=".service.DnsBootReceiver"
             android:exported="false">
             <intent-filter>

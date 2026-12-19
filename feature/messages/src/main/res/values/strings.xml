@@ -36,4 +36,7 @@
     <string name="trial_line">%1$s: %2$d checked · %3$d careful · %4$d danger</string>
     <string name="trial_clear">Clear results</string>
     <string name="susp_delete">Delete</string>
+    <string name="banner_title">Careful: dangerous message</string>
+    <string name="banner_text">The message from %1$s looks like a scam. Do not tap its link, do not reply and do not give any details.</string>
+    <string name="banner_ok">OK, I understand</string>
 </resources>

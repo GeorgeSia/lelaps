@@ -1,7 +1,7 @@
 package eu.lelaps.core.lists
 
-/** Why a domain is blocked. Order = priority (first match wins). */
-enum class BlockCategory { OWN_BLOCK, THREAT, CUSTOM, TRACKER }
+/** Why a domain is blocked. Order = priority (first match wins). HELD: a dangerous message's site (Phase 30). */
+enum class BlockCategory { OWN_BLOCK, THREAT, HELD, CUSTOM, TRACKER }
 
 data class DomainMatch(
     val category: BlockCategory,
@@ -18,6 +18,7 @@ class DomainMatcher(
     private val custom: DomainSet = DomainSet.EMPTY,
     private val ownBlocked: DomainSet = DomainSet.EMPTY,
     private val ownAllowed: DomainSet = DomainSet.EMPTY,
+    private val held: DomainSet = DomainSet.EMPTY,
     private val blockTrackers: Boolean = true,
 ) {
     fun match(rawDomain: String): DomainMatch? {
@@ -25,6 +26,7 @@ class DomainMatcher(
         if (ownAllowed.match(domain) != null) return null
         ownBlocked.match(domain)?.let { return DomainMatch(BlockCategory.OWN_BLOCK, it) }
         threats.match(domain)?.let { return DomainMatch(BlockCategory.THREAT, it) }
+        held.match(domain)?.let { return DomainMatch(BlockCategory.HELD, it) }
         custom.match(domain)?.let { return DomainMatch(BlockCategory.CUSTOM, it) }
         if (blockTrackers) trackers.match(domain)?.let { return DomainMatch(BlockCategory.TRACKER, it) }
         return null

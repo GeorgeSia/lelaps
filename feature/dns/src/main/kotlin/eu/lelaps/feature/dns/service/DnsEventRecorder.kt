@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.pm.PackageManager
 import dagger.hilt.android.qualifiers.ApplicationContext
 import eu.lelaps.core.alerts.Alert
+import eu.lelaps.core.alerts.AlertAction
 import eu.lelaps.core.alerts.AlertNotifier
 import eu.lelaps.core.common.Clock
 import eu.lelaps.core.common.Log
@@ -63,6 +64,7 @@ class DnsEventRecorder
                     event.appBlocked -> DomainCategory.APP_BLOCKED
                     event.category == BlockCategory.TRACKER -> DomainCategory.TRACKER
                     event.category == BlockCategory.THREAT -> DomainCategory.SCAM
+                    event.category == BlockCategory.HELD -> DomainCategory.SCAM
                     event.category == BlockCategory.CUSTOM -> DomainCategory.CUSTOM
                     event.category == BlockCategory.OWN_BLOCK -> DomainCategory.CUSTOM
                     else -> null
@@ -71,6 +73,7 @@ class DnsEventRecorder
             val pkg = packageOf(event.uid)
             pending.merge(Key(today(), pkg, event.domain, category), 1, Int::plus)
             if (event.category == BlockCategory.THREAT) alertThreat(event, pkg)
+            if (event.category == BlockCategory.HELD) alertHeld(event, pkg)
             if (pending.size > FLUSH_SIZE) scope?.launch { flush() }
         }
 
@@ -116,6 +119,44 @@ class DnsEventRecorder
             Log.i(TAG, "threat ${if (blocked) "blocked" else "warned"}")
         }
 
+        /** Phase 30: a link from a dangerous message was tapped; the site stays stopped unless "Open anyway". */
+        private fun alertHeld(
+            event: FilterEvent,
+            pkg: String,
+        ) {
+            val now = clock.nowMillis()
+            val last = lastAlert[event.domain]
+            if (last != null && now - last < HELD_ALERT_EVERY_MS) return
+            lastAlert[event.domain] = now
+            scope?.launch {
+                events.insert(
+                    ProtectionEvent(
+                        timeMillis = now,
+                        kind = EventKind.WEB,
+                        level = RiskLevel.DANGER,
+                        reasons = listOf(ReasonCode.LINK_ON_BLOCKLIST),
+                        action = UserAction.DO_NOT_TAP_LINK,
+                        subject = event.domain,
+                        packageName = pkg,
+                    ),
+                )
+            }
+            notifier.show(
+                Alert(
+                    key = HeldLinkReceiver.NOTICE_KEY,
+                    level = RiskLevel.DANGER,
+                    title = context.getString(R.string.held_alert_title),
+                    text = context.getString(R.string.held_alert_text, event.domain),
+                    action =
+                        AlertAction(
+                            context.getString(R.string.held_open_anyway),
+                            HeldLinkReceiver.release(context, event.domain),
+                        ),
+                ),
+            )
+            Log.i(TAG, "held site stopped")
+        }
+
         private fun packageOf(uid: Int?): String {
             if (uid == null || uid < 0) return UNKNOWN
             return packageCache.getOrPut(uid) {
@@ -138,6 +179,7 @@ class DnsEventRecorder
             private const val TAG = "DnsEvents"
             private const val FLUSH_SIZE = 200
             private const val ALERT_EVERY_MS = 60 * 60 * 1000L
+            private const val HELD_ALERT_EVERY_MS = 60 * 1000L
             private val DAY = DateTimeFormatter.ofPattern("yyyyMMdd")
         }
     }

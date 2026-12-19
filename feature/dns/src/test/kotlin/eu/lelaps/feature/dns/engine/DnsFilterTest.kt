@@ -41,6 +41,7 @@ class DnsFilterTest {
             DomainMatcher(
                 threats = DomainSet.of(setOf("evil.example")),
                 trackers = DomainSet.of(setOf("track.example")),
+                held = DomainSet.of(setOf("prize.example")),
             )
         },
         appRules = { rules },
@@ -69,6 +70,15 @@ class DnsFilterTest {
             val resp = filter(FilterMode(blockThreats = false)).handle(query("evil.example"), 10100)
             assertArrayEquals(answerFor("evil.example"), resp)
             assertEquals(Decision.WARNED, events.single().decision)
+        }
+
+    @Test
+    fun `a dangerous message's site is stopped even in warn mode`() =
+        runTest {
+            val resp = filter(FilterMode(blockThreats = false)).handle(query("prize.example"), 10100)!!
+            assertEquals(1, resp.answerCount())
+            assertEquals(0, calls)
+            assertEquals(BlockCategory.HELD, events.single().category)
         }
 
     @Test

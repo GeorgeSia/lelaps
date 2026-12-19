@@ -20,8 +20,11 @@ import eu.lelaps.core.data.db.ProtectionEvent
 import eu.lelaps.core.data.db.SuspiciousMessage
 import eu.lelaps.core.data.db.SuspiciousMessageDao
 import eu.lelaps.core.data.rules.RulesProvider
+import eu.lelaps.core.data.settings.DangerMemory
 import eu.lelaps.core.data.settings.MessageResponse
+import eu.lelaps.core.data.settings.OpenWarning
 import eu.lelaps.core.data.settings.SettingsRepository
+import eu.lelaps.core.link.MessageLinks
 import eu.lelaps.core.ui.text.dialIntent
 import eu.lelaps.core.ui.text.text
 import eu.lelaps.core.ui.text.textRes
@@ -87,11 +90,18 @@ class MessageListenerService : NotificationListenerService() {
     /** Other features that read notifications (Phase 29: calls from chosen people). */
     @Inject lateinit var watchers: Set<@JvmSuppressWildcards NotificationWatcher>
 
+    @Inject lateinit var openWarnings: OpenWarningWatcher
+
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val seen = LinkedHashMap<Int, Long>()
 
     override fun onListenerConnected() {
         watchers.forEach { w -> safely { w.onConnected() } }
+        openWarnings.start(scope)
+    }
+
+    override fun onListenerDisconnected() {
+        openWarnings.stop()
     }
 
     override fun onNotificationRemoved(sbn: StatusBarNotification) {
@@ -120,6 +130,7 @@ class MessageListenerService : NotificationListenerService() {
                 category = n.category,
                 chatLayout = n.extras.containsKey(Notification.EXTRA_MESSAGES),
                 ongoing = n.flags and Notification.FLAG_ONGOING_EVENT != 0,
+                key = sbn.key,
             )
         val key = (sbn.packageName + message.text).hashCode()
         synchronized(seen) {
@@ -143,6 +154,7 @@ class MessageListenerService : NotificationListenerService() {
         val category: String?,
         val chatLayout: Boolean,
         val ongoing: Boolean,
+        val key: String,
     )
 
     private suspend fun check(
@@ -184,6 +196,7 @@ class MessageListenerService : NotificationListenerService() {
         if (s.responses.riskyMessage == MessageResponse.MOVE_TO_LIST || v.level == RiskLevel.DANGER) {
             suspicious.insert(SuspiciousMessage(0, now, pkg, message.sender, message.text, v.level, v.reasons))
         }
+        if (v.level == RiskLevel.DANGER) remember(pkg, message.sender, analysis, source.key, now)
         val reason = v.reasons.firstOrNull()?.let { getString(it.textRes()) }.orEmpty()
         val company = analysis.company
         val action = v.action.text(this, company?.name, company?.phone).orEmpty()
@@ -231,7 +244,33 @@ class MessageListenerService : NotificationListenerService() {
         )
     }
 
+    /**
+     * Phase 30, dangerous messages only: stop the links' sites for 7 days, warn with a banner when the app opens
+     * (3 days), and remove the app's own notification so the alert people see is Lelaps' (the message stays in the
+     * app).
+     */
+    private suspend fun remember(
+        pkg: String,
+        sender: String,
+        analysis: Analysis,
+        key: String,
+        now: Long,
+    ) {
+        val shorteners = rules.current().global?.shortenerDomains.orEmpty()
+        val sites = MessageLinks.toBlock(analysis.links, shorteners)
+        settings.update { s ->
+            val held = DangerMemory.hold(s, sites, now, now + MessageLinks.BLOCK_DAYS * DAY_MS)
+            DangerMemory.warn(held, OpenWarning(now, pkg, sender, now + DangerMemory.WARN_DAYS * DAY_MS), now)
+        }
+        try {
+            cancelNotification(key)
+        } catch (e: SecurityException) {
+            Log.w(TAG, "could not remove the message notification", e)
+        }
+    }
+
     override fun onDestroy() {
+        openWarnings.stop()
         scope.cancel()
         super.onDestroy()
     }
@@ -239,6 +278,7 @@ class MessageListenerService : NotificationListenerService() {
     private companion object {
         const val TAG = "Messages"
         const val MAX_SEEN = 200
+        const val DAY_MS = 24 * 60 * 60 * 1000L
         const val OPEN_LIST_REQUEST = 7301
         const val CALL_REQUEST = 7302
     }

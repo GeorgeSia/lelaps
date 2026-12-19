@@ -128,4 +128,7 @@
     <string name="adv_dns_not_encrypted">This server is not encrypted. Lelaps accepts only servers with https:// or TLS, so nobody on the network can read or change your lookups. Nothing was saved.</string>
     <string name="adv_dns_no_answer">This server does not answer. Nothing was saved.</string>
     <string name="adv_dns_saved">Saved</string>
+    <string name="held_alert_title">Lelaps stopped a link from a dangerous message</string>
+    <string name="held_alert_text">%1$s came in a message that looks like a scam. Do not enter any details there. Only if you are sure it is safe: tap Open anyway, wait one minute and tap the link again.</string>
+    <string name="held_open_anyway">Open anyway</string>
 </resources>
