@@ -13,6 +13,14 @@ class RepeatCallsTest {
     private val min = 60_000L
 
     @Test
+    fun `only the phone app's own call notice counts`() {
+        assertTrue(CallNotices.fromPhoneApp("com.example.dialer", "com.example.dialer", systemApp = false))
+        assertTrue(CallNotices.fromPhoneApp("com.samsung.android.incallui", "com.samsung.android.dialer", true))
+        assertFalse(CallNotices.fromPhoneApp("com.installed.app", "com.samsung.android.dialer", systemApp = false))
+        assertFalse(CallNotices.fromPhoneApp("com.installed.app", null, systemApp = false))
+    }
+
+    @Test
     fun `second call within the window repeats`() {
         val rule = RepeatCallRule()
         assertFalse(rule.onCall("mama", 0, 5 * min))

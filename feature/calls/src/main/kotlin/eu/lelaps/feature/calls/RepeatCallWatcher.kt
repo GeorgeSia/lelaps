@@ -8,6 +8,7 @@ import android.app.Person
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.media.AudioAttributes
 import android.media.AudioManager
@@ -18,6 +19,7 @@ import android.os.Build
 import android.provider.ContactsContract
 import android.provider.Settings
 import android.service.notification.StatusBarNotification
+import android.telecom.TelecomManager
 import android.telephony.TelephonyManager
 import androidx.core.content.ContextCompat
 import dagger.hilt.android.AndroidEntryPoint
@@ -77,6 +79,7 @@ class RepeatCallWatcher
                 if (sbn.key == ringing) scope.launch { if (sbn.key == ringing) end() }
                 return
             }
+            if (!phoneApp(sbn.packageName)) return
             val type = n.extras.getInt(EXTRA_CALL_TYPE, 0)
             val stage = CallNotices.stage(n.category, type, phoneRinging())
             val title = n.extras.getCharSequence(Notification.EXTRA_TITLE)?.toString()
@@ -164,6 +167,20 @@ class RepeatCallWatcher
                         ),
                 ),
             )
+        }
+
+        private fun phoneApp(pkg: String): Boolean {
+            val dialer = context.getSystemService(TelecomManager::class.java)?.defaultDialerPackage
+            if (pkg == dialer) return true
+            val system =
+                try {
+                    val flags = context.packageManager.getApplicationInfo(pkg, 0).flags
+                    flags and (ApplicationInfo.FLAG_SYSTEM or ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) != 0
+                } catch (e: PackageManager.NameNotFoundException) {
+                    Log.w(TAG, "call notice from an app that cannot be checked", e)
+                    false
+                }
+            return CallNotices.fromPhoneApp(pkg, dialer, system)
         }
 
         /** Null when Lelaps may not read the phone state. */
@@ -317,7 +334,9 @@ class ContactBook
                 val byLink =
                     when {
                         personUri == null -> null
-                        personUri.startsWith("content://com.android.contacts") -> starred(Uri.parse(personUri), null)
+                        Uri.parse(
+                            personUri,
+                        ).authority == ContactsContract.AUTHORITY -> starred(Uri.parse(personUri), null)
                         personUri.startsWith("tel:") ->
                             starred(
                                 Uri.withAppendedPath(

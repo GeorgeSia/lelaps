@@ -76,6 +76,16 @@ object CallNotices {
             else -> CallStage.RINGING
         }
 
+    /**
+     * Only the phone app's own notice counts: the default phone app, or an app that came with the phone (Samsung shows
+     * calls with its preinstalled "incallui"). An installed app could post a fake "call" to make the phone ring.
+     */
+    fun fromPhoneApp(
+        pkg: String,
+        defaultDialer: String?,
+        systemApp: Boolean,
+    ): Boolean = pkg == defaultDialer || systemApp
+
     /** A saved contact shows a name; a caller who is not saved shows a number. */
     fun savedName(title: String?): String? = title?.trim()?.takeIf { t -> t.any { it.isLetter() } }
 }
