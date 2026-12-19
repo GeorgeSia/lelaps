@@ -35,6 +35,12 @@
     <string name="feedback_email_hint">Only if you want an answer.</string>
     <string name="feedback_bad_email">This email address does not look right.</string>
     <string name="feedback_device">Add the app version, Android version and phone model. It helps us fix problems.</string>
+    <string name="feedback_report">Add a diagnostic report</string>
+    <string name="feedback_report_text">Helps us find a problem: which Lelaps protections and settings are on, and Lelaps\' own technical notes from the last 3 days. No messages, numbers, contacts, names, websites or apps. In English. The notes stay only on your phone, for 3 days.</string>
+    <string name="feedback_report_show">See what will be sent</string>
+    <string name="feedback_report_title">Diagnostic report</string>
+    <string name="feedback_report_close">Close</string>
+    <string name="feedback_report_delete">Delete the notes</string>
     <string name="feedback_too_short">Please write a few words first.</string>
     <string name="feedback_send">Send</string>
     <string name="feedback_sent">Thank you! Your message was sent. We read every message.</string>

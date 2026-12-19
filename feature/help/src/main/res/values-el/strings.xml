@@ -35,6 +35,12 @@
     <string name="feedback_email_hint">Μόνο αν θέλετε απάντηση.</string>
     <string name="feedback_bad_email">Αυτό το email δεν φαίνεται σωστό.</string>
     <string name="feedback_device">Προσθήκη έκδοσης εφαρμογής, έκδοσης Android και μοντέλου κινητού. Μας βοηθά να διορθώνουμε προβλήματα.</string>
+    <string name="feedback_report">Προσθήκη αναφοράς διάγνωσης</string>
+    <string name="feedback_report_text">Μας βοηθά να βρούμε ένα πρόβλημα: ποιες προστασίες και ρυθμίσεις του Lelaps είναι ενεργές, και οι τεχνικές σημειώσεις του ίδιου του Lelaps από τις τελευταίες 3 ημέρες. Χωρίς μηνύματα, αριθμούς, επαφές, ονόματα, ιστότοπους ή εφαρμογές. Στα αγγλικά. Οι σημειώσεις μένουν μόνο στο κινητό σας, για 3 ημέρες.</string>
+    <string name="feedback_report_show">Δείτε τι θα σταλεί</string>
+    <string name="feedback_report_title">Αναφορά διάγνωσης</string>
+    <string name="feedback_report_close">Κλείσιμο</string>
+    <string name="feedback_report_delete">Διαγραφή σημειώσεων</string>
     <string name="feedback_too_short">Γράψτε πρώτα λίγες λέξεις.</string>
     <string name="feedback_send">Αποστολή</string>
     <string name="feedback_sent">Ευχαριστούμε! Το μήνυμά σας στάλθηκε. Διαβάζουμε κάθε μήνυμα.</string>

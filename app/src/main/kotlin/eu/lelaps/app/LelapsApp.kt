@@ -5,6 +5,7 @@ import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.Configuration
 import dagger.hilt.android.HiltAndroidApp
 import eu.lelaps.core.common.Log
+import eu.lelaps.core.data.diagnostics.DiagnosticNotes
 import eu.lelaps.core.data.rules.DailyUpdateWorker
 import eu.lelaps.core.data.rules.RulesProvider
 import kotlinx.coroutines.CoroutineScope
@@ -22,6 +23,8 @@ class LelapsApp :
 
     @Inject lateinit var startup: Set<@JvmSuppressWildcards AppStartup>
 
+    @Inject lateinit var notes: DiagnosticNotes
+
     val appScope = CoroutineScope(SupervisorJob())
 
     override val workManagerConfiguration: Configuration
@@ -33,6 +36,8 @@ class LelapsApp :
         run {
             Log.sink =
                 Log.Sink { level, tag, message, error ->
+                    // Phase 31: Lelaps' own notes for an optional diagnostic report (scrubbed, 3 days, on the phone).
+                    notes.record(level, tag, message, error)
                     if (!BuildConfig.DEBUG && level != Log.Level.WARN && level != Log.Level.ERROR) return@Sink
                     val t = "Lelaps/$tag"
                     when (level) {

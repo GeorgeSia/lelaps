@@ -118,6 +118,6 @@
     <string name="alerts_fix">Turn on</string>
     <string name="home_tile_open">Open</string>
     <string name="data_feedback_title">Feedback (only when you send it)</string>
-    <string name="data_feedback_text">When you tap \"Send\" in \"Send feedback\", your text, your email if you give it, and the app and phone model if you leave the box ticked go encrypted to info@lelaps.gr.</string>
+    <string name="data_feedback_text">When you tap \"Send\" in \"Send feedback\", your text, your email if you give it, and the app and phone model if you leave the box ticked go encrypted to info@lelaps.gr. A diagnostic report goes only if you add it, and you can see all of it before you send.</string>
     <string name="app_version" translatable="false">Lelaps %1$s</string>
 </resources>

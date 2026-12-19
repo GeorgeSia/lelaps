@@ -56,4 +56,20 @@ class FeedbackRuleTest {
         assertEquals("Hello there\n\n—\nLelaps 1.0.0", FeedbackRule.mailBody("Hello there", "Lelaps 1.0.0"))
         assertEquals("Hello there", FeedbackRule.mailBody("Hello there", null))
     }
+
+    @Test
+    fun `payload adds the diagnostic report only when the user adds it`() {
+        val report = "Lelaps diagnostic report\nwebsite protection: on"
+        val json = FeedbackRule.payload("Hello there", email = "", device = null, diagnostics = report)
+        assertTrue(json.contains("\"diagnostics\":\"Lelaps diagnostic report\\nwebsite protection: on\""))
+        assertFalse(FeedbackRule.payload("Hello there", email = "", device = null).contains("diagnostics"))
+    }
+
+    @Test
+    fun `email fallback carries the same report`() {
+        assertEquals(
+            "Hello there\n\n—\nLelaps 1.0.0\n\n—\nreport",
+            FeedbackRule.mailBody("Hello there", "Lelaps 1.0.0", "report"),
+        )
+    }
 }

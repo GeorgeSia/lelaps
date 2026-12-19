@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
@@ -22,6 +23,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -31,6 +33,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -41,6 +44,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import eu.lelaps.core.common.DispatcherProvider
 import eu.lelaps.core.common.Log
+import eu.lelaps.core.data.diagnostics.DiagnosticReport
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -55,7 +59,8 @@ import javax.inject.Inject
 
 /**
  * Phase 25.4: feedback goes with https to a small WordPress plugin on lelaps.gr, which emails it to
- * info@lelaps.gr and stores nothing (development-steps §2). Only what the user typed, plus the device line if ticked.
+ * info@lelaps.gr and stores nothing (development-steps §2). Only what the user typed, plus the device line if ticked,
+ * plus the diagnostic report (Phase 31) only if the user adds it, exactly as shown to them.
  */
 object FeedbackRule {
     const val MIN_CHARS = 3
@@ -93,18 +98,21 @@ object FeedbackRule {
         text: String,
         email: String,
         device: String?,
+        diagnostics: String? = null,
     ): String =
         buildString {
             append("{\"message\":").append(quote(text.trim()))
             if (email.isNotBlank()) append(",\"email\":").append(quote(email.trim()))
             if (device != null) append(",\"device\":").append(quote(device))
+            if (diagnostics != null) append(",\"diagnostics\":").append(quote(diagnostics))
             append('}')
         }
 
     fun mailBody(
         text: String,
         device: String?,
-    ): String = if (device == null) text.trim() else text.trim() + "\n\n—\n" + device
+        diagnostics: String? = null,
+    ): String = listOfNotNull(text.trim(), device, diagnostics).joinToString("\n\n—\n")
 
     private fun quote(s: String): String =
         buildString {
@@ -133,9 +141,23 @@ class FeedbackViewModel
         private val client: OkHttpClient,
         private val dispatchers: DispatcherProvider,
         @param:ApplicationContext private val context: Context,
+        private val diagnostics: DiagnosticReport,
     ) : ViewModel() {
         private val state = MutableStateFlow(FeedbackState.EDITING)
         val status: StateFlow<FeedbackState> = state.asStateFlow()
+
+        /** Phase 31: the report exactly as shown to the user; this same text is sent. Null until it is made. */
+        private val reportText = MutableStateFlow<String?>(null)
+        val report: StateFlow<String?> = reportText.asStateFlow()
+
+        fun prepareReport() {
+            viewModelScope.launch { reportText.value = diagnostics.build() }
+        }
+
+        fun deleteNotes() {
+            diagnostics.clearNotes()
+            prepareReport()
+        }
 
         val device: String =
             FeedbackRule.deviceInfo(
@@ -155,11 +177,20 @@ class FeedbackViewModel
             text: String,
             email: String,
             withDevice: Boolean,
+            withReport: Boolean,
         ) {
             if (FeedbackRule.problem(text, email) != null || state.value == FeedbackState.SENDING) return
             state.value = FeedbackState.SENDING
             viewModelScope.launch {
-                val body = FeedbackRule.payload(text, email, if (withDevice) device else null)
+                val report =
+                    if (withReport) {
+                        reportText.value ?: diagnostics.build().also {
+                            reportText.value = it
+                        }
+                    } else {
+                        null
+                    }
+                val body = FeedbackRule.payload(text, email, if (withDevice) device else null, report)
                 state.value = if (post(body)) FeedbackState.SENT else FeedbackState.FAILED
             }
         }
@@ -216,6 +247,9 @@ fun FeedbackScreen(viewModel: FeedbackViewModel = hiltViewModel()) {
     var text by rememberSaveable { mutableStateOf("") }
     var email by rememberSaveable { mutableStateOf("") }
     var withDevice by rememberSaveable { mutableStateOf(true) }
+    var withReport by rememberSaveable { mutableStateOf(false) }
+    var showReport by rememberSaveable { mutableStateOf(false) }
+    val report by viewModel.report.collectAsStateWithLifecycle()
     var tried by rememberSaveable { mutableStateOf(false) }
     val problem = FeedbackRule.problem(text, email)
     Column(
@@ -271,6 +305,43 @@ fun FeedbackScreen(viewModel: FeedbackViewModel = hiltViewModel()) {
                 Text(viewModel.device, style = MaterialTheme.typography.bodySmall)
             }
         }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Checkbox(checked = withReport, onCheckedChange = {
+                withReport = it
+                if (it) viewModel.prepareReport()
+            })
+            Column {
+                Text(stringResource(R.string.feedback_report), style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(R.string.feedback_report_text), style = MaterialTheme.typography.bodySmall)
+            }
+        }
+        if (withReport) {
+            TextButton(onClick = { showReport = true }) { Text(stringResource(R.string.feedback_report_show)) }
+        }
+        if (showReport) {
+            AlertDialog(
+                onDismissRequest = { showReport = false },
+                title = { Text(stringResource(R.string.feedback_report_title)) },
+                text = {
+                    Text(
+                        report ?: "…",
+                        style = MaterialTheme.typography.bodySmall,
+                        fontFamily = FontFamily.Monospace,
+                        modifier = Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState()),
+                    )
+                },
+                confirmButton = {
+                    TextButton(onClick = {
+                        showReport = false
+                    }) { Text(stringResource(R.string.feedback_report_close)) }
+                },
+                dismissButton = {
+                    TextButton(onClick = viewModel::deleteNotes) {
+                        Text(stringResource(R.string.feedback_report_delete))
+                    }
+                },
+            )
+        }
         if (tried && problem == FeedbackRule.Problem.TOO_SHORT) {
             Text(stringResource(R.string.feedback_too_short), color = MaterialTheme.colorScheme.error)
         }
@@ -278,7 +349,7 @@ fun FeedbackScreen(viewModel: FeedbackViewModel = hiltViewModel()) {
             Button(
                 onClick = {
                     tried = true
-                    viewModel.send(text, email, withDevice)
+                    viewModel.send(text, email, withDevice, withReport)
                 },
                 enabled = status != FeedbackState.SENDING,
             ) { Text(stringResource(R.string.feedback_send)) }
@@ -288,7 +359,14 @@ fun FeedbackScreen(viewModel: FeedbackViewModel = hiltViewModel()) {
             Text(stringResource(R.string.feedback_failed), color = MaterialTheme.colorScheme.error)
             val subject = stringResource(R.string.feedback_subject)
             OutlinedButton(onClick = {
-                val body = FeedbackRule.mailBody(text, if (withDevice) viewModel.device else null)
+                val body =
+                    FeedbackRule.mailBody(
+                        text,
+                        if (withDevice) viewModel.device else null,
+                        report.takeIf {
+                            withReport
+                        },
+                    )
                 if (!openEmailApp(context, subject, body)) Log.w("Feedback", "no email app")
             }) { Text(stringResource(R.string.feedback_open_email)) }
         }
