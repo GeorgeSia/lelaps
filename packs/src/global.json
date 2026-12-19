@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "type": "global",
-  "version": 2026121401,
-  "issuedAt": "2026-12-14",
+  "version": 2026121901,
+  "issuedAt": "2026-12-19",
   "wangiriCallingCodes": [
     "+216",
     "+222",
@@ -458,6 +458,20 @@
         "reward"
       ],
       "weight": 1
+    },
+    {
+      "id": "en-prize-strong",
+      "category": "prize",
+      "language": "en",
+      "any": [
+        "\\b(you are|you're|u r|ur) (the |a |our )?(lucky |grand |big )?winner",
+        "\\byour (entry|number|ticket|mobile( number)?|phone( number)?|email)\\b[^.!]{0,60}\\b((has|have) )?(won|is (a |the )?winner|was (selected|drawn|chosen))\\b",
+        "\\bcongratulations\\b[^.!]{0,40}\\b(won|winner|selected)\\b"
+      ],
+      "all": [
+        "(draw|prize|lottery|lotto|raffle|reward|gift|€|£|\\$|cash|jackpot|sweepstake)"
+      ],
+      "weight": 2
     },
     {
       "id": "en-investment",

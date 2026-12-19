@@ -39,3 +39,5 @@
 {"text": "Your Amazon order has shipped. Track your package in the Amazon app.", "label": "normal", "lang": "en", "channel": "sms", "source": "lelaps-written", "sender": "Amazon", "ref": "common-format"}
 {"text": "Ο λογαριασμός σας στο eClass θα κλειδωθεί στις 30/11 λόγω λήξης εξαμήνου. Τα αρχεία σας παραμένουν διαθέσιμα.", "label": "normal", "lang": "el", "channel": "email", "source": "lelaps-written", "sender": "eClass", "ref": "common-format"}
 {"text": "Ενημέρωση ασφαλείας: αλλάξαμε τους όρους χρήσης της εφαρμογής. Δεν χρειάζεται καμία ενέργεια από εσάς.", "label": "normal", "lang": "el", "channel": "email", "source": "lelaps-written", "sender": "Viva Wallet", "ref": "common-format"}
+{"text": "Kerdisame to stoixima! Eisai nikitis, keraseis esy kafe", "label": "normal", "lang": "greeklish", "channel": "chat", "source": "lelaps-written", "sender": "Νίκος", "ref": "common-format"}
+{"text": "Eisai o nikitis tis vradias! Des tis fotografies: photos.app.goo.gl/x1y2z3", "label": "normal", "lang": "greeklish", "channel": "chat", "source": "lelaps-written", "sender": "Μαρία", "ref": "common-format"}

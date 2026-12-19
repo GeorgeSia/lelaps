@@ -1,2 +1,3 @@
 # Lelaps own threat domains (one per line). Reviewed additions only.
 # Example format: scam-domain.example
+syphf.info
