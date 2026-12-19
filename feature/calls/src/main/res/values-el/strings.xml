@@ -62,6 +62,6 @@
     <string name="repeat_allow">Άδεια</string>
     <string name="repeat_needs_contacts">Για αυτή την επιλογή, το Lelaps πρέπει να βλέπει τις επαφές σας. Τίποτα δεν φεύγει από το κινητό.</string>
     <string name="repeat_notice_title">%1$s σας ξανακάλεσε</string>
-    <string name="repeat_notice_text">Το κινητό χτύπησε για να μη χάσετε την κλήση. Όλα τα άλλα μένουν αθόρυβα.</string>
+    <string name="repeat_notice_text">Το κινητό χτύπησε επειδή η κλήση θεωρήθηκε επείγουσα.</string>
     <string name="repeat_notice_skip">Όχι για %1$s</string>
 </resources>

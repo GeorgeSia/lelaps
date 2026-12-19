@@ -62,6 +62,6 @@
     <string name="repeat_allow">Allow</string>
     <string name="repeat_needs_contacts">For this choice, Lelaps needs to see your contacts. Nothing leaves your phone.</string>
     <string name="repeat_notice_title">%1$s called again</string>
-    <string name="repeat_notice_text">Your phone rang so you would not miss the call. Everything else stays silent.</string>
+    <string name="repeat_notice_text">Your phone rang because this call was treated as urgent.</string>
     <string name="repeat_notice_skip">Not for %1$s</string>
 </resources>
