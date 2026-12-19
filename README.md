@@ -1,11 +1,19 @@
 # Lelaps
 
+[![Latest release](https://img.shields.io/github/v/release/GeorgeSia/lelaps?label=download&color=c08a4a)](https://github.com/GeorgeSia/lelaps/releases/latest)
+[![CI](https://github.com/GeorgeSia/lelaps/actions/workflows/ci.yml/badge.svg)](https://github.com/GeorgeSia/lelaps/actions/workflows/ci.yml)
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
+![Android 10+](https://img.shields.io/badge/Android-10%2B-3ddc84?logo=android&logoColor=white)
+[![Website](https://img.shields.io/badge/web-lelaps.gr-0f1b2a)](https://lelaps.gr)
+
 Lelaps is a free, open-source Android app that protects you from phone scams and protects your privacy.
 It checks calls, messages, links and apps, and tells you in plain words what to do.
 
 All checks run on your phone. No account, no ads, no analytics. Your messages, calls and contacts never leave your phone.
 
 Every alert has one level, 🟢 **Safe** · 🟡 **Be careful** · 🔴 **Danger**, and one clear action, such as "Hang up" or "Do not tap the link".
+
+> 🇬🇷 **Ελληνικά:** Το Lelaps είναι δωρεάν εφαρμογή ανοιχτού κώδικα για κινητά Android που σας προστατεύει από απάτες: ελέγχει κλήσεις, SMS, μηνύματα WhatsApp και Viber, συνδέσμους και εφαρμογές, και σας λέει με απλά λόγια τι να κάνετε. Όλοι οι έλεγχοι γίνονται στο κινητό σας, χωρίς λογαριασμό, χωρίς διαφημίσεις. Η εφαρμογή είναι στα ελληνικά και στα αγγλικά. Περισσότερα στο [lelaps.gr](https://lelaps.gr).
 
 <p>
   <img src="docs/screenshots/home.png" width="250" alt="Home: security score and the things that need your attention">
@@ -28,10 +36,12 @@ Every alert has one level, 🟢 **Safe** · 🟡 **Be careful** · 🔴 **Danger
 - Warns you about expensive premium-rate numbers, from your own country and from abroad
 - Warns you about "missed call" tricks from far countries: do not call back
 - You choose: let it ring, make it silent, or block it
+- "Someone needs me": if a person you choose calls twice within a few minutes while your phone is on silent, the second call rings. Do Not Disturb stays as you set it
 
 ### 💬 Message check
 - Checks new SMS, WhatsApp and Viber messages for scams: fake parcel fees, bank and tax messages, "Mum, this is my new number", prizes and investment offers
 - Finds dangerous links in messages and keeps risky messages in a list on your phone
+- A dangerous message stays flagged: its own notification is replaced by Lelaps' red warning, a red banner shows each time you open the app that got it, and its link is stopped for 7 days, with "Open anyway" if you are sure
 - Stays quiet for everyday messages and ordinary marketing
 
 ### 🔗 Link and QR check
@@ -96,7 +106,11 @@ Every list and pack is signed. The app rejects any file without the release sign
 
 ## Download
 
-Get the latest APK from [Releases](https://github.com/GeorgeSia/lelaps/releases). Needs Android 10 or newer.
+Get the latest APK from [Releases](https://github.com/GeorgeSia/lelaps/releases/latest). Needs Android 10 or newer. Each release lists the APK's SHA-256.
+
+To get updates automatically, add Lelaps to [Obtainium](https://github.com/ImranR98/Obtainium): [add to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/GeorgeSia/lelaps).
+
+The GitHub version and the Google Play version cannot update each other. To switch, uninstall the one you have first.
 
 ## Support Lelaps
 
