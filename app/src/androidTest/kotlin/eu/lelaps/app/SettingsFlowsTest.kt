@@ -39,6 +39,26 @@ class SettingsFlowsTest : LelapsUiTest() {
         }
     }
 
+    /** Phase 29: "Someone needs me" choice on the Calls screen. */
+    @Test
+    fun callsScreenLetsTheUserChooseWhoseRepeatedCallsRing() {
+        openSettings()
+        scrollTo(str("calls_title")).performClick()
+        waitFor(str("repeat_title"))
+        try {
+            scrollTo(str("repeat_picked")).performClick()
+            waitFor(str("repeat_add"))
+            scrollTo(str("repeat_minutes", 5))
+            compose.onNode(hasText("+") and hasClickAction()).performClick()
+            waitFor(str("repeat_minutes", 6))
+            compose.onNode(hasText("−") and hasClickAction()).performClick()
+            waitFor(str("repeat_minutes", 5))
+        } finally {
+            scrollTo(str("repeat_off")).performClick()
+            compose.waitUntil(TIMEOUT) { !exists(str("repeat_add")) }
+        }
+    }
+
     @Test
     fun ownDomainCanBeBlockedThenAllowedThenRemoved() {
         openSettings()

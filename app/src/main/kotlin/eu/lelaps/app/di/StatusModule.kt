@@ -4,6 +4,7 @@ import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import dagger.multibindings.Multibinds
+import eu.lelaps.core.alerts.NotificationWatcher
 import eu.lelaps.core.ui.status.ProtectionComponent
 import eu.lelaps.core.ui.status.SetupStep
 
@@ -15,4 +16,7 @@ interface StatusModule {
 
     @Multibinds
     fun setupSteps(): Set<SetupStep>
+
+    @Multibinds
+    fun notificationWatchers(): Set<NotificationWatcher>
 }

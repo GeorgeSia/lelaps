@@ -156,6 +156,7 @@ fun CallsScreen(viewModel: CallsViewModel = hiltViewModel()) {
             Text(stringResource(R.string.calls_title), style = MaterialTheme.typography.headlineSmall)
             Text(stringResource(R.string.calls_body), style = MaterialTheme.typography.bodyMedium)
         }
+        item { RepeatCallSection() }
         item {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 OutlinedTextField(

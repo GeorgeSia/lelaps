@@ -9,6 +9,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import eu.lelaps.core.alerts.Alert
 import eu.lelaps.core.alerts.AlertAction
 import eu.lelaps.core.alerts.AlertNotifier
+import eu.lelaps.core.alerts.NotificationWatcher
 import eu.lelaps.core.common.Clock
 import eu.lelaps.core.common.Log
 import eu.lelaps.core.common.RiskLevel
@@ -83,11 +84,34 @@ class MessageListenerService : NotificationListenerService() {
 
     @Inject lateinit var trial: TrialLog
 
+    /** Other features that read notifications (Phase 29: calls from chosen people). */
+    @Inject lateinit var watchers: Set<@JvmSuppressWildcards NotificationWatcher>
+
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val seen = LinkedHashMap<Int, Long>()
 
+    override fun onListenerConnected() {
+        watchers.forEach { w -> safely { w.onConnected() } }
+    }
+
+    override fun onNotificationRemoved(sbn: StatusBarNotification) {
+        if (sbn.packageName == packageName) return
+        watchers.forEach { w -> safely { w.onRemoved(sbn) } }
+    }
+
+    private inline fun safely(block: () -> Unit) {
+        try {
+            block()
+        } catch (
+            @Suppress("TooGenericExceptionCaught") e: RuntimeException,
+        ) {
+            Log.e(TAG, "notification watcher failed", e)
+        }
+    }
+
     override fun onNotificationPosted(sbn: StatusBarNotification) {
         if (sbn.packageName == packageName) return
+        watchers.forEach { w -> safely { w.onPosted(sbn) } }
         val n = sbn.notification ?: return
         if (n.flags and Notification.FLAG_GROUP_SUMMARY != 0) return
         val message = NotificationTextReader.read(n.extras) ?: return

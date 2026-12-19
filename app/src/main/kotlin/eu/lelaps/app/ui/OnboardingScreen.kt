@@ -25,9 +25,10 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import eu.lelaps.app.R
+import eu.lelaps.feature.calls.RepeatCallSection
 import eu.lelaps.core.ui.R as UiR
 
-private const val PAGES = 5
+private const val PAGES = 6
 
 @Composable
 fun OnboardingScreen(viewModel: SettingsViewModel = hiltViewModel()) {
@@ -62,6 +63,7 @@ fun OnboardingScreen(viewModel: SettingsViewModel = hiltViewModel()) {
                     Text(stringResource(R.string.onb_setup_body), style = MaterialTheme.typography.bodyMedium)
                     SetupStepList(viewModel.steps)
                 }
+                4 -> RepeatCallSection()
                 else -> {
                     Text(stringResource(R.string.onb_done_title), style = MaterialTheme.typography.headlineMedium)
                     Text(stringResource(R.string.onb_done_body), style = MaterialTheme.typography.bodyLarge)

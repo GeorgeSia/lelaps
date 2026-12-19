@@ -98,7 +98,7 @@ abstract class LelapsUiTest {
 
     companion object {
         const val TIMEOUT = 10_000L
-        private const val ONBOARDING_PAGES = 5
+        private const val ONBOARDING_PAGES = 6
     }
 }
 

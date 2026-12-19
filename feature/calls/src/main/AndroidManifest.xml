@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Phase 29: only for "Favorites" / "All my contacts", asked when the user picks one of them. -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
     <application>
         <service
             android:name=".LelapsCallScreeningService"
@@ -11,6 +13,9 @@
         </service>
         <receiver
             android:name=".ReportNumberReceiver"
+            android:exported="false" />
+        <receiver
+            android:name=".RepeatCallReceiver"
             android:exported="false" />
     </application>
 </manifest>

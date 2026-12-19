@@ -55,6 +55,36 @@ data class TrustedApp(
     val signer: String,
 )
 
+/** Phase 29: whose repeated calls ring through silent / vibrate. */
+@Serializable
+enum class RepeatCallers { OFF, PICKED, FAVORITES, ALL }
+
+/** A person picked from the contacts for Phase 29. Kept only on the phone. */
+@Serializable
+data class PickedPerson(
+    val name: String,
+    val number: String = "",
+)
+
+/** Phase 29 "Someone needs me": a 2nd call within [minutes] rings, even on silent or vibrate. */
+@Serializable
+data class RepeatCallSettings(
+    val who: RepeatCallers = RepeatCallers.OFF,
+    val minutes: Int = DEFAULT_MINUTES,
+    val people: List<PickedPerson> = emptyList(),
+    /** Names (as shown by the phone) turned off with "Not for this person". */
+    val skip: List<String> = emptyList(),
+) {
+    /** Minutes, kept between [MIN_MINUTES] and [MAX_MINUTES]. */
+    fun window(): Int = minutes.coerceIn(MIN_MINUTES, MAX_MINUTES)
+
+    companion object {
+        const val DEFAULT_MINUTES = 5
+        const val MIN_MINUTES = 2
+        const val MAX_MINUTES = 15
+    }
+}
+
 /** All user settings. Stored as one JSON value. New fields need defaults. */
 @Serializable
 data class AppSettings(
@@ -91,4 +121,5 @@ data class AppSettings(
     val reviewAsked: Boolean = false,
     /** Apps the user trusts. Known malware still alerts. */
     val trustedApps: List<TrustedApp> = emptyList(),
+    val repeatCalls: RepeatCallSettings = RepeatCallSettings(),
 )

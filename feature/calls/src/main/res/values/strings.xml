@@ -43,4 +43,25 @@
     <string name="share_not_now">Not now</string>
     <string name="share_sent">Sent to the community. Thank you!</string>
     <string name="share_pending">Sending…</string>
+    <!-- Phase 29 "Someone needs me" -->
+    <string name="repeat_title">Someone needs me</string>
+    <string name="repeat_body">When your phone is on silent or vibrate and the same person calls again within %1$d minutes, the second call rings out loud. Only that call rings: everything else stays silent, and Do Not Disturb stays as you set it.</string>
+    <string name="repeat_off">Off</string>
+    <string name="repeat_picked">People I choose</string>
+    <string name="repeat_favorites">Favorites (★) in my contacts</string>
+    <string name="repeat_all">All my contacts</string>
+    <string name="repeat_add">Add a person</string>
+    <string name="repeat_remove">Remove %1$s</string>
+    <string name="repeat_none_picked">No one chosen yet.</string>
+    <string name="repeat_minutes">Within %1$d minutes</string>
+    <string name="repeat_less">Fewer minutes</string>
+    <string name="repeat_more">More minutes</string>
+    <string name="repeat_skipped">Off for %1$s</string>
+    <string name="repeat_turn_on_again">Turn on again</string>
+    <string name="repeat_needs_notifications">For this, Lelaps needs to see notifications (the same permission as for messages).</string>
+    <string name="repeat_allow">Allow</string>
+    <string name="repeat_needs_contacts">For this choice, Lelaps needs to see your contacts. Nothing leaves your phone.</string>
+    <string name="repeat_notice_title">%1$s called again</string>
+    <string name="repeat_notice_text">Your phone rang so you would not miss the call. Everything else stays silent.</string>
+    <string name="repeat_notice_skip">Not for %1$s</string>
 </resources>
