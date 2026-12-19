@@ -59,4 +59,28 @@ class MessageLinksTest {
         val links = listOf(link("https://evil.xyz/1"), link("http://EVIL.xyz/2"))
         assertEquals(listOf("evil.xyz"), MessageLinks.toBlock(links, shorteners))
     }
+
+    @Test
+    fun `never blocks a whole country ending or hosting service`() {
+        val links =
+            listOf(
+                link("http://com.gr/x"),
+                link("http://co.uk/x"),
+                link("https://github.io/x"),
+                link("https://web.app/x"),
+                link("https://edu.au/x"),
+            )
+        assertEquals(emptyList<String>(), MessageLinks.toBlock(links, shorteners))
+    }
+
+    @Test
+    fun `blocks one site on a hosting service, not the service`() {
+        assertEquals(
+            listOf("prize-gr.github.io", "eshop-fake.com.gr"),
+            MessageLinks.toBlock(
+                listOf(link("https://prize-gr.github.io/win"), link("https://eshop-fake.com.gr/pay")),
+                shorteners,
+            ),
+        )
+    }
 }

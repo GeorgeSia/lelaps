@@ -54,6 +54,14 @@ object RegistrableDomain {
             "sites.google.com",
         )
 
+    private val secondLevel = setOf("com", "co", "org", "net", "gov", "edu", "ac", "gob", "nic", "ltd", "plc", "mil")
+
+    /** A public ending ("com.gr", "co.uk") or a hosting service ("github.io"): many sites, not one. */
+    fun isSuffix(host: String): Boolean {
+        val labels = host.split('.')
+        return labels.size < 2 || host in multiPartSuffixes || (labels.size == 2 && labels[0] in secondLevel)
+    }
+
     fun of(host: String): String {
         val labels = host.split('.')
         if (labels.size <= 2) return host

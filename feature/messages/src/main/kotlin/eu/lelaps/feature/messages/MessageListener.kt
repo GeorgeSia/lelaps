@@ -260,7 +260,11 @@ class MessageListenerService : NotificationListenerService() {
         val sites = MessageLinks.toBlock(analysis.links, shorteners)
         settings.update { s ->
             val held = DangerMemory.hold(s, sites, now, now + MessageLinks.BLOCK_DAYS * DAY_MS)
-            DangerMemory.warn(held, OpenWarning(now, pkg, sender, now + DangerMemory.WARN_DAYS * DAY_MS), now)
+            DangerMemory.warn(
+                held,
+                OpenWarning(now, pkg, sender.take(MAX_SENDER), now + DangerMemory.WARN_DAYS * DAY_MS),
+                now,
+            )
         }
         Log.w(TAG, "dangerous message: ${sites.size} site(s) stopped for ${MessageLinks.BLOCK_DAYS} days")
         try {
@@ -278,6 +282,7 @@ class MessageListenerService : NotificationListenerService() {
 
     private companion object {
         const val TAG = "Messages"
+        const val MAX_SENDER = 64
         const val MAX_SEEN = 200
         const val DAY_MS = 24 * 60 * 60 * 1000L
         const val OPEN_LIST_REQUEST = 7301
