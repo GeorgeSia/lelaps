@@ -38,14 +38,20 @@ object PublicSets {
             ),
         )
 
-    /** Downloads (or reuses the cached copy), checks SHA-256 and returns the parsed items. */
+    /**
+     * Uses the copy kept in the repo ([keptDir], tools/msg-corpus/data/public) if there is one, else downloads (or
+     * reuses the cached copy). Checks SHA-256 either way and returns the parsed items. Copies are kept because
+     * Mendeley started refusing automated downloads (CI, 2026-12-19); both sets are CC BY 4.0 (SOURCES.txt).
+     */
     fun load(
         set: PublicSet,
         cacheDir: File,
         client: OkHttpClient = defaultClient(),
+        keptDir: File? = null,
     ): List<Item> {
-        val zip = File(cacheDir, "${set.id}.zip")
-        if (!zip.exists() || sha256(zip.readBytes()) != set.sha256) {
+        val kept = keptDir?.let { File(it, "${set.id}.zip") }
+        val zip = if (kept != null && kept.exists()) kept else File(cacheDir, "${set.id}.zip")
+        if (zip != kept && (!zip.exists() || sha256(zip.readBytes()) != set.sha256)) {
             cacheDir.mkdirs()
             client.newCall(Request.Builder().url(set.url).build()).execute().use { r ->
                 if (!r.isSuccessful) throw IOException("${set.id}: HTTP ${r.code}")

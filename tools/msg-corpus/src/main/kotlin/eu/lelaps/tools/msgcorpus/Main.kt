@@ -6,6 +6,9 @@ import kotlin.system.exitProcess
 /** Paths, relative to the repo root (Gradle runs the commands there). */
 object Paths {
     val data = File("tools/msg-corpus/data")
+
+    /** Copies of the public sets (Mendeley blocks automated downloads). */
+    val kept = File(data, "public")
     val out = File("build/msg-corpus")
     val cache = File(out, "cache")
     val corpus = File(out, "corpus.jsonl")
@@ -27,10 +30,10 @@ fun run(args: List<String>): Int =
         }
     }
 
-/** Downloads the public sets, adds the seed files, removes duplicates, fixes the splits. */
+/** Reads the public sets (kept copies), adds the seed files, removes duplicates, fixes the splits. */
 object BuildCommand {
     fun run(): Int {
-        val public = PublicSets.all.flatMap { PublicSets.load(it, Paths.cache) }
+        val public = PublicSets.all.flatMap { PublicSets.load(it, Paths.cache, keptDir = Paths.kept) }
         val seeds =
             Paths.data.listFiles { f ->
                 f.name.endsWith(".jsonl")

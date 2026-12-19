@@ -1,0 +1,14 @@
+Public data sets kept here for the message check quality test (CI). They are used only for testing,
+never in the app. Unchanged copies of the published files; SHA-256 pinned in PublicSets.kt.
+
+mishra-soni-2022.zip
+  Mishra, S. and Soni, D. (2022). "SMS Phishing Dataset for Machine Learning and Pattern Recognition".
+  Mendeley Data, V1. https://data.mendeley.com/datasets/f45bkkt8pr/1
+  Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+  SHA-256 9bbf3188fdad81495d8e82825648b9b63b53fc86841a3d26c02629990b233cc3
+
+uci-sms-spam.zip
+  Almeida, T. A. and Gómez Hidalgo, J. M. (2011). "SMS Spam Collection".
+  UCI Machine Learning Repository. https://doi.org/10.24432/C5CC84
+  Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); the authors' readme is inside the zip.
+  SHA-256 1587ea43e58e82b14ff1f5425c88e17f8496bfcdb67a583dbff9eefaf9963ce3
