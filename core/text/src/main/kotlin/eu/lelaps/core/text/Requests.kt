@@ -147,6 +147,25 @@ object Requests {
 
     fun saysNeverShare(normalized: String): Boolean = neverShare.containsMatchIn(normalized)
 
+    // Greeklish (user report 2026-12-19): the same Greek words, folded like the text ([Greeklish.skeleton]).
+    private fun folded(regex: Regex) = Regex(Greeklish.pattern(regex.pattern))
+
+    private val foldedSensitive by lazy { folded(greekSensitive) }
+    private val foldedEveryday by lazy { folded(greekEveryday) }
+    private val foldedNeverShare by lazy { folded(neverShare) }
+    private val foldedOptOut by lazy { folded(optOut) }
+    private val foldedPromoVerbs by lazy { folded(promoVerbs) }
+
+    fun asksSensitiveGreeklish(skeleton: String): Boolean = foldedSensitive.containsMatchIn(skeleton)
+
+    fun asksActionGreeklish(skeleton: String): Boolean =
+        asksSensitiveGreeklish(skeleton) || foldedEveryday.containsMatchIn(skeleton)
+
+    fun saysNeverShareGreeklish(skeleton: String): Boolean = foldedNeverShare.containsMatchIn(skeleton)
+
+    fun saysOptOutGreeklish(skeleton: String): Boolean =
+        foldedOptOut.containsMatchIn(skeleton) && !asksSensitiveGreeklish(foldedPromoVerbs.replace(skeleton, " "))
+
     private fun anyOf(
         parts: List<String>,
         words: Boolean = false,

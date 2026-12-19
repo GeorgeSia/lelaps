@@ -58,7 +58,7 @@ data class TextMatch(
 
 /** Matches messages against country + global scam patterns. Pure Kotlin, fast, works on every phone. */
 class TextRules(
-    patterns: List<ScamPattern>,
+    private val patterns: List<ScamPattern>,
 ) {
     private data class Compiled(
         val pattern: ScamPattern,
@@ -79,16 +79,41 @@ class TextRules(
             }
         }
 
+    /** Greek patterns folded for Greeklish text ([Greeklish.pattern]); built on first Greeklish message. */
+    private val greeklish: List<Compiled> by lazy {
+        patterns.filter { it.language == GREEK }.mapNotNull { p ->
+            try {
+                fun fold(source: String) =
+                    Regex(Greeklish.pattern(TextNormalizer.normalizePattern(source)), RegexOption.IGNORE_CASE)
+                Compiled(p, p.all.map(::fold), p.any.map(::fold))
+            } catch (_: PatternSyntaxException) {
+                null
+            }
+        }
+    }
+
+    private fun Compiled.matches(text: String) =
+        all.all { it.containsMatchIn(text) } && (any.isEmpty() || any.any { it.containsMatchIn(text) })
+
     fun match(text: String): TextMatch {
         val capped = text.take(MAX_TEXT)
         val norm = TextNormalizer.normalize(capped)
         val lang = TextNormalizer.language(capped)
-        val hits =
+        // Greek in Latin letters: the Greek patterns and requests also run, on the folded text.
+        val folded = if (lang != GREEK && Greeklish.looks(norm)) Greeklish.skeleton(norm) else null
+        val direct =
             compiled.filter { c ->
-                (c.pattern.language == "*" || c.pattern.language == lang) &&
-                    c.all.all { it.containsMatchIn(norm) } &&
-                    (c.any.isEmpty() || c.any.any { it.containsMatchIn(norm) })
+                (c.pattern.language == "*" || c.pattern.language == lang) && c.matches(norm)
             }
+        val viaGreeklish =
+            folded?.let { f -> greeklish.filter { c -> direct.none { it.pattern.id == c.pattern.id } && c.matches(f) } }
+        val hits = direct + viaGreeklish.orEmpty()
+        val asksSensitive = Requests.asksSensitive(norm) || folded?.let(Requests::asksSensitiveGreeklish) == true
+        val asksAction = Requests.asksAction(norm) || folded?.let(Requests::asksActionGreeklish) == true
+        val saysNeverShare = Requests.saysNeverShare(norm) || folded?.let(Requests::saysNeverShareGreeklish) == true
+        val saysOptOut =
+            (Requests.saysOptOut(norm) && !Requests.asksSensitiveBeyondPromo(norm)) ||
+                folded?.let(Requests::saysOptOutGreeklish) == true
         val (weakHits, strongHits) =
             hits.partition { it.pattern.weight < STRONG_WEIGHT || it.pattern.category == PatternCategory.URGENCY }
         return TextMatch(
@@ -97,14 +122,15 @@ class TextRules(
             patternIds = hits.map { it.pattern.id },
             strong = strongHits.sumOf { if (it.pattern.weight >= SURE_WEIGHT) 2 else 1 },
             weak = weakHits.size,
-            asksAction = Requests.asksAction(norm),
-            saysNeverShare = Requests.saysNeverShare(norm),
-            asksSensitive = Requests.asksSensitive(norm),
-            saysOptOut = Requests.saysOptOut(norm) && !Requests.asksSensitiveBeyondPromo(norm),
+            asksAction = asksAction,
+            saysNeverShare = saysNeverShare,
+            asksSensitive = asksSensitive,
+            saysOptOut = saysOptOut,
         )
     }
 
     companion object {
+        private const val GREEK = "el"
         private const val MAX_TEXT = 10_000
         private const val STRONG_WEIGHT = 2
         private const val SURE_WEIGHT = 3
