@@ -52,9 +52,16 @@ class RepeatCallsTest {
     @Test
     fun `call layout decides the stage`() {
         assertEquals(CallStage.RINGING, CallNotices.stage("call", CallNotices.TYPE_INCOMING, null))
-        assertEquals(CallStage.ANSWERED, CallNotices.stage("call", CallNotices.TYPE_ONGOING, true))
+        assertEquals(CallStage.ANSWERED, CallNotices.stage("call", CallNotices.TYPE_ONGOING, null))
         assertEquals(CallStage.OTHER, CallNotices.stage("msg", CallNotices.TYPE_INCOMING, true))
         assertEquals(CallStage.OTHER, CallNotices.stage("call", CallNotices.TYPE_SCREENING, true))
+    }
+
+    /** Samsung's phone app marks a ringing call as "ongoing" (Fold 3 test 2026-12-19). */
+    @Test
+    fun `phone state wins over the call layout`() {
+        assertEquals(CallStage.RINGING, CallNotices.stage("call", CallNotices.TYPE_ONGOING, true))
+        assertEquals(CallStage.ANSWERED, CallNotices.stage("call", CallNotices.TYPE_INCOMING, false))
     }
 
     @Test

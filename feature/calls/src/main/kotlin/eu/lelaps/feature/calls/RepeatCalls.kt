@@ -58,8 +58,9 @@ object CallNotices {
     const val TYPE_SCREENING = 3
 
     /**
-     * [callType] 0 = the phone app does not use the call layout; then [phoneRinging] (from the phone state, null if
-     * not allowed) decides, and without it the call counts as ringing until its notification goes away.
+     * The phone state ([phoneRinging], null when Lelaps may not read it) decides first: Samsung's phone app marks a
+     * ringing call as "ongoing". Without it, the call layout type decides ([callType] 0 = no call layout: the call
+     * counts as ringing until its notification goes away).
      */
     fun stage(
         category: String?,
@@ -68,10 +69,10 @@ object CallNotices {
     ): CallStage =
         when {
             category != "call" -> CallStage.OTHER
-            callType == TYPE_INCOMING -> CallStage.RINGING
-            callType == TYPE_ONGOING -> CallStage.ANSWERED
-            callType != 0 -> CallStage.OTHER
+            callType == TYPE_SCREENING -> CallStage.OTHER
+            phoneRinging == true -> CallStage.RINGING
             phoneRinging == false -> CallStage.ANSWERED
+            callType == TYPE_ONGOING -> CallStage.ANSWERED
             else -> CallStage.RINGING
         }
 
