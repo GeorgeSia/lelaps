@@ -89,4 +89,37 @@ class DiagnosticsTest {
         assertFalse(text.contains("note number 1 "))
         assertTrue(text.startsWith("Lelaps diagnostic report"))
     }
+
+    @Test
+    fun `a repeated note is kept once with a count, so it cannot push the others out`() {
+        val book = NoteBook(maxNotes = 3)
+        book.add(Note.of(1, Log.Level.INFO, "Vpn", "started", null))
+        (2..50L).forEach { t ->
+            book.add(Note.of(t, Log.Level.WARN, "Dns", "upstream failed", null))
+            book.add(Note.of(t, Log.Level.WARN, "Dns", "retry", null))
+        }
+        val notes = book.recent(60)
+        assertEquals(listOf("started", "upstream failed", "retry"), notes.map { it.text })
+        assertEquals(listOf(1, 49, 49), notes.map { it.repeats })
+        assertEquals(50L, notes.last().time)
+        val copy = NoteBook()
+        copy.load(book.save(), now = 60)
+        assertEquals(notes, copy.recent(60))
+        assertTrue(ReportText.build(emptyList(), notes) { "t" }.contains("retry (49 times)"))
+    }
+
+    @Test
+    fun `scrub also catches app names, masked and other-script numbers, and paths`() {
+        val clean = Scrub.text("from com.my_bank.app2 call +30******78 or ٠٦٩١٢٣٤٥٦٧ see bank.com/login?token=x")
+        listOf("my_bank", "app2", "78", "٦٩١", "login", "token").forEach {
+            assertFalse("$it in $clean", clean.contains(it))
+        }
+    }
+
+    @Test
+    fun `scrub is quick on a huge line`() {
+        val start = System.nanoTime()
+        Scrub.text("a".repeat(200_000) + "-" + "b1".repeat(50_000))
+        assertTrue((System.nanoTime() - start) / 1_000_000 < 2_000)
+    }
 }

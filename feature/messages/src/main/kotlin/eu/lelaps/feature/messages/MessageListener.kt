@@ -179,7 +179,7 @@ class MessageListenerService : NotificationListenerService() {
             return
         }
         if (v.level == RiskLevel.SAFE) return
-        Log.i(TAG, "message from $pkg: ${v.level}")
+        Log.i(TAG, "message checked: ${v.level}")
         val now = clock.nowMillis()
         events.insert(
             ProtectionEvent(

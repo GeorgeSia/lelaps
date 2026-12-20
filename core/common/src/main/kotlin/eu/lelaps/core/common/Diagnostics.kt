@@ -10,18 +10,22 @@ package eu.lelaps.core.common
 object Scrub {
     const val MAX_LINE = 300
 
+    /** Longer input is cut first, so the patterns below never work on huge text. */
+    private const val MAX_INPUT = 1_000
+
     private val link = Regex("""(?i)\b[a-z][a-z0-9+.-]*://\S+""")
     private val email = Regex("""\S+@\S+""")
     private val ip6 = Regex("""\[?(?:[0-9A-Fa-f]{0,4}:){2,7}[0-9A-Fa-f]{0,4}]?""")
     private val ip4 = Regex("""\b\d{1,3}(?:\.\d{1,3}){3}\b""")
-    private val site = Regex("""(?i)\b(?:[\p{L}0-9-]+\.)+\p{L}{2,}\b""")
+    private val site = Regex("""(?i)\b(?:[\p{L}\p{N}_-]+\.)+\p{L}[\p{L}\p{N}_]+\b(?:[/?#]\S*)?""")
     private val code = Regex("""(?=[A-Za-z0-9+/_=-]*\d)(?=[A-Za-z0-9+/_=-]*[A-Za-z])[A-Za-z0-9+/_=-]{20,}""")
-    private val number = Regex("""\+?\d[\d \-().]{4,}\d""")
+    private val masked = Regex("""\+?\p{Nd}*\*{2,}\p{Nd}*""")
+    private val number = Regex("""\+?\p{Nd}[\p{Nd} \-().]{4,}\p{Nd}""")
     private const val MIN_NUMBER_DIGITS = 6
     private const val MIN_IP6_COLONS = 4
 
     fun text(raw: String): String {
-        var s = raw.replace(Regex("""\s+"""), " ").trim()
+        var s = raw.take(MAX_INPUT).replace(Regex("""\s+"""), " ").trim()
         s = link.replace(s, "[link]")
         s = email.replace(s, "[email]")
         s =
@@ -37,6 +41,7 @@ object Scrub {
         s = ip4.replace(s, "[ip]")
         s = site.replace(s, "[site]")
         s = code.replace(s, "[code]")
+        s = masked.replace(s, "[number]")
         s = number.replace(s) { m -> if (m.value.count(Char::isDigit) >= MIN_NUMBER_DIGITS) "[number]" else m.value }
         return s.take(MAX_LINE)
     }
@@ -48,6 +53,8 @@ data class Note(
     val level: Log.Level,
     val tag: String,
     val text: String,
+    /** How many times the same note came; [time] is the last one. */
+    val repeats: Int = 1,
 ) {
     companion object {
         private const val FRAMES = 3
@@ -85,8 +92,15 @@ class NoteBook(
 ) {
     private val notes = ArrayDeque<Note>()
 
+    /** The same note again is kept once, moved to the end with a count: a flood cannot push other notes out. */
     @Synchronized
     fun add(note: Note) {
+        val i = notes.indexOfFirst { it.level == note.level && it.tag == note.tag && it.text == note.text }
+        if (i >= 0) {
+            val earlier = notes.removeAt(i)
+            notes.addLast(note.copy(repeats = earlier.repeats + note.repeats))
+            return
+        }
         notes.addLast(note)
         while (notes.size > maxNotes) notes.removeFirst()
     }
@@ -98,7 +112,10 @@ class NoteBook(
     fun clear() = notes.clear()
 
     @Synchronized
-    fun save(): String = notes.joinToString("\n") { "${it.time}\t${it.level.name}\t${it.tag}\t${it.text}" }
+    fun save(): String =
+        notes.joinToString("\n") {
+            "${it.time}\t${it.level.name}\t${it.tag}\t${it.repeats}\t${it.text}"
+        }
 
     /** Reads what [save] wrote; skips broken lines and notes older than [keepMs]. */
     @Synchronized
@@ -111,11 +128,12 @@ class NoteBook(
     }
 
     private fun parse(line: String): Note? {
-        val p = line.split('\t', limit = 4)
-        if (p.size != 4) return null
+        val p = line.split('\t', limit = 5)
+        if (p.size != 5) return null
         val time = p[0].toLongOrNull() ?: return null
         val level = Log.Level.entries.firstOrNull { it.name == p[1] } ?: return null
-        return Note(time, level, p[2], p[3])
+        val repeats = p[3].toIntOrNull()?.takeIf { it > 0 } ?: return null
+        return Note(time, level, p[2], p[4], repeats)
     }
 
     companion object {
@@ -135,7 +153,11 @@ object ReportText {
         time: (Long) -> String,
     ): String {
         val head = header.joinToString("\n") + "\n\nTechnical notes (last ${NoteBook.KEEP_DAYS} days, newest last):\n"
-        val lines = notes.map { "${time(it.time)} ${it.level.name.first()} ${it.tag}: ${it.text}" }
+        val lines =
+            notes.map { n ->
+                "${time(n.time)} ${n.level.name.first()} ${n.tag}: ${n.text}" +
+                    if (n.repeats > 1) " (${n.repeats} times)" else ""
+            }
         val kept = ArrayDeque<String>()
         var size = head.length
         for (line in lines.asReversed()) {

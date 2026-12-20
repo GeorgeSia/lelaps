@@ -15,7 +15,6 @@ import eu.lelaps.core.alerts.AlertNotifier
 import eu.lelaps.core.common.Clock
 import eu.lelaps.core.common.Log
 import eu.lelaps.core.common.ReasonCode
-import eu.lelaps.core.common.Redact
 import eu.lelaps.core.common.RiskLevel
 import eu.lelaps.core.common.Verdict
 import eu.lelaps.core.community.ListEntry
@@ -120,7 +119,7 @@ class LelapsCallScreeningService : CallScreeningService() {
         )
         if (verdict.level == RiskLevel.SAFE) return null
         val response = CallChoice.pick(verdict, settings.current().responses)
-        Log.i(TAG, "call ${Redact.phone(number.e164)}: ${verdict.level} -> $response")
+        Log.i(TAG, "call checked: ${verdict.level} -> $response")
         return Decision(number, verdict, response, listed)
     }
 

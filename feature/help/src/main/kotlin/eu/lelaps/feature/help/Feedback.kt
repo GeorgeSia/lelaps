@@ -25,6 +25,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -151,7 +152,18 @@ class FeedbackViewModel
         val report: StateFlow<String?> = reportText.asStateFlow()
 
         fun prepareReport() {
-            viewModelScope.launch { reportText.value = diagnostics.build() }
+            viewModelScope.launch {
+                reportText.value =
+                    try {
+                        diagnostics.build()
+                    } catch (e: IOException) {
+                        Log.w(TAG, "report not made", e)
+                        null
+                    } catch (e: IllegalStateException) {
+                        Log.w(TAG, "report not made", e)
+                        null
+                    }
+            }
         }
 
         fun deleteNotes() {
@@ -182,14 +194,12 @@ class FeedbackViewModel
             if (FeedbackRule.problem(text, email) != null || state.value == FeedbackState.SENDING) return
             state.value = FeedbackState.SENDING
             viewModelScope.launch {
-                val report =
-                    if (withReport) {
-                        reportText.value ?: diagnostics.build().also {
-                            reportText.value = it
-                        }
-                    } else {
-                        null
-                    }
+                // Only the report the user was shown: the screen opens it when the box is ticked.
+                val report = if (withReport) reportText.value else null
+                if (withReport && report == null) {
+                    state.value = FeedbackState.EDITING
+                    return@launch
+                }
                 val body = FeedbackRule.payload(text, email, if (withDevice) device else null, report)
                 state.value = if (post(body)) FeedbackState.SENT else FeedbackState.FAILED
             }
@@ -250,6 +260,8 @@ fun FeedbackScreen(viewModel: FeedbackViewModel = hiltViewModel()) {
     var withReport by rememberSaveable { mutableStateOf(false) }
     var showReport by rememberSaveable { mutableStateOf(false) }
     val report by viewModel.report.collectAsStateWithLifecycle()
+    // Also after Android closed Lelaps in the background: the ticked box gets its report again.
+    LaunchedEffect(withReport) { if (withReport && report == null) viewModel.prepareReport() }
     var tried by rememberSaveable { mutableStateOf(false) }
     val problem = FeedbackRule.problem(text, email)
     Column(
@@ -308,7 +320,10 @@ fun FeedbackScreen(viewModel: FeedbackViewModel = hiltViewModel()) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Checkbox(checked = withReport, onCheckedChange = {
                 withReport = it
-                if (it) viewModel.prepareReport()
+                if (it) {
+                    viewModel.prepareReport()
+                    showReport = true
+                }
             })
             Column {
                 Text(stringResource(R.string.feedback_report), style = MaterialTheme.typography.bodyMedium)
@@ -351,7 +366,7 @@ fun FeedbackScreen(viewModel: FeedbackViewModel = hiltViewModel()) {
                     tried = true
                     viewModel.send(text, email, withDevice, withReport)
                 },
-                enabled = status != FeedbackState.SENDING,
+                enabled = status != FeedbackState.SENDING && (!withReport || report != null),
             ) { Text(stringResource(R.string.feedback_send)) }
             if (status == FeedbackState.SENDING) CircularProgressIndicator()
         }
