@@ -112,6 +112,10 @@ To get updates automatically, add Lelaps to [Obtainium](https://github.com/Imran
 
 The GitHub version and the Google Play version cannot update each other. To switch, uninstall the one you have first.
 
+**If Android blocks the install.** Lelaps needs notification access to check your messages for scams. In some countries, Google Play Protect blocks apps that ask for this access when you install them from a browser or file manager, even safe ones. Lelaps is open source, and each release lists the APK's SHA-256 so you can check it. Lelaps is coming to Google Play, where this block does not apply.
+
+> 🇬🇷 **Αν το Android μπλοκάρει την εγκατάσταση:** το Lelaps χρειάζεται πρόσβαση στις ειδοποιήσεις για να ελέγχει τα μηνύματά σας για απάτες. Σε ορισμένες χώρες, το Google Play Protect μπλοκάρει εφαρμογές που ζητούν αυτή την πρόσβαση όταν εγκαθίστανται από πρόγραμμα περιήγησης ή διαχείριση αρχείων, ακόμα και ασφαλείς. Το Lelaps είναι ανοιχτού κώδικα και κάθε έκδοση δείχνει το SHA-256 του APK για να το ελέγξετε. Το Lelaps έρχεται σύντομα στο Google Play, όπου αυτό το μπλοκάρισμα δεν ισχύει.
+
 ## Support Lelaps
 
 Lelaps is free and every feature stays free. If you like the work, you can support it on [GitHub Sponsors](https://github.com/sponsors/GeorgeSia).
