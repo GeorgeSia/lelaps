@@ -114,7 +114,17 @@ The GitHub version and the Google Play version cannot update each other. To swit
 
 **If Android blocks the install.** Lelaps needs notification access to check your messages for scams. In some countries, Google Play Protect blocks apps that ask for this access when you install them from a browser or file manager, even safe ones. Lelaps is open source, and each release lists the APK's SHA-256 so you can check it. Lelaps is coming to Google Play, where this block does not apply.
 
+**Install with Obtainium (Play Protect stays on).** [Obtainium](https://github.com/ImranR98/Obtainium) is a free, open-source app that installs apps straight from their GitHub releases and keeps them updated. Installing Lelaps through it is not blocked (tested on Android 15).
+1. On your phone, open [Obtainium's latest release](https://github.com/ImranR98/Obtainium/releases/latest) and install the APK for your phone (for most phones `app-arm64-v8a-release.apk`).
+2. Open Obtainium → **Add app**, paste `https://github.com/GeorgeSia/lelaps` and tap **Add**. Or tap [add to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/GeorgeSia/lelaps) on your phone.
+3. Tap **Install**. If Android asks, allow Obtainium to install apps.
+
 > 🇬🇷 **Αν το Android μπλοκάρει την εγκατάσταση:** το Lelaps χρειάζεται πρόσβαση στις ειδοποιήσεις για να ελέγχει τα μηνύματά σας για απάτες. Σε ορισμένες χώρες, το Google Play Protect μπλοκάρει εφαρμογές που ζητούν αυτή την πρόσβαση όταν εγκαθίστανται από πρόγραμμα περιήγησης ή διαχείριση αρχείων, ακόμα και ασφαλείς. Το Lelaps είναι ανοιχτού κώδικα και κάθε έκδοση δείχνει το SHA-256 του APK για να το ελέγξετε. Το Lelaps έρχεται σύντομα στο Google Play, όπου αυτό το μπλοκάρισμα δεν ισχύει.
+>
+> **Εγκατάσταση με το Obtainium (το Play Protect μένει ανοιχτό):** το [Obtainium](https://github.com/ImranR98/Obtainium) είναι δωρεάν εφαρμογή ανοιχτού κώδικα που εγκαθιστά εφαρμογές απευθείας από το GitHub και τις ενημερώνει. Η εγκατάσταση του Lelaps μέσα από αυτό δεν μπλοκάρεται.
+> 1. Στο κινητό, ανοίξτε την [τελευταία έκδοση του Obtainium](https://github.com/ImranR98/Obtainium/releases/latest) και εγκαταστήστε το APK για το κινητό σας (για τα περισσότερα `app-arm64-v8a-release.apk`).
+> 2. Ανοίξτε το Obtainium → **Add app**, επικολλήστε `https://github.com/GeorgeSia/lelaps` και πατήστε **Add**.
+> 3. Πατήστε **Install**. Αν το ζητήσει το Android, επιτρέψτε στο Obtainium να εγκαθιστά εφαρμογές.
 
 ## Support Lelaps
 
