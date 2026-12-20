@@ -37,8 +37,8 @@
 
     <string name="step_phone_title">Bank and SIM protection</string>
     <string name="step_phone_body">Lets Lelaps notice phone calls, a changed SIM card and long signal loss. Lelaps never sees your calls or numbers here.</string>
-    <string name="step_usage_title">Warn when a bank app opens during a call</string>
-    <string name="step_usage_body">Scammers on the phone often ask you to open your bank app. Allow \"usage access\" so Lelaps can warn you.</string>
+    <string name="step_usage_title">Warn when you open a bank or message app</string>
+    <string name="step_usage_body">Scammers on the phone often ask you to open your bank app. And after a dangerous message, Lelaps reminds you when you open the app that got it. Allow \"usage access\" so Lelaps knows which app you open. This stays on your phone.</string>
 
     <string name="bank_alert_title">Is someone on the phone telling you to do this?</string>
     <string name="bank_alert_text">Banks never ask you to move money or give codes on a call. Hang up and call your bank yourself.</string>
@@ -58,8 +58,8 @@
     <string name="bank_overlay_warning_text">Banks never ask you to move money or give codes on a call. Hang up and call your bank yourself. If you continue, it is at your own risk.</string>
     <string name="bank_overlay_close_bank">Close the bank app</string>
     <string name="bank_overlay_continue">Continue anyway</string>
-    <string name="step_overlay_title">Show the bank warning on top</string>
-    <string name="step_overlay_body">Lets Lelaps ask you right over the bank app if someone on the phone told you to open it. Allow \"Display over other apps\" for Lelaps.</string>
+    <string name="step_overlay_title">Show warnings on top</string>
+    <string name="step_overlay_body">Lets Lelaps ask you right over the bank app if someone on the phone told you to open it, and show a red reminder at the top of the app that got a dangerous message. Allow \"Display over other apps\" for Lelaps.</string>
     <string name="health_battery_title">Battery saving</string>
     <string name="health_battery_ok">Your phone lets Lelaps keep running in the background.</string>
     <string name="step_battery_title">Keep Lelaps running</string>
