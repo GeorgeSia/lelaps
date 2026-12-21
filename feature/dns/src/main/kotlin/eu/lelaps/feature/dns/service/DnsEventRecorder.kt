@@ -10,6 +10,7 @@ import eu.lelaps.core.common.Clock
 import eu.lelaps.core.common.Log
 import eu.lelaps.core.common.ReasonCode
 import eu.lelaps.core.common.RiskLevel
+import eu.lelaps.core.common.SafeLabel
 import eu.lelaps.core.common.UserAction
 import eu.lelaps.core.data.db.DomainCategory
 import eu.lelaps.core.data.db.DomainStatDao
@@ -55,6 +56,7 @@ class DnsEventRecorder
 
         private val pending = ConcurrentHashMap<Key, Int>()
         private val lastAlert = ConcurrentHashMap<String, Long>()
+        private val spywareGate = SpywareAlertGate()
         private val packageCache = ConcurrentHashMap<Int, String>()
 
         @Volatile var scope: CoroutineScope? = null
@@ -132,10 +134,9 @@ class DnsEventRecorder
         ) {
             val now = clock.nowMillis()
             // One server = one list entry: spyware often asks for random sub-names of the same server.
-            val key = "spyware:$pkg:${event.entry ?: event.domain}"
-            val last = lastAlert[key]
-            if (last != null && now - last < SPYWARE_ALERT_EVERY_MS) return
-            lastAlert[key] = now
+            // The entry is also what people see: the full name can be chosen by a web page.
+            val server = event.entry ?: event.domain
+            if (!spywareGate.allow("$pkg|$server", now)) return
             scope?.launch {
                 events.insert(
                     ProtectionEvent(
@@ -144,7 +145,7 @@ class DnsEventRecorder
                         level = RiskLevel.DANGER,
                         reasons = listOf(ReasonCode.SPYWARE_SERVER),
                         action = UserAction.GET_HELP,
-                        subject = event.domain,
+                        subject = server,
                         packageName = pkg,
                     ),
                 )
@@ -155,7 +156,7 @@ class DnsEventRecorder
                     key = "spyware",
                     level = RiskLevel.DANGER,
                     title = context.getString(R.string.spyware_alert_title),
-                    text = context.getString(R.string.spyware_alert_text, appLabel(pkg), event.domain),
+                    text = context.getString(R.string.spyware_alert_text, SafeLabel.of(appLabel(pkg)), server),
                     contentIntent = help,
                     action = help?.let { AlertAction(context.getString(R.string.spyware_alert_action), it) },
                 ),
@@ -233,7 +234,6 @@ class DnsEventRecorder
             private const val FLUSH_SIZE = 200
             private const val ALERT_EVERY_MS = 60 * 60 * 1000L
             private const val HELD_ALERT_EVERY_MS = 60 * 1000L
-            private const val SPYWARE_ALERT_EVERY_MS = 24 * 60 * 60 * 1000L
             private val DAY = DateTimeFormatter.ofPattern("yyyyMMdd")
         }
     }
