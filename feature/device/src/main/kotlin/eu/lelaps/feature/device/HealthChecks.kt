@@ -46,6 +46,21 @@ object HealthRules {
         }
     }
 
+    /** Whole months since the security update, or null if the date is missing, bad or in the future. */
+    fun patchMonths(
+        patch: String?,
+        today: LocalDate,
+    ): Int? {
+        val date =
+            try {
+                LocalDate.parse(patch ?: return null)
+            } catch (_: DateTimeParseException) {
+                return null
+            }
+        if (date.isAfter(today)) return null
+        return ChronoUnit.MONTHS.between(date, today).toInt()
+    }
+
     /** Typical signs of a rooted phone. */
     fun rootSigns(
         tags: String?,
@@ -79,15 +94,20 @@ class HealthChecker(
     fun run(): List<HealthItem> {
         val items = mutableListOf<HealthItem>()
         val patch = Build.VERSION.SECURITY_PATCH
-        val patchLevel = HealthRules.patchLevel(patch, LocalDate.now())
+        val today = LocalDate.now()
+        val patchLevel = HealthRules.patchLevel(patch, today)
+        // Phase 32: show how old it is ("2026-08-05, 4 months ago"), and open the update screen where the phone has one.
+        val months = HealthRules.patchMonths(patch, today)
+        val age =
+            months?.takeIf { it > 0 }?.let { context.resources.getQuantityString(R.plurals.health_patch_age, it, it) }
         items +=
             HealthItem(
                 "patch",
                 patchLevel,
                 R.string.health_patch_title,
                 if (patchLevel == RiskLevel.SAFE) R.string.health_patch_ok else R.string.health_patch_old,
-                Intent(Settings.ACTION_DEVICE_INFO_SETTINGS),
-                textArg = patch,
+                updateSettings(),
+                textArg = listOfNotNull(patch, age).joinToString(", "),
             )
         val secure = context.getSystemService(KeyguardManager::class.java)?.isDeviceSecure == true
         items +=
@@ -117,7 +137,9 @@ class HealthChecker(
             )
         items += systemItem(SystemAttestation.state())
         items += trafficItems(TrafficReader(context))
-        items += hardeningItem(HardeningReader.tip(context))
+        val hardening = HardeningReader.tip(context)
+        items += hardeningItem(hardening)
+        items += twoGItem(TwoGRules.tip(TwoGReader.state(context), hardening == HardeningTip.AP_ON))
         val installers = AppAudit(context).appsWithInstallPermission()
         items +=
             HealthItem(
@@ -179,6 +201,43 @@ class HealthChecker(
                 )
         }
         return out
+    }
+
+    /** The phone's own update screen; the phone details where there is none. */
+    private fun updateSettings(): Intent {
+        val update = Intent(ACTION_SYSTEM_UPDATE)
+        return if (update.resolveActivity(context.packageManager) !=
+            null
+        ) {
+            update
+        } else {
+            Intent(Settings.ACTION_DEVICE_INFO_SETTINGS)
+        }
+    }
+
+    /** Phase 32: 2G off, or a tip (never a Home finding) for people at higher risk to turn it off. */
+    private fun twoGItem(tip: TwoGTip): List<HealthItem> {
+        val text =
+            when (tip) {
+                TwoGTip.OFF -> R.string.health_2g_off
+                TwoGTip.CHECK -> R.string.health_2g_check
+                TwoGTip.NONE -> return emptyList()
+            }
+        return listOf(
+            HealthItem(
+                "two_g",
+                RiskLevel.SAFE,
+                R.string.health_2g_title,
+                text,
+                Intent(Settings.ACTION_DATA_ROAMING_SETTINGS),
+                tipAction = R.string.health_tip_open.takeIf { tip != TwoGTip.OFF },
+            ),
+        )
+    }
+
+    private companion object {
+        /** Settings.ACTION_SYSTEM_UPDATE_SETTINGS (hidden constant; most phones answer it). */
+        const val ACTION_SYSTEM_UPDATE = "android.settings.SYSTEM_UPDATE_SETTINGS"
     }
 
     /** Phase 27.3: Advanced Protection on, or a tip to turn it (or Samsung Auto Blocker) on. */
