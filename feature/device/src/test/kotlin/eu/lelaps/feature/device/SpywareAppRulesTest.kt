@@ -15,9 +15,15 @@ class SpywareAppRulesTest {
     ) = SpywareRules.match(source, nameOnSpyList = name, certOnSpyList = cert, onStalkerList = stalker)
 
     @Test
-    fun `a spyware certificate is spyware wherever the app came from`() {
-        assertEquals(SpyMatch.SPYWARE, match(InstallSource.PLAY, cert = true))
+    fun `a spyware certificate is spyware outside a store`() {
         assertEquals(SpyMatch.SPYWARE, match(InstallSource.OTHER, cert = true, stalker = true))
+    }
+
+    @Test
+    fun `a spyware certificate from a store can be checked by the owner`() {
+        // One wrong certificate in the public list must not flag a popular Play app for good (review M1).
+        assertEquals(SpyMatch.SPYWARE_NAME, match(InstallSource.PLAY, cert = true))
+        assertEquals(SpyMatch.SPYWARE_NAME, match(InstallSource.MAKER_STORE, cert = true, name = true))
     }
 
     @Test

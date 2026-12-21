@@ -161,7 +161,8 @@ object KeyboardReader {
     ): String? =
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                pm.getInstallSourceInfo(pkg).installingPackageName
+                val info = pm.getInstallSourceInfo(pkg)
+                MakerTrust.realInstaller(info.installingPackageName, info.initiatingPackageName)
             } else {
                 @Suppress("DEPRECATION")
                 pm.getInstallerPackageName(pkg)

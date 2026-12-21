@@ -45,7 +45,7 @@
     <string name="reason_app_malware">This app is known harmful software.</string>
     <string name="reason_spyware_server">It tried to contact known spyware.</string>
     <string name="reason_app_spyware">This app is known spyware.</string>
-    <string name="reason_app_spyware_name">This app has the same name as a known spyware app. It may be a real app with the same name.</string>
+    <string name="reason_app_spyware_name">This app is on a list of known spyware, but it came from an app store, so it may be a real app with the same name. If you did not install it yourself, remove it.</string>
     <string name="reason_app_stalkerware">This app can share your location, messages or calls with another person.</string>
     <string name="reason_bank_during_call">You opened a bank app during a phone call.</string>
     <string name="reason_sim_changed">Your SIM card changed.</string>

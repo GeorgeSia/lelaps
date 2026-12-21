@@ -178,4 +178,53 @@ class AlertBookTest {
         assertEquals(setOf("buds"), c.cleared)
         assertEquals(setOf("bad1", "bad2"), c.alerted)
     }
+
+    @Test
+    fun `an app that becomes more dangerous is alerted again`() {
+        val yellow = AlertBook.key("com.x", RiskLevel.CAUTION)
+        val red = AlertBook.key("com.x", RiskLevel.DANGER)
+        val c = AlertBook.update(alertedBefore = setOf(yellow), dangerNow = setOf(red))
+        assertEquals(setOf(red), c.fresh)
+        assertEquals(setOf(yellow), c.cleared)
+        assertEquals("com.x", AlertBook.packageOf(red))
+    }
+
+    @Test
+    fun `apps alerted by older versions are not alerted again`() {
+        // Before Phase 32 only red apps were alerted, stored by name alone.
+        val c = AlertBook.update(AlertBook.migrate(setOf("bad1")), setOf(AlertBook.key("bad1", RiskLevel.DANGER)))
+        assertTrue(c.fresh.isEmpty())
+        assertTrue(c.cleared.isEmpty())
+    }
+
+    @Test
+    fun `old signing keys of an app count for the lists`() {
+        assertEquals(setOf("new", "old"), AppAudit.listKeys(current = setOf("new"), history = listOf("old", "new")))
+        assertEquals(setOf("a", "b"), AppAudit.listKeys(current = setOf("a", "b"), history = emptyList()))
+    }
+}
+
+class RealInstallerTest {
+    @Test
+    fun `a cable install that claims Google Play counts as its real starter`() {
+        // adb "pm install -i com.android.vending": Android records the shell as the real starter.
+        assertEquals("com.android.shell", MakerTrust.realInstaller("com.android.vending", "com.android.shell"))
+    }
+
+    @Test
+    fun `a real Play install stays Play`() {
+        assertEquals("com.android.vending", MakerTrust.realInstaller("com.android.vending", "com.android.vending"))
+    }
+
+    @Test
+    fun `no recorded starter keeps the installer`() {
+        // Android 10, preinstalled apps and apps installed before Android 11 have no starter.
+        assertEquals("com.android.vending", MakerTrust.realInstaller("com.android.vending", null))
+        assertEquals(null, MakerTrust.realInstaller(null, null))
+    }
+
+    @Test
+    fun `a store started install counts as that store`() {
+        assertEquals("com.android.vending", MakerTrust.realInstaller("com.example.helper", "com.android.vending"))
+    }
 }

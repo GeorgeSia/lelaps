@@ -106,6 +106,16 @@ object MakerTrust {
             else -> MakerKind.NONE
         }
 
+    /**
+     * The installer to believe. The recorded installer can be faked over a cable
+     * ("pm install -i com.android.vending"), but Android 11+ also records who really started
+     * the install: when the two differ, the real starter counts.
+     */
+    fun realInstaller(
+        installing: String?,
+        initiating: String?,
+    ): String? = if (initiating == null || initiating == installing) installing else initiating
+
     fun isMakerStore(
         installer: String?,
         makerStores: Set<String>,
@@ -176,10 +186,14 @@ enum class SpyMatch {
     /** On the stalkerware list (name or signing key). */
     STALKERWARE,
 
-    /** Same name as a spyware app, from Play or a maker store: names there are unique, so it may be the real app. */
+    /**
+     * On the spyware list (name or signing key) but installed from Play or a maker store: names there are
+     * unique and stores check apps, so it may be the real app; one wrong list entry must not flag a popular
+     * app for good, so the owner can decide.
+     */
     SPYWARE_NAME,
 
-    /** Same signing key as spyware, or same name and from anywhere else. */
+    /** On the spyware list and installed from anywhere else. */
     SPYWARE,
 }
 
@@ -206,9 +220,8 @@ object SpywareRules {
         if (source == InstallSource.PHONE_MAKER || source == InstallSource.PHONE_MAKER_SHARED_KEY) return SpyMatch.NONE
         val store = source == InstallSource.PLAY || source == InstallSource.MAKER_STORE
         return when {
-            certOnSpyList -> SpyMatch.SPYWARE
-            nameOnSpyList && store -> SpyMatch.SPYWARE_NAME
-            nameOnSpyList -> SpyMatch.SPYWARE
+            (certOnSpyList || nameOnSpyList) && store -> SpyMatch.SPYWARE_NAME
+            certOnSpyList || nameOnSpyList -> SpyMatch.SPYWARE
             onStalkerList -> SpyMatch.STALKERWARE
             else -> SpyMatch.NONE
         }
@@ -340,7 +353,9 @@ class AppAudit(
                 )
             val trusted = MakerTrust.isUserTrusted(pkg, keys, trustedApps)
             val bad = malware != null && apkHash(info)?.let { malware.containsHash(it) } == true
-            val certKeys = keys.mapNotNull(AppKeys::cert256) + signers(p, "SHA-1").mapNotNull(AppKeys::cert1)
+            val certKeys =
+                listSigners(p, "SHA-256").mapNotNull(AppKeys::cert256) +
+                    listSigners(p, "SHA-1").mapNotNull(AppKeys::cert1)
             val nameKey = AppKeys.pkg(pkg)
             val spy =
                 SpywareRules.match(
@@ -404,7 +419,8 @@ class AppAudit(
     private fun installer(pkg: String): String? =
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                pm.getInstallSourceInfo(pkg).installingPackageName
+                val info = pm.getInstallSourceInfo(pkg)
+                MakerTrust.realInstaller(info.installingPackageName, info.initiatingPackageName)
             } else {
                 @Suppress("DEPRECATION")
                 pm.getInstallerPackageName(pkg)
@@ -445,12 +461,35 @@ class AppAudit(
             algorithm: String = "SHA-256",
         ): Set<String> {
             val info = p.signingInfo ?: return emptySet()
-            val md = MessageDigest.getInstance(algorithm)
-            return info.apkContentsSigners
-                .orEmpty()
-                .map { cert -> md.digest(cert.toByteArray()).joinToString("") { "%02x".format(it) } }
-                .toSet()
+            return info.apkContentsSigners.orEmpty().map { digest(it, algorithm) }.toSet()
         }
+
+        /**
+         * The keys to check against the spyware lists: the current ones and, after a key change, the older ones
+         * (an app can change its key and still be the same app; review M6). Trust still uses [signers] only.
+         */
+        fun listSigners(
+            p: PackageInfo,
+            algorithm: String,
+        ): Set<String> {
+            val info = p.signingInfo ?: return emptySet()
+            val history =
+                if (info.hasMultipleSigners()) emptyList() else info.signingCertificateHistory.orEmpty().toList()
+            return listKeys(signers(p, algorithm), history.map { digest(it, algorithm) })
+        }
+
+        fun listKeys(
+            current: Set<String>,
+            history: List<String>,
+        ): Set<String> = current + history
+
+        private fun digest(
+            cert: android.content.pm.Signature,
+            algorithm: String,
+        ): String =
+            MessageDigest.getInstance(algorithm).digest(cert.toByteArray()).joinToString("") {
+                "%02x".format(it)
+            }
 
         private const val ACCESSIBILITY_KEY = Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES
         private const val OPSTR_INSTALL = "android:request_install_packages"

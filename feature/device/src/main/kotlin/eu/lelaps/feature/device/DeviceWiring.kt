@@ -33,6 +33,7 @@ import eu.lelaps.core.alerts.AlertAction
 import eu.lelaps.core.alerts.AlertNotifier
 import eu.lelaps.core.common.Clock
 import eu.lelaps.core.common.RiskLevel
+import eu.lelaps.core.common.SafeLabel
 import eu.lelaps.core.common.UserAction
 import eu.lelaps.core.data.db.EventDao
 import eu.lelaps.core.data.db.EventKind
@@ -66,8 +67,19 @@ internal fun malwareList(context: Context): HashSetFile? =
         }
     }
 
-/** Which apps to alert about: once per app while it stays dangerous. */
+/** Which apps to alert about: once per app and level while it stays risky (a higher level alerts again). */
 object AlertBook {
+    fun key(
+        packageName: String,
+        level: RiskLevel,
+    ): String = "$packageName|$level"
+
+    fun packageOf(key: String): String = key.substringBefore('|')
+
+    /** Older versions stored the name alone, and only for red apps. */
+    fun migrate(stored: Set<String>): Set<String> =
+        stored.mapTo(HashSet()) { if ('|' in it) it else key(it, RiskLevel.DANGER) }
+
     data class Changes(
         /** Dangerous now and not alerted before. */
         val fresh: Set<String>,
@@ -99,7 +111,7 @@ class AppScanWorker
         override suspend fun doWork(): Result {
             val ctx = applicationContext
             val prefs = ctx.getSharedPreferences("app_scan", Context.MODE_PRIVATE)
-            val alerted = prefs.getStringSet(KEY_ALERTED, emptySet()).orEmpty()
+            val alerted = AlertBook.migrate(prefs.getStringSet(KEY_ALERTED, emptySet()).orEmpty())
             // Danger, and every app on a spyware list that the owner has not trusted (Phase 32).
             val risky =
                 checker.audit().filter {
@@ -107,11 +119,12 @@ class AppScanWorker
                         it.spy != SpyMatch.NONE &&
                         it.verdict.level != RiskLevel.SAFE
                 }
-            val book = AlertBook.update(alerted, risky.map { it.packageName }.toSet())
+            val book = AlertBook.update(alerted, risky.map { AlertBook.key(it.packageName, it.verdict.level) }.toSet())
             // Apps that are no longer dangerous (trusted, fixed, removed): clear their old alert.
-            book.cleared.forEach { notifier.cancel("app-$it") }
+            // (A level change clears the old alert first; the new one below has the same key.)
+            book.cleared.forEach { notifier.cancel("app-" + AlertBook.packageOf(it)) }
             val guide = settings.current().responses.riskyApp == AppResponse.ALERT_AND_UNINSTALL_GUIDE
-            risky.filter { it.packageName in book.fresh }.forEach { app ->
+            risky.filter { AlertBook.key(it.packageName, it.verdict.level) in book.fresh }.forEach { app ->
                 events.insert(
                     ProtectionEvent(
                         timeMillis = clock.nowMillis(),
@@ -149,7 +162,7 @@ class AppScanWorker
                                 } else {
                                     R.string.spy_app_check_title
                                 },
-                                app.label,
+                                SafeLabel.of(app.label),
                             ),
                         text =
                             reason + " " +
