@@ -18,6 +18,15 @@ enum class ListKind(
     SHORTENERS(3),
     CUSTOM(4),
     APK_MALWARE(5),
+
+    /** Servers of paid spyware (Phase 32). */
+    SPYWARE(6),
+
+    /** Paid spyware apps: [AppKeys] entries (Phase 32). */
+    SPYWARE_APPS(7),
+
+    /** Stalkerware apps: [AppKeys] entries (Phase 32). */
+    STALKERWARE_APPS(8),
     ;
 
     companion object {

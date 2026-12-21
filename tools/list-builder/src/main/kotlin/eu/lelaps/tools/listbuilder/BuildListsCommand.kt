@@ -1,5 +1,6 @@
 package eu.lelaps.tools.listbuilder
 
+import eu.lelaps.core.lists.AppKeys
 import eu.lelaps.core.lists.BloomFile
 import eu.lelaps.core.lists.HashSetFile
 import eu.lelaps.core.lists.ListDiff
@@ -22,6 +23,8 @@ data class ListsConfig(
     val outputs: List<OutputConfig>,
     /** Domains that must never be blocked (big sites, banks, government). */
     val neverBlock: List<String> = emptyList(),
+    /** Apps that must never be flagged by an app list (Play services, Lelaps; Phase 32). */
+    val neverFlagApps: List<String> = emptyList(),
 )
 
 @Serializable
@@ -34,6 +37,16 @@ data class OutputConfig(
     val falsePositiveRate: Double = 0.01,
     /** Minimum entries; fewer means a broken source, so the build stops. */
     val minEntries: Int = 1,
+    /** "domains" or "apps" ([eu.lelaps.core.lists.AppKeys] entries; Phase 32). */
+    val take: String = "domains",
+    /** For "mvt:" sources: only lists whose name contains one of these (empty = all). */
+    val include: List<String> = emptyList(),
+    /** For "mvt:" sources: skip lists whose name contains one of these. */
+    val exclude: List<String> = emptyList(),
+    /** Also drop entries under a neverBlock domain (not only the domain itself). */
+    val dropUnderNeverBlock: Boolean = false,
+    /** Stop the build if one day adds more than this, or removes more than half (null = no check). */
+    val maxDailyAdded: Int? = null,
 )
 
 @Serializable
@@ -66,7 +79,8 @@ data class ManifestDiff(
 /**
  * build-lists <config.json> <outDir> [previousDir]
  * Downloads sources, writes list files, diffs against previousDir, writes signed manifest.pack.
- * Sources: http(s) URLs or "file:<path relative to repo root>".
+ * Sources: http(s) URLs or "file:<path relative to repo root>"; "stix2:<url>" (one STIX2 file) and
+ * "mvt:<url of indicators.yaml>" (every file of MVT's index) for the spyware lists (Phase 32).
  */
 object BuildListsCommand {
     /** Tries per download. A short outage of a list server must not stop the daily build (2026-12-15). */
@@ -74,6 +88,12 @@ object BuildListsCommand {
 
     /** Wait before the 2nd try; the 3rd waits twice as long. Tests set 0. */
     internal var retryWaitMs = 15_000L
+
+    /** Where "mvt:" index items are fetched from. Tests point it at a local server. */
+    internal var mvtRawBase = "https://raw.githubusercontent.com"
+
+    /** A person checked a big change of a guarded list ("Run workflow" with allow_big_change). */
+    internal var allowBigChange = System.getenv("LELAPS_ALLOW_BIG_CHANGE") == "1"
 
     private val json =
         Json {
@@ -100,6 +120,9 @@ object BuildListsCommand {
         val previous = args.getOrNull(2)?.let(::File)
         val version = ZonedDateTime.now(ZoneOffset.UTC).format(DateTimeFormatter.ofPattern("yyyyMMddHH")).toLong()
         val neverBlock = config.neverBlock.toSet()
+        val neverFlag = config.neverFlagApps.mapNotNull(AppKeys::pkg).toSet()
+        val fetched = HashMap<String, String>()
+        val get = { source: String -> fetched.getOrPut(source) { fetch(source, root) } }
         val files = mutableListOf<ManifestFile>()
         for (output in config.outputs) {
             if (output.format == "file") {
@@ -108,12 +131,18 @@ object BuildListsCommand {
             }
             val domains = HashSet<String>()
             for (source in output.sources) {
-                val parsed = ListParser.parse(fetch(source, root).lineSequence())
-                println("  ${output.file} <- $source: ${parsed.blocked.size} domains (${parsed.skipped} skipped)")
+                val parsed = entriesOf(source, output, get)
+                println("  ${output.file} <- $source: ${parsed.blocked.size} entries (${parsed.skipped} skipped)")
                 domains += parsed.blocked
                 domains -= parsed.allowed
             }
             domains -= neverBlock
+            domains -= neverFlag
+            if (output.dropUnderNeverBlock) {
+                val under = domains.filter { d -> neverBlock.any { d.endsWith(".$it") } }
+                if (under.isNotEmpty()) println("  ${output.file}: dropped ${under.size} under neverBlock: $under")
+                domains -= under.toSet()
+            }
             check(domains.size >= output.minEntries) {
                 "${output.file}: only ${domains.size} entries (min ${output.minEntries}); a source may be broken"
             }
@@ -127,6 +156,7 @@ object BuildListsCommand {
                     val prev = previous?.let { File(it, output.file) }?.takeIf { it.isFile }
                     if (prev != null) {
                         val base = HashSetFile.open(prev)
+                        output.maxDailyAdded?.let { checkChange(output.file, base.toLongArray(), hashes, it) }
                         val diff = ListDiff.between(kind, base.version, base.toLongArray(), version, hashes)
                         val diffFile = File(out, "${output.file}.${base.version}.diff")
                         diffFile.writeBytes(diff.encode())
@@ -155,6 +185,68 @@ object BuildListsCommand {
         File(out, "manifest.pack").writeBytes(loadSigner().sign(manifestBytes))
         println("manifest.pack: version $version, ${files.size} files")
         return 0
+    }
+
+    /** Reads one source in the way the output wants: list text, STIX2 file, or MVT index. */
+    private fun entriesOf(
+        source: String,
+        output: OutputConfig,
+        get: (String) -> String,
+    ): ListParser.Parsed {
+        val take = Stix2.Take.valueOf(output.take.uppercase())
+        val stixFiles: List<String> =
+            when {
+                source.startsWith("stix2:") -> listOf(source.removePrefix("stix2:"))
+                source.startsWith("mvt:") -> {
+                    val items = MvtIndex.parse(get(source.removePrefix("mvt:")), mvtRawBase)
+                    val chosen =
+                        items.filter { item ->
+                            (output.include.isEmpty() || output.include.any { item.name.contains(it, true) }) &&
+                                output.exclude.none { item.name.contains(it, true) }
+                        }
+                    chosen.filter { it.url == null }.forEach { println("  skipped (not a GitHub file): ${it.name}") }
+                    check(chosen.any { it.url != null }) { "${output.file}: no list chosen from $source" }
+                    chosen.mapNotNull { it.url }
+                }
+                else -> emptyList()
+            }
+        if (source.startsWith("stix2:") || source.startsWith("mvt:")) {
+            val entries = HashSet<String>()
+            var skipped = 0
+            for (url in stixFiles) {
+                val parsed = Stix2.parse(get(url), take)
+                entries += parsed.entries
+                skipped += parsed.skipped
+            }
+            return ListParser.Parsed(entries, emptySet(), skipped)
+        }
+        val text = get(source)
+        if (take == Stix2.Take.DOMAINS) return ListParser.parse(text.lineSequence())
+        val lines = text.lineSequence().map { it.substringBefore('#').trim() }.filter { it.isNotEmpty() }.toList()
+        val keys = lines.mapNotNull(AppKeys::parse).toSet()
+        return ListParser.Parsed(keys, emptySet(), lines.size - keys.size)
+    }
+
+    /**
+     * A guarded list (Phase 32) may not change a lot in one day: a broken or hostile source could otherwise
+     * raise alerts on every phone. A person checks and runs the workflow with allow_big_change.
+     */
+    internal fun checkChange(
+        file: String,
+        before: LongArray,
+        after: LongArray,
+        maxAdded: Int,
+    ) {
+        val old = before.toHashSet()
+        val new = after.toHashSet()
+        val added = new.count { it !in old }
+        val removed = old.count { it !in new }
+        val tooBig = added > maxAdded || removed * 2 > old.size
+        println("  $file: +$added -$removed since the last build")
+        check(!tooBig || allowBigChange) {
+            "$file: +$added -$removed in one day (limit +$maxAdded, or half removed). Check the source, then run " +
+                "the workflow with allow_big_change."
+        }
     }
 
     /** Copies one file from the repo (the text model, 22.7) into the signed manifest without changing it. */

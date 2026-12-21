@@ -1,7 +1,10 @@
 package eu.lelaps.core.lists
 
-/** Why a domain is blocked. Order = priority (first match wins). HELD: a dangerous message's site (Phase 30). */
-enum class BlockCategory { OWN_BLOCK, THREAT, HELD, CUSTOM, TRACKER }
+/**
+ * Why a domain is blocked. Order = priority (first match wins). HELD: a dangerous message's site (Phase 30).
+ * SPYWARE: a known server of paid spyware (Phase 32); first, so its own alert shows even if the user also blocked it.
+ */
+enum class BlockCategory { SPYWARE, OWN_BLOCK, THREAT, HELD, CUSTOM, TRACKER }
 
 data class DomainMatch(
     val category: BlockCategory,
@@ -20,10 +23,12 @@ class DomainMatcher(
     private val ownAllowed: DomainSet = DomainSet.EMPTY,
     private val held: DomainSet = DomainSet.EMPTY,
     private val blockTrackers: Boolean = true,
+    private val spyware: DomainSet = DomainSet.EMPTY,
 ) {
     fun match(rawDomain: String): DomainMatch? {
         val domain = Domains.normalize(rawDomain) ?: return null
         if (ownAllowed.match(domain) != null) return null
+        spyware.match(domain)?.let { return DomainMatch(BlockCategory.SPYWARE, it) }
         ownBlocked.match(domain)?.let { return DomainMatch(BlockCategory.OWN_BLOCK, it) }
         threats.match(domain)?.let { return DomainMatch(BlockCategory.THREAT, it) }
         held.match(domain)?.let { return DomainMatch(BlockCategory.HELD, it) }

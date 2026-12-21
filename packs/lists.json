@@ -56,6 +56,36 @@
       ]
     },
     {
+      "file": "spyware.bin",
+      "kind": "SPYWARE",
+      "format": "hashset",
+      "minEntries": 3000,
+      "maxDailyAdded": 500,
+      "dropUnderNeverBlock": true,
+      "sources": ["mvt:https://raw.githubusercontent.com/mvt-project/mvt-indicators/main/indicators.yaml"],
+      "exclude": ["Stalkerware"]
+    },
+    {
+      "file": "spyware-apps.bin",
+      "kind": "SPYWARE_APPS",
+      "format": "hashset",
+      "take": "apps",
+      "minEntries": 20,
+      "maxDailyAdded": 500,
+      "sources": ["mvt:https://raw.githubusercontent.com/mvt-project/mvt-indicators/main/indicators.yaml"],
+      "exclude": ["Stalkerware"]
+    },
+    {
+      "file": "stalkerware-apps.bin",
+      "kind": "STALKERWARE_APPS",
+      "format": "hashset",
+      "take": "apps",
+      "minEntries": 500,
+      "maxDailyAdded": 500,
+      "sources": ["mvt:https://raw.githubusercontent.com/mvt-project/mvt-indicators/main/indicators.yaml"],
+      "include": ["Stalkerware"]
+    },
+    {
       "file": "text-model.bin",
       "kind": "TEXT_MODEL",
       "format": "file",
@@ -72,5 +102,9 @@
     "boxnow.gr", "nbg.gr", "eurobank.gr", "piraeusbank.gr", "winbank.gr", "alpha.gr", "atticabank.gr",
     "dei.gr", "eydap.gr", "cosmote.gr", "vodafone.gr", "nova.gr", "skroutz.gr", "vivawallet.com", "viva.com",
     "quad9.net", "lelaps.eu"
+  ],
+  "neverFlagApps": [
+    "android", "com.android.vending", "com.google.android.gms", "com.google.android.gsf",
+    "com.android.chrome", "com.google.android.apps.messaging", "com.google.android.dialer", "eu.lelaps.app"
   ]
 }
