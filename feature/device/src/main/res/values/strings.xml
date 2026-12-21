@@ -34,6 +34,9 @@
     <string name="app_alert_title">Dangerous app: %1$s</string>
     <string name="app_alert_text">Remove this app. If you gave it bank details, call your bank.</string>
     <string name="app_alert_remove">Remove app</string>
+    <string name="spy_what_to_do">See what to do</string>
+    <string name="spy_app_check_title">Check this app: %1$s</string>
+    <string name="spy_app_alert_text">Read what to do before you remove it.</string>
 
     <string name="step_phone_title">Bank and SIM protection</string>
     <string name="step_phone_body">Lets Lelaps notice phone calls, a changed SIM card and long signal loss. Lelaps never sees your calls or numbers here.</string>

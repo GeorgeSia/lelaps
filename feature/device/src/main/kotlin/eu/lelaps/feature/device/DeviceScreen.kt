@@ -143,6 +143,8 @@ fun DeviceScreen(viewModel: DeviceViewModel = hiltViewModel()) {
             else ->
                 items(apps, key = { it.packageName }) { app ->
                     val danger = app.verdict.level == RiskLevel.DANGER
+                    val help = app.helpRoute()?.let { eu.lelaps.core.ui.DeepLink.intent(context, it) }
+                    val helpFirst = help != null && app.verdict.action == eu.lelaps.core.common.UserAction.GET_HELP
                     val settingsIntent =
                         Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${app.packageName}"))
                     FindingCard(
@@ -150,7 +152,9 @@ fun DeviceScreen(viewModel: DeviceViewModel = hiltViewModel()) {
                         title = app.label,
                         reasons = app.verdict.reasons.map { res.getString(it.textRes()) },
                         primary =
-                            if (danger) {
+                            if (helpFirst) {
+                                CardButton(stringResource(R.string.spy_what_to_do)) { context.open(help) }
+                            } else if (danger) {
                                 CardButton(stringResource(R.string.app_alert_remove)) {
                                     context.open(Intent(Intent.ACTION_DELETE, Uri.parse("package:${app.packageName}")))
                                 }
@@ -161,14 +165,19 @@ fun DeviceScreen(viewModel: DeviceViewModel = hiltViewModel()) {
                             },
                         secondary =
                             listOfNotNull(
-                                if (danger) {
+                                if (danger || helpFirst) {
                                     CardButton(stringResource(R.string.device_app_settings)) {
                                         context.open(settingsIntent)
                                     }
                                 } else {
                                     null
                                 },
-                                if (!app.knownMalware && app.signer != null) {
+                                if (help != null && !helpFirst) {
+                                    CardButton(stringResource(R.string.spy_what_to_do)) { context.open(help) }
+                                } else {
+                                    null
+                                },
+                                if (app.canTrust()) {
                                     CardButton(stringResource(R.string.app_trust)) { viewModel.trust(app) }
                                 } else {
                                     null

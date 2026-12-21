@@ -1,0 +1,89 @@
+package eu.lelaps.feature.device
+
+import eu.lelaps.core.common.ReasonCode
+import eu.lelaps.core.common.RiskLevel
+import eu.lelaps.core.common.UserAction
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+class SpywareAppRulesTest {
+    private fun match(
+        source: InstallSource,
+        name: Boolean = false,
+        cert: Boolean = false,
+        stalker: Boolean = false,
+    ) = SpywareRules.match(source, nameOnSpyList = name, certOnSpyList = cert, onStalkerList = stalker)
+
+    @Test
+    fun `a spyware certificate is spyware wherever the app came from`() {
+        assertEquals(SpyMatch.SPYWARE, match(InstallSource.PLAY, cert = true))
+        assertEquals(SpyMatch.SPYWARE, match(InstallSource.OTHER, cert = true, stalker = true))
+    }
+
+    @Test
+    fun `a spyware name is spyware outside Play, only a name match on Play`() {
+        assertEquals(SpyMatch.SPYWARE, match(InstallSource.OTHER, name = true))
+        assertEquals(SpyMatch.SPYWARE_NAME, match(InstallSource.PLAY, name = true))
+        assertEquals(SpyMatch.SPYWARE_NAME, match(InstallSource.MAKER_STORE, name = true))
+    }
+
+    @Test
+    fun `apps of the phone maker are never matched`() {
+        assertEquals(SpyMatch.NONE, match(InstallSource.PHONE_MAKER, name = true, cert = true))
+        assertEquals(SpyMatch.NONE, match(InstallSource.PHONE_MAKER_SHARED_KEY, stalker = true))
+    }
+
+    @Test
+    fun `stalkerware is its own match`() {
+        assertEquals(SpyMatch.STALKERWARE, match(InstallSource.PLAY, stalker = true))
+        assertEquals(SpyMatch.NONE, match(InstallSource.OTHER))
+    }
+
+    @Test
+    fun `known spyware is red and trust does not hide it`() {
+        val v = AuditRules.verdict(InstallSource.OTHER, AppPowers(), false, userTrusted = true, spy = SpyMatch.SPYWARE)
+        assertEquals(RiskLevel.DANGER, v.level)
+        assertEquals(listOf(ReasonCode.APP_KNOWN_SPYWARE), v.reasons)
+        assertEquals(UserAction.UNINSTALL_APP, v.action)
+    }
+
+    @Test
+    fun `a name match on Play is yellow and trust hides it`() {
+        val v = AuditRules.verdict(InstallSource.PLAY, AppPowers(), false, spy = SpyMatch.SPYWARE_NAME)
+        assertEquals(RiskLevel.CAUTION, v.level)
+        assertEquals(listOf(ReasonCode.APP_SPYWARE_NAME), v.reasons)
+        assertEquals(UserAction.GET_HELP, v.action)
+        val trusted = AuditRules.verdict(InstallSource.PLAY, AppPowers(), false, true, SpyMatch.SPYWARE_NAME)
+        assertEquals(RiskLevel.SAFE, trusted.level)
+    }
+
+    @Test
+    fun `stalkerware is yellow with what to do, never red from the list alone`() {
+        val v = AuditRules.verdict(InstallSource.PLAY, AppPowers(), false, spy = SpyMatch.STALKERWARE)
+        assertEquals(RiskLevel.CAUTION, v.level)
+        assertEquals(listOf(ReasonCode.APP_STALKERWARE), v.reasons)
+        assertEquals(UserAction.GET_HELP, v.action)
+    }
+
+    @Test
+    fun `stalkerware with control powers from outside Play stays red, help first`() {
+        val v =
+            AuditRules.verdict(InstallSource.OTHER, AppPowers(accessibility = true), false, spy = SpyMatch.STALKERWARE)
+        assertEquals(RiskLevel.DANGER, v.level)
+        assertEquals(ReasonCode.APP_STALKERWARE, v.reasons.first())
+        assertEquals(UserAction.GET_HELP, v.action)
+    }
+
+    @Test
+    fun `stalkerware the owner trusts is safe (a family app)`() {
+        val v =
+            AuditRules.verdict(
+                InstallSource.PLAY,
+                AppPowers(),
+                false,
+                userTrusted = true,
+                spy = SpyMatch.STALKERWARE,
+            )
+        assertEquals(RiskLevel.SAFE, v.level)
+    }
+}

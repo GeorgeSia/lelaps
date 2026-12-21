@@ -33,12 +33,14 @@ import eu.lelaps.core.alerts.AlertAction
 import eu.lelaps.core.alerts.AlertNotifier
 import eu.lelaps.core.common.Clock
 import eu.lelaps.core.common.RiskLevel
+import eu.lelaps.core.common.UserAction
 import eu.lelaps.core.data.db.EventDao
 import eu.lelaps.core.data.db.EventKind
 import eu.lelaps.core.data.db.ProtectionEvent
 import eu.lelaps.core.data.settings.AppResponse
 import eu.lelaps.core.data.settings.SettingsRepository
 import eu.lelaps.core.lists.HashSetFile
+import eu.lelaps.core.ui.DeepLink
 import eu.lelaps.core.ui.status.ComponentStatus
 import eu.lelaps.core.ui.status.ProtectionComponent
 import eu.lelaps.core.ui.status.SetupStep
@@ -98,7 +100,13 @@ class AppScanWorker
             val ctx = applicationContext
             val prefs = ctx.getSharedPreferences("app_scan", Context.MODE_PRIVATE)
             val alerted = prefs.getStringSet(KEY_ALERTED, emptySet()).orEmpty()
-            val risky = checker.audit().filter { it.verdict.level == RiskLevel.DANGER }
+            // Danger, and every app on a spyware list that the owner has not trusted (Phase 32).
+            val risky =
+                checker.audit().filter {
+                    it.verdict.level == RiskLevel.DANGER ||
+                        it.spy != SpyMatch.NONE &&
+                        it.verdict.level != RiskLevel.SAFE
+                }
             val book = AlertBook.update(alerted, risky.map { it.packageName }.toSet())
             // Apps that are no longer dangerous (trusted, fixed, removed): clear their old alert.
             book.cleared.forEach { notifier.cancel("app-$it") }
@@ -126,13 +134,33 @@ class AppScanWorker
                         ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
                         PendingIntent.FLAG_IMMUTABLE,
                     )
+                val help = app.helpRoute()?.let { DeepLink.pendingIntent(ctx, it) }
+                val helpFirst = help != null && app.verdict.action == UserAction.GET_HELP
                 notifier.show(
                     Alert(
                         key = "app-" + app.packageName,
-                        level = RiskLevel.DANGER,
-                        title = ctx.getString(R.string.app_alert_title, app.label),
-                        text = reason + " " + ctx.getString(R.string.app_alert_text),
-                        action = if (guide) AlertAction(ctx.getString(R.string.app_alert_remove), remove) else null,
+                        level = app.verdict.level,
+                        title =
+                            ctx.getString(
+                                if (app.verdict.level ==
+                                    RiskLevel.DANGER
+                                ) {
+                                    R.string.app_alert_title
+                                } else {
+                                    R.string.spy_app_check_title
+                                },
+                                app.label,
+                            ),
+                        text =
+                            reason + " " +
+                                ctx.getString(if (helpFirst) R.string.spy_app_alert_text else R.string.app_alert_text),
+                        contentIntent = help,
+                        action =
+                            when {
+                                helpFirst -> AlertAction(ctx.getString(R.string.spy_what_to_do), help!!)
+                                guide -> AlertAction(ctx.getString(R.string.app_alert_remove), remove)
+                                else -> null
+                            },
                     ),
                 )
             }

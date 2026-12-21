@@ -33,6 +33,9 @@
     <string name="apps_status_danger">Μια εφαρμογή στο κινητό σας μπορεί να είναι επικίνδυνη. Δείτε ποια παρακάτω.</string>
     <string name="app_alert_title">Επικίνδυνη εφαρμογή: %1$s</string>
     <string name="app_alert_text">Αφαιρέστε αυτή την εφαρμογή. Αν της δώσατε στοιχεία τράπεζας, καλέστε την τράπεζά σας.</string>
+    <string name="spy_what_to_do">Δείτε τι να κάνετε</string>
+    <string name="spy_app_check_title">Ελέγξτε αυτή την εφαρμογή: %1$s</string>
+    <string name="spy_app_alert_text">Διαβάστε τι να κάνετε πριν την αφαιρέσετε.</string>
     <string name="app_alert_remove">Αφαίρεση εφαρμογής</string>
 
     <string name="step_phone_title">Προστασία τράπεζας και SIM</string>

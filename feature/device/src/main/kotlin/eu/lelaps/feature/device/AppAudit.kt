@@ -12,11 +12,14 @@ import android.os.Build
 import android.os.Process
 import android.provider.Settings
 import androidx.core.app.NotificationManagerCompat
+import eu.lelaps.core.common.Log
 import eu.lelaps.core.common.ReasonCode
 import eu.lelaps.core.common.RiskLevel
 import eu.lelaps.core.common.UserAction
 import eu.lelaps.core.common.Verdict
 import eu.lelaps.core.data.settings.TrustedApp
+import eu.lelaps.core.lists.AppKeys
+import eu.lelaps.core.lists.DomainSet
 import eu.lelaps.core.lists.HashSetFile
 import java.io.File
 import java.io.IOException
@@ -62,6 +65,8 @@ data class AuditedApp(
     /** SHA-256 (hex) of the app's signing key; used for "I trust this app". */
     val signer: String?,
     val verdict: Verdict,
+    /** On the spyware or stalkerware lists (Phase 32). */
+    val spy: SpyMatch = SpyMatch.NONE,
 )
 
 enum class MakerKind {
@@ -164,6 +169,52 @@ object MakerTrust {
         )
 }
 
+/** An app on the spyware or stalkerware lists (Phase 32). */
+enum class SpyMatch {
+    NONE,
+
+    /** On the stalkerware list (name or signing key). */
+    STALKERWARE,
+
+    /** Same name as a spyware app, from Play or a maker store: names there are unique, so it may be the real app. */
+    SPYWARE_NAME,
+
+    /** Same signing key as spyware, or same name and from anywhere else. */
+    SPYWARE,
+}
+
+/** The help steps for an app on a spyware list (a [eu.lelaps.core.ui.DeepLink] route), or null. */
+fun AuditedApp.helpRoute(): String? =
+    when (spy) {
+        SpyMatch.SPYWARE, SpyMatch.SPYWARE_NAME -> eu.lelaps.core.ui.DeepLink.SPYWARE_HELP
+        SpyMatch.STALKERWARE -> eu.lelaps.core.ui.DeepLink.STALKERWARE_HELP
+        SpyMatch.NONE -> null
+    }
+
+/** "I trust this app" is offered unless the app is known harmful or known spyware. */
+fun AuditedApp.canTrust(): Boolean = !knownMalware && spy != SpyMatch.SPYWARE && signer != null
+
+/** Pure list rules (Phase 32). */
+object SpywareRules {
+    fun match(
+        source: InstallSource,
+        nameOnSpyList: Boolean,
+        certOnSpyList: Boolean,
+        onStalkerList: Boolean,
+    ): SpyMatch {
+        // A wrong list entry must never flag an app of the phone maker.
+        if (source == InstallSource.PHONE_MAKER || source == InstallSource.PHONE_MAKER_SHARED_KEY) return SpyMatch.NONE
+        val store = source == InstallSource.PLAY || source == InstallSource.MAKER_STORE
+        return when {
+            certOnSpyList -> SpyMatch.SPYWARE
+            nameOnSpyList && store -> SpyMatch.SPYWARE_NAME
+            nameOnSpyList -> SpyMatch.SPYWARE
+            onStalkerList -> SpyMatch.STALKERWARE
+            else -> SpyMatch.NONE
+        }
+    }
+}
+
 /** Pure rule for one app: testable without Android. */
 object AuditRules {
     fun verdict(
@@ -171,10 +222,31 @@ object AuditRules {
         powers: AppPowers,
         knownMalware: Boolean,
         userTrusted: Boolean = false,
+        spy: SpyMatch = SpyMatch.NONE,
     ): Verdict {
         if (knownMalware) {
             return Verdict(RiskLevel.DANGER, listOf(ReasonCode.APP_KNOWN_MALWARE), UserAction.UNINSTALL_APP)
         }
+        if (spy == SpyMatch.SPYWARE) {
+            return Verdict(RiskLevel.DANGER, listOf(ReasonCode.APP_KNOWN_SPYWARE), UserAction.UNINSTALL_APP)
+        }
+        val base = powerVerdict(source, powers, userTrusted)
+        val listReason =
+            when (spy) {
+                SpyMatch.SPYWARE_NAME -> ReasonCode.APP_SPYWARE_NAME
+                SpyMatch.STALKERWARE -> ReasonCode.APP_STALKERWARE
+                else -> return base
+            }
+        if (userTrusted) return base
+        // The list makes it at least yellow; help first, because removing stalkerware can warn the person behind it.
+        return Verdict(base.level.max(RiskLevel.CAUTION), listOf(listReason) + base.reasons, UserAction.GET_HELP)
+    }
+
+    private fun powerVerdict(
+        source: InstallSource,
+        powers: AppPowers,
+        userTrusted: Boolean,
+    ): Verdict {
         if (userTrusted || source == InstallSource.PHONE_MAKER) {
             return Verdict(RiskLevel.SAFE, emptyList(), UserAction.NONE)
         }
@@ -218,6 +290,8 @@ class AppAudit(
     private val trustedApps: List<TrustedApp> = emptyList(),
     private val makerStores: Set<String> = MakerTrust.DEFAULT_MAKER_STORES,
     private val makerPrefixes: Set<String> = MakerTrust.DEFAULT_MAKER_PREFIXES,
+    private val spywareApps: DomainSet = DomainSet.EMPTY,
+    private val stalkerwareApps: DomainSet = DomainSet.EMPTY,
 ) {
     private val pm = context.packageManager
 
@@ -266,6 +340,16 @@ class AppAudit(
                 )
             val trusted = MakerTrust.isUserTrusted(pkg, keys, trustedApps)
             val bad = malware != null && apkHash(info)?.let { malware.containsHash(it) } == true
+            val certKeys = keys.mapNotNull(AppKeys::cert256) + signers(p, "SHA-1").mapNotNull(AppKeys::cert1)
+            val nameKey = AppKeys.pkg(pkg)
+            val spy =
+                SpywareRules.match(
+                    source = source,
+                    nameOnSpyList = nameKey != null && spywareApps.containsExact(nameKey),
+                    certOnSpyList = certKeys.any(spywareApps::containsExact),
+                    onStalkerList = (listOfNotNull(nameKey) + certKeys).any(stalkerwareApps::containsExact),
+                )
+            if (spy != SpyMatch.NONE) Log.w(TAG, "app on a spyware list: $spy")
             AuditedApp(
                 packageName = pkg,
                 label = label(info),
@@ -274,7 +358,8 @@ class AppAudit(
                 knownMalware = bad,
                 userTrusted = trusted,
                 signer = keys.minOrNull(),
-                verdict = AuditRules.verdict(source, powers, bad, trusted),
+                verdict = AuditRules.verdict(source, powers, bad, trusted, spy),
+                spy = spy,
             )
         }
     }
@@ -352,10 +437,15 @@ class AppAudit(
 
         @Volatile private var cachedSystemSigners: Set<String>? = null
 
-        /** SHA-256 (hex) of each signing key of the app. */
-        fun signers(p: PackageInfo): Set<String> {
+        private const val TAG = "AppAudit"
+
+        /** SHA-256 (hex, or [algorithm]) of each signing key of the app. */
+        fun signers(
+            p: PackageInfo,
+            algorithm: String = "SHA-256",
+        ): Set<String> {
             val info = p.signingInfo ?: return emptySet()
-            val md = MessageDigest.getInstance("SHA-256")
+            val md = MessageDigest.getInstance(algorithm)
             return info.apkContentsSigners
                 .orEmpty()
                 .map { cert -> md.digest(cert.toByteArray()).joinToString("") { "%02x".format(it) } }

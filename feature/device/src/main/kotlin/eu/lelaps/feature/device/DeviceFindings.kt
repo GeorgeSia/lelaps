@@ -4,6 +4,8 @@ import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
 import eu.lelaps.core.common.RiskLevel
+import eu.lelaps.core.common.UserAction
+import eu.lelaps.core.ui.DeepLink
 import eu.lelaps.core.ui.status.Finding
 import eu.lelaps.core.ui.status.FindingAction
 import eu.lelaps.core.ui.status.UiText
@@ -36,15 +38,31 @@ object AppFindings {
             FindingAction(R.string.app_alert_remove) { activity ->
                 activity.openSafely(Intent(Intent.ACTION_DELETE, Uri.parse("package:${app.packageName}")))
             }
-        val trustAction =
-            if (!app.knownMalware && app.signer != null) FindingAction(R.string.app_trust) { trust(app) } else null
+        val trustAction = if (app.canTrust()) FindingAction(R.string.app_trust) { trust(app) } else null
+        val help =
+            app.helpRoute()?.let { route ->
+                FindingAction(R.string.spy_what_to_do) { activity ->
+                    DeepLink.intent(activity, route)?.let(activity::openSafely)
+                }
+            }
+        val helpFirst = app.verdict.action == UserAction.GET_HELP && help != null
         return Finding(
             id = "app:${app.packageName}",
             level = app.verdict.level,
             title = UiText.Plain(app.label),
             reasons = app.verdict.reasons.map { UiText.Res(it.textRes()) },
-            action = if (danger) remove else openSettings,
-            more = listOfNotNull(if (danger) openSettings else null, trustAction),
+            action =
+                when {
+                    helpFirst -> help!!
+                    danger -> remove
+                    else -> openSettings
+                },
+            more =
+                listOfNotNull(
+                    if (danger || helpFirst) openSettings else null,
+                    help.takeIf { !helpFirst },
+                    trustAction,
+                ),
         )
     }
 }
