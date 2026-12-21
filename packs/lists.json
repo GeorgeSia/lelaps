@@ -71,7 +71,8 @@
       "format": "hashset",
       "take": "apps",
       "minEntries": 20,
-      "maxDailyAdded": 500,
+      "maxDailyAdded": 25,
+      "maxDailyAddedCerts": 10,
       "sources": ["mvt:https://raw.githubusercontent.com/mvt-project/mvt-indicators/main/indicators.yaml"],
       "exclude": ["Stalkerware"]
     },
@@ -81,7 +82,8 @@
       "format": "hashset",
       "take": "apps",
       "minEntries": 500,
-      "maxDailyAdded": 500,
+      "maxDailyAdded": 150,
+      "maxDailyAddedCerts": 20,
       "sources": ["mvt:https://raw.githubusercontent.com/mvt-project/mvt-indicators/main/indicators.yaml"],
       "include": ["Stalkerware"]
     },
@@ -106,5 +108,16 @@
   "neverFlagApps": [
     "android", "com.android.vending", "com.google.android.gms", "com.google.android.gsf",
     "com.android.chrome", "com.google.android.apps.messaging", "com.google.android.dialer", "eu.lelaps.app"
+  ],
+  "sharedHosts": [
+    "com.gr", "gov.gr", "edu.gr", "org.gr", "net.gr", "gr.com", "co.uk", "org.uk", "com.cy", "ac.cy", "gov.cy",
+    "github.io", "githubusercontent.com", "gitlab.io", "herokuapp.com", "herokudns.com", "appspot.com", "web.app",
+    "firebaseapp.com", "netlify.app", "vercel.app", "pages.dev", "workers.dev", "azurewebsites.net", "cloudapp.net",
+    "blob.core.windows.net", "cloudfront.net", "amazonaws.com", "s3.amazonaws.com", "elasticbeanstalk.com",
+    "onrender.com", "fly.dev", "glitch.me", "repl.co", "blogspot.com", "wordpress.com", "wixsite.com", "weebly.com",
+    "sites.google.com", "storage.googleapis.com", "duckdns.org", "ddns.net", "no-ip.org", "no-ip.com", "hopto.org",
+    "zapto.org", "sytes.net", "myftp.org", "dynu.net", "freedns.org", "ngrok.io", "ngrok-free.app", "ngrok.app",
+    "trycloudflare.com", "serveo.net", "loca.lt", "bit.ly", "t.co", "tinyurl.com", "goo.gl", "ow.ly", "is.gd",
+    "cutt.ly", "rb.gy"
   ]
 }

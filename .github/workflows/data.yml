@@ -3,8 +3,10 @@ name: Daily data
 # Builds blocklists + packs, signs them, publishes to the gh-pages branch (served at https://lelaps.eu/data/).
 # Secrets: LELAPS_SIGNING_KEY (base64 Ed25519 private key), LELAPS_SIGNING_KEY_ID (e.g. "rel1").
 # Optional: ABUSE_CH_AUTH_KEY (MalwareBazaar APK hashes, plan F15).
-# Spyware lists (Phase 32) come from mvt-project/mvt-indicators (MIT). A big daily change stops the build:
-# check the source, then "Run workflow" with allow_big_change.
+# Spyware lists (Phase 32) come from mvt-project/mvt-indicators (MIT). If one fails a check (big daily
+# change, many new certificates, no copy from yesterday, download error), phones keep yesterday's copy,
+# the other lists still go out, and the run fails at the end so someone looks. Check the source, then
+# "Run workflow" with allow_big_change.
 
 on:
   schedule:
@@ -37,10 +39,12 @@ jobs:
 
       - name: Get previous data (for diffs)
         run: |
-          git fetch origin gh-pages --depth=1 || true
           mkdir -p previous
-          if git rev-parse --verify origin/gh-pages >/dev/null 2>&1; then
-            git --work-tree=previous checkout origin/gh-pages -- data/lists || true
+          # Yesterday's lists are the base of the spyware checks: a fetch error stops the build (next night
+          # tries again) instead of building without them. No gh-pages branch at all = the very first build.
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null; then
+            git fetch origin gh-pages --depth=1
+            git --work-tree=previous checkout origin/gh-pages -- data/lists
           fi
 
       # Gradle downloads its plugins here; a short download problem stopped the whole build on 2026-12-15.
@@ -52,6 +56,7 @@ jobs:
           LELAPS_SIGNING_KEY: ${{ secrets.LELAPS_SIGNING_KEY }}
           LELAPS_SIGNING_KEY_ID: ${{ secrets.LELAPS_SIGNING_KEY_ID }}
           LELAPS_ALLOW_BIG_CHANGE: ${{ inputs.allow_big_change && '1' || '0' }}
+          LELAPS_HELD_FILE: ${{ runner.temp }}/held.txt
           JAVA_OPTS: -Xmx4g
         run: |
           umask 077
@@ -74,3 +79,11 @@ jobs:
           publish_dir: site
           force_orphan: true
           commit_message: "data: daily build"
+
+      - name: Spyware lists held back
+        run: |
+          if [ -s "$RUNNER_TEMP/held.txt" ]; then
+            echo "::error::Held back (phones keep yesterday's copy): $(tr '\n' ' ' < "$RUNNER_TEMP/held.txt")"
+            echo "Check the build log above, then Run workflow with allow_big_change."
+            exit 1
+          fi

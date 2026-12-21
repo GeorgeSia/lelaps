@@ -29,6 +29,7 @@ class SpywareListsBuildTest {
     fun reset() {
         BuildListsCommand.mvtRawBase = "https://raw.githubusercontent.com"
         BuildListsCommand.allowBigChange = false
+        BuildListsCommand.heldFile = null
     }
 
     @Test
@@ -84,6 +85,7 @@ class SpywareListsBuildTest {
         server.enqueue(ok(stalker()))
         val (config, key) = repo(server.url("/indicators.yaml").toString())
         val out = File(config.parentFile, "out")
+        BuildListsCommand.allowBigChange = true // the first build of a guarded list is checked by a person
         withSigningKey(key) { assertEquals(0, BuildListsCommand.run(listOf(config.path, out.path))) }
 
         val servers = HashSetFile.open(File(out, "spyware.bin"))
@@ -124,8 +126,90 @@ class SpywareListsBuildTest {
         BuildListsCommand.checkChange("spyware.bin", before, longArrayOf(1), 2)
     }
 
-    private fun repo(indexUrl: String): Pair<File, File> {
-        val root = tmp.newFolder("repo")
+    @Test
+    fun `a shared host or a parent of a never-block site is never a whole-site entry`() {
+        val kept =
+            BuildListsCommand.shield(
+                setOf("duckdns.org", "spy.duckdns.org", "com.gr", "alpha.gr", "c2.spy.test"),
+                neverBlock = setOf("e-banking.alpha.gr"),
+                sharedHosts = setOf("duckdns.org", "com.gr"),
+            )
+        assertEquals(setOf("spy.duckdns.org", "c2.spy.test"), kept)
+    }
+
+    @Test
+    fun `many new certificates in one day stop a guarded app list`() {
+        val certs = (1..3).map { AppKeys.cert256(it.toString(16).padStart(64, '0'))!! }.toSet()
+        BuildListsCommand.checkCerts("spyware-apps.bin", LongArray(0), certs, maxAdded = 3)
+        val more = certs + AppKeys.cert256("f".repeat(64))!!
+        val failed = runCatching { BuildListsCommand.checkCerts("spyware-apps.bin", LongArray(0), more, maxAdded = 3) }
+        assertTrue(failed.exceptionOrNull()?.message.orEmpty().contains("allow_big_change"))
+        // Certificates already in the list do not count again.
+        val old = HashSetFile.hashesOf(certs)
+        BuildListsCommand.checkCerts("spyware-apps.bin", old, more, maxAdded = 1)
+    }
+
+    @Test
+    fun `a guarded list that fails keeps yesterday's copy and is reported`() {
+        val server = MockWebServer()
+        server.start()
+        BuildListsCommand.mvtRawBase = server.url("/").toString()
+        repeat(2) {
+            server.enqueue(ok(index()))
+            server.enqueue(ok(paid()))
+            server.enqueue(ok(stalker()))
+        }
+        val (config, key) = repo(server.url("/indicators.yaml").toString())
+        val day1 = File(config.parentFile, "day1")
+        BuildListsCommand.allowBigChange = true
+        withSigningKey(key) { assertEquals(0, BuildListsCommand.run(listOf(config.path, day1.path))) }
+        val yesterday = File(day1, "spyware.bin").readBytes()
+
+        // Day 2: the source suddenly has far fewer servers (shrunk by more than half).
+        BuildListsCommand.allowBigChange = false
+        server.close()
+        val broken = MockWebServer()
+        broken.start()
+        BuildListsCommand.mvtRawBase = broken.url("/").toString()
+        broken.enqueue(ok(index()))
+        broken.enqueue(ok(bundle("[domain-name:value = 'c2.spy.test']", "[app:id = 'com.spy.agent']")))
+        broken.enqueue(ok(stalker()))
+        val (config2, _) = repo(broken.url("/indicators.yaml").toString(), "repo2")
+        val held = File(tmp.root, "held.txt")
+        BuildListsCommand.heldFile = held
+        val day2 = File(config2.parentFile, "day2")
+        withSigningKey(key) { assertEquals(0, BuildListsCommand.run(listOf(config2.path, day2.path, day1.path))) }
+
+        assertTrue(File(day2, "spyware.bin").readBytes().contentEquals(yesterday))
+        assertTrue(held.readText().contains("spyware.bin"))
+        broken.close()
+    }
+
+    @Test
+    fun `a guarded list with no copy from yesterday waits for a person`() {
+        val server = MockWebServer()
+        server.start()
+        BuildListsCommand.mvtRawBase = server.url("/").toString()
+        server.enqueue(ok(index()))
+        server.enqueue(ok(paid()))
+        server.enqueue(ok(stalker()))
+        val (config, key) = repo(server.url("/indicators.yaml").toString())
+        val held = File(tmp.root, "held.txt")
+        BuildListsCommand.heldFile = held
+        val out = File(config.parentFile, "out")
+        withSigningKey(key) {
+            assertEquals(0, BuildListsCommand.run(listOf(config.path, out.path, tmp.newFolder("none").path)))
+        }
+        assertFalse(File(out, "spyware.bin").exists())
+        assertTrue(held.readText().contains("spyware.bin"))
+        server.close()
+    }
+
+    private fun repo(
+        indexUrl: String,
+        name: String = "repo",
+    ): Pair<File, File> {
+        val root = tmp.newFolder(name)
         File(root, "settings.gradle.kts").writeText("")
         File(root, "own-spyware-apps.txt").writeText("# own entries\npkg:com.own.spy\nnot a key\n")
         val config =

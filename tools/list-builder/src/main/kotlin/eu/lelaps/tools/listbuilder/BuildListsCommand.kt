@@ -25,6 +25,12 @@ data class ListsConfig(
     val neverBlock: List<String> = emptyList(),
     /** Apps that must never be flagged by an app list (Play services, Lelaps; Phase 32). */
     val neverFlagApps: List<String> = emptyList(),
+    /**
+     * Shared hosts and public suffixes (duckdns.org, com.gr): one bad entry for the whole host would block
+     * thousands of unrelated sites, so the host itself is never an entry (names under it still can be).
+     * Only for outputs with dropUnderNeverBlock: the shortener list needs bit.ly itself.
+     */
+    val sharedHosts: List<String> = emptyList(),
 )
 
 @Serializable
@@ -43,10 +49,15 @@ data class OutputConfig(
     val include: List<String> = emptyList(),
     /** For "mvt:" sources: skip lists whose name contains one of these. */
     val exclude: List<String> = emptyList(),
-    /** Also drop entries under a neverBlock domain (not only the domain itself). */
+    /** Also drop entries under or above a neverBlock domain, and whole shared hosts ([ListsConfig.sharedHosts]). */
     val dropUnderNeverBlock: Boolean = false,
-    /** Stop the build if one day adds more than this, or removes more than half (null = no check). */
+    /**
+     * A guarded list: one day may add at most this many entries and remove at most half (null = not guarded).
+     * A guarded list that fails a check keeps yesterday's copy and is reported (see [BuildListsCommand.heldFile]).
+     */
     val maxDailyAdded: Int? = null,
+    /** For guarded app lists: at most this many new certificates a day (one certificate flags every app it signs). */
+    val maxDailyAddedCerts: Int? = null,
 )
 
 @Serializable
@@ -86,6 +97,9 @@ object BuildListsCommand {
     /** Tries per download. A short outage of a list server must not stop the daily build (2026-12-15). */
     const val FETCH_TRIES = 3
 
+    /** The biggest source file the build reads (the biggest list today is under 20 MB). */
+    const val MAX_DOWNLOAD_BYTES = 64L * 1024 * 1024
+
     /** Wait before the 2nd try; the 3rd waits twice as long. Tests set 0. */
     internal var retryWaitMs = 15_000L
 
@@ -94,6 +108,9 @@ object BuildListsCommand {
 
     /** A person checked a big change of a guarded list ("Run workflow" with allow_big_change). */
     internal var allowBigChange = System.getenv("LELAPS_ALLOW_BIG_CHANGE") == "1"
+
+    /** Where the names of held guarded lists are written; the workflow fails after publishing if it is not empty. */
+    internal var heldFile: File? = System.getenv("LELAPS_HELD_FILE")?.let(::File)
 
     private val json =
         Json {
@@ -123,68 +140,135 @@ object BuildListsCommand {
         val neverFlag = config.neverFlagApps.mapNotNull(AppKeys::pkg).toSet()
         val fetched = HashMap<String, String>()
         val get = { source: String -> fetched.getOrPut(source) { fetch(source, root) } }
+        val sharedHosts = config.sharedHosts.toSet()
         val files = mutableListOf<ManifestFile>()
+        val held = mutableListOf<String>()
         for (output in config.outputs) {
             if (output.format == "file") {
                 files += copyFile(output, root, out, version)
                 continue
             }
-            val domains = HashSet<String>()
-            for (source in output.sources) {
-                val parsed = entriesOf(source, output, get)
-                println("  ${output.file} <- $source: ${parsed.blocked.size} entries (${parsed.skipped} skipped)")
-                domains += parsed.blocked
-                domains -= parsed.allowed
+            val prev = previous?.let { File(it, output.file) }?.takeIf { it.isFile }
+            if (output.maxDailyAdded == null) {
+                files += buildOutput(output, get, neverBlock, neverFlag, sharedHosts, out, version, prev)
+                continue
             }
-            domains -= neverBlock
-            domains -= neverFlag
-            if (output.dropUnderNeverBlock) {
-                val under = domains.filter { d -> neverBlock.any { d.endsWith(".$it") } }
-                if (under.isNotEmpty()) println("  ${output.file}: dropped ${under.size} under neverBlock: $under")
-                domains -= under.toSet()
-            }
-            check(domains.size >= output.minEntries) {
-                "${output.file}: only ${domains.size} entries (min ${output.minEntries}); a source may be broken"
-            }
-            val target = File(out, output.file)
-            val diffs = mutableListOf<ManifestDiff>()
-            when (output.format) {
-                "hashset" -> {
-                    val kind = ListKind.valueOf(output.kind)
-                    val hashes = HashSetFile.hashesOf(domains)
-                    HashSetFile.write(target, kind, version, hashes)
-                    val prev = previous?.let { File(it, output.file) }?.takeIf { it.isFile }
-                    if (prev != null) {
-                        val base = HashSetFile.open(prev)
-                        output.maxDailyAdded?.let { checkChange(output.file, base.toLongArray(), hashes, it) }
-                        val diff = ListDiff.between(kind, base.version, base.toLongArray(), version, hashes)
-                        val diffFile = File(out, "${output.file}.${base.version}.diff")
-                        diffFile.writeBytes(diff.encode())
-                        diffs += ManifestDiff(base.version, diffFile.name, diffFile.length(), sha256(diffFile))
-                        println("  diff ${diffFile.name}: +${diff.added.size} -${diff.removed.size}")
-                    }
+            // A guarded list (Phase 32): any failure keeps yesterday's copy, so the other lists still update.
+            try {
+                check(prev != null || allowBigChange) {
+                    "${output.file}: no copy from yesterday to compare with. Check the source, then run the " +
+                        "workflow with allow_big_change."
                 }
-                "bloom" -> BloomFile.build(domains, output.falsePositiveRate, version, target)
-                else -> error("unknown format ${output.format}")
+                files += buildOutput(output, get, neverBlock, neverFlag, sharedHosts, out, version, prev)
+            } catch (e: RuntimeException) {
+                // Download, parse and guard failures: the list waits for a person, the rest still updates.
+                held += output.file
+                println("::warning::${output.file} held: ${e.message}")
+                if (prev != null) files += keepPrevious(output, prev, out)
             }
-            files +=
-                ManifestFile(
-                    name = output.file,
-                    kind = output.kind,
-                    format = output.format,
-                    version = version,
-                    count = domains.size,
-                    size = target.length(),
-                    sha256 = sha256(target),
-                    diffs = diffs,
-                )
-            println("${output.file}: ${domains.size} entries, ${target.length() / 1024} KiB")
         }
+        heldFile?.writeText(held.joinToString("\n"))
         val manifest = Manifest(version, ZonedDateTime.now(ZoneOffset.UTC).toString(), files)
         val manifestBytes = json.encodeToString(Manifest.serializer(), manifest).encodeToByteArray()
         File(out, "manifest.pack").writeBytes(loadSigner().sign(manifestBytes))
         println("manifest.pack: version $version, ${files.size} files")
         return 0
+    }
+
+    /** Never a whole shared host, and never a parent of a site that must not be blocked. */
+    internal fun shield(
+        domains: Set<String>,
+        neverBlock: Set<String>,
+        sharedHosts: Set<String>,
+    ): Set<String> =
+        domains.filterTo(HashSet()) { d ->
+            d !in sharedHosts && neverBlock.none { it == d || it.endsWith(".$d") }
+        }
+
+    /** Yesterday's file, unchanged (same version, so phones that have it download nothing). */
+    private fun keepPrevious(
+        output: OutputConfig,
+        prev: File,
+        out: File,
+    ): ManifestFile {
+        val target = File(out, output.file)
+        prev.copyTo(target, overwrite = true)
+        val set = HashSetFile.open(target)
+        return ManifestFile(
+            output.file,
+            output.kind,
+            output.format,
+            set.version,
+            set.count,
+            target.length(),
+            sha256(target),
+        )
+    }
+
+    private fun buildOutput(
+        output: OutputConfig,
+        get: (String) -> String,
+        neverBlock: Set<String>,
+        neverFlag: Set<String>,
+        sharedHosts: Set<String>,
+        out: File,
+        version: Long,
+        prev: File?,
+    ): ManifestFile {
+        val domains = HashSet<String>()
+        for (source in output.sources) {
+            val parsed = entriesOf(source, output, get)
+            println("  ${output.file} <- $source: ${parsed.blocked.size} entries (${parsed.skipped} skipped)")
+            domains += parsed.blocked
+            domains -= parsed.allowed
+        }
+        domains -= neverBlock
+        domains -= neverFlag
+        if (output.dropUnderNeverBlock) domains.retainAll(shield(domains, neverBlock, sharedHosts))
+        if (output.dropUnderNeverBlock) {
+            val under = domains.filter { d -> neverBlock.any { d.endsWith(".$it") } }
+            if (under.isNotEmpty()) println("  ${output.file}: dropped ${under.size} under neverBlock: $under")
+            domains -= under.toSet()
+        }
+        check(domains.size >= output.minEntries) {
+            "${output.file}: only ${domains.size} entries (min ${output.minEntries}); a source may be broken"
+        }
+        val target = File(out, output.file)
+        val diffs = mutableListOf<ManifestDiff>()
+        when (output.format) {
+            "hashset" -> {
+                val kind = ListKind.valueOf(output.kind)
+                val hashes = HashSetFile.hashesOf(domains)
+                if (prev != null) {
+                    val base = HashSetFile.open(prev)
+                    output.maxDailyAdded?.let { checkChange(output.file, base.toLongArray(), hashes, it) }
+                    output.maxDailyAddedCerts?.let { max ->
+                        checkCerts(output.file, base.toLongArray(), domains.filter { it.startsWith("cert") }, max)
+                    }
+                }
+                HashSetFile.write(target, kind, version, hashes)
+                if (prev != null) {
+                    val base = HashSetFile.open(prev)
+                    val diff = ListDiff.between(kind, base.version, base.toLongArray(), version, hashes)
+                    val diffFile = File(out, "${output.file}.${base.version}.diff")
+                    diffFile.writeBytes(diff.encode())
+                    diffs += ManifestDiff(base.version, diffFile.name, diffFile.length(), sha256(diffFile))
+                    println("  diff ${diffFile.name}: +${diff.added.size} -${diff.removed.size}")
+                }
+            }
+            "bloom" -> BloomFile.build(domains, output.falsePositiveRate, version, target)
+            else -> error("unknown format ${output.format}")
+        }
+        return ManifestFile(
+            name = output.file,
+            kind = output.kind,
+            format = output.format,
+            version = version,
+            count = domains.size,
+            size = target.length(),
+            sha256 = sha256(target),
+            diffs = diffs,
+        ).also { println("${output.file}: ${domains.size} entries, ${target.length() / 1024} KiB") }
     }
 
     /** Reads one source in the way the output wants: list text, STIX2 file, or MVT index. */
@@ -249,6 +333,22 @@ object BuildListsCommand {
         }
     }
 
+    /** One certificate flags every app it signs, so new certificates have their own small daily limit. */
+    internal fun checkCerts(
+        file: String,
+        before: LongArray,
+        certKeys: Collection<String>,
+        maxAdded: Int,
+    ) {
+        val old = before.toHashSet()
+        val added = HashSetFile.hashesOf(certKeys).count { it !in old }
+        println("  $file: +$added new certificates since the last build")
+        check(added <= maxAdded || allowBigChange) {
+            "$file: +$added new certificates in one day (limit +$maxAdded). Check the source, then run the " +
+                "workflow with allow_big_change."
+        }
+    }
+
     /** Copies one file from the repo (the text model, 22.7) into the signed manifest without changing it. */
     private fun copyFile(
         output: OutputConfig,
@@ -287,7 +387,11 @@ object BuildListsCommand {
                     .newCall(Request.Builder().url(source).header("User-Agent", "lelaps-list-builder").build())
                     .execute()
                     .use {
-                        if (it.isSuccessful) return it.body.string()
+                        if (it.isSuccessful) {
+                            val body = it.body.source()
+                            check(!body.request(MAX_DOWNLOAD_BYTES + 1)) { "$source is over $MAX_DOWNLOAD_BYTES bytes" }
+                            return body.buffer.readUtf8()
+                        }
                         val error = IllegalStateException("HTTP ${it.code} for $source")
                         if (it.code != 429 && it.code < 500) throw error
                         last = error
