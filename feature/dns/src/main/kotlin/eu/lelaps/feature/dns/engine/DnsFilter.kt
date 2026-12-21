@@ -32,6 +32,8 @@ data class FilterEvent(
     val appBlocked: Boolean = false,
     /** True if the match came from a CNAME in the answer (3.17). */
     val viaCname: Boolean = false,
+    /** The list entry that matched (the name or a parent), or null. */
+    val entry: String? = null,
 )
 
 fun interface FilterListener {
@@ -73,11 +75,11 @@ class DnsFilter(
         if (match != null) {
             val decision = decide(match.category, uid, rules, currentMode)
             if (decision == Decision.BLOCKED) {
-                listener.onEvent(FilterEvent(uid, q.name, Decision.BLOCKED, match.category))
+                listener.onEvent(FilterEvent(uid, q.name, Decision.BLOCKED, match.category, entry = match.entry))
                 return DnsMessage.blockedResponse(query, q)
             }
             if (decision == Decision.WARNED) {
-                listener.onEvent(FilterEvent(uid, q.name, Decision.WARNED, match.category))
+                listener.onEvent(FilterEvent(uid, q.name, Decision.WARNED, match.category, entry = match.entry))
                 return forwardRaw(query, q, uid)
             }
         }
@@ -126,7 +128,9 @@ class DnsFilter(
             for (target in DnsMessage.cnameTargets(answer)) {
                 val hit = cnameMatcher.match(target) ?: continue
                 if (decide(hit.category, uid, rules, mode) == Decision.BLOCKED) {
-                    listener.onEvent(FilterEvent(uid, q.name, Decision.BLOCKED, hit.category, viaCname = true))
+                    listener.onEvent(
+                        FilterEvent(uid, q.name, Decision.BLOCKED, hit.category, viaCname = true, entry = hit.entry),
+                    )
                     return DnsMessage.blockedResponse(query, q)
                 }
             }

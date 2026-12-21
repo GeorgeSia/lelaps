@@ -131,7 +131,8 @@ class DnsEventRecorder
             pkg: String,
         ) {
             val now = clock.nowMillis()
-            val key = "spyware:$pkg:${event.domain}"
+            // One server = one list entry: spyware often asks for random sub-names of the same server.
+            val key = "spyware:$pkg:${event.entry ?: event.domain}"
             val last = lastAlert[key]
             if (last != null && now - last < SPYWARE_ALERT_EVERY_MS) return
             lastAlert[key] = now

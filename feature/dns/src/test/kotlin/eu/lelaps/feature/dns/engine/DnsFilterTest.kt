@@ -81,6 +81,8 @@ class DnsFilterTest {
             assertEquals(1, resp.answerCount()) // the blocked answer (0.0.0.0), never the real one
             assertEquals(Decision.BLOCKED, events.single().decision)
             assertEquals(BlockCategory.SPYWARE, events.single().category)
+            // The list entry, so random sub-names of one server count as one server (one alert a day).
+            assertEquals("c2.spy.example", events.single().entry)
         }
 
     @Test

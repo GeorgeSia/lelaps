@@ -101,7 +101,7 @@
     </plurals>
     <string name="health_2g_title">2G mobile network</string>
     <string name="health_2g_off">Advanced Protection keeps 2G off. Fake mobile antennas cannot easily pull your phone to this old, unprotected network.</string>
-    <string name="health_2g_check">For people at higher risk: in your SIM settings, turn off \"Allow 2G\" if your phone has it. Fake mobile antennas use this old, unprotected network to read calls and messages.</string>
+    <string name="health_2g_check">For people at higher risk: in your SIM settings, turn on \"2G network protection\" (on some phones: turn off \"Allow 2G\"). Fake mobile antennas use this old, unprotected network to read calls and messages.</string>
     <string name="health_hardening_title">Extra protection</string>
     <string name="health_ap_on">Advanced Protection is on: Android\'s strongest protection against attacks.</string>
     <string name="health_ap_off">For people at higher risk (journalists, politicians, lawyers, activists): Android\'s Advanced Protection closes most of the ways spyware gets in. Some features become stricter.</string>
