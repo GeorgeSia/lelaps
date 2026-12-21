@@ -43,7 +43,13 @@
     <string name="feedback_report_delete">Διαγραφή σημειώσεων</string>
     <string name="feedback_too_short">Γράψτε πρώτα λίγες λέξεις.</string>
     <string name="feedback_send">Αποστολή</string>
-    <string name="feedback_sent">Ευχαριστούμε! Το μήνυμά σας στάλθηκε. Διαβάζουμε κάθε μήνυμα.</string>
+    <string name="feedback_sent">Ευχαριστούμε που βοηθάτε να γίνει καλύτερο το Lelaps. Διαβάζουμε κάθε μήνυμα.</string>
+    <string name="feedback_sent_title">Το μήνυμα στάλθηκε</string>
+    <string name="feedback_sent_report">Η αναφορά διάγνωσης στάλθηκε μαζί του.</string>
+    <string name="feedback_sent_answer">Θα σας απαντήσουμε με email.</string>
+    <string name="feedback_sent_no_answer">Δεν προσθέσατε email, οπότε δεν μπορούμε να σας απαντήσουμε. Δεν πειράζει.</string>
+    <string name="feedback_done">Τέλος</string>
+    <string name="feedback_again">Στείλτε άλλο μήνυμα</string>
     <string name="feedback_failed">Δεν στάλθηκε. Ελέγξτε το ίντερνετ ή στείλτε το με την εφαρμογή email.</string>
     <string name="feedback_open_email">Άνοιγμα εφαρμογής email</string>
     <string name="feedback_subject">Σχόλια για το Lelaps</string>

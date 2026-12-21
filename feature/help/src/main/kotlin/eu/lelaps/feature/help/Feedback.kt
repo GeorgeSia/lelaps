@@ -12,13 +12,17 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -36,6 +40,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
@@ -45,7 +50,9 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import eu.lelaps.core.common.DispatcherProvider
 import eu.lelaps.core.common.Log
+import eu.lelaps.core.common.RiskLevel
 import eu.lelaps.core.data.diagnostics.DiagnosticReport
+import eu.lelaps.core.ui.theme.LelapsTheme
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -209,6 +216,13 @@ class FeedbackViewModel
             if (state.value == FeedbackState.FAILED) state.value = FeedbackState.EDITING
         }
 
+        /** "Send another message": back to an empty form; a new report is made only if the box is ticked again. */
+        fun again() {
+            if (state.value != FeedbackState.SENT) return
+            reportText.value = null
+            state.value = FeedbackState.EDITING
+        }
+
         private suspend fun post(json: String): Boolean =
             withContext(dispatchers.io) {
                 try {
@@ -251,7 +265,10 @@ fun openEmailApp(
 }
 
 @Composable
-fun FeedbackScreen(viewModel: FeedbackViewModel = hiltViewModel()) {
+fun FeedbackScreen(
+    onDone: () -> Unit = {},
+    viewModel: FeedbackViewModel = hiltViewModel(),
+) {
     val status by viewModel.status.collectAsStateWithLifecycle()
     val context = LocalContext.current
     var text by rememberSaveable { mutableStateOf("") }
@@ -264,15 +281,26 @@ fun FeedbackScreen(viewModel: FeedbackViewModel = hiltViewModel()) {
     LaunchedEffect(withReport) { if (withReport && report == null) viewModel.prepareReport() }
     var tried by rememberSaveable { mutableStateOf(false) }
     val problem = FeedbackRule.problem(text, email)
+    if (status == FeedbackState.SENT) {
+        FeedbackSent(
+            withEmail = email.isNotBlank(),
+            withReport = withReport,
+            onDone = onDone,
+            onAgain = {
+                text = ""
+                withReport = false
+                showReport = false
+                tried = false
+                viewModel.again()
+            },
+        )
+        return
+    }
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(stringResource(R.string.feedback_title), style = MaterialTheme.typography.headlineSmall)
-        if (status == FeedbackState.SENT) {
-            Text(stringResource(R.string.feedback_sent), style = MaterialTheme.typography.bodyLarge)
-            return@Column
-        }
         Text(stringResource(R.string.feedback_body), style = MaterialTheme.typography.bodyMedium)
         OutlinedTextField(
             value = text,
@@ -386,5 +414,53 @@ fun FeedbackScreen(viewModel: FeedbackViewModel = hiltViewModel()) {
             }) { Text(stringResource(R.string.feedback_open_email)) }
         }
         Text(stringResource(R.string.feedback_privacy), style = MaterialTheme.typography.bodySmall)
+    }
+}
+
+/** After a successful send: a clear "sent" page with a way back, instead of a line of text and Android's back key. */
+@Composable
+private fun FeedbackSent(
+    withEmail: Boolean,
+    withReport: Boolean,
+    onDone: () -> Unit,
+    onAgain: () -> Unit,
+) {
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
+    ) {
+        Icon(
+            Icons.Filled.CheckCircle,
+            contentDescription = null,
+            tint = LelapsTheme.risk.main(RiskLevel.SAFE),
+            modifier = Modifier.size(72.dp),
+        )
+        Text(
+            stringResource(R.string.feedback_sent_title),
+            style = MaterialTheme.typography.headlineSmall,
+            textAlign = TextAlign.Center,
+        )
+        Text(
+            stringResource(R.string.feedback_sent),
+            style = MaterialTheme.typography.bodyLarge,
+            textAlign = TextAlign.Center,
+        )
+        if (withReport) {
+            Text(
+                stringResource(R.string.feedback_sent_report),
+                style = MaterialTheme.typography.bodyMedium,
+                textAlign = TextAlign.Center,
+            )
+        }
+        Text(
+            stringResource(if (withEmail) R.string.feedback_sent_answer else R.string.feedback_sent_no_answer),
+            style = MaterialTheme.typography.bodyMedium,
+            textAlign = TextAlign.Center,
+        )
+        Button(onClick = onDone, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+            Text(stringResource(R.string.feedback_done))
+        }
+        TextButton(onClick = onAgain) { Text(stringResource(R.string.feedback_again)) }
     }
 }

@@ -43,7 +43,13 @@
     <string name="feedback_report_delete">Delete the notes</string>
     <string name="feedback_too_short">Please write a few words first.</string>
     <string name="feedback_send">Send</string>
-    <string name="feedback_sent">Thank you! Your message was sent. We read every message.</string>
+    <string name="feedback_sent">Thank you for helping make Lelaps better. We read every message.</string>
+    <string name="feedback_sent_title">Message sent</string>
+    <string name="feedback_sent_report">Your diagnostic report was sent with it.</string>
+    <string name="feedback_sent_answer">We will answer you by email.</string>
+    <string name="feedback_sent_no_answer">You did not add an email, so we cannot answer you. That is fine.</string>
+    <string name="feedback_done">Done</string>
+    <string name="feedback_again">Send another message</string>
     <string name="feedback_failed">It could not be sent. Check your internet, or send it with your email app.</string>
     <string name="feedback_open_email">Open email app</string>
     <string name="feedback_subject">Lelaps feedback</string>

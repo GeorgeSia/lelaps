@@ -91,7 +91,7 @@ object FeatureRoutes {
             PrivacyRoutes.ACCESS to { _ -> AccessScreen() },
             HelpRoutes.SCAMMED to { nav -> ScammedScreen(onPasswords = { nav.navigate(BREACH_ROUTE) }) },
             HelpRoutes.NEWS to { _ -> NewsScreen() },
-            HelpRoutes.FEEDBACK to { _ -> eu.lelaps.feature.help.FeedbackScreen() },
+            HelpRoutes.FEEDBACK to { nav -> eu.lelaps.feature.help.FeedbackScreen(onDone = { nav.popBackStack() }) },
             DATA_ROUTE to { _ -> DataScreen() },
         ) + accessScreens()
 
