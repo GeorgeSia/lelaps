@@ -176,4 +176,18 @@ class PrivacyReportRulesTest {
         assertEquals(RiskLevel.CAUTION, r.level)
         assertEquals(false, r.adsWithPersonalData)
     }
+
+    @Test
+    fun `a known spyware server makes the app red and is listed first (Phase 32)`() {
+        val report =
+            build(
+                listOf(
+                    row("evil.test", 5, category = DomainCategory.SCAM),
+                    row("c2.spy.test", 1, category = DomainCategory.SPYWARE),
+                ),
+            )
+        assertEquals(RiskLevel.DANGER, report.level)
+        assertEquals(6, report.blockedThreats)
+        assertEquals(listOf("c2.spy.test", "evil.test"), report.threatDomains)
+    }
 }

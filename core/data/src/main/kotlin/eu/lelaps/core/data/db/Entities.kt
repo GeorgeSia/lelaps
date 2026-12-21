@@ -60,7 +60,8 @@ data class DomainStat(
     val count: Int,
 )
 
-enum class DomainCategory { TRACKER, SCAM, MALWARE, CUSTOM, APP_BLOCKED }
+/** SPYWARE: a known server of paid spyware (Phase 32). Stored by name, so new values need no migration. */
+enum class DomainCategory { TRACKER, SCAM, MALWARE, CUSTOM, APP_BLOCKED, SPYWARE }
 
 /** "Suspicious messages" list (plan §5). Text stays on the phone only. */
 @Entity(tableName = "suspicious_messages", indices = [Index("receivedAt")])

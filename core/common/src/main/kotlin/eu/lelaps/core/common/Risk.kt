@@ -30,6 +30,9 @@ enum class UserAction {
     CALL_YOUR_BANK,
     USE_TRUSTED_WIFI,
     OPEN_SETTINGS,
+
+    /** Open the steps for known spyware or stalkerware (Phase 32). */
+    GET_HELP,
 }
 
 /** Why a check gave its level. UI maps each to a string resource. Never holds user data. */
@@ -96,6 +99,18 @@ enum class ReasonCode {
     APP_NOTIFICATION_ACCESS,
     APP_NOT_FROM_PLAY,
     APP_KNOWN_MALWARE,
+
+    /** An app tried to reach a known server of paid spyware (Phase 32). */
+    SPYWARE_SERVER,
+
+    /** The app is known paid spyware: same signing key, or same name and not from Play (Phase 32). */
+    APP_KNOWN_SPYWARE,
+
+    /** A Play app with the same name as a known spyware app; Play names are unique, so it may be the real app. */
+    APP_SPYWARE_NAME,
+
+    /** The app is on the stalkerware list: it can share location, messages or calls with another person. */
+    APP_STALKERWARE,
     BANK_APP_DURING_CALL,
     SIM_CHANGED,
     SIGNAL_LOST,

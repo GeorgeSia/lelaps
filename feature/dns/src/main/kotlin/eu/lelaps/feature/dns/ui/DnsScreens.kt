@@ -429,7 +429,16 @@ fun AdvancedDnsScreen(viewModel: AdvancedDnsViewModel = hiltViewModel()) {
         item { Text(stringResource(R.string.adv_recent_title), style = MaterialTheme.typography.titleMedium) }
         items(recent, key = { "recent:" + it.domain }) { r ->
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("${r.domain} (${r.count})", Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
+                val label =
+                    if (r.spyware) {
+                        "🔴 ${r.domain} (${r.count}) · " +
+                            stringResource(
+                                R.string.adv_recent_spyware,
+                            )
+                    } else {
+                        "${r.domain} (${r.count})"
+                    }
+                Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
                 OutlinedButton(onClick = {
                     viewModel.addOwn(r.domain, block = false)
                 }) { Text(stringResource(R.string.adv_own_allow)) }

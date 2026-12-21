@@ -53,6 +53,10 @@ fun ReasonCode.textRes(): Int =
         ReasonCode.APP_NOTIFICATION_ACCESS -> R.string.reason_app_notifications
         ReasonCode.APP_NOT_FROM_PLAY -> R.string.reason_app_not_play
         ReasonCode.APP_KNOWN_MALWARE -> R.string.reason_app_malware
+        ReasonCode.SPYWARE_SERVER -> R.string.reason_spyware_server
+        ReasonCode.APP_KNOWN_SPYWARE -> R.string.reason_app_spyware
+        ReasonCode.APP_SPYWARE_NAME -> R.string.reason_app_spyware_name
+        ReasonCode.APP_STALKERWARE -> R.string.reason_app_stalkerware
         ReasonCode.BANK_APP_DURING_CALL -> R.string.reason_bank_during_call
         ReasonCode.SIM_CHANGED -> R.string.reason_sim_changed
         ReasonCode.SIGNAL_LOST -> R.string.reason_signal_lost
@@ -76,6 +80,7 @@ fun UserAction.textRes(): Int? =
         UserAction.CALL_YOUR_BANK -> R.string.action_call_bank
         UserAction.USE_TRUSTED_WIFI -> R.string.action_trusted_wifi
         UserAction.OPEN_SETTINGS -> R.string.action_open_settings
+        UserAction.GET_HELP -> R.string.action_get_help
     }
 
 /**

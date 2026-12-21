@@ -80,7 +80,8 @@ class MessageAnalyzer
             val r = rules.current()
             val snap = lists.snapshot.value
             return LinkContext(
-                threats = snap.threats,
+                // A link to a known spyware server is as dangerous as a scam site (Phase 32).
+                threats = snap.threats or snap.spyware,
                 newDomains = snap.newDomains,
                 shorteners = snap.shorteners,
                 shortenerNames = r.global?.shortenerDomains.orEmpty().toSet(),

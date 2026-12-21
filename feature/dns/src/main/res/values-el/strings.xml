@@ -17,6 +17,11 @@
     <string name="dns_notice_text">Οι επικίνδυνες ιστοσελίδες μπλοκάρονται.</string>
     <string name="dns_alert_blocked_title">Το Lelaps μπλόκαρε επικίνδυνη ιστοσελίδα</string>
     <string name="dns_alert_warn_title">Προσοχή: επικίνδυνη ιστοσελίδα</string>
+    <string name="spyware_alert_title">Το Lelaps μπλόκαρε γνωστό πρόγραμμα κατασκοπείας</string>
+    <string name="spyware_alert_text">Η εφαρμογή %1$s προσπάθησε να επικοινωνήσει με το %2$s, που ανήκει σε γνωστό πρόγραμμα κατασκοπείας. Το Lelaps μπλόκαρε τη σύνδεση.</string>
+    <string name="spyware_alert_action">Δείτε τι να κάνετε</string>
+    <string name="spyware_alert_android_part">Ένα μέρος του Android</string>
+    <string name="adv_recent_spyware">γνωστό πρόγραμμα κατασκοπείας</string>
     <string name="dns_alert_text">Η %1$s είναι γνωστή για απάτες ή επικίνδυνο λογισμικό. Μη δώσετε κανένα στοιχείο.</string>
     <string name="dns_tile_on">Προστατευμένο</string>
     <string name="dns_tile_paused">Παύση 5 λεπτά</string>

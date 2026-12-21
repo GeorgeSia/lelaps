@@ -42,6 +42,7 @@ class DnsFilterTest {
                 threats = DomainSet.of(setOf("evil.example")),
                 trackers = DomainSet.of(setOf("track.example")),
                 held = DomainSet.of(setOf("prize.example")),
+                spyware = DomainSet.of(setOf("c2.spy.example")),
             )
         },
         appRules = { rules },
@@ -70,6 +71,16 @@ class DnsFilterTest {
             val resp = filter(FilterMode(blockThreats = false)).handle(query("evil.example"), 10100)
             assertArrayEquals(answerFor("evil.example"), resp)
             assertEquals(Decision.WARNED, events.single().decision)
+        }
+
+    @Test
+    fun `a known spyware server is blocked even in warn mode (Phase 32)`() =
+        runTest {
+            val resp = filter(FilterMode(blockThreats = false)).handle(query("x.c2.spy.example"), 10100)!!
+            assertEquals(0, calls)
+            assertEquals(1, resp.answerCount()) // the blocked answer (0.0.0.0), never the real one
+            assertEquals(Decision.BLOCKED, events.single().decision)
+            assertEquals(BlockCategory.SPYWARE, events.single().category)
         }
 
     @Test

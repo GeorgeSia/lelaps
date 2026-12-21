@@ -97,6 +97,8 @@ class DnsFilter(
                 if (mode.blockThreats) Decision.BLOCKED else Decision.WARNED
             // Stopped even in warn mode: the user can tap "Open anyway" on the notice (Phase 30).
             BlockCategory.OWN_BLOCK, BlockCategory.HELD -> Decision.BLOCKED
+            // Known spyware is never only a warning: nothing good comes from reaching it (Phase 32).
+            BlockCategory.SPYWARE -> Decision.BLOCKED
         }
 
     private suspend fun forward(

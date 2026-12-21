@@ -137,6 +137,15 @@ class HashSetFile private constructor(
 interface DomainSet {
     fun containsExact(normalized: String): Boolean
 
+    /** Both sets as one (e.g. threats and spyware servers for links in messages, Phase 32). */
+    infix fun or(other: DomainSet): DomainSet {
+        val self = this
+        return object : DomainSet {
+            override fun containsExact(normalized: String) =
+                self.containsExact(normalized) || other.containsExact(normalized)
+        }
+    }
+
     /** Returns the matching entry (the domain or a parent), or null. */
     fun match(normalized: String): String? = Domains.withParents(normalized).firstOrNull { containsExact(it) }
 

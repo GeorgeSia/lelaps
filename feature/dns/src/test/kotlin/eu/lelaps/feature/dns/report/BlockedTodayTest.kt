@@ -32,4 +32,14 @@ class BlockedTodayTest {
             )
         assertEquals(listOf("y.com"), list.map { it.domain })
     }
+
+    @Test
+    fun `known spyware comes first and is marked (Phase 32)`() {
+        val list =
+            BlockedToday.merge(
+                listOf(row("a", "x.com", 9), row("a", "c2.spy.test", 1, DomainCategory.SPYWARE)),
+                limit = 30,
+            )
+        assertEquals(listOf("c2.spy.test" to true, "x.com" to false), list.map { it.domain to it.spyware })
+    }
 }

@@ -43,6 +43,10 @@
     <string name="reason_app_notifications">Η εφαρμογή μπορεί να διαβάζει όλες τις ειδοποιήσεις και τους κωδικούς σας.</string>
     <string name="reason_app_not_play">Η εφαρμογή δεν εγκαταστάθηκε από το Google Play ή από το κατάστημα εφαρμογών του κατασκευαστή του κινητού σας.</string>
     <string name="reason_app_malware">Η εφαρμογή είναι γνωστό επικίνδυνο λογισμικό.</string>
+    <string name="reason_spyware_server">Προσπάθησε να επικοινωνήσει με γνωστό πρόγραμμα κατασκοπείας.</string>
+    <string name="reason_app_spyware">Η εφαρμογή είναι γνωστό πρόγραμμα κατασκοπείας.</string>
+    <string name="reason_app_spyware_name">Η εφαρμογή έχει το ίδιο όνομα με γνωστή εφαρμογή κατασκοπείας. Μπορεί να είναι πραγματική εφαρμογή με το ίδιο όνομα.</string>
+    <string name="reason_app_stalkerware">Η εφαρμογή μπορεί να μοιράζεται την τοποθεσία, τα μηνύματα ή τις κλήσεις σας με άλλο άτομο.</string>
     <string name="reason_bank_during_call">Ανοίξατε εφαρμογή τράπεζας κατά τη διάρκεια κλήσης.</string>
     <string name="reason_sim_changed">Η κάρτα SIM σας άλλαξε.</string>
     <string name="reason_signal_lost">Το κινητό σας έμεινε χωρίς σήμα για πολλή ώρα.</string>
@@ -64,6 +68,7 @@
     <string name="action_call_bank">Καλέστε την τράπεζά σας.</string>
     <string name="action_trusted_wifi">Χρησιμοποιήστε δεδομένα κινητής ή Wi-Fi που εμπιστεύεστε.</string>
     <string name="action_open_settings">Άνοιγμα ρυθμίσεων.</string>
+    <string name="action_get_help">Δείτε τι να κάνετε.</string>
 
     <!-- Κοινά -->
     <string name="common_ok">OK</string>

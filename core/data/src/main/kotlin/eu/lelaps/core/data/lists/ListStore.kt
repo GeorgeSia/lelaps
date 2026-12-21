@@ -44,6 +44,14 @@ data class ListSnapshot(
     val customCount: Int = 0,
     /** Message text model (Phase 22): newest of downloaded and built-in; null if neither can be read. */
     val textModel: TextModel? = null,
+    /** Known servers of paid spyware (Phase 32). */
+    val spyware: DomainSet = DomainSet.EMPTY,
+    /** Paid spyware apps, [eu.lelaps.core.lists.AppKeys] entries (Phase 32). */
+    val spywareApps: DomainSet = DomainSet.EMPTY,
+    /** Stalkerware apps, [eu.lelaps.core.lists.AppKeys] entries (Phase 32). */
+    val stalkerwareApps: DomainSet = DomainSet.EMPTY,
+    /** Changes when an app list changes, so installed apps are checked again (Phase 32). */
+    val appListsVersion: Long = 0,
 )
 
 @Serializable
@@ -99,6 +107,7 @@ class ListStore(
             ownAllowed = DomainSet.of(s.ownAllowedDomains),
             held = DomainSet.of(s.heldNow(now)),
             blockTrackers = s.blockTrackers,
+            spyware = snap.spyware,
         )
     }
 
@@ -108,6 +117,9 @@ class ListStore(
                 dir.mkdirs()
                 val threatsFile = File(dir, THREATS).takeIf { it.isFile } ?: builtIn(THREATS_MEDIUM)
                 val threats = threatsFile?.let(::openSet)
+                val spyware = downloadedOrBuiltIn(SPYWARE, ListKind.SPYWARE)
+                val spywareApps = downloadedOrBuiltIn(SPYWARE_APPS, ListKind.SPYWARE_APPS)
+                val stalkerwareApps = downloadedOrBuiltIn(STALKERWARE_APPS, ListKind.STALKERWARE_APPS)
                 val textModel =
                     TextModel.newest(
                         File(dir, TEXT_MODEL).takeIf { it.isFile }?.let(::openModel),
@@ -135,11 +147,27 @@ class ListStore(
                         threatsCount = threats?.count ?: 0,
                         customCount = File(dir, CUSTOM).takeIf { it.isFile }?.let(::openSet)?.count ?: 0,
                         textModel = textModel,
+                        spyware = spyware?.asDomainSet() ?: DomainSet.EMPTY,
+                        spywareApps = spywareApps?.asDomainSet() ?: DomainSet.EMPTY,
+                        stalkerwareApps = stalkerwareApps?.asDomainSet() ?: DomainSet.EMPTY,
+                        appListsVersion = (spywareApps?.version ?: 0) * 31 + (stalkerwareApps?.version ?: 0),
                     )
                 state.value = snap
                 snap
             }
         }
+
+    /**
+     * Phase 32 lists: the downloaded file, or the built-in copy until the first download. A file of another kind is
+     * refused, so a mix-up can never turn a list of apps into a list of servers.
+     */
+    private fun downloadedOrBuiltIn(
+        name: String,
+        kind: ListKind,
+    ): HashSetFile? {
+        val downloaded = File(dir, name).takeIf { it.isFile }?.let(::openSet)?.takeIf { it.kind == kind }
+        return downloaded ?: builtIn(name)?.let(::openSet)?.takeIf { it.kind == kind }
+    }
 
     /** Copies a built-in list from assets once (mmap needs a real file). */
     private fun builtIn(name: String): File? {
@@ -327,7 +355,11 @@ class ListStore(
         const val NRD = "nrd.bloom"
         const val CUSTOM = "custom.bin"
         const val TEXT_MODEL = "text-model.bin"
-        private val WANTED = setOf(THREATS, TRACKERS, SHORTENERS, NRD, TEXT_MODEL)
+        const val SPYWARE = "spyware.bin"
+        const val SPYWARE_APPS = "spyware-apps.bin"
+        const val STALKERWARE_APPS = "stalkerware-apps.bin"
+        private val WANTED =
+            setOf(THREATS, TRACKERS, SHORTENERS, NRD, TEXT_MODEL, SPYWARE, SPYWARE_APPS, STALKERWARE_APPS)
         private const val MAX_LIST_BYTES = 64L * 1024 * 1024
         private const val MAX_CUSTOM_BYTES = 32L * 1024 * 1024
         private const val MAX_SMALL_BYTES = 1L * 1024 * 1024

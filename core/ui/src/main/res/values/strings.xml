@@ -43,6 +43,10 @@
     <string name="reason_app_notifications">This app can read all your notifications and codes.</string>
     <string name="reason_app_not_play">This app did not come from Google Play or from your phone maker\'s app store.</string>
     <string name="reason_app_malware">This app is known harmful software.</string>
+    <string name="reason_spyware_server">It tried to contact known spyware.</string>
+    <string name="reason_app_spyware">This app is known spyware.</string>
+    <string name="reason_app_spyware_name">This app has the same name as a known spyware app. It may be a real app with the same name.</string>
+    <string name="reason_app_stalkerware">This app can share your location, messages or calls with another person.</string>
     <string name="reason_bank_during_call">You opened a bank app during a phone call.</string>
     <string name="reason_sim_changed">Your SIM card changed.</string>
     <string name="reason_signal_lost">Your phone lost signal for a long time.</string>
@@ -64,6 +68,7 @@
     <string name="action_call_bank">Call your bank.</string>
     <string name="action_trusted_wifi">Use mobile data or a Wi-Fi you trust.</string>
     <string name="action_open_settings">Open settings.</string>
+    <string name="action_get_help">See what to do.</string>
 
     <!-- Common -->
     <string name="common_ok">OK</string>

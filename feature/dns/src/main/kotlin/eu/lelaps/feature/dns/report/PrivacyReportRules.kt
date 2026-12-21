@@ -60,8 +60,9 @@ object PrivacyReportRules {
                 .sortedWith(compareBy<CompanyHits> { it.company == null }.thenByDescending { it.count })
         val known = companies.mapNotNull { it.company }
         val collects = known.flatMap { it.collects }.toSet().sortedBy { it.ordinal }
-        val threatRows = rows.filter { it.category == DomainCategory.SCAM }
+        val threatRows = rows.filter { it.category == DomainCategory.SCAM || it.category == DomainCategory.SPYWARE }
         val threats = threatRows.sumOf { it.count }
+        val spyware = threatRows.filter { it.category == DomainCategory.SPYWARE }
         val shownAccess = if (androidPart) emptySet() else access
         return AppReport(
             packageName = packageName,
@@ -71,9 +72,9 @@ object PrivacyReportRules {
             companies = companies,
             collects = collects,
             access = shownAccess.sortedBy { it.ordinal },
-            level = level(known, shownAccess, threats),
+            level = if (spyware.isNotEmpty()) RiskLevel.DANGER else level(known, shownAccess, threats),
             adsWithPersonalData = known.any { it.kind in adKinds } && shownAccess.any { it.personal },
-            threatDomains = topDomains(threatRows),
+            threatDomains = (topDomains(spyware) + topDomains(threatRows)).distinct().take(TOP_DOMAINS),
             androidPart = androidPart,
         )
     }

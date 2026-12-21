@@ -43,4 +43,12 @@ class SpywareListsTest {
             DomainMatcher(spyware = spyware, ownBlocked = DomainSet.of(setOf("spy.test"))).match("spy.test")?.category,
         )
     }
+
+    @Test
+    fun `two sets joined match entries of either`() {
+        val both = DomainSet.of(setOf("a.test")) or DomainSet.of(setOf("b.test"))
+        assertEquals("a.test", both.match("x.a.test"))
+        assertEquals("b.test", both.match("b.test"))
+        assertNull(both.match("c.test"))
+    }
 }

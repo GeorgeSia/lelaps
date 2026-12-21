@@ -18,6 +18,11 @@
     <string name="dns_notice_text">Dangerous websites are blocked.</string>
     <string name="dns_alert_blocked_title">Lelaps blocked a dangerous website</string>
     <string name="dns_alert_warn_title">Warning: dangerous website</string>
+    <string name="spyware_alert_title">Lelaps blocked known spyware</string>
+    <string name="spyware_alert_text">%1$s tried to contact %2$s, which belongs to known spyware. Lelaps stopped it.</string>
+    <string name="spyware_alert_action">See what to do</string>
+    <string name="spyware_alert_android_part">A part of Android</string>
+    <string name="adv_recent_spyware">known spyware</string>
     <string name="dns_alert_text">%1$s is known for scams or harmful software. Do not enter any details.</string>
     <string name="dns_tile_label" translatable="false">Lelaps</string>
     <string name="dns_tile_on">Protected</string>
