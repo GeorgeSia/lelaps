@@ -63,6 +63,16 @@ class HiddenLettersTest {
     }
 
     @Test
+    fun `a first letter typed in the other keyboard layout is not a sign`() {
+        // A real shop newsletter has "Eάν" with a Latin E: people switch keyboard layout one letter late.
+        assertFalse(TextNormalizer.hidesLetters("\u0045άν επιθυμείτε να μην λαμβάνετε ενημερώσεις, πατήστε \u0065δώ"))
+        assertFalse(TextNormalizer.hidesLetters("\u03A4he offer ends today")) // Greek capital T
+        // A look-alike letter after the first one is still a trick, also next to a slip.
+        assertTrue(TextNormalizer.hidesLetters("P\u03B1y the fee")) // Greek alpha
+        assertTrue(TextNormalizer.hidesLetters("\u0045άν πληρώσετε τ\u006F πρόστιμ\u006F")) // Latin o
+    }
+
+    @Test
     fun `hidden letters are a strong sign next to a request`() {
         val asks = TextMatch(0, emptySet(), emptyList(), asksAction = true, hidden = true)
         val v = MessageVerdict.combine(asks, emptyList(), null)

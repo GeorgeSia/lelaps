@@ -24,8 +24,11 @@ object TextNormalizer {
 
     private fun tidy(text: String): String = text.replace('ς', 'σ').replace(spaces, " ").trim()
 
-    /** Hidden characters inside words, or letters from another alphabet that only look the same: a trick. */
-    fun hidesLetters(text: String): Boolean = HiddenText.insideWords(text) || plain(text).let { Scripts.fold(it) != it }
+    /**
+     * Hidden characters inside words, or letters from another alphabet that only look the same: a trick. A first
+     * letter from the other keyboard layout alone is a slip ([Scripts.disguises]).
+     */
+    fun hidesLetters(text: String): Boolean = HiddenText.insideWords(text) || Scripts.disguises(plain(text))
 
     private fun plain(text: String): String =
         Normalizer.normalize(HiddenText.reveal(text).lowercase(), Normalizer.Form.NFD).replace(marks, "")
@@ -190,7 +193,8 @@ data class LinkFacts(
  * - Strong (2 points): risky link with a company name, a new site or an app file; weight-2 pattern;
  *   AI "scam" ≥ 0.8; Lelaps' text model when sure, or above its lower limit next to any other sign.
  *   Weight-3 pattern and a sender that copies a company ("E1TA") count as two strong signs.
- *   Hidden or look-alike letters inside words (H2) are one strong sign.
+ *   Hidden or look-alike letters inside words (H2) are one strong sign; a first letter typed in the other keyboard
+ *   layout ("Eάν") is not.
  * - Weak (1 point): other risky links (IP, short link, risky ending…); weight-1 and urgency patterns;
  *   a company named by a personal number; a bank account abroad next to "act fast" words (Phase 23).
  * - Phase 23: a local company with a bank account abroad counts as two strong signs; a payment-method pattern

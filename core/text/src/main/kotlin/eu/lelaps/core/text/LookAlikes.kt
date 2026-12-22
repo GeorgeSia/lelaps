@@ -114,6 +114,17 @@ internal object Scripts {
 
     fun isAlphabetLetter(cp: Int): Boolean = Character.isLetter(cp) && scriptOf(cp) != null
 
+    /**
+     * A look-alike letter that [fold] would change, anywhere but at the start of a word. People often type the
+     * first letter in the other keyboard layout ("Eάν" with a Latin E, seen in a real shop newsletter): a slip,
+     * not a trick. [fold] still reads such a word right for the checks.
+     */
+    fun disguises(text: String): Boolean {
+        val folded = fold(text)
+        if (folded == text) return false
+        return text.indices.any { i -> folded[i] != text[i] && i > 0 && text[i - 1].isLetter() }
+    }
+
     fun fold(text: String): String {
         if (text.none { it.isLetter() && it.code > LAST_ASCII }) return text
         val main = mainScript(text)
