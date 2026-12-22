@@ -96,6 +96,13 @@ class DisguisedLinksTest {
         assertTrue(u.disguised)
     }
 
+    @Test(timeout = 10_000)
+    fun `a very long run of dots is read quickly and without a crash`() {
+        // Security check L5: "a.a.a…" overflowed the stack of the link pattern on a computer.
+        assertTrue(UrlExtractor.extract("a.".repeat(300_000)).isEmpty())
+        assertEquals("evil.top", one("x ".repeat(100_000) + "https://evil.top/pay").host)
+    }
+
     @Test
     fun `hidden marks around a link change nothing`() {
         val around = one("\u200Ewww.example.com\u200E")

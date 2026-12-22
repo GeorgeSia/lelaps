@@ -49,6 +49,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.AndroidEntryPoint
 import dagger.hilt.android.lifecycle.HiltViewModel
+import eu.lelaps.core.common.DispatcherProvider
 import eu.lelaps.core.common.RiskLevel
 import eu.lelaps.core.common.UserAction
 import eu.lelaps.core.data.db.SuspiciousMessage
@@ -68,6 +69,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.text.DateFormat
 import java.util.Date
 import javax.inject.Inject
@@ -94,6 +96,7 @@ class CheckViewModel
     @Inject
     constructor(
         private val analyzer: MessageAnalyzer,
+        private val dispatchers: DispatcherProvider,
     ) : ViewModel() {
         private val state = MutableStateFlow<CheckState>(CheckState.Idle)
         val result: StateFlow<CheckState> = state.asStateFlow()
@@ -106,7 +109,9 @@ class CheckViewModel
             if (text.isBlank()) return
             state.value = CheckState.Running
             viewModelScope.launch {
-                state.value = CheckState.Done(analyzer.analyze(text, allowExpand = expandLinks))
+                // Off the main thread: a long text must not freeze the screen (security check L5).
+                val analysis = withContext(dispatchers.default) { analyzer.analyze(text, allowExpand = expandLinks) }
+                state.value = CheckState.Done(analysis)
             }
         }
 

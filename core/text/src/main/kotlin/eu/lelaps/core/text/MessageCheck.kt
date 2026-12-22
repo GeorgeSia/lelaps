@@ -27,12 +27,16 @@ class MessageCheck(
     /** The phone's country (region pack, e.g. "GR"): bank accounts elsewhere are a sign (Phase 23.3). */
     private val homeCountry: String? = null,
 ) {
-    /** [senderName] is the name or number shown in the notification; null when the user pasted the text. */
+    /**
+     * [senderName] is the name or number shown in the notification; null when the user pasted the text.
+     * Only the first [MAX_CHARS] characters are checked (security check L5: a 120,000-character share froze Check).
+     */
     suspend fun check(
-        message: String,
+        whole: String,
         senderName: String? = null,
         ai: AiTextClassifier? = null,
     ): MessageResult {
+        val message = whole.take(MAX_CHARS)
         val linkResults = links.checkText(message)
         // Only a link (pasted in Check, or a QR code): the user asks about the link itself, so it keeps its verdict.
         linkResults.singleOrNull()?.takeIf { message.trim() == it.url.raw.trim() }?.let {
@@ -107,7 +111,9 @@ class MessageCheck(
         return LinkFacts(any = links.isNotEmpty(), official = allSafe && links.any { it.brand != null })
     }
 
-    private companion object {
-        const val MIN_AI_LENGTH = 20
+    companion object {
+        /** Far more than any SMS, chat message or email preview. */
+        const val MAX_CHARS = 20_000
+        private const val MIN_AI_LENGTH = 20
     }
 }

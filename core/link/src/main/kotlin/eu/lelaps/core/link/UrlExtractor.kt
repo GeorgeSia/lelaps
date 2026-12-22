@@ -27,11 +27,12 @@ data class FoundUrl(
 /** Finds links in free text: with or without "http", "www.", Unicode hosts, IP addresses. */
 object UrlExtractor {
     // Host labels may contain Unicode letters (IDN). TLD: letters only, or punycode "xn--".
+    // At most 126 labels, as in a real name: an unbounded repeat overflowed the stack on "a.a.a…" (L5).
     private val candidate =
         Regex(
             "(?i)(?<![\\p{L}\\p{N}@._-])" +
                 "((?:https?://)?(?:[^\\s/@<>\"']{1,256}@)?" +
-                "(?:(?:[\\p{L}\\p{N}](?:[\\p{L}\\p{N}_-]{0,61}[\\p{L}\\p{N}])?\\.)+" +
+                "(?:(?:[\\p{L}\\p{N}](?:[\\p{L}\\p{N}_-]{0,61}[\\p{L}\\p{N}])?\\.){1,126}" +
                 "(?:\\p{L}{2,24}|xn--[a-z0-9-]{2,59})" +
                 "|(?:\\d{1,3}\\.){3}\\d{1,3})" +
                 "(?::\\d{2,5})?" +
