@@ -99,6 +99,13 @@ data class ListDiff(
             return ListDiff(kind, baseVersion, targetVersion, added.toLongArray(), removed.toLongArray())
         }
 
+        /** Size of the part before the hashes. */
+        private const val HEADER = 4 + 2 + 8 + 8 + 4 + 4
+
+        /**
+         * Reads a diff. A broken file is an [IOException]: the counts must fit the bytes exactly and the hashes
+         * must be in order (security check L7), so a bad count never makes a huge array.
+         */
         fun decode(bytes: ByteArray): ListDiff =
             DataInputStream(bytes.inputStream()).use { input ->
                 if (input.readInt() != MAGIC) throw IOException("not a Lelaps diff")
@@ -107,13 +114,18 @@ data class ListDiff(
                 val target = input.readLong()
                 val addCount = input.readInt()
                 val removeCount = input.readInt()
-                ListDiff(
-                    kind,
-                    base,
-                    target,
-                    LongArray(addCount) { input.readLong() },
-                    LongArray(removeCount) { input.readLong() },
-                )
+                if (addCount < 0 ||
+                    removeCount < 0 ||
+                    bytes.size.toLong() != HEADER + 8L * (addCount + removeCount.toLong())
+                ) {
+                    throw IOException("diff size mismatch")
+                }
+                val added = LongArray(addCount) { input.readLong() }
+                val removed = LongArray(removeCount) { input.readLong() }
+                if (!added.isSortedUnique() || !removed.isSortedUnique()) throw IOException("diff not in order")
+                ListDiff(kind, base, target, added, removed)
             }
+
+        private fun LongArray.isSortedUnique(): Boolean = (1 until size).all { this[it - 1] < this[it] }
     }
 }

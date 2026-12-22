@@ -7,6 +7,7 @@ import eu.lelaps.core.common.Log
 import eu.lelaps.core.common.Outcome
 import eu.lelaps.core.data.country.CallingCodes
 import eu.lelaps.core.data.country.CountryDetector
+import eu.lelaps.core.data.net.bytesAtMost
 import eu.lelaps.core.data.settings.SettingsRepository
 import eu.lelaps.core.rules.BuiltInPacks
 import eu.lelaps.core.rules.GlobalPack
@@ -79,6 +80,7 @@ class FilePackStore(
 class HttpPackSource(
     private val client: OkHttpClient,
     private val baseUrl: String = DataEndpoints.BASE_URL,
+    private val maxBytes: Long = MAX_PACK_BYTES,
 ) : PackSource {
     override suspend fun fetch(name: String): Outcome<ByteArray> =
         try {
@@ -86,12 +88,18 @@ class HttpPackSource(
                 if (!response.isSuccessful) {
                     Outcome.Failure(AppError.Network("HTTP ${response.code}"))
                 } else {
-                    Outcome.Success(response.body.bytes())
+                    response.body.bytesAtMost(maxBytes)?.let { Outcome.Success(it) }
+                        ?: Outcome.Failure(AppError.Invalid("pack too large"))
                 }
             }
         } catch (e: IOException) {
             Outcome.Failure(AppError.Network(e.message ?: "network error", e))
         }
+
+    companion object {
+        /** Packs are about 25 KB; a far bigger answer is refused unread (security check L7). */
+        const val MAX_PACK_BYTES = 8L * 1024 * 1024
+    }
 }
 
 /** Holds the current packs and refreshes them. */

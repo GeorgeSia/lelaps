@@ -4,6 +4,7 @@ import android.content.Context
 import eu.lelaps.core.common.DispatcherProvider
 import eu.lelaps.core.common.Log
 import eu.lelaps.core.common.Outcome
+import eu.lelaps.core.data.net.bytesAtMost
 import eu.lelaps.core.data.rules.DailyUpdater
 import eu.lelaps.core.data.rules.DataEndpoints
 import eu.lelaps.core.data.settings.AppSettings
@@ -286,7 +287,7 @@ class ListStore(
                 }
             }
         }
-        if (entry.size > MAX_LIST_BYTES) return false
+        if (entry.size !in 0..MAX_LIST_BYTES) return false
         val bytes = download(baseUrl + entry.name, entry.size + 1) ?: return false
         if (sha256(bytes) != entry.sha256) {
             Log.w(TAG, "checksum mismatch for ${entry.name}")
@@ -339,14 +340,7 @@ class ListStore(
                     Log.w(TAG, "HTTP ${r.code} for list")
                     return@use null
                 }
-                val declared = r.body.contentLength()
-                if (declared > maxBytes) return@use null
-                val source = r.body.source()
-                if (!source.request(maxBytes + 1).not()) {
-                    Log.w(TAG, "download too large")
-                    return@use null
-                }
-                source.buffer.readByteArray()
+                r.body.bytesAtMost(maxBytes) ?: null.also { Log.w(TAG, "download too large") }
             }
         } catch (e: IOException) {
             Log.w(TAG, "list download failed", e)

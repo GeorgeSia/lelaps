@@ -40,6 +40,10 @@ class BloomFile private constructor(
     companion object {
         const val MAGIC = 0x4C4C5042 // "LLPB"
         const val HEADER = 32
+        private const val FORMAT = 1
+
+        /** Real filters use up to 16 lookups; far more would slow every website check (security check L7). */
+        private const val MAX_K = 32
 
         fun build(
             domains: Collection<String>,
@@ -61,7 +65,7 @@ class BloomFile private constructor(
             }
             DataOutputStream(file.outputStream().buffered()).use { out ->
                 out.writeInt(MAGIC)
-                out.writeShort(1)
+                out.writeShort(FORMAT)
                 out.writeShort(k)
                 out.writeLong(m)
                 out.writeLong(version)
@@ -71,20 +75,29 @@ class BloomFile private constructor(
             }
         }
 
+        /** Memory-maps a file. A broken file is an [IOException], never another error. */
         fun open(file: File): BloomFile =
             RandomAccessFile(file, "r").use { raf ->
+                if (raf.length() > Int.MAX_VALUE) throw IOException("bloom file too large")
                 parse(raf.channel.map(FileChannel.MapMode.READ_ONLY, 0, raf.length()))
             }
 
         fun parse(bytes: ByteArray): BloomFile = parse(ByteBuffer.wrap(bytes))
 
+        /**
+         * Security check L7: zero lookups (k = 0) would call every site new, zero bits (m = 0) would crash the
+         * website check, so the settings must be sane and fit the bytes exactly.
+         */
         private fun parse(buf: ByteBuffer): BloomFile {
             buf.order(ByteOrder.BIG_ENDIAN)
             if (buf.capacity() < HEADER || buf.getInt(0) != MAGIC) throw IOException("not a Lelaps bloom file")
-            val k = buf.getShort(6).toInt()
+            if (buf.getShort(4).toInt() != FORMAT) throw IOException("unsupported bloom format")
+            val k = buf.getShort(6).toInt() and 0xFFFF
             val m = buf.getLong(8)
             val version = buf.getLong(16)
             val count = buf.getInt(24)
+            val bodyBits = (buf.capacity() - HEADER) * 8L
+            if (k !in 1..MAX_K || m !in 1..bodyBits || count < 0) throw IOException("bad bloom settings")
             if (buf.capacity().toLong() != HEADER + (m + 7) / 8) throw IOException("bloom size mismatch")
             buf.position(HEADER)
             return BloomFile(buf.slice(), m, k, version, count)

@@ -5,6 +5,7 @@ import eu.lelaps.core.common.Log
 import eu.lelaps.core.common.Outcome
 import eu.lelaps.core.community.ListEntry
 import eu.lelaps.core.community.NumberList
+import eu.lelaps.core.data.net.bytesAtMost
 import eu.lelaps.core.data.rules.DailyUpdater
 import eu.lelaps.core.data.rules.RulesProvider
 import eu.lelaps.core.rules.EnvelopeVerifier
@@ -135,6 +136,7 @@ class SharedNumbers(
 class HttpSharedListSource(
     private val client: OkHttpClient,
     private val config: CommunityConfig,
+    private val maxBytes: Long = MAX_BYTES,
 ) : SharedListSource {
     override suspend fun fetch(name: String): Outcome<ByteArray?> =
         try {
@@ -142,8 +144,10 @@ class HttpSharedListSource(
                 when {
                     r.code == HTTP_NOT_FOUND -> Outcome.Success(null)
                     !r.isSuccessful -> Outcome.Failure(AppError.Network("HTTP ${r.code}"))
-                    r.body.contentLength() > MAX_BYTES -> Outcome.Failure(AppError.Invalid("list too large"))
-                    else -> Outcome.Success(r.body.bytes())
+                    // Security check L7: also without a declared size, at most maxBytes are read.
+                    else ->
+                        r.body.bytesAtMost(maxBytes)?.let { Outcome.Success(it) }
+                            ?: Outcome.Failure(AppError.Invalid("list too large"))
                 }
             }
         } catch (e: IOException) {

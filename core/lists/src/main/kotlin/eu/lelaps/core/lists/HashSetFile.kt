@@ -108,9 +108,10 @@ class HashSetFile private constructor(
             return if (n == sorted.size) sorted else sorted.copyOf(n)
         }
 
-        /** Memory-maps a file. Fast and uses little heap (good for the phone). */
+        /** Memory-maps a file. Fast and uses little heap (good for the phone). A broken file is an [IOException]. */
         fun open(file: File): HashSetFile =
             RandomAccessFile(file, "r").use { raf ->
+                if (raf.length() > Int.MAX_VALUE) throw IOException("list file too large")
                 val buf = raf.channel.map(FileChannel.MapMode.READ_ONLY, 0, raf.length())
                 parse(buf)
             }
@@ -125,7 +126,12 @@ class HashSetFile private constructor(
             val kind = ListKind.of(buf.getShort(6).toInt()) ?: throw IOException("unknown list kind")
             val count = buf.getInt(8)
             val version = buf.getLong(12)
-            if (buf.capacity().toLong() != HEADER + count * 8L) throw IOException("list file size mismatch")
+            // The count must fit the bytes exactly (security check L7): a bad count never reads past the file.
+            if (count < 0 ||
+                buf.capacity().toLong() != HEADER + count * 8L
+            ) {
+                throw IOException("list file size mismatch")
+            }
             buf.position(HEADER)
             val body = buf.slice().order(ByteOrder.BIG_ENDIAN)
             return HashSetFile(body, kind, count, version)
