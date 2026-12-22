@@ -55,8 +55,12 @@ class DnsEventRecorder
         )
 
         private val pending = ConcurrentHashMap<Key, Int>()
-        private val lastAlert = ConcurrentHashMap<String, Long>()
-        private val spywareGate = SpywareAlertGate()
+        private val rows = StatRows()
+
+        // Security check L1: per list entry, so a web page cannot raise one alert per random sub-name.
+        private val threatGate = AlertGate(everyMs = ALERT_EVERY_MS, maxPerHour = THREAT_ALERTS_PER_HOUR)
+        private val heldGate = AlertGate(everyMs = HELD_ALERT_EVERY_MS, maxPerHour = HELD_ALERTS_PER_HOUR)
+        private val spywareGate = AlertGate()
         private val packageCache = ConcurrentHashMap<Int, String>()
 
         @Volatile var scope: CoroutineScope? = null
@@ -75,7 +79,9 @@ class DnsEventRecorder
                 } ?: return
             if (event.decision != Decision.BLOCKED && event.decision != Decision.WARNED) return
             val pkg = packageOf(event.uid)
-            pending.merge(Key(today(), pkg, event.domain, category), 1, Int::plus)
+            // One row per list entry (security check L1): "r1.tracker.com", "r2.tracker.com"… are one tracker.
+            val key = Key(today(), pkg, event.entry ?: event.domain, category)
+            if (rows.admit(key.day, key)) pending.merge(key, 1, Int::plus)
             if (event.category == BlockCategory.THREAT) alertThreat(event, pkg)
             if (event.category == BlockCategory.HELD) alertHeld(event, pkg)
             if (event.category == BlockCategory.SPYWARE) alertSpyware(event, pkg)
@@ -93,9 +99,7 @@ class DnsEventRecorder
             pkg: String,
         ) {
             val now = clock.nowMillis()
-            val last = lastAlert[event.domain]
-            if (last != null && now - last < ALERT_EVERY_MS) return
-            lastAlert[event.domain] = now
+            if (!threatGate.allow(event.entry ?: event.domain, now)) return
             val blocked = event.decision == Decision.BLOCKED
             scope?.launch {
                 events.insert(
@@ -179,9 +183,7 @@ class DnsEventRecorder
             pkg: String,
         ) {
             val now = clock.nowMillis()
-            val last = lastAlert[event.domain]
-            if (last != null && now - last < HELD_ALERT_EVERY_MS) return
-            lastAlert[event.domain] = now
+            if (!heldGate.allow(event.entry ?: event.domain, now)) return
             scope?.launch {
                 events.insert(
                     ProtectionEvent(
@@ -235,6 +237,8 @@ class DnsEventRecorder
             private const val FLUSH_SIZE = 200
             private const val ALERT_EVERY_MS = 60 * 60 * 1000L
             private const val HELD_ALERT_EVERY_MS = 60 * 1000L
+            private const val THREAT_ALERTS_PER_HOUR = 5
+            private const val HELD_ALERTS_PER_HOUR = 10
             private val DAY = DateTimeFormatter.ofPattern("yyyyMMdd")
         }
     }
