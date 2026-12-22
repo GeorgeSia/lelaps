@@ -74,6 +74,51 @@ class MessageLinksTest {
     }
 
     @Test
+    fun `never blocks services that whole apps and sites depend on`() {
+        // Security check H1: one scam SMS with these links stopped push messages for all apps and WhatsApp.
+        val hosts =
+            listOf(
+                "googleapis.com",
+                "fcm.googleapis.com",
+                "firebasestorage.googleapis.com",
+                "gstatic.com",
+                "whatsapp.net",
+                "g.whatsapp.net",
+                "amazonaws.com",
+                "s3.amazonaws.com",
+                "bucket.s3.amazonaws.com",
+                "d111111abcdef8.cloudfront.net",
+                "x.blob.core.windows.net",
+                "github.com",
+                "raw.githubusercontent.com",
+                "discord.gg",
+                "dropbox.com",
+                "signal.org",
+                "a248.e.akamai.net",
+                "www.gov.uk",
+            )
+        val links = hosts.map { link("https://$it/x", RiskLevel.SAFE) }
+        assertEquals(emptyList<String>(), MessageLinks.toBlock(links, shorteners))
+    }
+
+    @Test
+    fun `only the risky links when the message has some`() {
+        val links = listOf(link("https://evil.xyz/pay"), link("https://real-shop.gr/offers", RiskLevel.SAFE))
+        assertEquals(listOf("evil.xyz"), MessageLinks.toBlock(links, shorteners))
+    }
+
+    @Test
+    fun `safe links count only in messages from listed messaging apps`() {
+        val safe = listOf(link("https://qwzkt.info/Ab12", RiskLevel.SAFE))
+        assertEquals(listOf("qwzkt.info"), MessageLinks.toBlock(safe, shorteners))
+        assertEquals(emptyList<String>(), MessageLinks.toBlock(safe, shorteners, listedApp = false))
+        assertEquals(
+            listOf("evil.xyz"),
+            MessageLinks.toBlock(listOf(link("https://evil.xyz/1")), shorteners, listedApp = false),
+        )
+    }
+
+    @Test
     fun `blocks one site on a hosting service, not the service`() {
         assertEquals(
             listOf("prize-gr.github.io", "eshop-fake.com.gr"),

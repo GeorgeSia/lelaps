@@ -196,7 +196,7 @@ class MessageListenerService : NotificationListenerService() {
         if (s.responses.riskyMessage == MessageResponse.MOVE_TO_LIST || v.level == RiskLevel.DANGER) {
             suspicious.insert(SuspiciousMessage(0, now, pkg, message.sender, message.text, v.level, v.reasons))
         }
-        if (v.level == RiskLevel.DANGER) remember(pkg, message.sender, analysis, source.key, now)
+        if (v.level == RiskLevel.DANGER) remember(pkg, pkg in apps, message.sender, analysis, source.key, now)
         val reason = v.reasons.firstOrNull()?.let { getString(it.textRes()) }.orEmpty()
         val company = analysis.company
         val action = v.action.text(this, company?.name, company?.phone).orEmpty()
@@ -251,13 +251,14 @@ class MessageListenerService : NotificationListenerService() {
      */
     private suspend fun remember(
         pkg: String,
+        listed: Boolean,
         sender: String,
         analysis: Analysis,
         key: String,
         now: Long,
     ) {
         val shorteners = rules.current().global?.shortenerDomains.orEmpty()
-        val sites = MessageLinks.toBlock(analysis.links, shorteners)
+        val sites = MessageLinks.toBlock(analysis.links, shorteners, listedApp = listed)
         settings.update { s ->
             val held = DangerMemory.hold(s, sites, now, now + MessageLinks.BLOCK_DAYS * DAY_MS)
             DangerMemory.warn(
