@@ -2,6 +2,9 @@ package eu.lelaps.core.text
 
 import java.text.Normalizer
 
+/** Code points below this (Latin, Greek, Cyrillic) are looked up in tables made once. */
+private const val TABLE_SIZE = 0x0530
+
 /**
  * Security check 2026-12-22 (H2). Scammers hide key words from checks in two ways:
  * - characters people cannot see: a zero-width space or a soft hyphen inside a word;
@@ -28,10 +31,19 @@ internal object HiddenText {
         while (i < text.length) {
             val cp = text.codePointAt(i)
             i += Character.charCount(cp)
-            if (!isInvisible(cp)) out.append(plain(cp))
+            when {
+                cp < TABLE_SIZE -> plainTable[cp]?.let { out.append(it) }
+                !isInvisible(cp) -> out.append(plain(cp))
+            }
         }
         return out.toString()
     }
+
+    /**
+     * [plain] for Latin, Greek and Cyrillic (most messages), or null for an invisible character. Worked out once:
+     * one Normalizer call per letter made every message check twice as slow.
+     */
+    private val plainTable: Array<String?> = Array(TABLE_SIZE) { cp -> if (isInvisible(cp)) null else plain(cp) }
 
     private fun plain(cp: Int): String {
         val s = String(Character.toChars(cp))
@@ -87,13 +99,18 @@ internal object Scripts {
     /** "аa вb": each pair is a letter and the letter it looks like. */
     private fun pairs(list: String): Map<Char, Char> = list.split(' ').associate { it[0] to it[1] }
 
-    private fun scriptOf(cp: Int): Script? =
+    private fun scriptOf(cp: Int): Script? = if (cp < TABLE_SIZE) scriptTable[cp] else scriptOfAny(cp)
+
+    private fun scriptOfAny(cp: Int): Script? =
         when (Character.UnicodeScript.of(cp)) {
             Character.UnicodeScript.LATIN -> Script.LATIN
             Character.UnicodeScript.GREEK -> Script.GREEK
             Character.UnicodeScript.CYRILLIC -> Script.CYRILLIC
             else -> null
         }
+
+    /** [scriptOfAny] for the letters of most messages, worked out once. */
+    private val scriptTable: Array<Script?> = Array(TABLE_SIZE) { scriptOfAny(it) }
 
     fun isAlphabetLetter(cp: Int): Boolean = Character.isLetter(cp) && scriptOf(cp) != null
 
