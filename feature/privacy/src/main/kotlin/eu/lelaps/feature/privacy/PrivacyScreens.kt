@@ -55,6 +55,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import eu.lelaps.core.common.DispatcherProvider
+import eu.lelaps.core.common.Log
 import eu.lelaps.core.common.RiskLevel
 import eu.lelaps.core.data.rules.RulesProvider
 import eu.lelaps.core.rules.TrackerCompany
@@ -392,11 +393,17 @@ class PhotoCleanActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         PhotoCleaner.clearOld(this)
+        // Security check M3: extras another app put in can be broken on purpose; that must not crash Lelaps.
         val uris: List<Uri> =
-            when (intent?.action) {
-                Intent.ACTION_SEND -> listOfNotNull(intent.streamUri())
-                Intent.ACTION_SEND_MULTIPLE -> intent.streamUris()
-                else -> emptyList()
+            try {
+                when (intent?.action) {
+                    Intent.ACTION_SEND -> listOfNotNull(intent.streamUri())
+                    Intent.ACTION_SEND_MULTIPLE -> intent.streamUris().take(PhotoCleaner.MAX_PHOTOS)
+                    else -> emptyList()
+                }
+            } catch (e: RuntimeException) {
+                Log.w("PhotoClean", "unreadable share: ${e.javaClass.simpleName}")
+                emptyList()
             }
         setContent {
             LelapsTheme {

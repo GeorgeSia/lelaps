@@ -2,6 +2,7 @@ package eu.lelaps.feature.privacy
 
 import android.Manifest
 import android.app.usage.UsageStatsManager
+import android.content.ContentResolver
 import android.content.Context
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
@@ -10,8 +11,10 @@ import android.net.Uri
 import android.os.Build
 import androidx.core.content.FileProvider
 import androidx.exifinterface.media.ExifInterface
+import eu.lelaps.core.common.Log
 import java.io.File
-import java.io.IOException
+import java.io.InputStream
+import java.io.OutputStream
 import java.util.concurrent.TimeUnit
 
 /** plan F21: an app with camera / microphone / location access that the user did not open for a long time. */
@@ -128,37 +131,103 @@ object PhotoCleaner {
             ExifInterface.TAG_IMAGE_DESCRIPTION,
         )
 
-    /** Copies [source] into the app cache, removes the tags, and returns a shareable content Uri. */
+    /** Photos cleaned from one share (security check M3: any app can send here). */
+    const val MAX_PHOTOS = 50
+
+    /** Largest photo copied, in bytes. */
+    const val MAX_BYTES = 64L * 1024 * 1024
+
+    /**
+     * Copies [source] into the app cache, removes the tags, and returns a shareable content Uri. Null when the
+     * photo cannot be read or cleaned: it is then never shared as "clean". Security check M3: any app can send
+     * an address here, so every failure is caught (a crash also stopped website protection), and Lelaps' own
+     * files are never read.
+     */
     fun clean(
         context: Context,
         source: Uri,
         index: Int,
+        maxBytes: Long = MAX_BYTES,
     ): Uri? {
+        val file = cleanFile(context, source, index, maxBytes) ?: return null
+        return try {
+            FileProvider.getUriForFile(context, context.packageName + ".cleanphotos", file)
+        } catch (e: IllegalArgumentException) {
+            Log.w(TAG, "cleaned photo not shareable: ${e.javaClass.simpleName}")
+            file.delete()
+            null
+        }
+    }
+
+    /** The cleaned copy in the app cache, or null. */
+    internal fun cleanFile(
+        context: Context,
+        source: Uri,
+        index: Int,
+        maxBytes: Long = MAX_BYTES,
+    ): File? {
         // Only content:// from other apps; never file:// (could point at our own private files).
-        if (source.scheme != android.content.ContentResolver.SCHEME_CONTENT) return null
+        if (source.scheme != ContentResolver.SCHEME_CONTENT || isOwn(context, source.authority)) return null
         val dir = File(context.cacheDir, "clean").apply { mkdirs() }
         val target = File(dir, "photo_${System.nanoTime()}_$index.jpg")
-        try {
-            context.contentResolver.openInputStream(source)?.use { input ->
-                target.outputStream().use { input.copyTo(it) }
+        return try {
+            val copied =
+                context.contentResolver.openInputStream(source)?.use { input ->
+                    target.outputStream().use { copyAtMost(input, it, maxBytes) }
+                }
+            if (copied != true) {
+                target.delete()
+                return null
             }
-                ?: return null
             val exif = ExifInterface(target)
             TAGS_TO_REMOVE.forEach { exif.setAttribute(it, null) }
             // The embedded thumbnail can hold the uncropped photo: remove it.
             exif.setAttribute(ExifInterface.TAG_JPEG_INTERCHANGE_FORMAT, null)
             exif.setAttribute(ExifInterface.TAG_JPEG_INTERCHANGE_FORMAT_LENGTH, null)
             exif.saveAttributes()
-        } catch (_: IOException) {
+            target
+        } catch (e: Exception) {
+            // Refused, broken, too big, or a format we cannot clean. No address or file name in the log.
+            Log.w(TAG, "photo not cleaned: ${e.javaClass.simpleName}")
             target.delete()
-            return null
-        } catch (_: UnsupportedOperationException) {
-            // Format we cannot clean: do not share it as "clean".
-            target.delete()
-            return null
+            null
         }
-        return FileProvider.getUriForFile(context, context.packageName + ".cleanphotos", target)
     }
+
+    /** An address of Lelaps itself ("10@" is another user's copy of the same provider). */
+    private fun isOwn(
+        context: Context,
+        authority: String?,
+    ): Boolean {
+        val name = authority?.substringAfterLast('@') ?: return true
+        if (name == context.packageName || name.startsWith(context.packageName + ".")) return true
+        return try {
+            context.packageManager.resolveContentProvider(name, 0)?.packageName == context.packageName
+        } catch (e: RuntimeException) {
+            Log.w(TAG, "provider check failed: ${e.javaClass.simpleName}")
+            true
+        }
+    }
+
+    /** False when [input] has more than [max] bytes. */
+    private fun copyAtMost(
+        input: InputStream,
+        output: OutputStream,
+        max: Long,
+    ): Boolean {
+        val buffer = ByteArray(BUFFER)
+        var total = 0L
+        while (true) {
+            val n = input.read(buffer)
+            if (n < 0) return true
+            total += n
+            if (total > max) return false
+            output.write(buffer, 0, n)
+        }
+    }
+
+    private const val TAG = "PhotoCleaner"
+    private const val BUFFER = 64 * 1024
 
     fun hasLocation(exif: ExifInterface): Boolean = exif.latLong != null
 
