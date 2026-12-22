@@ -1,6 +1,7 @@
 // Public suffixes and shared hosting: names under which many unrelated people own sites.
-// The list builder never keeps one of these, or a name above one (amazonaws.com is above s3.amazonaws.com),
-// as a whole list entry: that one entry would block every site under it on all phones (security check M7).
+// The list builder never adds one of these, or a name above one (amazonaws.com is above s3.amazonaws.com),
+// as a new whole list entry: that one entry would block every site under it on all phones (security check M7).
+// One that yesterday's published list already had stays: Hagezi lists some abused hosts whole (glitch.me).
 // Sites under them can still be entries (phish.github.io).
 // A compact choice from the Public Suffix List (https://publicsuffix.org) and big hosting services; the build
 // fetches nothing for it. One name per line, lower case; "//" starts a comment. Link shorteners (bit.ly) are
