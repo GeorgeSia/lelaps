@@ -35,6 +35,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
+import java.security.MessageDigest
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import javax.inject.Inject
@@ -93,7 +94,7 @@ class MessageListenerService : NotificationListenerService() {
     @Inject lateinit var openWarnings: OpenWarningWatcher
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-    private val seen = LinkedHashMap<Int, Long>()
+    private val seen = LinkedHashMap<String, Long>()
 
     override fun onListenerConnected() {
         watchers.forEach { w -> safely { w.onConnected() } }
@@ -132,7 +133,7 @@ class MessageListenerService : NotificationListenerService() {
                 ongoing = n.flags and Notification.FLAG_ONGOING_EVENT != 0,
                 key = sbn.key,
             )
-        val key = (sbn.packageName + message.text).hashCode()
+        val key = MessageKey.of(sbn.packageName, message.sender, message.text)
         synchronized(seen) {
             if (seen.containsKey(key)) return
             seen[key] = clock.nowMillis()
@@ -288,6 +289,26 @@ class MessageListenerService : NotificationListenerService() {
         const val DAY_MS = 24 * 60 * 60 * 1000L
         const val OPEN_LIST_REQUEST = 7301
         const val CALL_REQUEST = 7302
+    }
+}
+
+/**
+ * Security check H3: the listener remembered messages by `(package + text).hashCode()`, a 32-bit number. Two
+ * different texts with the same number counted as one message, so a prepared harmless SMS made Lelaps skip the
+ * next scam. The key is now a SHA-256 of app, sender and text.
+ */
+internal object MessageKey {
+    fun of(
+        pkg: String,
+        sender: String,
+        text: String,
+    ): String {
+        val digest = MessageDigest.getInstance("SHA-256")
+        listOf(pkg, sender, text).forEach {
+            digest.update(it.toByteArray(Charsets.UTF_8))
+            digest.update(0)
+        }
+        return digest.digest().joinToString("") { "%02x".format(it) }
     }
 }
 
