@@ -4,4 +4,8 @@
     <string name="channel_caution">Warnings</string>
     <string name="channel_info">Information</string>
     <string name="channel_service">Protection running</string>
+    <string name="alert_public_danger">Lelaps found a danger</string>
+    <string name="alert_public_caution">Lelaps found something to check</string>
+    <string name="alert_public_info">Lelaps has news for you</string>
+    <string name="alert_public_text">Unlock your phone to see it.</string>
 </resources>

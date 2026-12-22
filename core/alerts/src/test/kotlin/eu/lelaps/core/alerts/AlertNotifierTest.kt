@@ -73,6 +73,19 @@ class AlertNotifierTest {
     }
 
     @Test
+    fun `the lock screen gets a short alert without names or details`() {
+        // Security check L7: with "hide private content", Android shows this short version instead.
+        shadowOf(app).grantPermissions(Manifest.permission.POST_NOTIFICATIONS)
+        AndroidAlertNotifier(app).show(Alert("message", RiskLevel.DANGER, "Scam message from Nikos", "Do not tap."))
+        val n = shadowOf(manager).allNotifications.single()
+        assertEquals(android.app.Notification.VISIBILITY_PRIVATE, n.visibility)
+        val public = n.publicVersion.extras
+        assertEquals(app.getString(R.string.alert_public_danger), public.getCharSequence("android.title").toString())
+        assertEquals(app.getString(R.string.alert_public_text), public.getCharSequence("android.text").toString())
+        assertEquals("danger", n.publicVersion.channelId)
+    }
+
+    @Test
     @Config(sdk = [34])
     fun `no permission means no alert`() {
         shadowOf(app).denyPermissions(Manifest.permission.POST_NOTIFICATIONS)

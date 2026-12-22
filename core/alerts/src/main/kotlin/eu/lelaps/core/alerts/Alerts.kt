@@ -92,6 +92,10 @@ class AndroidAlertNotifier(
                 ).setColor(ContextCompat.getColor(context, colorFor(alert.level)))
                 .setAutoCancel(true)
                 .setContentIntent(alert.contentIntent)
+                // Security check L7: alerts can name a sender or an app. When the phone hides private content
+                // on the lock screen, Android shows this short version instead.
+                .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
+                .setPublicVersion(publicVersion(alert))
                 .apply {
                     listOfNotNull(alert.action, alert.secondaryAction).forEach {
                         addAction(
@@ -107,6 +111,22 @@ class AndroidAlertNotifier(
         if (alert.level == RiskLevel.DANGER) AlertHistory.dangerShown(context)
         return true
     }
+
+    private fun publicVersion(alert: Alert) =
+        NotificationCompat
+            .Builder(context, alert.channel.id)
+            .setSmallIcon(iconFor(alert.level))
+            .setContentTitle(
+                context.getString(
+                    when (alert.level) {
+                        RiskLevel.DANGER -> R.string.alert_public_danger
+                        RiskLevel.CAUTION -> R.string.alert_public_caution
+                        RiskLevel.SAFE -> R.string.alert_public_info
+                    },
+                ),
+            ).setContentText(context.getString(R.string.alert_public_text))
+            .setColor(ContextCompat.getColor(context, colorFor(alert.level)))
+            .build()
 
     override fun cancel(key: String) {
         NotificationManagerCompat.from(context).cancel(key, key.hashCode())

@@ -4,4 +4,8 @@
     <string name="channel_caution">Προειδοποιήσεις</string>
     <string name="channel_info">Πληροφορίες</string>
     <string name="channel_service">Η προστασία λειτουργεί</string>
+    <string name="alert_public_danger">Το Lelaps βρήκε κίνδυνο</string>
+    <string name="alert_public_caution">Το Lelaps βρήκε κάτι για έλεγχο</string>
+    <string name="alert_public_info">Το Lelaps έχει νέα για εσάς</string>
+    <string name="alert_public_text">Ξεκλειδώστε το κινητό για να το δείτε.</string>
 </resources>

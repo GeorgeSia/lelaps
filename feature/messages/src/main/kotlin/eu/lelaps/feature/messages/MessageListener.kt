@@ -13,6 +13,7 @@ import eu.lelaps.core.alerts.NotificationWatcher
 import eu.lelaps.core.common.Clock
 import eu.lelaps.core.common.Log
 import eu.lelaps.core.common.RiskLevel
+import eu.lelaps.core.common.SafeLabel
 import eu.lelaps.core.common.UserAction
 import eu.lelaps.core.data.db.EventDao
 import eu.lelaps.core.data.db.EventKind
@@ -63,6 +64,16 @@ object NotificationTextReader {
         val text = big ?: extras.getCharSequence(Notification.EXTRA_TEXT)?.toString()
         if (text.isNullOrBlank()) return null
         return NotificationText(title, text)
+    }
+
+    /**
+     * Security check L7: a chat notification can show several messages of a conversation. Removing it for one
+     * scam message also hid the others, so it is removed only when the scam message is all it shows.
+     */
+    fun onlyOneMessage(extras: Bundle): Boolean {
+        @Suppress("DEPRECATION")
+        val messages = extras.getParcelableArray(Notification.EXTRA_MESSAGES)
+        return messages == null || messages.size <= 1
     }
 }
 
@@ -132,6 +143,7 @@ class MessageListenerService : NotificationListenerService() {
                 chatLayout = n.extras.containsKey(Notification.EXTRA_MESSAGES),
                 ongoing = n.flags and Notification.FLAG_ONGOING_EVENT != 0,
                 key = sbn.key,
+                removable = NotificationTextReader.onlyOneMessage(n.extras),
             )
         val key = MessageKey.of(sbn.packageName, message.sender, message.text)
         synchronized(seen) {
@@ -156,6 +168,8 @@ class MessageListenerService : NotificationListenerService() {
         val chatLayout: Boolean,
         val ongoing: Boolean,
         val key: String,
+        /** The notification shows only this message, so removing it hides nothing else. */
+        val removable: Boolean,
     )
 
     private suspend fun check(
@@ -197,7 +211,7 @@ class MessageListenerService : NotificationListenerService() {
         if (s.responses.riskyMessage == MessageResponse.MOVE_TO_LIST || v.level == RiskLevel.DANGER) {
             suspicious.insert(SuspiciousMessage(0, now, pkg, message.sender, message.text, v.level, v.reasons))
         }
-        if (v.level == RiskLevel.DANGER) remember(pkg, pkg in apps, message.sender, analysis, source.key, now)
+        if (v.level == RiskLevel.DANGER) remember(pkg, pkg in apps, message.sender, analysis, source, now)
         val reason = v.reasons.firstOrNull()?.let { getString(it.textRes()) }.orEmpty()
         val company = analysis.company
         val action = v.action.text(this, company?.name, company?.phone).orEmpty()
@@ -236,7 +250,8 @@ class MessageListenerService : NotificationListenerService() {
                         } else {
                             R.string.msg_alert_caution
                         },
-                        message.sender,
+                        // Security check L7: the sender's name is chosen by the sender; never a long or hidden text.
+                        SafeLabel.of(message.sender),
                     ),
                 text = listOf(action, reason).filter { it.isNotBlank() }.joinToString(" "),
                 contentIntent = open,
@@ -248,14 +263,14 @@ class MessageListenerService : NotificationListenerService() {
     /**
      * Phase 30, dangerous messages only: stop the links' sites for 7 days, warn with a banner when the app opens
      * (3 days), and remove the app's own notification so the alert people see is Lelaps' (the message stays in the
-     * app).
+     * app). A chat notification that also shows other messages is kept (security check L7).
      */
     private suspend fun remember(
         pkg: String,
         listed: Boolean,
         sender: String,
         analysis: Analysis,
-        key: String,
+        source: Source,
         now: Long,
     ) {
         val shorteners = rules.current().global?.shortenerDomains.orEmpty()
@@ -264,13 +279,17 @@ class MessageListenerService : NotificationListenerService() {
             val held = DangerMemory.hold(s, sites, now, now + MessageLinks.BLOCK_DAYS * DAY_MS)
             DangerMemory.warn(
                 held,
-                OpenWarning(now, pkg, sender.take(MAX_SENDER), now + DangerMemory.WARN_DAYS * DAY_MS),
+                OpenWarning(now, pkg, SafeLabel.of(sender), now + DangerMemory.WARN_DAYS * DAY_MS),
                 now,
             )
         }
         Log.w(TAG, "dangerous message: ${sites.size} site(s) stopped for ${MessageLinks.BLOCK_DAYS} days")
+        if (!source.removable) {
+            Log.i(TAG, "chat notification kept: it also shows other messages")
+            return
+        }
         try {
-            cancelNotification(key)
+            cancelNotification(source.key)
         } catch (e: SecurityException) {
             Log.w(TAG, "could not remove the message notification", e)
         }
@@ -284,7 +303,6 @@ class MessageListenerService : NotificationListenerService() {
 
     private companion object {
         const val TAG = "Messages"
-        const val MAX_SENDER = 64
         const val MAX_SEEN = 200
         const val DAY_MS = 24 * 60 * 60 * 1000L
         const val OPEN_LIST_REQUEST = 7301
