@@ -27,6 +27,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
@@ -43,6 +44,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
@@ -56,7 +58,6 @@ import eu.lelaps.core.common.UserAction
 import eu.lelaps.core.data.db.SuspiciousMessage
 import eu.lelaps.core.data.db.SuspiciousMessageDao
 import eu.lelaps.core.rules.Brand
-import eu.lelaps.core.text.MessageCheck
 import eu.lelaps.core.ui.components.AlertCard
 import eu.lelaps.core.ui.components.EntryCard
 import eu.lelaps.core.ui.components.icon
@@ -153,13 +154,15 @@ fun CheckScreen(
                 viewModel.reset()
             },
             label = { Text(stringResource(R.string.check_hint)) },
+            // Simple line breaking: the default one takes seconds on a long text with no spaces (security check L5).
+            textStyle = LocalTextStyle.current.copy(lineBreak = LineBreak.Simple),
             modifier = Modifier.fillMaxWidth().heightIn(min = 120.dp),
         )
         if (cut) {
             val max =
                 NumberFormat.getIntegerInstance(
                     LocalConfiguration.current.locales[0],
-                ).format(MessageCheck.MAX_CHARS)
+                ).format(CheckInput.MAX_CHARS)
             Text(stringResource(R.string.check_text_cut, max), style = MaterialTheme.typography.bodySmall)
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
