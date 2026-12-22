@@ -25,6 +25,7 @@ import eu.lelaps.core.data.settings.SettingsRepository
 import eu.lelaps.feature.dns.R
 import eu.lelaps.feature.dns.engine.AppRules
 import eu.lelaps.feature.dns.engine.DnsFilter
+import eu.lelaps.feature.dns.engine.DnsMessage
 import eu.lelaps.feature.dns.engine.DohResolver
 import eu.lelaps.feature.dns.engine.DotResolver
 import eu.lelaps.feature.dns.engine.FilterMode
@@ -96,6 +97,9 @@ class LelapsVpnService : VpnService() {
 
     private var resumeJob: Job? = null
     private val tunnelLock = Any()
+
+    /** Security check L7: a tunnel whose reader stopped by itself is opened again, at most 3 times an hour. */
+    private val readerRestarts = AlertGate(everyMs = 0, maxPerHour = 3)
 
     private val filter by lazy {
         DnsFilter(
@@ -303,7 +307,8 @@ class LelapsVpnService : VpnService() {
         try {
             while (!Thread.currentThread().isInterrupted) {
                 val n = input.read(buffer)
-                if (n <= 0) continue
+                if (n < 0) break // the tunnel is gone; never spin on it
+                if (n == 0) continue
                 val packet =
                     try {
                         IpPacket.parseUdp(buffer, n)
@@ -336,7 +341,10 @@ class LelapsVpnService : VpnService() {
                         } finally {
                             inFlight.release()
                         } ?: return@launch
-                    val bytes = IpPacket.buildReply(packet, reply)
+                    // Security check L7: never write more than the tunnel carries; a cut answer says so.
+                    val fitting =
+                        DnsMessage.fitting(packet.payload, reply, MTU - IpPacket.headerSize(packet)) ?: return@launch
+                    val bytes = IpPacket.buildReply(packet, fitting)
                     synchronized(output) {
                         try {
                             output.write(bytes)
@@ -348,6 +356,27 @@ class LelapsVpnService : VpnService() {
             }
         } catch (e: IOException) {
             Log.i(TAG, "tun closed: ${e.message}")
+        } catch (
+            @Suppress("TooGenericExceptionCaught") e: RuntimeException,
+        ) {
+            Log.e(TAG, "reader failed", e)
+        }
+        // closeTunnel() interrupts the reader first. Any other end leaves a tunnel that nobody reads, so every
+        // lookup on the phone would hang (security check L7).
+        if (!Thread.currentThread().isInterrupted) scope.launch { readerStopped(pfd) }
+    }
+
+    private fun readerStopped(pfd: ParcelFileDescriptor) {
+        synchronized(tunnelLock) {
+            if (tun !== pfd) return
+            closeTunnel()
+            if (readerRestarts.allow("reader", clock.nowMillis())) {
+                if (openTunnel()) Log.w(TAG, "reader stopped: VPN opened again")
+            } else {
+                Log.e(TAG, "reader stopped again: protection stopped")
+                stopFilter(DnsStatus.STOPPED)
+                stopSelf()
+            }
         }
     }
 

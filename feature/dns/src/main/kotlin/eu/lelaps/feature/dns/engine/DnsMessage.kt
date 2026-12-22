@@ -14,6 +14,7 @@ object DnsMessage {
     const val RCODE_NXDOMAIN = 3
     const val RCODE_REFUSED = 5
     private const val HEADER = 12
+    private const val FLAG_TC = 0x02
     private const val MAX_POINTERS = 32
 
     data class Question(
@@ -116,6 +117,25 @@ object DnsMessage {
         out[5] = 1
         for (i in 6 until HEADER) out[i] = 0
         return out
+    }
+
+    /**
+     * Security check L7: an answer bigger than the tunnel can carry ([maxSize]) becomes the question alone with the
+     * "truncated" flag (RFC 1035 TC), as a DNS server does when an answer does not fit. Null if the query is broken.
+     */
+    fun fitting(
+        query: ByteArray,
+        answer: ByteArray,
+        maxSize: Int,
+    ): ByteArray? {
+        if (answer.size <= maxSize) return answer
+        return try {
+            val out = errorResponse(query, parseQuestion(query), RCODE_NOERROR)
+            out[2] = (out[2].toInt() or FLAG_TC).toByte()
+            out
+        } catch (e: IOException) {
+            null
+        }
     }
 
     /** Builds a simple query (for the "test server" button and tests). */

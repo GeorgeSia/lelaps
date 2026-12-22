@@ -7,6 +7,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import okhttp3.Dns
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -16,7 +17,6 @@ import java.io.DataOutputStream
 import java.io.IOException
 import java.net.InetAddress
 import java.net.InetSocketAddress
-import java.net.UnknownHostException
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 import javax.net.ssl.SSLSocketFactory
@@ -55,7 +55,13 @@ class DohResolver(
                     if (!response.isSuccessful) {
                         Outcome.Failure(AppError.Network("DoH HTTP ${response.code}"))
                     } else {
-                        Outcome.Success(response.body.bytes())
+                        // Security check L7: a DNS message is at most 64 KB; never read a bigger body into memory.
+                        val source = response.body.source()
+                        if (source.request(MAX_ANSWER + 1L)) {
+                            Outcome.Failure(AppError.Network("DoH answer too large"))
+                        } else {
+                            Outcome.Success(source.buffer.readByteArray())
+                        }
                     }
                 }
             } catch (e: IOException) {
@@ -65,20 +71,19 @@ class DohResolver(
             }
         }
 
-    /** System DNS first (our app is outside the VPN), then fixed addresses. */
-    private class BootstrapDns(
+    /**
+     * Fixed addresses first, then system DNS (our app is outside the VPN). Security check L7: asking the network
+     * for Quad9's name lets the network see it, or answer with a wrong address and block safe lookups.
+     */
+    internal class BootstrapDns(
         private val fixed: Map<String, List<InetAddress>>,
     ) : Dns {
-        override fun lookup(hostname: String): List<InetAddress> =
-            try {
-                Dns.SYSTEM.lookup(hostname)
-            } catch (e: UnknownHostException) {
-                fixed[hostname] ?: throw e
-            }
+        override fun lookup(hostname: String): List<InetAddress> = fixed[hostname] ?: Dns.SYSTEM.lookup(hostname)
     }
 
     companion object {
         private const val MEDIA = "application/dns-message"
+        private const val MAX_ANSWER = 65_535
         val QUAD9_BOOTSTRAP: Map<String, List<InetAddress>> =
             mapOf(
                 "dns.quad9.net" to
@@ -92,34 +97,17 @@ class DotResolver(
     private val host: String,
     private val port: Int = 853,
     private val socketFactory: SSLSocketFactory = SSLSocketFactory.getDefault() as SSLSocketFactory,
+    /** Fixed addresses for known servers, as for [DohResolver] (security check L7). */
+    private val bootstrap: Map<String, List<InetAddress>> = DohResolver.QUAD9_BOOTSTRAP,
 ) : UpstreamResolver {
     override suspend fun resolve(query: ByteArray): Outcome<ByteArray> =
         withContext(Dispatchers.IO) {
             try {
                 withTimeout(TIMEOUT_MS.toLong()) {
-                    val plain = java.net.Socket()
-                    plain.connect(InetSocketAddress(host, port), TIMEOUT_MS)
-                    // Wrap with the host name so SNI is sent, then check the certificate name (not only the chain).
-                    (socketFactory.createSocket(plain, host, port, true) as javax.net.ssl.SSLSocket).use { socket ->
-                        socket.soTimeout = TIMEOUT_MS
-                        socket.startHandshake()
-                        if (!javax.net.ssl.HttpsURLConnection.getDefaultHostnameVerifier().verify(
-                                host,
-                                socket.session,
-                            )
-                        ) {
-                            throw javax.net.ssl.SSLPeerUnverifiedException("DoT certificate does not match $host")
-                        }
-                        val out = DataOutputStream(socket.getOutputStream())
-                        out.writeShort(query.size)
-                        out.write(query)
-                        out.flush()
-                        val input = DataInputStream(socket.getInputStream())
-                        val len = input.readUnsignedShort()
-                        if (len > MAX_ANSWER) throw IOException("DoT answer too large")
-                        val answer = ByteArray(len)
-                        input.readFully(answer)
-                        Outcome.Success(answer)
+                    // Security check L7: the plain connection is closed on every error, not only after a good handshake.
+                    connect().use { plain ->
+                        // Wrap with the host name so SNI is sent, then check the certificate name (not only the chain).
+                        exchange(socketFactory.createSocket(plain, host, port, true) as javax.net.ssl.SSLSocket, query)
                     }
                 }
             } catch (e: IOException) {
@@ -131,8 +119,51 @@ class DotResolver(
             }
         }
 
+    /** The first address that answers: the fixed ones for known servers, else what system DNS says. */
+    private fun connect(): java.net.Socket {
+        var failure: IOException? = null
+        for (address in bootstrap[host] ?: InetAddress.getAllByName(host).toList()) {
+            val socket = java.net.Socket()
+            try {
+                socket.connect(InetSocketAddress(address, port), CONNECT_MS)
+                return socket
+            } catch (e: IOException) {
+                socket.close()
+                failure = e
+            }
+        }
+        throw failure ?: IOException("DoT: no address")
+    }
+
+    private fun exchange(
+        tls: javax.net.ssl.SSLSocket,
+        query: ByteArray,
+    ): Outcome<ByteArray> =
+        tls.use { socket ->
+            socket.soTimeout = TIMEOUT_MS
+            socket.startHandshake()
+            if (!javax.net.ssl.HttpsURLConnection.getDefaultHostnameVerifier().verify(
+                    host,
+                    socket.session,
+                )
+            ) {
+                throw javax.net.ssl.SSLPeerUnverifiedException("DoT certificate does not match $host")
+            }
+            val out = DataOutputStream(socket.getOutputStream())
+            out.writeShort(query.size)
+            out.write(query)
+            out.flush()
+            val input = DataInputStream(socket.getInputStream())
+            val len = input.readUnsignedShort()
+            if (len > MAX_ANSWER) throw IOException("DoT answer too large")
+            val answer = ByteArray(len)
+            input.readFully(answer)
+            Outcome.Success(answer)
+        }
+
     private companion object {
         const val TIMEOUT_MS = 5000
+        const val CONNECT_MS = 2500
         const val MAX_ANSWER = 16_384
     }
 }
@@ -184,11 +215,14 @@ object DnsAddress {
     private val ipv4 = Regex("^((25[0-5]|2[0-4]\\d|1?\\d?\\d)\\.){3}(25[0-5]|2[0-4]\\d|1?\\d?\\d)$")
     private val host = Regex("^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,}$")
 
+    /**
+     * Read with OkHttp's own parser, so the check and the connection see the same server (security check L7:
+     * "https://good.com:pw@evil.com" passed as good.com, but OkHttp connects to evil.com).
+     */
     fun validDoh(url: String): Boolean {
-        val u = url.trim().lowercase()
-        if (!u.startsWith("https://")) return false
-        val h = u.removePrefix("https://").substringBefore('/').substringBefore(':')
-        return host.matches(h) || ipv4.matches(h)
+        val u = url.trim().toHttpUrlOrNull() ?: return false
+        if (!u.isHttps || u.username.isNotEmpty() || u.password.isNotEmpty()) return false
+        return host.matches(u.host) || ipv4.matches(u.host)
     }
 
     fun validDot(name: String): Boolean = host.matches(name.trim().lowercase())

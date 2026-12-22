@@ -84,6 +84,9 @@ object IpPacket {
         return UdpPacket(version, src, dst, srcPort, dstPort, p.copyOfRange(offset + 8, offset + udpLen))
     }
 
+    /** IP and UDP header bytes of a reply to [request]. */
+    fun headerSize(request: UdpPacket): Int = if (request.ipVersion == 4) 20 + 8 else 40 + 8
+
     /** Builds the reply packet: addresses and ports swapped, new payload. */
     fun buildReply(
         request: UdpPacket,
