@@ -171,6 +171,8 @@ fun CheckScreen(
         }
         Button(onClick = {
             viewModel.check(text, expand)
+            // The tick counts for this one check only (security check M5).
+            expand = false
         }, enabled = text.isNotBlank(), modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.check_button))
         }

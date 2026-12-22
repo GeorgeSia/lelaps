@@ -4,6 +4,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
@@ -53,6 +55,23 @@ class MainFlowsTest : LelapsUiTest() {
     fun checkTabFindsARealBankSiteSafe() {
         check("https://www.eurobank.gr")
         waitFor(str("check_result_safe"))
+    }
+
+    @Test
+    fun shortLinkTickCountsForOneCheckOnly() {
+        // Security check M5: short links are opened only for the check the user ticked the box for.
+        tab("tab_check")
+        val tick = compose.onNode(SemanticsMatcher.keyIsDefined(SemanticsProperties.ToggleableState))
+        tick.performClick()
+        compose.onNode(hasSetTextAction()).performTextInput("https://www.eurobank.gr")
+        tick.assertIsOn()
+        compose
+            .onNode(
+                hasText(str("check_button")) and hasClickAction() and
+                    !SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab),
+            ).performClick()
+        waitFor(str("check_result_safe"))
+        tick.assertIsOff()
     }
 
     @Test
