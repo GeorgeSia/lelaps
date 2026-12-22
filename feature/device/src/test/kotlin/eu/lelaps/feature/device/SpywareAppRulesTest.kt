@@ -12,7 +12,14 @@ class SpywareAppRulesTest {
         name: Boolean = false,
         cert: Boolean = false,
         stalker: Boolean = false,
-    ) = SpywareRules.match(source, nameOnSpyList = name, certOnSpyList = cert, onStalkerList = stalker)
+        stalkerCert: Boolean = false,
+    ) = SpywareRules.match(
+        source,
+        nameOnSpyList = name,
+        certOnSpyList = cert,
+        nameOnStalkerList = stalker,
+        certOnStalkerList = stalkerCert,
+    )
 
     @Test
     fun `a spyware certificate is spyware outside a store`() {
@@ -34,9 +41,19 @@ class SpywareAppRulesTest {
     }
 
     @Test
-    fun `apps of the phone maker are never matched`() {
-        assertEquals(SpyMatch.NONE, match(InstallSource.PHONE_MAKER, name = true, cert = true))
-        assertEquals(SpyMatch.NONE, match(InstallSource.PHONE_MAKER_SHARED_KEY, stalker = true))
+    fun `apps signed like the phone maker are checked by name only, and only made yellow`() {
+        // Security check L3: leaked maker keys signed malware, so these apps are checked too. Their key may be the
+        // shared system key, which also signs Galaxy Buds: a certificate entry must never flag them.
+        assertEquals(SpyMatch.NONE, match(InstallSource.PHONE_MAKER, cert = true))
+        assertEquals(SpyMatch.NONE, match(InstallSource.PHONE_MAKER_SHARED_KEY, cert = true, stalkerCert = true))
+        assertEquals(SpyMatch.SPYWARE_NAME, match(InstallSource.PHONE_MAKER_SHARED_KEY, name = true))
+        assertEquals(SpyMatch.SPYWARE_NAME, match(InstallSource.PHONE_MAKER, name = true, cert = true))
+        assertEquals(SpyMatch.STALKERWARE, match(InstallSource.PHONE_MAKER_SHARED_KEY, stalker = true))
+    }
+
+    @Test
+    fun `a stalkerware certificate counts outside apps signed like the phone maker`() {
+        assertEquals(SpyMatch.STALKERWARE, match(InstallSource.OTHER, stalkerCert = true))
     }
 
     @Test

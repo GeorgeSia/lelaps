@@ -101,6 +101,51 @@ class AppTrustTest {
     }
 
     @Test
+    fun `shared key maker app put on the phone by hand is a caution with any power`() {
+        // Security check L3: malware signed with a leaked system key and named like a maker app.
+        val v =
+            AuditRules.verdict(
+                InstallSource.PHONE_MAKER_SHARED_KEY,
+                AppPowers(notificationAccess = true, deviceAdmin = true, overlay = true),
+                false,
+                sideloaded = true,
+            )
+        assertEquals(RiskLevel.CAUTION, v.level)
+        assertEquals(
+            listOf(
+                ReasonCode.APP_DEVICE_ADMIN,
+                ReasonCode.APP_NOTIFICATION_ACCESS,
+                ReasonCode.APP_OVERLAY,
+                ReasonCode.APP_NOT_FROM_PLAY,
+            ),
+            v.reasons,
+        )
+        assertEquals(UserAction.REVIEW_APP, v.action)
+        assertEquals(
+            RiskLevel.SAFE,
+            AuditRules.verdict(InstallSource.PHONE_MAKER_SHARED_KEY, AppPowers(), false, sideloaded = true).level,
+        )
+    }
+
+    @Test
+    fun `only clear cases count as put on the phone by hand`() {
+        val preinstalled = setOf("com.android.vending", "com.sec.android.preloadinstaller", "com.android.chrome")
+
+        fun byHand(
+            installing: String?,
+            initiating: String?,
+        ) = MakerTrust.sideloaded(installing, initiating) { it in preinstalled }
+        // A store, the phone's own setup, or no installer at all (Samsung Email on the Fold 3).
+        assertFalse(byHand("com.android.vending", "com.android.vending"))
+        assertFalse(byHand("com.sec.android.preloadinstaller", null))
+        assertFalse(byHand(null, null))
+        // An APK file from a browser, a cable, or another app that installs apps.
+        assertTrue(byHand("com.google.android.packageinstaller", "com.android.chrome"))
+        assertTrue(byHand(null, "com.android.shell"))
+        assertTrue(byHand("com.apk.downloader", "com.apk.downloader"))
+    }
+
+    @Test
     fun `shared key maker app that is known malware is danger`() {
         assertEquals(
             RiskLevel.DANGER,

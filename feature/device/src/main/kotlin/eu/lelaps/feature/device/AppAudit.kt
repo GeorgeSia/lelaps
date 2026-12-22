@@ -116,6 +116,29 @@ object MakerTrust {
         initiating: String?,
     ): String? = if (initiating == null || initiating == installing) installing else initiating
 
+    /**
+     * Security check L3: put on the phone by hand (an APK file through the installer screen, a cable, or another
+     * app that installs apps), not by a store or the phone's own setup. Only clear cases count, so a maker app
+     * that came with the phone (no installer, or a preinstalled one) is not flagged.
+     */
+    fun sideloaded(
+        installing: String?,
+        initiating: String?,
+        isPreinstalled: (String) -> Boolean,
+    ): Boolean {
+        val real = realInstaller(installing, initiating) ?: return false
+        return installing in BY_HAND || real in BY_HAND || !isPreinstalled(real)
+    }
+
+    /** The installer screens and the cable (adb). */
+    private val BY_HAND =
+        setOf(
+            "com.android.shell",
+            "com.android.packageinstaller",
+            "com.google.android.packageinstaller",
+            "com.samsung.android.packageinstaller",
+        )
+
     fun isMakerStore(
         installer: String?,
         makerStores: Set<String>,
@@ -187,9 +210,9 @@ enum class SpyMatch {
     STALKERWARE,
 
     /**
-     * On the spyware list (name or signing key) but installed from Play or a maker store: names there are
-     * unique and stores check apps, so it may be the real app; one wrong list entry must not flag a popular
-     * app for good, so the owner can decide.
+     * On the spyware list (name or signing key) but installed from Play or a maker store, or signed like the
+     * phone maker (name only, security check L3): names there are unique and stores check apps, so it may be the
+     * real app; one wrong list entry must not flag a popular app for good, so the owner can decide.
      */
     SPYWARE_NAME,
 
@@ -214,15 +237,24 @@ object SpywareRules {
         source: InstallSource,
         nameOnSpyList: Boolean,
         certOnSpyList: Boolean,
-        onStalkerList: Boolean,
+        nameOnStalkerList: Boolean,
+        certOnStalkerList: Boolean,
     ): SpyMatch {
-        // A wrong list entry must never flag an app of the phone maker.
-        if (source == InstallSource.PHONE_MAKER || source == InstallSource.PHONE_MAKER_SHARED_KEY) return SpyMatch.NONE
+        if (source == InstallSource.PHONE_MAKER || source == InstallSource.PHONE_MAKER_SHARED_KEY) {
+            // Security check L3: leaked maker keys signed malware, so these apps are checked too, by name only:
+            // their key may be the shared system key, which also signs Galaxy Buds and Watch. Yellow at most, so a
+            // wrong list entry can never make a maker app red.
+            return when {
+                nameOnSpyList -> SpyMatch.SPYWARE_NAME
+                nameOnStalkerList -> SpyMatch.STALKERWARE
+                else -> SpyMatch.NONE
+            }
+        }
         val store = source == InstallSource.PLAY || source == InstallSource.MAKER_STORE
         return when {
             (certOnSpyList || nameOnSpyList) && store -> SpyMatch.SPYWARE_NAME
             certOnSpyList || nameOnSpyList -> SpyMatch.SPYWARE
-            onStalkerList -> SpyMatch.STALKERWARE
+            nameOnStalkerList || certOnStalkerList -> SpyMatch.STALKERWARE
             else -> SpyMatch.NONE
         }
     }
@@ -236,6 +268,8 @@ object AuditRules {
         knownMalware: Boolean,
         userTrusted: Boolean = false,
         spy: SpyMatch = SpyMatch.NONE,
+        /** Put on the phone by hand ([MakerTrust.sideloaded]); only used for apps with the shared system key. */
+        sideloaded: Boolean = false,
     ): Verdict {
         if (knownMalware) {
             return Verdict(RiskLevel.DANGER, listOf(ReasonCode.APP_KNOWN_MALWARE), UserAction.UNINSTALL_APP)
@@ -243,7 +277,7 @@ object AuditRules {
         if (spy == SpyMatch.SPYWARE) {
             return Verdict(RiskLevel.DANGER, listOf(ReasonCode.APP_KNOWN_SPYWARE), UserAction.UNINSTALL_APP)
         }
-        val base = powerVerdict(source, powers, userTrusted)
+        val base = powerVerdict(source, powers, userTrusted, sideloaded)
         val listReason =
             when (spy) {
                 SpyMatch.SPYWARE_NAME -> ReasonCode.APP_SPYWARE_NAME
@@ -259,17 +293,12 @@ object AuditRules {
         source: InstallSource,
         powers: AppPowers,
         userTrusted: Boolean,
+        sideloaded: Boolean,
     ): Verdict {
         if (userTrusted || source == InstallSource.PHONE_MAKER) {
             return Verdict(RiskLevel.SAFE, emptyList(), UserAction.NONE)
         }
-        if (source == InstallSource.PHONE_MAKER_SHARED_KEY) {
-            return if (powers.accessibility) {
-                Verdict(RiskLevel.CAUTION, listOf(ReasonCode.APP_ACCESSIBILITY), UserAction.REVIEW_APP)
-            } else {
-                Verdict(RiskLevel.SAFE, emptyList(), UserAction.NONE)
-            }
-        }
+        if (source == InstallSource.PHONE_MAKER_SHARED_KEY) return sharedKeyVerdict(powers, sideloaded)
         val trustedSource = source == InstallSource.PLAY || source == InstallSource.MAKER_STORE
         val reasons = mutableListOf<ReasonCode>()
         if (powers.accessibility) reasons += ReasonCode.APP_ACCESSIBILITY
@@ -293,6 +322,31 @@ object AuditRules {
                 RiskLevel.SAFE -> UserAction.NONE
             }
         return Verdict(level, if (level == RiskLevel.SAFE) emptyList() else reasons, action)
+    }
+
+    /**
+     * Samsung still signs Buds, Watch and Email with its 2022-leaked system key: they stay safe with notification
+     * access or device admin (Samsung Email), and accessibility is a caution. An app on that key that was put on
+     * the phone by hand is a caution with any power (security check L3: malware signed with a leaked key and
+     * named like a maker app). Never red: people also install real maker apps by hand.
+     */
+    private fun sharedKeyVerdict(
+        powers: AppPowers,
+        sideloaded: Boolean,
+    ): Verdict {
+        val reasons = mutableListOf<ReasonCode>()
+        if (powers.accessibility) reasons += ReasonCode.APP_ACCESSIBILITY
+        if (sideloaded) {
+            if (powers.deviceAdmin) reasons += ReasonCode.APP_DEVICE_ADMIN
+            if (powers.notificationAccess) reasons += ReasonCode.APP_NOTIFICATION_ACCESS
+            if (powers.overlay) reasons += ReasonCode.APP_OVERLAY
+            if (reasons.isNotEmpty()) reasons += ReasonCode.APP_NOT_FROM_PLAY
+        }
+        return if (reasons.isEmpty()) {
+            Verdict(RiskLevel.SAFE, emptyList(), UserAction.NONE)
+        } else {
+            Verdict(RiskLevel.CAUTION, reasons, UserAction.REVIEW_APP)
+        }
     }
 }
 
@@ -335,7 +389,9 @@ class AppAudit(
                     deviceAdmin = pkg in admins,
                     notificationAccess = pkg in listeners,
                 )
-            val installer = installer(pkg)
+            val (installing, initiating) = installers(pkg)
+            val installer = MakerTrust.realInstaller(installing, initiating)
+            val makerStore = MakerTrust.isMakerStore(installer, makerStores) { it in preinstalled }
             val source =
                 MakerTrust.source(
                     isPlay = installer in PLAY_INSTALLERS,
@@ -349,7 +405,7 @@ class AppAudit(
                             makerPrefixes = makerPrefixes,
                             systemUid = info.uid == Process.SYSTEM_UID,
                         ),
-                    isMakerStore = MakerTrust.isMakerStore(installer, makerStores) { it in preinstalled },
+                    isMakerStore = makerStore,
                 )
             val trusted = MakerTrust.isUserTrusted(pkg, keys, trustedApps)
             val bad = malware != null && apkHash(info)?.let { malware.containsHash(it) } == true
@@ -362,7 +418,8 @@ class AppAudit(
                     source = source,
                     nameOnSpyList = nameKey != null && spywareApps.containsExact(nameKey),
                     certOnSpyList = certKeys.any(spywareApps::containsExact),
-                    onStalkerList = (listOfNotNull(nameKey) + certKeys).any(stalkerwareApps::containsExact),
+                    nameOnStalkerList = nameKey != null && stalkerwareApps.containsExact(nameKey),
+                    certOnStalkerList = certKeys.any(stalkerwareApps::containsExact),
                 )
             if (spy != SpyMatch.NONE) Log.w(TAG, "app on a spyware list: $spy")
             AuditedApp(
@@ -373,7 +430,15 @@ class AppAudit(
                 knownMalware = bad,
                 userTrusted = trusted,
                 signer = keys.minOrNull(),
-                verdict = AuditRules.verdict(source, powers, bad, trusted, spy),
+                verdict =
+                    AuditRules.verdict(
+                        source,
+                        powers,
+                        bad,
+                        trusted,
+                        spy,
+                        sideloaded = MakerTrust.sideloaded(installing, initiating) { it in preinstalled },
+                    ),
                 spy = spy,
             )
         }
@@ -416,19 +481,20 @@ class AppAudit(
             pm.getInstalledPackages(flags)
         }
 
-    private fun installer(pkg: String): String? =
+    /** The installing and the initiating package (Android 11+; before, only the installing one). */
+    private fun installers(pkg: String): Pair<String?, String?> =
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 val info = pm.getInstallSourceInfo(pkg)
-                MakerTrust.realInstaller(info.installingPackageName, info.initiatingPackageName)
+                info.installingPackageName to info.initiatingPackageName
             } else {
                 @Suppress("DEPRECATION")
-                pm.getInstallerPackageName(pkg)
+                pm.getInstallerPackageName(pkg) to null
             }
         } catch (_: PackageManager.NameNotFoundException) {
-            null
+            null to null
         } catch (_: IllegalArgumentException) {
-            null
+            null to null
         }
 
     private fun canOverlay(info: ApplicationInfo): Boolean {
