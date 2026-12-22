@@ -37,11 +37,15 @@ class LinkChecker(
     private val context: () -> LinkContext,
     private val expander: ShortLinkExpander? = null,
 ) {
-    suspend fun check(url: FoundUrl): LinkResult {
+    /** [expand]: may open a short link to see where it leads (network; [checkText] limits how many). */
+    suspend fun check(
+        url: FoundUrl,
+        expand: Boolean = true,
+    ): LinkResult {
         val ctx = context()
         val base = checkLocal(url, ctx)
         if (base.level == RiskLevel.DANGER) return LinkResult(url, base.verdict(), brand = base.brand)
-        if (isShortener(url.host, ctx) && expander != null) {
+        if (expand && isShortener(url.host, ctx) && expander != null) {
             val target = expander.expand(url.normalized)?.let(UrlExtractor::parse)
             if (target != null && target.host != url.host) {
                 val t = checkLocal(target, ctx)
@@ -60,7 +64,28 @@ class LinkChecker(
         return LinkResult(url, base.verdict(), brand = base.brand)
     }
 
-    suspend fun checkText(text: String): List<LinkResult> = UrlExtractor.extract(text).take(MAX_LINKS).map { check(it) }
+    /**
+     * Every link of a message, up to [MAX_LINKS]; short links are opened for the first [MAX_EXPANDED] only.
+     * Security check M4: with only 10 checked, a scam link could hide behind 10 harmless ones. Links past the
+     * limit are not checked one by one: the first of them is a caution ("too many links to check them all").
+     */
+    suspend fun checkText(text: String): List<LinkResult> {
+        val links = UrlExtractor.extract(text)
+        val ctx = context()
+        var expanded = 0
+        val checked =
+            links.take(MAX_LINKS).map { url ->
+                val shortLink = isShortener(url.host, ctx)
+                val expand = shortLink && expanded < MAX_EXPANDED
+                if (expand) expanded++
+                check(url, expand)
+            }
+        val rest =
+            links.getOrNull(MAX_LINKS)?.let {
+                LinkResult(it, Verdict(RiskLevel.CAUTION, listOf(ReasonCode.LINK_TOO_MANY), UserAction.DO_NOT_TAP_LINK))
+            }
+        return checked + listOfNotNull(rest)
+    }
 
     private class Signals {
         var level = RiskLevel.SAFE
@@ -152,7 +177,8 @@ class LinkChecker(
 
     private companion object {
         const val DANGER_SCORE = 3
-        const val MAX_LINKS = 10
+        const val MAX_LINKS = 100
+        const val MAX_EXPANDED = 10
         val APP_FILES = listOf(".apk", ".xapk", ".apks")
         val LOGIN_WORDS =
             listOf(

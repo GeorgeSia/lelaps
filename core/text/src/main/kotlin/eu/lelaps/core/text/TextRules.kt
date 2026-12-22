@@ -297,6 +297,7 @@ object MessageVerdict {
             ReasonCode.LINK_NEW_DOMAIN,
             ReasonCode.LINK_SHORTENED_TO_RISKY,
             ReasonCode.LINK_APP_FILE,
+            ReasonCode.LINK_TOO_MANY,
         )
     private const val DANGER_POINTS = 4
     private const val AI_MIN_CONFIDENCE = 0.8f

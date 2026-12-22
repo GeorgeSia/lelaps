@@ -46,6 +46,12 @@ class MessageVerdictTest {
     }
 
     @Test
+    fun `too many links to check is a strong sign`() {
+        // Security check M4: links past the limit are not checked, so they must not pass as safe.
+        assertEquals(RiskLevel.CAUTION, level(match(), listOf(link(ReasonCode.LINK_TOO_MANY))))
+    }
+
+    @Test
     fun `a strong sign needs a request`() {
         assertEquals(RiskLevel.SAFE, level(match(strong = 1)))
         assertEquals(RiskLevel.CAUTION, level(match(strong = 1, asks = true)))

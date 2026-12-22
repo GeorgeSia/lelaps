@@ -53,6 +53,9 @@ enum class ReasonCode {
     /** The link downloads an Android app file (.apk): a strong sign in a message (Phase 22). */
     LINK_APP_FILE,
 
+    /** More links than Lelaps checks in one message (security check M4): a strong sign. */
+    LINK_TOO_MANY,
+
     // Messages
     TEXT_PATTERN_COURIER,
     TEXT_PATTERN_BANK,
