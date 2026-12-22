@@ -32,6 +32,22 @@ object Domains {
         return d
     }
 
+    /**
+     * The name itself if valid, else its longest valid parent: "-x.site.com", "a!b.site.com" or a label over
+     * 63 letters still belong to "site.com". Security check M2: such names were not matched at all, while
+     * scam sites can answer them and some browsers open them. Null when no parent is valid.
+     */
+    fun normalizeOrParent(raw: String): String? {
+        normalize(raw)?.let { return it }
+        var d = raw.trim().trimEnd('.').lowercase()
+        while (true) {
+            val dot = d.indexOf('.')
+            if (dot < 0) return null
+            d = d.substring(dot + 1)
+            normalize(d)?.let { return it }
+        }
+    }
+
     /** "a.b.example.com" -> ["a.b.example.com", "b.example.com", "example.com"] (no bare TLD). */
     fun withParents(domain: String): List<String> {
         val out = ArrayList<String>(4)

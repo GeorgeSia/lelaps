@@ -26,7 +26,7 @@ class DomainMatcher(
     private val spyware: DomainSet = DomainSet.EMPTY,
 ) {
     fun match(rawDomain: String): DomainMatch? {
-        val domain = Domains.normalize(rawDomain) ?: return null
+        val domain = Domains.normalizeOrParent(rawDomain) ?: return null
         if (ownAllowed.match(domain) != null) return null
         spyware.match(domain)?.let { return DomainMatch(BlockCategory.SPYWARE, it) }
         ownBlocked.match(domain)?.let { return DomainMatch(BlockCategory.OWN_BLOCK, it) }
@@ -38,5 +38,5 @@ class DomainMatcher(
     }
 
     fun isTracker(rawDomain: String): Boolean =
-        Domains.normalize(rawDomain)?.let { trackers.match(it) != null } ?: false
+        Domains.normalizeOrParent(rawDomain)?.let { trackers.match(it) != null } ?: false
 }

@@ -127,6 +127,33 @@ class ListsTest {
     }
 
     @Test
+    fun `odd sub-names of a blocked site are blocked too`() {
+        // Security check M2: names that are not valid host names were sent on as if nothing was listed.
+        val matcher =
+            DomainMatcher(
+                threats = DomainSet.of(setOf("evil.com")),
+                trackers = DomainSet.of(setOf("appsflyer.com")),
+                spyware = DomainSet.of(setOf("spy.net")),
+                ownAllowed = DomainSet.of(setOf("ok.evil.com")),
+            )
+        listOf(
+            "-x.appsflyer.com",
+            "x-.appsflyer.com",
+            "a!b.appsflyer.com",
+            "a~.APPSFLYER.com.",
+            "${"x".repeat(64)}.appsflyer.com",
+        )
+            .forEach { assertEquals(it, BlockCategory.TRACKER, matcher.match(it)?.category) }
+        assertEquals(BlockCategory.THREAT, matcher.match("a b.x.-y.evil.com")?.category)
+        assertEquals(BlockCategory.SPYWARE, matcher.match("-.spy.net")?.category)
+        assertTrue(matcher.isTracker("-x.appsflyer.com"))
+        // The allow list still wins, and a name that is odd at its end belongs to no listed site.
+        assertNull(matcher.match("-x.ok.evil.com"))
+        assertNull(matcher.match("evil.com-"))
+        assertNull(matcher.match("-"))
+    }
+
+    @Test
     fun `sites from dangerous messages are held, the allow list still wins`() {
         val matcher =
             DomainMatcher(
