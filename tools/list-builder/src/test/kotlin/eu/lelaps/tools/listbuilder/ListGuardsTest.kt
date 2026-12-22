@@ -2,6 +2,7 @@ package eu.lelaps.tools.listbuilder
 
 import eu.lelaps.core.lists.BloomFile
 import eu.lelaps.core.lists.HashSetFile
+import eu.lelaps.core.lists.ListKind
 import eu.lelaps.core.lists.asDomainSet
 import eu.lelaps.core.rules.EnvelopeSigner
 import eu.lelaps.core.rules.EnvelopeVerifier
@@ -104,6 +105,41 @@ class ListGuardsTest {
             kept.forEach { assertNotNull("$file $it", set.match(it)) }
         }
         assertEquals(4, BloomFile.parse(File(out, "nrd.bloom").readBytes()).count)
+    }
+
+    @Test
+    fun `a whole host that phones already block stays, only a new one is dropped`() {
+        // Hagezi lists some abused hosts whole (glitch.me, za.com), and phones blocked them before the guard.
+        // Keeping those keeps today's blocking; a host that appears overnight (com.gr from a broken source) is
+        // still dropped.
+        val previous = tmp.newFolder("previous")
+        val yesterday = setOf("glitch.me", "za.com", "duckdns.org", "bank.example", "evil.example")
+        HashSetFile.write(File(previous, "threats.bin"), ListKind.THREATS, 2026122100, HashSetFile.hashesOf(yesterday))
+        BloomFile.build(yesterday, 0.01, 2026122100, File(previous, "nrd.bloom"))
+        val repo =
+            repo(
+                "feed.txt" to (yesterday + listOf("com.gr", "co.uk", "github.io")).joinToString("\n"),
+                config =
+                    """
+                    {"outputs":[
+                      {"file":"threats.bin","kind":"THREATS","sources":["file:feed.txt"]},
+                      {"file":"nrd.bloom","kind":"THREATS","format":"bloom","sources":["file:feed.txt"]}],
+                     "neverBlock":["e-banking.bank.example"],
+                     "sharedHosts":["duckdns.org"]}
+                    """,
+            )
+        val out = build(repo, previous = previous)
+
+        val threats = HashSetFile.open(File(out, "threats.bin")).asDomainSet()
+        listOf("app.glitch.me", "shop.za.com", "home.duckdns.org", "evil.example").forEach {
+            assertNotNull(it, threats.match(it))
+        }
+        // New overnight, or above a site that must never be blocked: dropped, even when it was there yesterday.
+        listOf("shop.com.gr", "bbc.co.uk", "a.github.io", "e-banking.bank.example").forEach {
+            assertNull(it, threats.match(it))
+        }
+        // A Bloom filter cannot tell exactly what was there yesterday, so the new sites list never keeps one.
+        assertEquals(1, BloomFile.parse(File(out, "nrd.bloom").readBytes()).count)
     }
 
     @Test

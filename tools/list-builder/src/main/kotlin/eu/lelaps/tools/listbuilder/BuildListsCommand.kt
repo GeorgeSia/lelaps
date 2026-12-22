@@ -7,6 +7,7 @@ import eu.lelaps.core.lists.HashSetFile
 import eu.lelaps.core.lists.ListDiff
 import eu.lelaps.core.lists.ListKind
 import eu.lelaps.core.lists.ListParser
+import eu.lelaps.core.lists.asDomainSet
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import okhttp3.OkHttpClient
@@ -28,8 +29,9 @@ data class ListsConfig(
     val neverFlagApps: List<String> = emptyList(),
     /**
      * Shared hosts and public suffixes (duckdns.org, com.gr, bit.ly): one bad entry for the whole host would block
-     * thousands of unrelated sites, so the host itself is never an entry (names under it still can be). For every
-     * domain list except one with [OutputConfig.keepSharedHosts]; [PublicSuffixes] apply to all of them.
+     * thousands of unrelated sites, so the host itself is never a new entry (names under it still can be). One that
+     * yesterday's list already had stays. For every domain list except one with [OutputConfig.keepSharedHosts];
+     * [PublicSuffixes] apply to all of them.
      */
     val sharedHosts: List<String> = emptyList(),
 )
@@ -52,8 +54,8 @@ data class OutputConfig(
     val exclude: List<String> = emptyList(),
     /**
      * Also drop entries under a neverBlock domain (spyware: an alarm for sub.microsoft.com would scare people).
-     * Threat and tracker lists keep them: phish.blogspot.com is a real entry. Names above a neverBlock domain,
-     * public suffixes and shared hosts are dropped from every domain list.
+     * Threat and tracker lists keep them: phish.blogspot.com is a real entry. Names above a neverBlock domain are
+     * dropped from every domain list, and so are public suffixes and shared hosts that yesterday's list did not have.
      */
     val dropUnderNeverBlock: Boolean = false,
     /**
@@ -209,6 +211,24 @@ object BuildListsCommand {
         return { d -> d in sharedHosts || d in neverOrAbove || PublicSuffixes.covers(d) }
     }
 
+    /**
+     * The [wide] names that yesterday's published list already had: phones block them today, so they stay. The
+     * source chose them on purpose (Hagezi lists some abused hosts whole, such as glitch.me); only a name that
+     * appears overnight, as from a broken source, is dropped (security check M7). Never a name at or above a
+     * site that must never be blocked, and never in a Bloom list, whose filter cannot say exactly what it had.
+     */
+    private fun alreadyBlocked(
+        output: OutputConfig,
+        wide: List<String>,
+        neverBlock: Set<String>,
+        prev: File?,
+    ): Set<String> {
+        if (wide.isEmpty() || prev == null || output.format != "hashset") return emptySet()
+        val published = HashSetFile.open(prev).asDomainSet()
+        val neverOrAbove = neverBlock.flatMapTo(HashSet(), Domains::withParents)
+        return wide.filterTo(HashSet()) { it !in neverOrAbove && published.containsExact(it) }
+    }
+
     /** Yesterday's file, unchanged (same version, so phones that have it download nothing). */
     private fun keepPrevious(
         output: OutputConfig,
@@ -247,11 +267,21 @@ object BuildListsCommand {
         domains -= neverFlag
         if (output.take == "domains") {
             val wide = domains.filter(tooWide(neverBlock, if (output.keepSharedHosts) emptySet() else sharedHosts))
-            if (wide.isNotEmpty()) {
-                println("  ${output.file}: dropped ${wide.size} public suffixes, shared hosts or never-block parents:")
-                println("    ${wide.sorted().take(LOGGED_NAMES)}")
+            val kept = alreadyBlocked(output, wide, neverBlock, prev)
+            if (kept.isNotEmpty()) {
+                println(
+                    "  ${output.file}: kept ${kept.size} public suffixes or shared hosts that phones already block:",
+                )
+                println("    ${kept.sorted().take(LOGGED_NAMES)}")
             }
-            domains -= wide.toSet()
+            val dropped = wide.filterNot { it in kept }
+            if (dropped.isNotEmpty()) {
+                println(
+                    "  ${output.file}: dropped ${dropped.size} public suffixes, shared hosts or never-block parents:",
+                )
+                println("    ${dropped.sorted().take(LOGGED_NAMES)}")
+            }
+            domains -= dropped.toSet()
         }
         if (output.dropUnderNeverBlock) {
             val under = domains.filter { d -> neverBlock.any { d.endsWith(".$it") } }
