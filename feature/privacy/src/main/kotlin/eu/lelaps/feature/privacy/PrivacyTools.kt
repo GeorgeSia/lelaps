@@ -169,30 +169,49 @@ object PhotoCleaner {
         // Only content:// from other apps; never file:// (could point at our own private files).
         if (source.scheme != ContentResolver.SCHEME_CONTENT || isOwn(context, source.authority)) return null
         val dir = File(context.cacheDir, "clean").apply { mkdirs() }
-        val target = File(dir, "photo_${System.nanoTime()}_$index.jpg")
-        return try {
+        val name = "photo_${System.nanoTime()}_$index"
+        val raw = File(dir, "$name.raw")
+        var target: File? = null
+        try {
             val copied =
                 context.contentResolver.openInputStream(source)?.use { input ->
-                    target.outputStream().use { copyAtMost(input, it, maxBytes) }
+                    raw.outputStream().use { copyAtMost(input, it, maxBytes) }
                 }
-            if (copied != true) {
-                target.delete()
-                return null
+            // L6: the file's own bytes say its format, never its name or type; unknown formats are not cleaned.
+            val format = if (copied == true) raw.inputStream().use { ImageScrubber.formatOf(it) } else null
+            if (format != null) {
+                val out = File(dir, "$name.${format.extension}").also { target = it }
+                if (raw.inputStream().use { ImageScrubber.scrub(it, out, format) }) {
+                    if (format == ImageScrubber.Format.JPEG) removeTags(out)
+                    return out
+                }
             }
-            val exif = ExifInterface(target)
-            TAGS_TO_REMOVE.forEach { exif.setAttribute(it, null) }
-            // The embedded thumbnail can hold the uncropped photo: remove it.
-            exif.setAttribute(ExifInterface.TAG_JPEG_INTERCHANGE_FORMAT, null)
-            exif.setAttribute(ExifInterface.TAG_JPEG_INTERCHANGE_FORMAT_LENGTH, null)
-            exif.saveAttributes()
-            target
         } catch (e: Exception) {
             // Refused, broken, too big, or a format we cannot clean. No address or file name in the log.
             Log.w(TAG, "photo not cleaned: ${e.javaClass.simpleName}")
-            target.delete()
-            null
+        } finally {
+            raw.delete()
         }
+        target?.delete()
+        return null
     }
+
+    private fun removeTags(file: File) {
+        val exif = ExifInterface(file)
+        TAGS_TO_REMOVE.forEach { exif.setAttribute(it, null) }
+        // The embedded thumbnail can hold the uncropped photo: remove it.
+        exif.setAttribute(ExifInterface.TAG_JPEG_INTERCHANGE_FORMAT, null)
+        exif.setAttribute(ExifInterface.TAG_JPEG_INTERCHANGE_FORMAT_LENGTH, null)
+        exif.saveAttributes()
+    }
+
+    /** One type for the share sheet: "image/jpeg" when all are JPEG. */
+    fun mimeOf(cleaned: List<Uri>): String =
+        cleaned
+            .map { uri -> ImageScrubber.Format.entries.firstOrNull { uri.path.orEmpty().endsWith(".${it.extension}") } }
+            .distinct()
+            .singleOrNull()
+            ?.mime ?: "image/*"
 
     /** An address of Lelaps itself ("10@" is another user's copy of the same provider). */
     private fun isOwn(

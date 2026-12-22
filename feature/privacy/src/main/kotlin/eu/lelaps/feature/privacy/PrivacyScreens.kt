@@ -446,7 +446,7 @@ class PhotoCleanActivity : AppCompatActivity() {
                 Intent(Intent.ACTION_SEND).putExtra(Intent.EXTRA_STREAM, list.first())
             } else {
                 Intent(Intent.ACTION_SEND_MULTIPLE).putParcelableArrayListExtra(Intent.EXTRA_STREAM, ArrayList(list))
-            }.setType("image/jpeg").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }.setType(PhotoCleaner.mimeOf(list)).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         startActivity(Intent.createChooser(send, null))
         finish()
     }

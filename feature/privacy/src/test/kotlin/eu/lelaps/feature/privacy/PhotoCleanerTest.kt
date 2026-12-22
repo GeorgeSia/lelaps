@@ -3,6 +3,8 @@ package eu.lelaps.feature.privacy
 import android.net.Uri
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -47,6 +49,50 @@ class PhotoCleanerTest {
             shadowOf(app.contentResolver).registerInputStream(uri, ByteArrayInputStream(TINY_JPEG))
             assertNull(address, PhotoCleaner.cleanFile(app, uri, 0))
         }
+    }
+
+    @Test
+    fun `a cleaned photo keeps no place names, comments or attached video`() {
+        // Security check L6: ExifInterface alone left IPTC, comments and data after the picture.
+        fun text(t: String) = t.toByteArray(Charsets.ISO_8859_1)
+        val iptc = text("Photoshop 3.0\u00008BIM Thessaloniki")
+        val comment = text("my home")
+        val photo =
+            byteArrayOf(
+                0xFF.toByte(),
+                0xD8.toByte(),
+                0xFF.toByte(),
+                0xED.toByte(),
+                0,
+                (iptc.size + 2).toByte(),
+            ) + iptc +
+                byteArrayOf(0xFF.toByte(), 0xFE.toByte(), 0, (comment.size + 2).toByte()) + comment +
+                TINY_JPEG.copyOfRange(2, TINY_JPEG.size) + text("ftypmp4 video, Athens")
+        val uri = Uri.parse("content://other.app.photos/motion.jpg")
+        shadowOf(app.contentResolver).registerInputStream(uri, ByteArrayInputStream(photo))
+        val file = PhotoCleaner.cleanFile(app, uri, 0)!!
+        val out = String(file.readBytes(), Charsets.ISO_8859_1)
+        listOf("Thessaloniki", "my home", "Athens", "ftyp").forEach { assertFalse(it, it in out) }
+        assertTrue(file.name.endsWith(".jpg"))
+        assertTrue(out.endsWith("\u00FF\u00D9"))
+    }
+
+    @Test
+    fun `the cleaned copy is named after what the file really is`() {
+        val png =
+            byteArrayOf(0x89.toByte(), 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A) +
+                byteArrayOf(0, 0, 0, 0) + "IEND".toByteArray() + byteArrayOf(0, 0, 0, 0)
+        val uri = Uri.parse("content://other.app.photos/looks-like.jpg")
+        shadowOf(app.contentResolver).registerInputStream(uri, ByteArrayInputStream(png))
+        assertTrue(PhotoCleaner.cleanFile(app, uri, 0)!!.name.endsWith(".png"))
+        val gif = Uri.parse("content://other.app.photos/a.gif")
+        shadowOf(app.contentResolver).registerInputStream(gif, ByteArrayInputStream("GIF89a....".toByteArray()))
+        assertNull(PhotoCleaner.cleanFile(app, gif, 1))
+        assertEquals(
+            "image/*",
+            PhotoCleaner.mimeOf(listOf(Uri.parse("content://x/a.jpg"), Uri.parse("content://x/b.png"))),
+        )
+        assertEquals("image/jpeg", PhotoCleaner.mimeOf(listOf(Uri.parse("content://x/a.jpg"))))
     }
 
     @Test
