@@ -78,6 +78,8 @@ fun FindingCard(
                     primary?.let {
                         Button(
                             onClick = it.onClick,
+                            // Security check L7: "I trust this app" and similar choices ignore taps through overlays.
+                            modifier = Modifier.ignoreObscuredTouches(),
                             colors =
                                 ButtonDefaults.buttonColors(
                                     containerColor = risk.main(level),
@@ -85,7 +87,11 @@ fun FindingCard(
                                 ),
                         ) { Text(it.label) }
                     }
-                    secondary.forEach { OutlinedButton(onClick = it.onClick) { Text(it.label) } }
+                    secondary.forEach {
+                        OutlinedButton(onClick = it.onClick, modifier = Modifier.ignoreObscuredTouches()) {
+                            Text(it.label)
+                        }
+                    }
                 }
             }
         }

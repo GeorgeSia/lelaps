@@ -64,6 +64,7 @@ import eu.lelaps.core.rules.CollectedData
 import eu.lelaps.core.rules.TrackerKind
 import eu.lelaps.core.ui.components.CardButton
 import eu.lelaps.core.ui.components.FindingCard
+import eu.lelaps.core.ui.components.ignoreObscuredTouches
 import eu.lelaps.core.ui.status.openSafely
 import eu.lelaps.feature.dns.R
 import eu.lelaps.feature.dns.engine.DnsPresets
@@ -150,7 +151,12 @@ private fun SwitchRow(
 ) {
     Row(Modifier.fillMaxWidth().padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(stringResource(label), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
-        Switch(checked = checked, onCheckedChange = onChange, enabled = enabled)
+        Switch(
+            checked = checked,
+            onCheckedChange = onChange,
+            modifier = Modifier.ignoreObscuredTouches(),
+            enabled = enabled,
+        )
     }
 }
 
@@ -393,7 +399,11 @@ fun AdvancedDnsScreen(viewModel: AdvancedDnsViewModel = hiltViewModel()) {
         items(s.customLists, key = { "list:" + it.url }) { list ->
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(list.url, Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
-                Switch(checked = list.enabled, onCheckedChange = { viewModel.toggleList(list.url, it) })
+                Switch(
+                    checked = list.enabled,
+                    onCheckedChange = { viewModel.toggleList(list.url, it) },
+                    modifier = Modifier.ignoreObscuredTouches(),
+                )
                 IconButton(onClick = { viewModel.removeList(list.url) }) {
                     Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.adv_remove))
                 }
@@ -586,6 +596,7 @@ private fun RadioRow(
     Row(
         Modifier
             .fillMaxWidth()
+            .ignoreObscuredTouches()
             .selectable(selected = selected, onClick = onClick, role = Role.RadioButton)
             .padding(vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,

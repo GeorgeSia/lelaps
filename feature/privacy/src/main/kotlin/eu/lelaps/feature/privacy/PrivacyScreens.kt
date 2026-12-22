@@ -61,6 +61,7 @@ import eu.lelaps.core.data.rules.RulesProvider
 import eu.lelaps.core.rules.TrackerCompany
 import eu.lelaps.core.rules.localized
 import eu.lelaps.core.ui.components.AlertCard
+import eu.lelaps.core.ui.components.ignoreObscuredTouches
 import eu.lelaps.core.ui.theme.LelapsTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -333,7 +334,10 @@ private fun Choice(
 ) {
     // QA B9: the whole row (label too) selects the option.
     Row(
-        Modifier.selectable(selected = selected, onClick = onClick, role = Role.RadioButton).padding(vertical = 4.dp),
+        Modifier
+            .ignoreObscuredTouches()
+            .selectable(selected = selected, onClick = onClick, role = Role.RadioButton)
+            .padding(vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         RadioButton(selected = selected, onClick = null)

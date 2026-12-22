@@ -43,6 +43,7 @@ import eu.lelaps.core.data.settings.CallResponse
 import eu.lelaps.core.data.settings.LinkResponse
 import eu.lelaps.core.data.settings.MessageResponse
 import eu.lelaps.core.data.settings.ResponseSettings
+import eu.lelaps.core.ui.components.ignoreObscuredTouches
 import eu.lelaps.core.ui.status.SetupStep
 import eu.lelaps.core.ui.R as UiR
 
@@ -59,6 +60,7 @@ fun <T> RadioGroup(
             Row(
                 Modifier
                     .fillMaxWidth()
+                    .ignoreObscuredTouches()
                     .selectable(selected = value == selected, onClick = { onSelect(value) }, role = Role.RadioButton)
                     .padding(vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -104,6 +106,7 @@ fun CountryChoice(
                         Row(
                             Modifier
                                 .fillMaxWidth()
+                                .ignoreObscuredTouches()
                                 .selectable(
                                     selected = value == selected,
                                     onClick = {
