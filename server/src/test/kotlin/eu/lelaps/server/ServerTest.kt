@@ -35,36 +35,56 @@ import java.util.UUID
 class ServerTest {
     private val admin = "x".repeat(40)
     private var now = 1_800_000_000_000L
+    private val hour = 60L * 60 * 1000
     private lateinit var dir: File
+    private lateinit var store: Store
     private lateinit var deps: Deps
     private val keys = EnvelopeSigner.generateKeyPair()
+    private var decodes = 0
+    private var lastSender = 0
+
+    /** Counts the calls that would go to Google. */
+    private val decoder =
+        object : IntegrityDecoder {
+            private val local = LocalTestDecoder("eu.lelaps.app") { now }
+
+            override suspend fun decode(token: String) = local.decode(token).also { decodes++ }
+        }
 
     @Before
     fun setUp() {
         dir = Files.createTempDirectory("lelaps-server").toFile()
+        store = Store.open(File(dir, "db.sqlite"))
+    }
+
+    @After
+    fun tearDown() {
+        store.close()
+        dir.deleteRecursively()
+    }
+
+    /** Requests come through the HTTPS proxy at 10.9.0.1 (trusted), which names the sender in X-Forwarded-For. */
+    private fun app(
+        limits: GuardLimits = GuardLimits(),
+        peer: String = "10.9.0.1",
+        block: suspend ApplicationTestBuilder.() -> Unit,
+    ) = testApplication {
         deps =
             Deps(
-                store = Store.open(File(dir, "db.sqlite")),
-                decoder = LocalTestDecoder("eu.lelaps.app") { now },
+                store = store,
+                decoder = decoder,
                 policy = IntegrityPolicy("eu.lelaps.app", emptySet()),
                 reporters = ReporterKeys(ByteArray(32) { 3 }),
                 exporter = Exporter(EnvelopeSigner("t1", keys.first), File(dir, "export")),
                 adminToken = admin,
                 clock = { now },
+                senders = SenderNetworks(IpRange.parseList("10.9.0.0/16")!!),
+                guard = Guard({ now }, limits),
+                peer = { peer },
             )
+        application { lelaps(deps) }
+        block()
     }
-
-    @After
-    fun tearDown() {
-        deps.store.close()
-        dir.deleteRecursively()
-    }
-
-    private fun app(block: suspend ApplicationTestBuilder.() -> Unit) =
-        testApplication {
-            application { lelaps(deps) }
-            block()
-        }
 
     private fun report(
         number: String = "+306912345678",
@@ -74,12 +94,15 @@ class ServerTest {
         appId: String = UUID.randomUUID().toString(),
     ) = ReportRequest(number, reason, company, country, appId)
 
+    /** Each report comes from another network unless [from] says otherwise. */
     private suspend fun HttpClient.send(
         r: ReportRequest,
         token: String = "local-test:" + r.requestHash(),
+        from: String = "192.0.2.${++lastSender}",
     ): HttpResponse =
         post("/v1/reports") {
             header("X-Integrity-Token", token)
+            header("X-Forwarded-For", from)
             contentType(ContentType.Application.Json)
             setBody(Json.encodeToString(ReportRequest.serializer(), r))
         }
@@ -144,8 +167,94 @@ class ServerTest {
                 HttpStatusCode.TooManyRequests,
                 client.send(report(number = "+306919999999", appId = id)).status,
             )
+            assertEquals("the 11th is refused before Play Integrity", 10, decodes)
             now += 25L * 60 * 60 * 1000
             assertEquals(HttpStatusCode.Accepted, client.send(report(number = "+306919999999", appId = id)).status)
+        }
+
+    @Test
+    fun `three app ids from one network count as one phone`() =
+        app {
+            repeat(3) { assertEquals(HttpStatusCode.Accepted, client.send(report(), from = "198.51.100.7").status) }
+            client.export()
+            assertNull(client.list("numbers-30.bin")?.find("+306912345678"))
+            client.send(report(), from = "198.51.100.8")
+            client.send(report(), from = "2001:db8:1:2::5")
+            client.export()
+            assertNotNull(client.list("numbers-30.bin")!!.find("+306912345678"))
+        }
+
+    @Test
+    fun `a token works only once`() =
+        app {
+            val r = report()
+            assertEquals(HttpStatusCode.Accepted, client.send(r).status)
+            assertEquals(HttpStatusCode.Unauthorized, client.send(r).status)
+            assertEquals(1, decodes)
+        }
+
+    @Test
+    fun `odd tokens are refused without asking Google`() =
+        app {
+            assertEquals(HttpStatusCode.Unauthorized, client.send(report(), token = "a b").status)
+            assertEquals(HttpStatusCode.Unauthorized, client.send(report(), token = "x".repeat(8193)).status)
+            assertEquals(0, decodes)
+        }
+
+    @Test
+    fun `a big request is refused unread`() =
+        app {
+            val res =
+                client.post("/v1/reports") {
+                    header("X-Integrity-Token", "local-test:x")
+                    contentType(ContentType.Application.Json)
+                    setBody("{\"number\":\"" + "1".repeat(5000) + "\"}")
+                }
+            assertEquals(HttpStatusCode.PayloadTooLarge, res.status)
+            assertEquals(0, decodes)
+            val admin =
+                client.post("/admin/remove") {
+                    bearerAuth(admin)
+                    contentType(ContentType.Application.Json)
+                    setBody("{\"number\":\"+306912345678\",\"pad\":\"" + "x".repeat(5000) + "\"}")
+                }
+            assertEquals(HttpStatusCode.BadRequest, admin.status)
+        }
+
+    @Test
+    fun `a flood from one network stops before Play Integrity`() =
+        app {
+            val codes = (1..25).map { client.send(report(), token = "fake-$it", from = "203.0.113.66").status }
+            assertEquals(List(20) { HttpStatusCode.Unauthorized } + List(5) { HttpStatusCode.TooManyRequests }, codes)
+            assertEquals(20, decodes)
+            assertEquals(HttpStatusCode.Accepted, client.send(report(), from = "203.0.113.67").status)
+            now += hour
+            assertEquals(HttpStatusCode.Accepted, client.send(report(), from = "203.0.113.66").status)
+        }
+
+    @Test
+    fun `Integrity checks stop at the daily budget`() =
+        app(GuardLimits(checksPerDay = 2)) {
+            repeat(2) { assertEquals(HttpStatusCode.Accepted, client.send(report()).status) }
+            assertEquals(HttpStatusCode.ServiceUnavailable, client.send(report()).status)
+            assertEquals(2, decodes)
+            now += 24 * hour
+            assertEquals(HttpStatusCode.Accepted, client.send(report()).status)
+        }
+
+    @Test
+    fun `one network sends a few reports a day`() =
+        app(GuardLimits(reportsPerDay = 3)) {
+            val codes = (1..4).map { client.send(report(number = "+30691000000$it"), from = "203.0.113.70").status }
+            assertEquals(List(3) { HttpStatusCode.Accepted } + HttpStatusCode.TooManyRequests, codes)
+        }
+
+    @Test
+    fun `a direct connection cannot choose its sender`() =
+        app(GuardLimits(reportsPerDay = 2), peer = "203.0.113.5") {
+            // A new made-up X-Forwarded-For each time: not from the trusted proxy, so the connection's address counts.
+            val codes = (1..3).map { client.send(report(number = "+30691000000$it")).status }
+            assertEquals(List(2) { HttpStatusCode.Accepted } + HttpStatusCode.TooManyRequests, codes)
         }
 
     @Test

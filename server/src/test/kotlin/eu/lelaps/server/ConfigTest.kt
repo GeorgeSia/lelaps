@@ -52,6 +52,7 @@ class ConfigTest {
                 "LELAPS_INTEGRITY" to "google",
                 "LELAPS_GOOGLE_CREDENTIALS" to credentials.path,
                 "LELAPS_SIGNING_KEY_ID" to keyId,
+                "LELAPS_TRUSTED_PROXIES" to "172.16.0.0/12",
             )
     }
 
@@ -60,5 +61,26 @@ class ConfigTest {
         assertTrue(Config.fromEnv(production("srv1")) is Outcome.Success)
         assertTrue(Config.fromEnv(production("dev1")) is Outcome.Failure)
         assertTrue(Config.fromEnv(production("rel1")) is Outcome.Failure)
+    }
+
+    @Test
+    fun `production must name the HTTPS proxy`() {
+        assertTrue(Config.fromEnv(production("srv1") - "LELAPS_TRUSTED_PROXIES") is Outcome.Failure)
+        val none = Config.fromEnv(production("srv1") + ("LELAPS_TRUSTED_PROXIES" to "none"))
+        assertEquals(emptyList<IpRange>(), (none as Outcome.Success).value.trustedProxies)
+        assertTrue((Config.fromEnv(production("srv1")) as Outcome.Success).value.onePhonePerNetwork)
+        assertTrue(Config.fromEnv(base + ("LELAPS_TRUSTED_PROXIES" to "caddy")) is Outcome.Failure)
+        val local = (Config.fromEnv(base) as Outcome.Success).value
+        assertEquals(emptyList<IpRange>(), local.trustedProxies)
+        assertTrue("local tests send from one computer", !local.onePhonePerNetwork)
+    }
+
+    @Test
+    fun `daily Integrity budget stays below Google's quota`() {
+        assertEquals(8000, (Config.fromEnv(base) as Outcome.Success).value.integrityDailyMax)
+        val set = Config.fromEnv(base + ("LELAPS_INTEGRITY_DAILY_MAX" to "500"))
+        assertEquals(500, (set as Outcome.Success).value.integrityDailyMax)
+        assertTrue(Config.fromEnv(base + ("LELAPS_INTEGRITY_DAILY_MAX" to "0")) is Outcome.Failure)
+        assertTrue(Config.fromEnv(base + ("LELAPS_INTEGRITY_DAILY_MAX" to "many")) is Outcome.Failure)
     }
 }

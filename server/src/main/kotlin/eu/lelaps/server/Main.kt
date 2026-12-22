@@ -53,6 +53,15 @@ fun main() {
             exporter = Exporter(EnvelopeSigner(config.signingKeyId, config.signingKey), File(config.dataDir, "export")),
             adminToken = config.adminToken,
             clock = Clock.SYSTEM,
+            senders = SenderNetworks(config.trustedProxies),
+            guard =
+                Guard(
+                    Clock.SYSTEM,
+                    GuardLimits(
+                        checksPerDay = config.integrityDailyMax,
+                        onePhonePerNetwork = config.onePhonePerNetwork,
+                    ),
+                ),
         )
     embeddedServer(Netty, port = config.port) {
         lelaps(deps)

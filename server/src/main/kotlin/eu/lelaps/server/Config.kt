@@ -21,12 +21,19 @@ class Config(
     val packageName: String,
     val certificates: Set<String>,
     val port: Int,
+    /** The HTTPS proxy in front (Caddy): only from there is X-Forwarded-For believed. Empty = no proxy. */
+    val trustedProxies: List<IpRange>,
+    /** Play Integrity checks per day for everyone together (Google's quota is 10,000 unless raised). */
+    val integrityDailyMax: Int,
+    /** Production: reports of one number from one network count as one phone a day (see [Guard]). */
+    val onePhonePerNetwork: Boolean,
 ) {
     companion object {
         private const val MIN_SECRET_BYTES = 32
         private const val ED25519_KEY_BYTES = 32
         private const val MIN_ADMIN_TOKEN = 32
         private const val DEFAULT_PORT = 8080
+        private const val DEFAULT_INTEGRITY_DAILY_MAX = 8000
 
         @Suppress("CyclomaticComplexMethod", "ReturnCount")
         fun fromEnv(env: Map<String, String>): Outcome<Config> {
@@ -66,6 +73,17 @@ class Config(
                 return fail("LELAPS_GOOGLE_CREDENTIALS: service account JSON file")
             }
             val port = env["LELAPS_PORT"]?.toIntOrNull() ?: DEFAULT_PORT
+            // Production runs behind Caddy: without its addresses every sender would share the proxy's limits.
+            val proxiesText = env["LELAPS_TRUSTED_PROXIES"]
+            if (production && proxiesText.isNullOrBlank()) {
+                return fail("LELAPS_TRUSTED_PROXIES: Caddy's addresses (compose: 172.16.0.0/12) or none")
+            }
+            val proxies =
+                IpRange.parseList(proxiesText.orEmpty())
+                    ?: return fail("LELAPS_TRUSTED_PROXIES: addresses or ranges like 172.16.0.0/12, comma separated")
+            val dailyText = env["LELAPS_INTEGRITY_DAILY_MAX"]
+            val dailyMax = if (dailyText == null) DEFAULT_INTEGRITY_DAILY_MAX else dailyText.toIntOrNull() ?: 0
+            if (dailyMax < 1) return fail("LELAPS_INTEGRITY_DAILY_MAX: a whole number from 1")
             return Outcome.Success(
                 Config(
                     production = production,
@@ -85,6 +103,9 @@ class Config(
                             .filter { it.isNotEmpty() }
                             .toSet(),
                     port = port,
+                    trustedProxies = proxies,
+                    integrityDailyMax = dailyMax,
+                    onePhonePerNetwork = production,
                 ),
             )
         }
