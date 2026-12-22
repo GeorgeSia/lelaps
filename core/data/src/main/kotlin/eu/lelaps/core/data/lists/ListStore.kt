@@ -52,6 +52,11 @@ data class ListSnapshot(
     val stalkerwareApps: DomainSet = DomainSet.EMPTY,
     /** Changes when an app list changes, so installed apps are checked again (Phase 32). */
     val appListsVersion: Long = 0,
+    /**
+     * How fresh the lists are (security check L2): the newest of the last complete update and the threat list,
+     * as `yyyyMMddHH`. It stays old while downloads fail.
+     */
+    val updatedVersion: Long = 0,
 )
 
 @Serializable
@@ -151,6 +156,7 @@ class ListStore(
                         spywareApps = spywareApps?.asDomainSet() ?: DomainSet.EMPTY,
                         stalkerwareApps = stalkerwareApps?.asDomainSet() ?: DomainSet.EMPTY,
                         appListsVersion = (spywareApps?.version ?: 0) * 31 + (stalkerwareApps?.version ?: 0),
+                        updatedVersion = maxOf(lastManifestVersion(), threats?.version ?: 0),
                     )
                 state.value = snap
                 snap
@@ -168,6 +174,10 @@ class ListStore(
         val downloaded = File(dir, name).takeIf { it.isFile }?.let(::openSet)?.takeIf { it.kind == kind }
         return downloaded ?: builtIn(name)?.let(::openSet)?.takeIf { it.kind == kind }
     }
+
+    /** The manifest of the last update where every file arrived; 0 before the first one. */
+    private fun lastManifestVersion(): Long =
+        File(dir, MANIFEST_VERSION).takeIf { it.isFile }?.readText()?.trim()?.toLongOrNull() ?: 0L
 
     /** Copies a built-in list from assets once (mmap needs a real file). */
     private fun builtIn(name: String): File? {
@@ -228,8 +238,8 @@ class ListStore(
                     return@withContext false
                 }
             // Never accept an older manifest than the last one (replay / downgrade of the threat list).
-            val versionFile = File(dir, "manifest.version")
-            val lastVersion = versionFile.takeIf { it.isFile }?.readText()?.trim()?.toLongOrNull() ?: 0L
+            val versionFile = File(dir, MANIFEST_VERSION)
+            val lastVersion = lastManifestVersion()
             if (manifest.version < lastVersion) {
                 Log.w(TAG, "older manifest rejected")
                 return@withContext false
@@ -348,6 +358,7 @@ class ListStore(
 
     companion object {
         private const val TAG = "ListStore"
+        private const val MANIFEST_VERSION = "manifest.version"
         const val THREATS = "threats.bin"
         const val THREATS_MEDIUM = "threats-medium.bin"
         const val TRACKERS = "trackers.bin"

@@ -2,6 +2,7 @@ package eu.lelaps.core.lists
 
 import java.time.DateTimeException
 import java.time.LocalDate
+import java.time.temporal.ChronoUnit
 
 /** List files carry their build time as `yyyyMMddHH` (tools/list-builder). */
 object ListVersion {
@@ -14,4 +15,18 @@ object ListVersion {
             null
         }
     }
+
+    /**
+     * Security check L2: the phone ran for days on old lists while downloads failed, with nothing on screen.
+     * The number of days when the lists are older than [STALE_AFTER_DAYS], else null.
+     */
+    fun staleDays(
+        version: Long,
+        today: LocalDate,
+    ): Long? {
+        val built = date(version) ?: return null
+        return ChronoUnit.DAYS.between(built, today).takeIf { it > STALE_AFTER_DAYS }
+    }
+
+    const val STALE_AFTER_DAYS = 3L
 }

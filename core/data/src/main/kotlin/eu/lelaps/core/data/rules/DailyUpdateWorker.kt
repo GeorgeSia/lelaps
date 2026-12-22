@@ -5,7 +5,9 @@ import androidx.hilt.work.HiltWorker
 import androidx.work.Constraints
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.ExistingWorkPolicy
 import androidx.work.NetworkType
+import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
@@ -54,6 +56,7 @@ class DailyUpdateWorker
             private const val TAG = "DailyUpdate"
             private const val MAX_RETRIES = 3
             private const val WORK_NAME = "daily-update"
+            private const val NOW_NAME = "daily-update-now"
 
             fun schedule(context: Context) {
                 val request =
@@ -68,6 +71,15 @@ class DailyUpdateWorker
                 WorkManager
                     .getInstance(context)
                     .enqueueUniquePeriodicWork(WORK_NAME, ExistingPeriodicWorkPolicy.KEEP, request)
+            }
+
+            /** "Update now" (security check L2): one run as soon as there is a network; taps while it waits add nothing. */
+            fun runNow(context: Context) {
+                val request =
+                    OneTimeWorkRequestBuilder<DailyUpdateWorker>()
+                        .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
+                        .build()
+                WorkManager.getInstance(context).enqueueUniqueWork(NOW_NAME, ExistingWorkPolicy.KEEP, request)
             }
         }
     }

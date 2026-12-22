@@ -9,11 +9,19 @@ import android.net.VpnService
 import android.provider.Settings
 import dagger.hilt.android.AndroidEntryPoint
 import dagger.hilt.android.qualifiers.ApplicationContext
+import eu.lelaps.core.common.Clock
 import eu.lelaps.core.common.RiskLevel
+import eu.lelaps.core.data.lists.ListSnapshot
+import eu.lelaps.core.data.lists.ListStore
+import eu.lelaps.core.data.rules.DailyUpdateWorker
 import eu.lelaps.core.data.settings.SettingsRepository
+import eu.lelaps.core.lists.ListVersion
 import eu.lelaps.core.ui.status.ComponentStatus
+import eu.lelaps.core.ui.status.Finding
+import eu.lelaps.core.ui.status.FindingAction
 import eu.lelaps.core.ui.status.ProtectionComponent
 import eu.lelaps.core.ui.status.SetupStep
+import eu.lelaps.core.ui.status.UiText
 import eu.lelaps.feature.dns.R
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -23,6 +31,8 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import java.time.Instant
+import java.time.ZoneOffset
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -114,17 +124,19 @@ class VpnSetupStep(
 class WebProtectionComponent(
     private val holder: DnsStatusHolder,
     private val settings: SettingsRepository,
+    private val lists: ListStore,
+    private val clock: Clock,
 ) : ProtectionComponent {
     override val order = 10
     override val title = R.string.dns_component_title
     override val route = eu.lelaps.feature.dns.ui.DnsRoutes.ADVANCED
 
     override val status: Flow<ComponentStatus> =
-        combine(holder.status, settings.settings) { s, prefs ->
+        combine(holder.status, settings.settings, lists.snapshot) { s, prefs, snap ->
             val on = prefs.webProtection
             when {
                 !on -> ComponentStatus(RiskLevel.CAUTION, R.string.dns_status_off)
-                s == DnsStatus.RUNNING -> ComponentStatus(RiskLevel.SAFE, R.string.dns_status_running)
+                s == DnsStatus.RUNNING -> running(snap)
                 s == DnsStatus.PAUSED && prefs.pausedNetwork != null ->
                     ComponentStatus(RiskLevel.CAUTION, R.string.dns_status_paused_network)
                 s == DnsStatus.PAUSED -> ComponentStatus(RiskLevel.CAUTION, R.string.dns_status_paused)
@@ -165,6 +177,30 @@ class WebProtectionComponent(
                     )
             }
         }
+
+    /** Security check L2: running on lists that stopped updating is said on Home, with "Update now". */
+    private fun running(snap: ListSnapshot): ComponentStatus {
+        val today = Instant.ofEpochMilli(clock.nowMillis()).atZone(ZoneOffset.UTC).toLocalDate()
+        val days =
+            ListVersion.staleDays(snap.updatedVersion, today)
+                ?: return ComponentStatus(RiskLevel.SAFE, R.string.dns_status_running)
+        val update = { activity: Activity -> DailyUpdateWorker.runNow(activity) }
+        return ComponentStatus(
+            RiskLevel.CAUTION,
+            R.string.dns_status_lists_old,
+            update,
+            R.string.dns_fix_update_lists,
+            findings =
+                listOf(
+                    Finding(
+                        id = "web-lists-old",
+                        level = RiskLevel.CAUTION,
+                        title = UiText.Res(R.string.dns_lists_old, days.toString()),
+                        action = FindingAction(R.string.dns_fix_update_lists) { update(it) },
+                    ),
+                ),
+        )
+    }
 
     private fun askConsent(activity: Activity) {
         val intent = VpnService.prepare(activity)

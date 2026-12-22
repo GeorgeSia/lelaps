@@ -5,6 +5,8 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import dagger.multibindings.IntoSet
+import eu.lelaps.core.common.Clock
+import eu.lelaps.core.data.lists.ListStore
 import eu.lelaps.core.data.settings.SettingsRepository
 import eu.lelaps.core.ui.status.ProtectionComponent
 import eu.lelaps.core.ui.status.SetupStep
@@ -25,5 +27,7 @@ object DnsModule {
     fun component(
         status: DnsStatusHolder,
         settings: SettingsRepository,
-    ): ProtectionComponent = WebProtectionComponent(status, settings)
+        lists: ListStore,
+        clock: Clock,
+    ): ProtectionComponent = WebProtectionComponent(status, settings, lists, clock)
 }

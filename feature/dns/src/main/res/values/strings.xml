@@ -136,4 +136,7 @@
     <string name="held_alert_title">Lelaps stopped a link from a dangerous message</string>
     <string name="held_alert_text">%1$s came in a message that looks like a scam. Do not enter any details there. Only if you are sure it is safe: tap Open anyway, wait one minute and tap the link again.</string>
     <string name="held_open_anyway">Open anyway</string>
+    <string name="dns_status_lists_old">Protection is on, but the lists of dangerous websites are old.</string>
+    <string name="dns_lists_old">The lists of dangerous websites are %1$s days old. New scam websites may not be blocked.</string>
+    <string name="dns_fix_update_lists">Update now</string>
 </resources>
