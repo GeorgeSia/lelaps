@@ -13,6 +13,13 @@ object Scrub {
     /** Longer input is cut first, so the patterns below never work on huge text. */
     private const val MAX_INPUT = 1_000
 
+    // Security check L7: other dashes, spaces, hidden letters and at signs let numbers and emails through.
+    private val hidden =
+        Regex("""[\p{Cf}\u034F\u115F\u1160\u17B4\u17B5\u180B-\u180F\u3164\uFE00-\uFE0F\uFFA0\x{E0100}-\x{E01EF}]""")
+    private val spaces = Regex("""[\s\p{Z}]+""")
+    private val dashes = Regex("""[\u2010-\u2015\u2212\uFE58\uFE63\uFF0D]""")
+    private val atSigns = Regex("""[\uFE6B\uFF20]""")
+
     private val link = Regex("""(?i)\b[a-z][a-z0-9+.-]*://\S+""")
     private val email = Regex("""\S+@\S+""")
     private val ip6 = Regex("""\[?(?:[0-9A-Fa-f]{0,4}:){2,7}[0-9A-Fa-f]{0,4}]?""")
@@ -25,7 +32,10 @@ object Scrub {
     private const val MIN_IP6_COLONS = 4
 
     fun text(raw: String): String {
-        var s = raw.take(MAX_INPUT).replace(Regex("""\s+"""), " ").trim()
+        var s = hidden.replace(raw.take(MAX_INPUT), "")
+        s = spaces.replace(s, " ").trim()
+        s = dashes.replace(s, "-")
+        s = atSigns.replace(s, "@")
         s = link.replace(s, "[link]")
         s = email.replace(s, "[email]")
         s =

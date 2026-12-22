@@ -37,6 +37,21 @@ class DiagnosticsTest {
     }
 
     @Test
+    fun `scrub sees numbers and emails written with other dashes, spaces, hidden letters and at signs`() {
+        // Security check L7: these let a number or an email through.
+        val dirty =
+            "call 691\u2013234\u20135678, 692\u2014234\u2014567, \u2212693 234 5678, 694\u00A0234\u00A05678, " +
+                "695\u202F234\u202F5678, 696\u2007234\u20075678, 697\u2009234\u20095678, 698\u200B234\u200B5678, " +
+                "699\u00AD234\u00AD5678 or write to mama\uFF20example.gr or papa\uFE6Bexample.gr"
+        val clean = Scrub.text(dirty)
+        listOf("234", "5678", "567", "mama", "papa", "example").forEach {
+            assertFalse("$it in $clean", clean.contains(it))
+        }
+        assertEquals(9, Regex("""\[number]""").findAll(clean).count())
+        assertEquals(2, Regex("""\[email]""").findAll(clean).count())
+    }
+
+    @Test
     fun `scrub keeps ordinary technical words`() {
         val line = "dangerous message: 1 site(s) stopped for 7 days; API 34, version 1.2.2, took 250 ms"
         assertEquals(line, Scrub.text(line))
