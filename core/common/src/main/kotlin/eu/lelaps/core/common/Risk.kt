@@ -76,6 +76,9 @@ enum class ReasonCode {
     /** Lelaps' own text model says the wording looks like scam messages (Phase 22). */
     TEXT_MODEL,
 
+    /** Hides letters inside words or uses look-alike letters from another alphabet to get past checks. */
+    TEXT_HIDDEN_LETTERS,
+
     /** Sender name copies a known company with a small change ("E1TA", "Eur0bank"). */
     SENDER_LOOKALIKE,
 

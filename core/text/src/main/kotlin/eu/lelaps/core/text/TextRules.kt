@@ -9,18 +9,26 @@ import eu.lelaps.core.rules.ScamPattern
 import java.text.Normalizer
 import java.util.regex.PatternSyntaxException
 
-/** Text in a form that patterns can match: lower case, no Greek accents, final sigma as sigma, single spaces. */
+/**
+ * Text in a form that patterns can match: lower case, no Greek accents, final sigma as sigma, single spaces.
+ * Hidden characters are removed and look-alike letters become plain letters of the word's alphabet (H2).
+ */
 object TextNormalizer {
     private val marks = Regex("\\p{Mn}+")
-    private val spaces = Regex("\\s+")
+    private val spaces = Regex("[\\s\\p{Z}]+")
 
-    fun normalize(text: String): String =
-        Normalizer
-            .normalize(text.lowercase(), Normalizer.Form.NFD)
-            .replace(marks, "")
-            .replace('ς', 'σ')
-            .replace(spaces, " ")
-            .trim()
+    fun normalize(text: String): String = tidy(Scripts.fold(plain(text)))
+
+    /** Like [normalize], but letters keep their alphabet: for names, where mixing alphabets is the trick to find. */
+    fun normalizeAsWritten(text: String): String = tidy(plain(text))
+
+    private fun tidy(text: String): String = text.replace('ς', 'σ').replace(spaces, " ").trim()
+
+    /** Hidden characters inside words, or letters from another alphabet that only look the same: a trick. */
+    fun hidesLetters(text: String): Boolean = HiddenText.insideWords(text) || plain(text).let { Scripts.fold(it) != it }
+
+    private fun plain(text: String): String =
+        Normalizer.normalize(HiddenText.reveal(text).lowercase(), Normalizer.Form.NFD).replace(marks, "")
 
     /** For regex sources: remove accents only. Lower-casing would turn "\\S" into "\\s". */
     fun normalizePattern(pattern: String): String =
@@ -54,6 +62,8 @@ data class TextMatch(
      * prize draw's "claim" / "click": real marketing must offer one by law. Scams that ask to pay do not get it.
      */
     val saysOptOut: Boolean = false,
+    /** The text hides letters or uses look-alike letters from another alphabet inside words (H2). */
+    val hidden: Boolean = false,
 )
 
 /** Matches messages against country + global scam patterns. Pure Kotlin, fast, works on every phone. */
@@ -98,7 +108,8 @@ class TextRules(
     fun match(text: String): TextMatch {
         val capped = text.take(MAX_TEXT)
         val norm = TextNormalizer.normalize(capped)
-        val lang = TextNormalizer.language(capped)
+        // On the cleaned text: look-alike letters must not move a Greek message to the English patterns.
+        val lang = TextNormalizer.language(norm)
         // Greek in Latin letters: the Greek patterns and requests also run, on the folded text.
         val folded = if (lang != GREEK && Greeklish.looks(norm)) Greeklish.skeleton(norm) else null
         val direct =
@@ -126,6 +137,7 @@ class TextRules(
             saysNeverShare = saysNeverShare,
             asksSensitive = asksSensitive,
             saysOptOut = saysOptOut,
+            hidden = TextNormalizer.hidesLetters(capped),
         )
     }
 
@@ -178,6 +190,7 @@ data class LinkFacts(
  * - Strong (2 points): risky link with a company name, a new site or an app file; weight-2 pattern;
  *   AI "scam" ≥ 0.8; Lelaps' text model when sure, or above its lower limit next to any other sign.
  *   Weight-3 pattern and a sender that copies a company ("E1TA") count as two strong signs.
+ *   Hidden or look-alike letters inside words (H2) are one strong sign.
  * - Weak (1 point): other risky links (IP, short link, risky ending…); weight-1 and urgency patterns;
  *   a company named by a personal number; a bank account abroad next to "act fast" words (Phase 23).
  * - Phase 23: a local company with a bank account abroad counts as two strong signs; a payment-method pattern
@@ -210,6 +223,7 @@ object MessageVerdict {
         if (sender.sign == SenderSign.LOOKALIKE) reasons += ReasonCode.SENDER_LOOKALIKE
         links.forEach { reasons += it.reasons }
         text.categories.forEach { reasons += TextRules.reasonOf(it) }
+        if (text.hidden) reasons += ReasonCode.TEXT_HIDDEN_LETTERS
         when (iban) {
             IbanSign.FOREIGN_FOR_COMPANY -> reasons += ReasonCode.TEXT_IBAN_FOREIGN_FOR_COMPANY
             IbanSign.FOREIGN -> reasons += ReasonCode.TEXT_IBAN_FOREIGN
@@ -229,7 +243,7 @@ object MessageVerdict {
         if (aiScam) reasons += ReasonCode.TEXT_AI_SCAM
         val strongOther =
             text.strong + strongLinks + (if (aiScam) 1 else 0) + (if (sender.sign == SenderSign.LOOKALIKE) 2 else 0) +
-                (if (iban == IbanSign.FOREIGN_FOR_COMPANY) 2 else 0)
+                (if (iban == IbanSign.FOREIGN_FOR_COMPANY) 2 else 0) + (if (text.hidden) 1 else 0)
         val weak =
             text.weak + (riskyLinks.size - strongLinks) + (if (sender.sign == SenderSign.PERSONAL_NUMBER) 1 else 0) +
                 (if (foreignWithPressure) 1 else 0)

@@ -77,6 +77,10 @@ class SenderCheck(
             return SenderMatch(SenderSign.PERSONAL_NUMBER, brand, personalNumber = true)
         }
         val n = compact(s)
+        // A company name cut by characters nobody sees ("ΕΛ" + zero-width space + "ΤΑ") looks exact but is not the company (H2).
+        if (n in exact && HiddenText.insideWords(s)) {
+            return SenderMatch(SenderSign.LOOKALIKE, names.first { it.plain == n }.brand)
+        }
         if (n.length < MIN_NAME || n in exact || isBilingual(s)) return SenderMatch.NONE
         val skeleton = Lookalike.skeleton(n)
         // Same letters after mapping look-alike characters (digits, Greek, Cyrillic), but not the exact name.
@@ -142,7 +146,7 @@ class SenderCheck(
          * name. Look-alike tricks mix alphabets or digits inside one word ("EΛTA", "E1TA").
          */
         fun isBilingual(s: String): Boolean {
-            val words = TextNormalizer.normalize(s).split(nonWord).filter { it.isNotEmpty() }
+            val words = TextNormalizer.normalizeAsWritten(s).split(nonWord).filter { it.isNotEmpty() }
             if (words.size < 2) return false
             val scripts =
                 words.map { w ->
@@ -155,7 +159,7 @@ class SenderCheck(
         }
 
         /** Lower case, no accents, no spaces or separators: "Alpha Bank" → "alphabank". */
-        fun compact(s: String): String = TextNormalizer.normalize(s).replace(separators, "")
+        fun compact(s: String): String = TextNormalizer.normalizeAsWritten(s).replace(separators, "")
 
         /** Lower case, no accents, words split by single spaces: "gov.gr" → "gov gr". */
         fun words(s: String): String = TextNormalizer.normalize(s).replace(nonWord, " ").trim()

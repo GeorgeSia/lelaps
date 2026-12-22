@@ -25,6 +25,7 @@
     <string name="reason_text_prize">Says you won a prize or a gift.</string>
     <string name="reason_text_investment">Promises easy money or investment profits.</string>
     <string name="reason_text_urgency">Pushes you to act fast.</string>
+    <string name="reason_text_hidden_letters">Has hidden or look-alike letters, a trick to get past checks.</string>
     <string name="reason_text_payment_method">Asks you to pay with gift cards, Paysafecard or crypto. No real company or service is paid this way.</string>
     <string name="reason_text_iban_foreign">Asks for payment to a bank account in another country.</string>
     <string name="reason_text_iban_foreign_company">Names a company from your country, but the bank account is abroad. These companies are paid into local accounts.</string>

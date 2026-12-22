@@ -39,6 +39,7 @@ fun ReasonCode.textRes(): Int =
         ReasonCode.TEXT_IBAN_FOREIGN_FOR_COMPANY -> R.string.reason_text_iban_foreign_company
         ReasonCode.TEXT_AI_SCAM -> R.string.reason_text_ai
         ReasonCode.TEXT_MODEL -> R.string.reason_text_ai
+        ReasonCode.TEXT_HIDDEN_LETTERS -> R.string.reason_text_hidden_letters
         ReasonCode.SENDER_LOOKALIKE -> R.string.reason_sender_lookalike
         ReasonCode.SENDER_PERSONAL_NUMBER -> R.string.reason_sender_personal_number
         ReasonCode.CALL_PREMIUM_RATE -> R.string.reason_call_premium

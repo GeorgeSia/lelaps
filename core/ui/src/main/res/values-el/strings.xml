@@ -25,6 +25,7 @@
     <string name="reason_text_prize">Λέει ότι κερδίσατε δώρο ή βραβείο.</string>
     <string name="reason_text_investment">Υπόσχεται εύκολα χρήματα ή κέρδη από επενδύσεις.</string>
     <string name="reason_text_urgency">Σας πιέζει να κάνετε κάτι γρήγορα.</string>
+    <string name="reason_text_hidden_letters">Έχει κρυφά γράμματα ή γράμματα που μοιάζουν, κόλπο για να ξεγελάσει τους ελέγχους.</string>
     <string name="reason_text_payment_method">Ζητά πληρωμή με δωροκάρτες, Paysafecard ή κρυπτονομίσματα. Καμία πραγματική εταιρεία ή υπηρεσία δεν πληρώνεται έτσι.</string>
     <string name="reason_text_iban_foreign">Ζητά πληρωμή σε τραπεζικό λογαριασμό άλλης χώρας.</string>
     <string name="reason_text_iban_foreign_company">Αναφέρει ελληνική εταιρεία ή υπηρεσία, αλλά ο λογαριασμός είναι στο εξωτερικό. Αυτές πληρώνονται σε ελληνικούς λογαριασμούς (GR…).</string>

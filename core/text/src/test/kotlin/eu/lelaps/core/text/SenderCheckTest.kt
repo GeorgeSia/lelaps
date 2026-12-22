@@ -43,6 +43,13 @@ class SenderCheckTest {
     }
 
     @Test
+    fun `hidden characters inside a company name copy it`() {
+        assertEquals(SenderSign.LOOKALIKE, sign("ΕΛ\u200BΤΑ"))
+        assertEquals("ΕΛΤΑ", check.check("ΕΛ\u00ADΤΑ", "").brand?.name)
+        assertEquals(null, sign("ΕΛΤΑ"))
+    }
+
+    @Test
     fun `whole words in two alphabets are a real company name`() {
         assertEquals(null, sign("ΕΛΤΑ Courier"))
         assertEquals(null, sign("ΕΛΤΑ-Courier"))
