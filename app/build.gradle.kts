@@ -27,7 +27,7 @@ val cloudProject = (findProperty("lelaps.cloudProject") as String?)?.toLongOrNul
  * versionCode = MAJOR*10000 + MINOR*100 + PATCH (1.0.0 -> 10000, 1.2.3 -> 10203), so it always grows with the name.
  * Every upload to Play needs a higher versionCode: raise PATCH for a fix, MINOR for new features.
  */
-val appVersion = "1.2.5"
+val appVersion = "1.2.6"
 val appVersionCode =
     appVersion.split(".").map(String::toInt).let { parts ->
         require(parts.size == 3 && parts.all { it in 0..99 }) { "appVersion must be MAJOR.MINOR.PATCH, each 0-99" }
