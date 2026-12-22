@@ -205,6 +205,7 @@ class DnsEventRecorder
                         AlertAction(
                             context.getString(R.string.held_open_anyway),
                             HeldLinkReceiver.release(context, event.domain),
+                            needsUnlock = true,
                         ),
                 ),
             )

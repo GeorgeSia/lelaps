@@ -497,6 +497,7 @@ class LelapsVpnService : VpnService() {
                     eu.lelaps.core.alerts.AlertAction(
                         getString(R.string.dns_fix_pause_network),
                         pauseIntent(this),
+                        needsUnlock = true,
                     ),
             ),
         )

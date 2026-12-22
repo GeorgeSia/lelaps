@@ -37,6 +37,8 @@ enum class AlertChannel(
 data class AlertAction(
     val label: String,
     val intent: PendingIntent,
+    /** Lowers protection: on a locked phone, Android asks for the PIN first (Android 12+, security check M6). */
+    val needsUnlock: Boolean = false,
 )
 
 /** One alert = one level + one clear action (plan §3). */
@@ -91,8 +93,14 @@ class AndroidAlertNotifier(
                 .setAutoCancel(true)
                 .setContentIntent(alert.contentIntent)
                 .apply {
-                    alert.action?.let { addAction(0, it.label, it.intent) }
-                    alert.secondaryAction?.let { addAction(0, it.label, it.intent) }
+                    listOfNotNull(alert.action, alert.secondaryAction).forEach {
+                        addAction(
+                            NotificationCompat.Action
+                                .Builder(0, it.label, it.intent)
+                                .setAuthenticationRequired(it.needsUnlock)
+                                .build(),
+                        )
+                    }
                 }.build()
         @Suppress("MissingPermission") // checked in canNotify
         NotificationManagerCompat.from(context).notify(alert.key, alert.key.hashCode(), notification)

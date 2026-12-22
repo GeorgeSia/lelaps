@@ -12,8 +12,10 @@ import eu.lelaps.core.data.settings.SettingsRepository
 import eu.lelaps.feature.dns.R
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -21,6 +23,8 @@ import javax.inject.Inject
  * Quick Settings tile (development-steps 3.18). Tap: pause website protection for 5 minutes, or resume.
  * If protection is not really running (another app took the slot, no permission), the tile shows "Off"
  * and a tap opens Lelaps, where Home shows what to do (QA B21).
+ * Security check M6: on a locked phone Android asks for the PIN before the tap counts, and the tile is
+ * redrawn on every change while it is shown (it kept saying "Protected" while paused).
  */
 @AndroidEntryPoint
 class ProtectionTile : TileService() {
@@ -31,14 +35,26 @@ class ProtectionTile : TileService() {
     @Inject lateinit var status: DnsStatusHolder
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    private var watching: Job? = null
 
     override fun onStartListening() {
         super.onStartListening()
-        scope.launch { render() }
+        watching?.cancel()
+        watching = scope.launch { combine(status.status, settings.settings) { _, _ -> }.collect { render() } }
+    }
+
+    override fun onStopListening() {
+        watching?.cancel()
+        watching = null
+        super.onStopListening()
     }
 
     override fun onClick() {
         super.onClick()
+        if (isLocked) unlockAndRun { toggle() } else toggle()
+    }
+
+    private fun toggle() {
         scope.launch {
             if (view() == ProtectionView.NEEDS_ACTION || view() == ProtectionView.OFF) {
                 openApp()
