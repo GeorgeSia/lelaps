@@ -2,6 +2,7 @@ package eu.lelaps.tools.listbuilder
 
 import eu.lelaps.core.lists.AppKeys
 import eu.lelaps.core.lists.BloomFile
+import eu.lelaps.core.lists.Domains
 import eu.lelaps.core.lists.HashSetFile
 import eu.lelaps.core.lists.ListDiff
 import eu.lelaps.core.lists.ListKind
@@ -26,9 +27,9 @@ data class ListsConfig(
     /** Apps that must never be flagged by an app list (Play services, Lelaps; Phase 32). */
     val neverFlagApps: List<String> = emptyList(),
     /**
-     * Shared hosts and public suffixes (duckdns.org, com.gr): one bad entry for the whole host would block
-     * thousands of unrelated sites, so the host itself is never an entry (names under it still can be).
-     * Only for outputs with dropUnderNeverBlock: the shortener list needs bit.ly itself.
+     * Shared hosts and public suffixes (duckdns.org, com.gr, bit.ly): one bad entry for the whole host would block
+     * thousands of unrelated sites, so the host itself is never an entry (names under it still can be). For every
+     * domain list except one with [OutputConfig.keepSharedHosts]; [PublicSuffixes] apply to all of them.
      */
     val sharedHosts: List<String> = emptyList(),
 )
@@ -49,11 +50,22 @@ data class OutputConfig(
     val include: List<String> = emptyList(),
     /** For "mvt:" sources: skip lists whose name contains one of these. */
     val exclude: List<String> = emptyList(),
-    /** Also drop entries under or above a neverBlock domain, and whole shared hosts ([ListsConfig.sharedHosts]). */
+    /**
+     * Also drop entries under a neverBlock domain (spyware: an alarm for sub.microsoft.com would scare people).
+     * Threat and tracker lists keep them: phish.blogspot.com is a real entry. Names above a neverBlock domain,
+     * public suffixes and shared hosts are dropped from every domain list.
+     */
     val dropUnderNeverBlock: Boolean = false,
+    /**
+     * The list is made of shared hosts (link shorteners: bit.ly must stay), so [ListsConfig.sharedHosts] is not
+     * applied. Public suffixes and names above a neverBlock domain are still dropped.
+     */
+    val keepSharedHosts: Boolean = false,
     /**
      * A guarded list: one day may add at most this many entries and remove at most half (null = not guarded).
      * A guarded list that fails a check keeps yesterday's copy and is reported (see [BuildListsCommand.heldFile]).
+     * Every list in packs/lists.json is guarded (security check M7). For a Bloom list, added = names that
+     * yesterday's filter did not have.
      */
     val maxDailyAdded: Int? = null,
     /** For guarded app lists: at most this many new certificates a day (one certificate flags every app it signs). */
@@ -99,6 +111,9 @@ object BuildListsCommand {
 
     /** The biggest source file the build reads (the biggest list today is under 20 MB). */
     const val MAX_DOWNLOAD_BYTES = 64L * 1024 * 1024
+
+    /** At most this many dropped names are printed per list. */
+    private const val LOGGED_NAMES = 50
 
     /** Wait before the 2nd try; the 3rd waits twice as long. Tests set 0. */
     internal var retryWaitMs = 15_000L
@@ -175,15 +190,24 @@ object BuildListsCommand {
         return 0
     }
 
-    /** Never a whole shared host, and never a parent of a site that must not be blocked. */
+    /**
+     * Never a whole public suffix or shared host, and never a site that must not be blocked or a name above one:
+     * one such entry would block thousands of unrelated sites (security check M7).
+     */
     internal fun shield(
         domains: Set<String>,
         neverBlock: Set<String>,
         sharedHosts: Set<String>,
-    ): Set<String> =
-        domains.filterTo(HashSet()) { d ->
-            d !in sharedHosts && neverBlock.none { it == d || it.endsWith(".$d") }
-        }
+    ): Set<String> = domains.filterNotTo(HashSet(), tooWide(neverBlock, sharedHosts))
+
+    /** True for a name that [shield] drops. */
+    private fun tooWide(
+        neverBlock: Set<String>,
+        sharedHosts: Set<String>,
+    ): (String) -> Boolean {
+        val neverOrAbove = neverBlock.flatMapTo(HashSet(), Domains::withParents)
+        return { d -> d in sharedHosts || d in neverOrAbove || PublicSuffixes.covers(d) }
+    }
 
     /** Yesterday's file, unchanged (same version, so phones that have it download nothing). */
     private fun keepPrevious(
@@ -193,16 +217,13 @@ object BuildListsCommand {
     ): ManifestFile {
         val target = File(out, output.file)
         prev.copyTo(target, overwrite = true)
-        val set = HashSetFile.open(target)
-        return ManifestFile(
-            output.file,
-            output.kind,
-            output.format,
-            set.version,
-            set.count,
-            target.length(),
-            sha256(target),
-        )
+        val (version, count) =
+            if (output.format == "bloom") {
+                BloomFile.parse(target.readBytes()).let { it.version to it.count }
+            } else {
+                HashSetFile.open(target).let { it.version to it.count }
+            }
+        return ManifestFile(output.file, output.kind, output.format, version, count, target.length(), sha256(target))
     }
 
     private fun buildOutput(
@@ -224,7 +245,14 @@ object BuildListsCommand {
         }
         domains -= neverBlock
         domains -= neverFlag
-        if (output.dropUnderNeverBlock) domains.retainAll(shield(domains, neverBlock, sharedHosts))
+        if (output.take == "domains") {
+            val wide = domains.filter(tooWide(neverBlock, if (output.keepSharedHosts) emptySet() else sharedHosts))
+            if (wide.isNotEmpty()) {
+                println("  ${output.file}: dropped ${wide.size} public suffixes, shared hosts or never-block parents:")
+                println("    ${wide.sorted().take(LOGGED_NAMES)}")
+            }
+            domains -= wide.toSet()
+        }
         if (output.dropUnderNeverBlock) {
             val under = domains.filter { d -> neverBlock.any { d.endsWith(".$it") } }
             if (under.isNotEmpty()) println("  ${output.file}: dropped ${under.size} under neverBlock: $under")
@@ -256,7 +284,14 @@ object BuildListsCommand {
                     println("  diff ${diffFile.name}: +${diff.added.size} -${diff.removed.size}")
                 }
             }
-            "bloom" -> BloomFile.build(domains, output.falsePositiveRate, version, target)
+            "bloom" -> {
+                if (prev != null) {
+                    output.maxDailyAdded?.let {
+                        checkBloomChange(output.file, BloomFile.parse(prev.readBytes()), domains, it)
+                    }
+                }
+                BloomFile.build(domains, output.falsePositiveRate, version, target)
+            }
             else -> error("unknown format ${output.format}")
         }
         return ManifestFile(
@@ -312,8 +347,9 @@ object BuildListsCommand {
     }
 
     /**
-     * A guarded list (Phase 32) may not change a lot in one day: a broken or hostile source could otherwise
-     * raise alerts on every phone. A person checks and runs the workflow with allow_big_change.
+     * A guarded list (Phase 32, all lists since security check M7) may not change a lot in one day: a broken or
+     * hostile source could otherwise block sites or raise alerts on every phone. A person checks and runs the
+     * workflow with allow_big_change.
      */
     internal fun checkChange(
         file: String,
@@ -323,9 +359,32 @@ object BuildListsCommand {
     ) {
         val old = before.toHashSet()
         val new = after.toHashSet()
-        val added = new.count { it !in old }
-        val removed = old.count { it !in new }
-        val tooBig = added > maxAdded || removed * 2 > old.size
+        checkCounts(file, added = new.count { it !in old }, removed = old.count { it !in new }, old.size, maxAdded)
+    }
+
+    /**
+     * [checkChange] for a Bloom list (new sites), which keeps no names: added = names that yesterday's filter did
+     * not have (about 1% of new names look old), removed = yesterday's count minus the names that stayed.
+     */
+    internal fun checkBloomChange(
+        file: String,
+        before: BloomFile,
+        after: Collection<String>,
+        maxAdded: Int,
+    ) {
+        val added = after.count { !before.mightContain(it) }
+        val removed = (before.count - (after.size - added)).coerceAtLeast(0)
+        checkCounts(file, added, removed, before.count, maxAdded)
+    }
+
+    private fun checkCounts(
+        file: String,
+        added: Int,
+        removed: Int,
+        oldSize: Int,
+        maxAdded: Int,
+    ) {
+        val tooBig = added > maxAdded || removed * 2 > oldSize
         println("  $file: +$added -$removed since the last build")
         check(!tooBig || allowBigChange) {
             "$file: +$added -$removed in one day (limit +$maxAdded, or half removed). Check the source, then run " +

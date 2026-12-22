@@ -5,6 +5,7 @@
       "kind": "THREATS",
       "format": "hashset",
       "minEntries": 100000,
+      "maxDailyAdded": 200000,
       "sources": [
         "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/tif-onlydomains.txt",
         "file:packs/src/own-threats.txt"
@@ -15,6 +16,7 @@
       "kind": "THREATS",
       "format": "hashset",
       "minEntries": 50000,
+      "maxDailyAdded": 150000,
       "sources": [
         "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/tif.medium-onlydomains.txt",
         "file:packs/src/own-threats.txt"
@@ -25,6 +27,7 @@
       "kind": "TRACKERS",
       "format": "hashset",
       "minEntries": 100,
+      "maxDailyAdded": 300,
       "sources": [
         "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/native.samsung-onlydomains.txt",
         "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/native.xiaomi-onlydomains.txt",
@@ -40,6 +43,8 @@
       "kind": "SHORTENERS",
       "format": "hashset",
       "minEntries": 1000,
+      "maxDailyAdded": 500,
+      "keepSharedHosts": true,
       "sources": [
         "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/urlshortener-onlydomains.txt"
       ]
@@ -50,9 +55,10 @@
       "format": "bloom",
       "falsePositiveRate": 0.01,
       "minEntries": 100000,
+      "maxDailyAdded": 2000000,
       "sources": [
-        "https://cdn.jsdelivr.net/gh/hagezi/nrd@latest/domains/nrd7.txt",
-        "https://cdn.jsdelivr.net/gh/hagezi/nrd@latest/domains/nrd14-8.txt"
+        "https://raw.githubusercontent.com/hagezi/nrd/main/domains/nrd7.txt",
+        "https://raw.githubusercontent.com/hagezi/nrd/main/domains/nrd14-8.txt"
       ]
     },
     {
