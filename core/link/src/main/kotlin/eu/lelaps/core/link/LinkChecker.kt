@@ -102,7 +102,8 @@ class LinkChecker(
         ctx: LinkContext,
     ): Signals {
         val s = Signals()
-        if (url.hasUserInfo) s.danger(ReasonCode.LINK_HIDDEN_ADDRESS)
+        // "paypal.com@evil.xyz", or a site hidden with invisible characters, "%2e" or a number IP (M1).
+        if (url.hasUserInfo || url.disguised) s.danger(ReasonCode.LINK_HIDDEN_ADDRESS)
         if (url.isIp) {
             s.weak(ReasonCode.LINK_IP_ADDRESS, 2)
             if (url.scheme == "http" && LOGIN_WORDS.any { url.path.contains(it, ignoreCase = true) }) {
