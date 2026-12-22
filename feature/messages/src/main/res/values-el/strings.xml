@@ -14,6 +14,7 @@
     <string name="check_title">Ελέγξτε κάτι</string>
     <string name="check_body">Επικολλήστε ένα μήνυμα, ένα email ή έναν σύνδεσμο. Ή μοιραστείτε το στο Lelaps από οποιαδήποτε εφαρμογή.</string>
     <string name="check_hint">Μήνυμα, email ή σύνδεσμος</string>
+    <string name="check_text_cut">Το κείμενο είναι πολύ μεγάλο. Ελέγχονται μόνο οι πρώτοι %1$s χαρακτήρες του.</string>
     <string name="check_expand">Άνοιγμα και των σύντομων συνδέσμων για να δούμε πού οδηγούν (στέλνεται μόνο ο σύνδεσμος στην υπηρεσία σύντομων συνδέσμων)</string>
     <string name="check_button">Έλεγχος</string>
     <string name="check_result_safe">Δεν βρέθηκε κίνδυνος</string>

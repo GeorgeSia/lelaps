@@ -40,6 +40,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -55,6 +56,7 @@ import eu.lelaps.core.common.UserAction
 import eu.lelaps.core.data.db.SuspiciousMessage
 import eu.lelaps.core.data.db.SuspiciousMessageDao
 import eu.lelaps.core.rules.Brand
+import eu.lelaps.core.text.MessageCheck
 import eu.lelaps.core.ui.components.AlertCard
 import eu.lelaps.core.ui.components.EntryCard
 import eu.lelaps.core.ui.components.icon
@@ -71,6 +73,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.text.DateFormat
+import java.text.NumberFormat
 import java.util.Date
 import javax.inject.Inject
 import eu.lelaps.core.ui.R as CoreR
@@ -128,11 +131,14 @@ fun CheckScreen(
     initial: String = "",
     viewModel: CheckViewModel = hiltViewModel(),
 ) {
-    var text by rememberSaveable { mutableStateOf(initial) }
+    var text by rememberSaveable { mutableStateOf(CheckInput.limit(initial)) }
+    var cut by rememberSaveable { mutableStateOf(CheckInput.isCut(initial)) }
     // Off for every new check: short links are opened only when the user ticks the box and taps Check.
     var expand by rememberSaveable { mutableStateOf(false) }
     val result by viewModel.result.collectAsStateWithLifecycle()
-    LaunchedEffect(initial) { if (initial.isNotBlank()) viewModel.check(initial, expandLinks = false) }
+    LaunchedEffect(initial) {
+        if (initial.isNotBlank()) viewModel.check(CheckInput.limit(initial), expandLinks = false)
+    }
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -142,12 +148,20 @@ fun CheckScreen(
         OutlinedTextField(
             value = text,
             onValueChange = {
-                text = it
+                cut = CheckInput.isCut(it)
+                text = CheckInput.limit(it)
                 viewModel.reset()
             },
             label = { Text(stringResource(R.string.check_hint)) },
             modifier = Modifier.fillMaxWidth().heightIn(min = 120.dp),
         )
+        if (cut) {
+            val max =
+                NumberFormat.getIntegerInstance(
+                    LocalConfiguration.current.locales[0],
+                ).format(MessageCheck.MAX_CHARS)
+            Text(stringResource(R.string.check_text_cut, max), style = MaterialTheme.typography.bodySmall)
+        }
         Row(verticalAlignment = Alignment.CenterVertically) {
             Checkbox(checked = expand, onCheckedChange = { expand = it })
             Text(stringResource(R.string.check_expand), style = MaterialTheme.typography.bodySmall)

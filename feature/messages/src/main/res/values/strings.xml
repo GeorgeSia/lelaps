@@ -14,6 +14,7 @@
     <string name="check_title">Check something</string>
     <string name="check_body">Paste a message, an email or a link. Or share it to Lelaps from any app.</string>
     <string name="check_hint">Message, email or link</string>
+    <string name="check_text_cut">The text is very long. Only its first %1$s characters are checked.</string>
     <string name="check_expand">Also open short links to see where they go (sends only the link to the short-link service)</string>
     <string name="check_button">Check</string>
     <string name="check_result_safe">No danger found</string>
