@@ -53,7 +53,6 @@ import eu.lelaps.core.common.RiskLevel
 import eu.lelaps.core.common.UserAction
 import eu.lelaps.core.data.db.SuspiciousMessage
 import eu.lelaps.core.data.db.SuspiciousMessageDao
-import eu.lelaps.core.data.settings.SettingsRepository
 import eu.lelaps.core.rules.Brand
 import eu.lelaps.core.ui.components.AlertCard
 import eu.lelaps.core.ui.components.EntryCard
@@ -95,18 +94,11 @@ class CheckViewModel
     @Inject
     constructor(
         private val analyzer: MessageAnalyzer,
-        private val settings: SettingsRepository,
     ) : ViewModel() {
         private val state = MutableStateFlow<CheckState>(CheckState.Idle)
         val result: StateFlow<CheckState> = state.asStateFlow()
-        val expand: StateFlow<Boolean> =
-            MutableStateFlow(false).also { flow ->
-                viewModelScope.launch {
-                    flow.value =
-                        settings.current().expandShortLinks
-                }
-            }
 
+        /** [expandLinks] is for this check only; it is never saved (security check M5). */
         fun check(
             text: String,
             expandLinks: Boolean,
@@ -114,12 +106,7 @@ class CheckViewModel
             if (text.isBlank()) return
             state.value = CheckState.Running
             viewModelScope.launch {
-                if (expandLinks !=
-                    settings.current().expandShortLinks
-                ) {
-                    settings.update { it.copy(expandShortLinks = expandLinks) }
-                }
-                state.value = CheckState.Done(analyzer.analyze(text, expandLinks))
+                state.value = CheckState.Done(analyzer.analyze(text, allowExpand = expandLinks))
             }
         }
 
@@ -137,10 +124,10 @@ fun CheckScreen(
     viewModel: CheckViewModel = hiltViewModel(),
 ) {
     var text by rememberSaveable { mutableStateOf(initial) }
-    val expandDefault by viewModel.expand.collectAsStateWithLifecycle()
-    var expand by rememberSaveable(expandDefault) { mutableStateOf(expandDefault) }
+    // Off for every new check: short links are opened only when the user ticks the box and taps Check.
+    var expand by rememberSaveable { mutableStateOf(false) }
     val result by viewModel.result.collectAsStateWithLifecycle()
-    LaunchedEffect(initial) { if (initial.isNotBlank()) viewModel.check(initial, expand) }
+    LaunchedEffect(initial) { if (initial.isNotBlank()) viewModel.check(initial, expandLinks = false) }
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),

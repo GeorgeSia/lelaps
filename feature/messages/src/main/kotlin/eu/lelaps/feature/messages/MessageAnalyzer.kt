@@ -35,7 +35,8 @@ data class Analysis(
 
 /**
  * plan F7 + F9 + F10 + F11: checks a message or a link. Everything runs on the phone.
- * Only short links leave the phone, and only if the user allowed it (expandShortLinks).
+ * Only short links leave the phone, and only for a check the user starts with the tick in Check (security
+ * check M5: incoming messages never open them, or the sender would learn the number is live).
  */
 @Singleton
 class MessageAnalyzer
@@ -90,10 +91,13 @@ class MessageAnalyzer
             )
         }
 
-        /** [sender] is the name or number shown in the message notification; null when the user pasted text. */
+        /**
+         * [sender] is the name or number shown in the message notification; null when the user pasted text.
+         * [allowExpand]: open short links to see where they lead; only for a check the user asked for.
+         */
         suspend fun analyze(
             text: String,
-            allowExpand: Boolean? = null,
+            allowExpand: Boolean = false,
             sender: String? = null,
         ): Analysis {
             val s = settings.current()
@@ -101,7 +105,7 @@ class MessageAnalyzer
             val pack = packRules()
             val check =
                 MessageCheck(
-                    links = LinkChecker({ ctx }, if (allowExpand ?: s.expandShortLinks) expander else null),
+                    links = LinkChecker({ ctx }, if (allowExpand) expander else null),
                     text = pack.text,
                     sender = pack.sender,
                     model = lists.snapshot.value.textModel,

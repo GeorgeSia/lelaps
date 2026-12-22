@@ -25,7 +25,7 @@ object DiagnosticSettings {
             "trusted apps: ${s.trustedApps.size}",
             "paused: ${yes(s.pausedUntil > now)}, paused on one Wi-Fi: ${yes(s.pausedNetwork != null)}",
             "warn-only trial: ${yes(s.trialMode)}",
-            "short-link check: ${on(s.expandShortLinks)}, AI text check: ${on(s.aiTextCheck)}",
+            "AI text check: ${on(s.aiTextCheck)}",
             "Wi-Fi warning: ${on(s.wifiWarning)}, SIM change alert: ${on(s.simSwapAlert)}, " +
                 "bank-call warning: ${on(s.bankCallWarning)}, weekly score: ${on(s.weeklyScore)}",
             "responses: scam call ${r.knownScamCall}, suspicious call ${r.suspiciousCall}, unwanted call " +

@@ -40,7 +40,6 @@ class SettingsRepositoryTest {
             assertEquals(AppResponse.ALERT_AND_UNINSTALL_GUIDE, s.responses.riskyApp)
             assertEquals(DnsServer.QUAD9, s.dnsServer)
             assertTrue(s.webProtection)
-            assertFalse(s.expandShortLinks)
             assertFalse(s.onboardingDone)
         }
 
