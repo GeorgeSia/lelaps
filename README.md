@@ -92,7 +92,7 @@ The app picks your country from your SIM card, and you can change it in Settings
 
 ## Where the data comes from
 
-- **Website lists** are built every day from public threat feeds (mainly [HaGeZi's lists](https://github.com/hagezi/dns-blocklists)) plus our own additions. Main sites, such as banks and government services, can never be blocked by mistake.
+- **Website lists** are built every day from public threat feeds (mainly [HaGeZi's lists](https://github.com/hagezi/dns-blocklists)) plus our own additions. Main sites, such as banks and government services, can never be blocked by mistake. Established sites, from the [Majestic Million](https://majestic.com/reports/majestic-million) (CC BY 3.0) and our own list, are kept from being called "new" by accident.
 - **Country packs and the worldwide pack** are kept in this repository, in [`packs/src`](packs/src).
 - **Shared scam numbers** (coming soon) will hold only numbers that users report themselves with "Protect the community". A number joins the list after reports from 3 different phones, and leaves it a year after the last report.
 

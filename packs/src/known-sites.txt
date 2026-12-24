@@ -1,0 +1,5 @@
+# Established sites that must never be called "new" by accident (nrd.bloom), besides the Majestic Million.
+# Add a site here when someone reports a wrong "created in the last two weeks" warning. One domain per line.
+# A site that really is on the new-sites source list is still called new.
+e-shop.gr
+msystems.gr

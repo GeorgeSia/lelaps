@@ -44,6 +44,14 @@ data class OutputConfig(
     val format: String = "hashset",
     val sources: List<String>,
     val falsePositiveRate: Double = 0.01,
+    /**
+     * For a Bloom list: sites that must not match by accident (a shop that is years old called "new", 2026-12-24).
+     * Names in the list's own [sources] still match. "majestic:<source>" reads the Majestic Million CSV, other
+     * sources are list text. [ListsConfig.neverBlock] is always added.
+     */
+    val knownSites: List<String> = emptyList(),
+    /** Fewer known sites than this means a broken source, so the build stops. */
+    val minKnownSites: Int = 0,
     /** Minimum entries; fewer means a broken source, so the build stops. */
     val minEntries: Int = 1,
     /** "domains" or "apps" ([eu.lelaps.core.lists.AppKeys] entries; Phase 32). */
@@ -105,7 +113,8 @@ data class ManifestDiff(
  * build-lists <config.json> <outDir> [previousDir]
  * Downloads sources, writes list files, diffs against previousDir, writes signed manifest.pack.
  * Sources: http(s) URLs or "file:<path relative to repo root>"; "stix2:<url>" (one STIX2 file) and
- * "mvt:<url of indicators.yaml>" (every file of MVT's index) for the spyware lists (Phase 32).
+ * "mvt:<url of indicators.yaml>" (every file of MVT's index) for the spyware lists (Phase 32);
+ * "majestic:<source>" (the Majestic Million CSV) only for known sites.
  */
 object BuildListsCommand {
     /** Tries per download. A short outage of a list server must not stop the daily build (2026-12-15). */
@@ -114,8 +123,16 @@ object BuildListsCommand {
     /** The biggest source file the build reads (the biggest list today is under 20 MB). */
     const val MAX_DOWNLOAD_BYTES = 64L * 1024 * 1024
 
+    /** The Majestic Million is about 80 MB. */
+    private const val MAX_KNOWN_BYTES = 192L * 1024 * 1024
+
+    /** Keeping known sites out may cost at most 1 in this many entries of a Bloom list. */
+    private const val MAX_LOST_PART = 100
+
     /** At most this many dropped names are printed per list. */
     private const val LOGGED_NAMES = 50
+
+    private const val MAJESTIC = "majestic:"
 
     /** Wait before the 2nd try; the 3rd waits twice as long. Tests set 0. */
     internal var retryWaitMs = 15_000L
@@ -156,7 +173,14 @@ object BuildListsCommand {
         val neverBlock = config.neverBlock.toSet()
         val neverFlag = config.neverFlagApps.mapNotNull(AppKeys::pkg).toSet()
         val fetched = HashMap<String, String>()
-        val get = { source: String -> fetched.getOrPut(source) { fetch(source, root) } }
+        val get = { source: String ->
+            // The big CSV is read once, for one list: not kept in memory.
+            if (source.startsWith(MAJESTIC)) {
+                fetch(source.removePrefix(MAJESTIC), root, MAX_KNOWN_BYTES)
+            } else {
+                fetched.getOrPut(source) { fetch(source, root) }
+            }
+        }
         val sharedHosts = config.sharedHosts.toSet()
         val files = mutableListOf<ManifestFile>()
         val held = mutableListOf<String>()
@@ -320,7 +344,7 @@ object BuildListsCommand {
                         checkBloomChange(output.file, BloomFile.parse(prev.readBytes()), domains, it)
                     }
                 }
-                BloomFile.build(domains, output.falsePositiveRate, version, target)
+                buildBloom(output, domains, knownSites(output, get, neverBlock), version, target)
             }
             else -> error("unknown format ${output.format}")
         }
@@ -334,6 +358,46 @@ object BuildListsCommand {
             sha256 = sha256(target),
             diffs = diffs,
         ).also { println("${output.file}: ${domains.size} entries, ${target.length() / 1024} KiB") }
+    }
+
+    /** Builds a Bloom list and reads it back: one known site that still matches stops the build. */
+    private fun buildBloom(
+        output: OutputConfig,
+        domains: Set<String>,
+        known: Set<String>,
+        version: Long,
+        target: File,
+    ) {
+        val lost = BloomFile.build(domains, output.falsePositiveRate, version, target, known)
+        println("  ${output.file}: ${known.size} known sites kept out, $lost entries lost for it")
+        check(lost * MAX_LOST_PART <= domains.size) { "${output.file}: $lost entries lost for the known sites" }
+        val built = BloomFile.parse(target.readBytes())
+        val wrong = known.filter { it !in domains && built.mightContain(it) }
+        check(wrong.isEmpty()) { "${output.file}: ${wrong.size} known sites still match" }
+    }
+
+    /** The known sites and the names above them: the app asks about "shop.gr", also for "www.shop.gr". */
+    private fun knownSites(
+        output: OutputConfig,
+        get: (String) -> String,
+        neverBlock: Set<String>,
+    ): Set<String> {
+        val names = HashSet<String>()
+        for (source in output.knownSites) {
+            val text = get(source)
+            if (source.startsWith(MAJESTIC)) {
+                // GlobalRank,TldRank,Domain,TLD,…
+                text.lineSequence().drop(1).mapNotNullTo(names) { line ->
+                    line.split(',', limit = 4).getOrNull(2)?.let(Domains::normalize)
+                }
+            } else {
+                names += ListParser.parse(text).blocked
+            }
+        }
+        check(names.size >= output.minKnownSites) {
+            "${output.file}: only ${names.size} known sites (min ${output.minKnownSites}); a source may be broken"
+        }
+        return (names + neverBlock).flatMapTo(HashSet(), Domains::withParents)
     }
 
     /** Reads one source in the way the output wants: list text, STIX2 file, or MVT index. */
@@ -456,15 +520,19 @@ object BuildListsCommand {
     private fun fetch(
         source: String,
         root: File,
+        maxBytes: Long = MAX_DOWNLOAD_BYTES,
     ): String =
         if (source.startsWith("file:")) {
             File(root, source.removePrefix("file:")).readText()
         } else {
-            download(source)
+            download(source, maxBytes)
         }
 
     /** Retries server errors (5xx), "too many requests" (429) and network errors; other answers fail at once. */
-    private fun download(source: String): String {
+    private fun download(
+        source: String,
+        maxBytes: Long,
+    ): String {
         var last: Exception? = null
         repeat(FETCH_TRIES) { attempt ->
             if (attempt > 0) {
@@ -478,7 +546,7 @@ object BuildListsCommand {
                     .use {
                         if (it.isSuccessful) {
                             val body = it.body.source()
-                            check(!body.request(MAX_DOWNLOAD_BYTES + 1)) { "$source is over $MAX_DOWNLOAD_BYTES bytes" }
+                            check(!body.request(maxBytes + 1)) { "$source is over $maxBytes bytes" }
                             return body.buffer.readUtf8()
                         }
                         val error = IllegalStateException("HTTP ${it.code} for $source")

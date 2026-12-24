@@ -45,12 +45,18 @@ class BloomFile private constructor(
         /** Real filters use up to 16 lookups; far more would slow every website check (security check L7). */
         private const val MAX_K = 32
 
+        /**
+         * Writes a filter of [domains] that matches none of the [known] sites (unless one is in [domains]): a
+         * filter matches some other names by accident, and a well-known shop must never be one of them. Returns
+         * how many of [domains] the filter no longer finds because of that.
+         */
         fun build(
             domains: Collection<String>,
             falsePositiveRate: Double,
             version: Long,
             file: File,
-        ) {
+            known: Collection<String> = emptyList(),
+        ): Int {
             val n = domains.size.coerceAtLeast(1)
             val m = ceil(-n * ln(falsePositiveRate) / (ln(2.0) * ln(2.0))).toLong().coerceAtLeast(64)
             val k = (m.toDouble() / n * ln(2.0)).roundToInt().coerceIn(1, 16)
@@ -63,6 +69,7 @@ class BloomFile private constructor(
                     bytes[idx] = (bytes[idx].toInt() or (1 shl (bit and 7).toInt())).toByte()
                 }
             }
+            val lost = clearKnown(bytes, m, k, domains, known)
             DataOutputStream(file.outputStream().buffered()).use { out ->
                 out.writeInt(MAGIC)
                 out.writeShort(FORMAT)
@@ -73,6 +80,46 @@ class BloomFile private constructor(
                 out.writeInt(0)
                 out.write(bytes)
             }
+            return lost
+        }
+
+        /**
+         * Clears one bit for each [known] site that matches by accident: the bit that the fewest [domains] use.
+         * Clearing bits never makes a new match. Returns how many [domains] no longer match.
+         */
+        private fun clearKnown(
+            bytes: ByteArray,
+            m: Long,
+            k: Int,
+            domains: Collection<String>,
+            known: Collection<String>,
+        ): Int {
+            fun positions(name: String): LongArray {
+                val (h1, h2) = Domains.hash2(name)
+                return LongArray(k) { Math.floorMod(h1 + it * h2, m) }
+            }
+
+            fun isSet(bit: Long) = bytes[(bit ushr 3).toInt()].toInt() and (1 shl (bit and 7).toInt()) != 0
+
+            val listed = domains as? Set<String> ?: domains.toHashSet()
+            val wrong =
+                known
+                    .asSequence()
+                    .filter { it !in listed }
+                    .map(::positions)
+                    .filter { it.all(::isSet) }
+                    .toList()
+            if (wrong.isEmpty()) return 0
+            val users = HashMap<Long, Int>()
+            wrong.forEach { bits -> bits.forEach { users[it] = 0 } }
+            for (d in domains) positions(d).distinct().forEach { bit -> users.computeIfPresent(bit) { _, n -> n + 1 } }
+            for (bits in wrong) {
+                if (!bits.all(::isSet)) continue // an earlier site's bit already cleared this one
+                val bit = bits.minBy { users.getValue(it) }
+                val idx = (bit ushr 3).toInt()
+                bytes[idx] = (bytes[idx].toInt() and (1 shl (bit and 7).toInt()).inv()).toByte()
+            }
+            return domains.count { d -> !positions(d).all(::isSet) }
         }
 
         /** Memory-maps a file. A broken file is an [IOException], never another error. */

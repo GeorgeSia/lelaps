@@ -53,7 +53,9 @@
       "file": "nrd.bloom",
       "kind": "THREATS",
       "format": "bloom",
-      "falsePositiveRate": 0.01,
+      "falsePositiveRate": 0.001,
+      "knownSites": ["majestic:https://downloads.majestic.com/majestic_million.csv", "file:packs/src/known-sites.txt"],
+      "minKnownSites": 500000,
       "minEntries": 100000,
       "maxDailyAdded": 2000000,
       "sources": [

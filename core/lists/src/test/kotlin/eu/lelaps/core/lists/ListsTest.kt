@@ -98,6 +98,31 @@ class ListsTest {
     }
 
     @Test
+    fun `bloom filter never matches a known site and loses almost no entry`() {
+        val domains = (0 until 50_000).map { "nrd$it.example" }.toSet()
+        val known = (0 until 20_000).map { "shop$it.example" }
+        val f = tmp.newFile("nrd-known.bloom")
+        val plain = tmp.newFile("nrd-plain.bloom")
+        assertEquals(0, BloomFile.build(domains, 0.01, 3, plain))
+        assertTrue("the test needs wrong matches", known.any { BloomFile.open(plain).mightContain(it) })
+
+        val lost = BloomFile.build(domains, 0.01, 3, f, known)
+        val bloom = BloomFile.open(f)
+        assertEquals(emptyList<String>(), known.filter { bloom.mightContain(it) })
+        assertEquals(lost, domains.count { !bloom.mightContain(it) })
+        assertTrue("lost $lost", lost < 500)
+        assertEquals(plain.length(), f.length())
+    }
+
+    @Test
+    fun `a known site that really is on the list stays on it`() {
+        val f = tmp.newFile("nrd-both.bloom")
+        val domains = (0 until 1_000).map { "nrd$it.example" }.toSet()
+        BloomFile.build(domains, 0.01, 3, f, listOf("nrd7.example"))
+        assertTrue(BloomFile.open(f).mightContain("nrd7.example"))
+    }
+
+    @Test
     fun `diff applies to base`() {
         val base = longArrayOf(1, 3, 5, 7)
         val target = longArrayOf(2, 3, 7, 9)

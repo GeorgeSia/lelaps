@@ -215,6 +215,42 @@ class ListGuardsTest {
     }
 
     @Test
+    fun `known sites are never called new, a listed one still is`() {
+        val shops = (0 until 5_000).map { "shop$it.example" }
+        val csv = "GlobalRank,TldRank,Domain,TLD\n" + shops.mapIndexed { i, d -> "$i,$i,$d,example" }.joinToString("\n")
+        val repo =
+            repo(
+                "nrd.txt" to (names(0 until 5_000) + "shop3.example").joinToString("\n"),
+                "million.csv" to csv,
+                "own.txt" to "# our own\nsmall-shop.example\nwww.other.example\n",
+                config = knownConfig(minKnown = 5_000),
+            )
+        val bloom = BloomFile.parse(File(build(repo), "nrd.bloom").readBytes())
+        val known = shops + listOf("small-shop.example", "other.example", "bank.example")
+        assertEquals(listOf("shop3.example"), known.filter { bloom.mightContain(it) })
+    }
+
+    @Test
+    fun `a broken list of known sites stops the new sites list`() {
+        val repo =
+            repo(
+                "nrd.txt" to names(0 until 100).joinToString("\n"),
+                "million.csv" to "<html>sorry</html>",
+                "own.txt" to "small-shop.example",
+                config = knownConfig(minKnown = 50),
+            )
+        val failure = runCatching { build(repo) }.exceptionOrNull()
+        assertTrue(failure?.message.orEmpty(), failure?.message.orEmpty().contains("known sites"))
+    }
+
+    private fun knownConfig(minKnown: Int) =
+        """
+        {"outputs":[{"file":"nrd.bloom","kind":"THREATS","format":"bloom","sources":["file:nrd.txt"],
+                     "knownSites":["majestic:file:million.csv","file:own.txt"],"minKnownSites":$minKnown}],
+         "neverBlock":["bank.example"]}
+        """
+
+    @Test
     fun `every list in lists json is guarded`() {
         val file =
             generateSequence(File("").absoluteFile) { it.parentFile }
@@ -224,6 +260,9 @@ class ListGuardsTest {
         val config = Json.decodeFromString(ListsConfig.serializer(), file.readText())
         val lists = config.outputs.filter { it.format != "file" }
         assertEquals(emptyList<String>(), lists.filter { it.maxDailyAdded == null }.map { it.file })
+        // A Bloom list can match a site by accident, so it is always checked against the known sites.
+        val bloom = lists.filter { it.format == "bloom" }
+        assertTrue(bloom.isNotEmpty() && bloom.all { it.minKnownSites >= 500_000 && it.falsePositiveRate <= 0.001 })
         // Only the short link list may keep shared hosts such as bit.ly as whole entries.
         assertEquals(listOf("shorteners.bin"), lists.filter { it.keepSharedHosts }.map { it.file })
         // No source follows a moving "latest" copy on a mirror: https only, from where the list is made.
